@@ -23,7 +23,7 @@ FUENTE = 'adosafi'
 PAGINA = 'https://adosafi.org/boletines-informativos/'
 UA = 'Mozilla/5.0 (compatible; CaobaMercado/1.0)'
 PLAZOS = [('r30', 'últimos 30 días'), ('r90', 'últimos 90 días'), ('r180', 'últimos 180 días'), ('r365', 'último año'), ('rini', 'desde el inicio')]
-VAL = r'(?:-?[\d,]+\.\d+%|-)'
+VAL = r'(?:-?[\d,]+\.\d+%|-|\*)'
 RX_REND = re.compile(rf'(SIVFI[AC]-\d{{3}})\s+({VAL})\s+({VAL})\s+({VAL})\s+({VAL})\s+({VAL})\s*\**\s*$')
 RX_DATOS = re.compile(r'^(?P<nombre>.+?)\s+(?P<cod>SIVFI[AC]-\d{3})\s+(?:(?P<afi>.+?)\s+)?(?P<mon>DOP|USD)\s+DOP\$\s*(?P<aum>[\d,]+)')
 AFIS = ['BHD Fondos', 'AFI Universal', 'AFI Reservas', 'AFI Popular', 'JMMB Fondos', 'Excel', 'Altio', 'Advanced', 'Pioneer Funds', 'Interval Safi',
@@ -61,7 +61,7 @@ def fecha_boletin(nombre: str) -> dt.date | None:
 
 
 def _pct(s: str) -> Decimal | None:
-    if s == '-':
+    if s in ('-', '*'):
         return None
     v, _ = numero(s.rstrip('%').replace(',', ''))
     return v
@@ -71,6 +71,8 @@ def leer_pdf(datos: bytes) -> tuple[dict, dict, list[str]]:
     import pdfplumber
     fondos, rend, dudas = {}, {}, []
     with pdfplumber.open(io.BytesIO(datos)) as pdf:
+        if not any((p.extract_text() or '').strip() for p in pdf.pages):
+            return fondos, rend, ['__sin_texto__']
         for p in pdf.pages:
             t = p.extract_text() or ''
             sin = t.replace(' ', '')
@@ -100,7 +102,7 @@ def leer_pdf(datos: bytes) -> tuple[dict, dict, list[str]]:
 
 def leer(ruta: Path, captura: str, url_archivo: str | None = None) -> Lote:
     lote = Lote(FUENTE, Documento(FUENTE, 'boletin_fondos', ruta.name, ruta, url_archivo or PAGINA, None, captura))
-    series, fondos_meta = {}, {}
+    series, fondos_meta, leidos = {}, {}, []
     with zipfile.ZipFile(ruta) as z:
         for n in sorted(z.namelist(), key=lambda x: fecha_boletin(x) or dt.date.min):
             f = fecha_boletin(n)
@@ -108,15 +110,27 @@ def leer(ruta: Path, captura: str, url_archivo: str | None = None) -> Lote:
                 lote.pendientes.append(Pendiente(n, 'boletin_sin_fecha', 'No se pudo leer el mes del nombre del archivo.', 'Revisar.'))
                 continue
             F, R, dudas = leer_pdf(z.read(n))
-            if not F or not R:
-                lote.pendientes.append(Pendiente(n, 'boletin_ilegible', 'No se encontraron las tablas de fondos.', 'Revisar el formato del boletín.'))
+            if dudas == ['__sin_texto__']:
+                lote.pendientes.append(Pendiente(n, 'boletin_sin_texto', 'El PDF es una imagen escaneada; sus datos no se pueden leer sin OCR.', 'Se omite ese mes.'))
                 continue
+            if not R:
+                lote.pendientes.append(Pendiente(n, 'boletin_ilegible', 'No se encontró la tabla de rentabilidades.', 'Revisar el formato del boletín.'))
+                continue
+            leidos.append((n, f, F, R, dudas))
+            for cod, meta in F.items():
+                fondos_meta.setdefault(cod, {}).update({k: v for k, v in meta.items() if v is not None and k != 'aum'})
+    meta_global = dict(fondos_meta)
+    fondos_meta = {}
+    for n, f, F, R, dudas in leidos:
+        if True:
             for d in dudas:
                 lote.pendientes.append(Pendiente(f'{f:%Y-%m} · {d[:60]}', 'fila_no_leida', f'Fila del boletín que no se pudo leer completa: «{d}».', 'Se omite.'))
             for cod, vals in R.items():
-                meta = F.get(cod)
-                if not meta:
-                    continue  # sin moneda conocida no se publica
+                meta = {**meta_global.get(cod, {}), **{k: v for k, v in F.get(cod, {}).items() if v is not None}}
+                meta.setdefault('aum', None)
+                if not meta.get('moneda') or not meta.get('nombre'):
+                    lote.pendientes.append(Pendiente(f'{f:%Y-%m} · {cod}', 'fondo_sin_moneda', 'El fondo aparece en rentabilidades pero no en datos generales.', 'Se omite.'))
+                    continue
                 fondos_meta[cod] = meta
                 c = cod.lower().replace('-', '_')
                 for (suf, nom), v in zip(PLAZOS, vals):
@@ -128,13 +142,13 @@ def leer(ruta: Path, captura: str, url_archivo: str | None = None) -> Lote:
                                           variable=f'adosafi_{suf}', unidad='% anual', frecuencia='mensual', agregacion='dato', fuente=FUENTE,
                                           moneda=meta['moneda'], url=PAGINA, notas='Rendimiento publicado por ADOSAFI en su boletín mensual.')
                     lote.obs.append(Obs(s, f, v, revisar='rendimiento_atipico' if abs(v) > 60 else None))
-                if meta['aum'] is not None:
+                if F.get(cod, {}).get('aum') is not None:
                     s = f'adosafi.{c}.aum'
                     if s not in series:
                         series[s] = Serie(codigo=s, nombre=f'{meta["nombre"]}: patrimonio administrado', categoria='fondo_abierto' if cod.startswith('SIVFIA') else 'fondo_cerrado',
                                           variable='adosafi_aum', unidad='DOP (dólares convertidos por ADOSAFI)', frecuencia='mensual', agregacion='fin_de_periodo',
                                           fuente=FUENTE, moneda='DOP', url=PAGINA)
-                    lote.obs.append(Obs(s, f, meta['aum']))
+                    lote.obs.append(Obs(s, f, F[cod]['aum']))
     if not lote.obs:
         raise ValueError('No se leyó ningún fondo de ADOSAFI')
     lote.series = list(series.values())
@@ -143,7 +157,7 @@ def leer(ruta: Path, captura: str, url_archivo: str | None = None) -> Lote:
         c = k.lower().replace('-', '_')
         ser = next((f'adosafi.{c}.{suf}' for suf in ('r365', 'r180', 'r90', 'r30', 'rini', 'aum') if f'adosafi.{c}.{suf}' in series), None)
         if ser:
-            lote.extra['fondos'].append({'codigo': 'adosafi_' + c, 'nombre': v['nombre'], 'administradora': v['afi'],
+            lote.extra['fondos'].append({'codigo': 'adosafi_' + c, 'nombre': v['nombre'], 'administradora': v.get('afi'),
                                          'tipo': 'abierto' if k.startswith('SIVFIA') else 'cerrado', 'moneda': v['moneda'], 'serie': ser, 'activo': True})
     lote.documento.fecha_publicacion = max(o.fecha_ref for o in lote.obs)
     lote.validar_basico()
