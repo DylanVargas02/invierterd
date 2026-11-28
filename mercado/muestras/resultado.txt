@@ -1,28 +1,32 @@
-adosafi_sep2026.pdf | 200 application/pdf 2380560 | https://adosafi.org/wp-content/uploads/2026/10/Boletin-Sep-2026.pdf
-sipen_raiz.html | 200 text/html; charset=UTF-8 319366 | https://sipen.gob.do/estadisticas/resumenes-estadisticos
-total 5084
-drwxr-xr-x 2 runner runner    4096 Nov 28 17:47 .
-drwxr-xr-x 8 runner runner    4096 Nov 28 17:47 ..
--rw-r--r-- 1 runner runner  133245 Nov 28 17:47 adosafi_boletines.html
--rw-r--r-- 1 runner runner 2380560 Nov 28 17:47 adosafi_sep2026.pdf
--rw-r--r-- 1 runner runner  117248 Nov 28 17:47 bcrd_ipc.xls
--rw-r--r-- 1 runner runner   61239 Nov 28 17:47 bcrd_ipc_subyacente.xlsx
--rw-r--r-- 1 runner runner   95330 Nov 28 17:47 bcrd_monetario.html
--rw-r--r-- 1 runner runner   53598 Nov 28 17:47 bcrd_notas_subastas.xlsx
--rw-r--r-- 1 runner runner   19957 Nov 28 17:47 bcrd_notas_vigentes.xlsx
--rw-r--r-- 1 runner runner   95176 Nov 28 17:47 bcrd_politica_monetaria.html
--rw-r--r-- 1 runner runner  359025 Nov 28 17:47 bcrd_tasa_dolar.xlsx
--rw-r--r-- 1 runner runner  107008 Nov 28 17:47 bcrd_tasas_semanales_aap_2026.xls
--rw-r--r-- 1 runner runner  397543 Nov 28 17:47 bcrd_tasas_semanales_bm_2026.xlsx
--rw-r--r-- 1 runner runner   40592 Nov 28 17:47 bcrd_tbm_activad.xlsx
--rw-r--r-- 1 runner runner  150333 Nov 28 17:47 bcrd_tbm_pasivad.xlsx
--rw-r--r-- 1 runner runner  146969 Nov 28 17:47 bcrd_tbm_pasivad_usd.xlsx
--rw-r--r-- 1 runner runner   37210 Nov 28 17:47 bcrd_tpm.xlsx
--rw-r--r-- 1 runner runner    5514 Nov 28 17:47 bvrd_emisiones.html
--rw-r--r-- 1 runner runner     233 Nov 28 17:47 resultado.txt
--rw-r--r-- 1 runner runner    5506 Nov 28 17:47 simv_fondos_cerrados.xlsx
--rw-r--r-- 1 runner runner  332789 Nov 28 17:47 sipen_listado.html
--rw-r--r-- 1 runner runner  319366 Nov 28 17:47 sipen_raiz.html
--rw-r--r-- 1 runner runner   98082 Nov 28 17:47 sipen_resumen_a.xlsx
--rw-r--r-- 1 runner runner   96768 Nov 28 17:47 sipen_resumen_b.xlsx
--rw-r--r-- 1 runner runner   97492 Nov 28 17:47 sipen_resumen_c.xlsx
+adosafi_ago2026.pdf | 200 application/pdf 10905509 | https://adosafi.org/wp-content/uploads/2026/09/Boletin-Agosto-2026-VF.pdf
+adosafi_jul2026.pdf | 200 application/pdf 2374018 | https://adosafi.org/wp-content/uploads/2026/09/Boletin-Jul-2026-1.pdf
+adosafi_ene2026.pdf | 200 application/pdf 2409713 | https://adosafi.org/wp-content/uploads/2026/03/Boletin-Ene-2026.pdf
+total 20412
+drwxr-xr-x 2 runner runner     4096 Nov 28 17:59 .
+drwxr-xr-x 8 runner runner     4096 Nov 28 17:59 ..
+-rw-r--r-- 1 runner runner 10905509 Nov 28 17:59 adosafi_ago2026.pdf
+-rw-r--r-- 1 runner runner   133245 Nov 28 17:59 adosafi_boletines.html
+-rw-r--r-- 1 runner runner  2409713 Nov 28 17:59 adosafi_ene2026.pdf
+-rw-r--r-- 1 runner runner  2374018 Nov 28 17:59 adosafi_jul2026.pdf
+-rw-r--r-- 1 runner runner  2380560 Nov 28 17:59 adosafi_sep2026.pdf
+-rw-r--r-- 1 runner runner   117248 Nov 28 17:59 bcrd_ipc.xls
+-rw-r--r-- 1 runner runner    61239 Nov 28 17:59 bcrd_ipc_subyacente.xlsx
+-rw-r--r-- 1 runner runner    95330 Nov 28 17:59 bcrd_monetario.html
+-rw-r--r-- 1 runner runner    53598 Nov 28 17:59 bcrd_notas_subastas.xlsx
+-rw-r--r-- 1 runner runner    19957 Nov 28 17:59 bcrd_notas_vigentes.xlsx
+-rw-r--r-- 1 runner runner    95176 Nov 28 17:59 bcrd_politica_monetaria.html
+-rw-r--r-- 1 runner runner   359025 Nov 28 17:59 bcrd_tasa_dolar.xlsx
+-rw-r--r-- 1 runner runner   107008 Nov 28 17:59 bcrd_tasas_semanales_aap_2026.xls
+-rw-r--r-- 1 runner runner   397543 Nov 28 17:59 bcrd_tasas_semanales_bm_2026.xlsx
+-rw-r--r-- 1 runner runner    40592 Nov 28 17:59 bcrd_tbm_activad.xlsx
+-rw-r--r-- 1 runner runner   150333 Nov 28 17:59 bcrd_tbm_pasivad.xlsx
+-rw-r--r-- 1 runner runner   146969 Nov 28 17:59 bcrd_tbm_pasivad_usd.xlsx
+-rw-r--r-- 1 runner runner    37210 Nov 28 17:59 bcrd_tpm.xlsx
+-rw-r--r-- 1 runner runner     5514 Nov 28 17:59 bvrd_emisiones.html
+-rw-r--r-- 1 runner runner      369 Nov 28 17:59 resultado.txt
+-rw-r--r-- 1 runner runner     5506 Nov 28 17:59 simv_fondos_cerrados.xlsx
+-rw-r--r-- 1 runner runner   332789 Nov 28 17:59 sipen_listado.html
+-rw-r--r-- 1 runner runner   319366 Nov 28 17:59 sipen_raiz.html
+-rw-r--r-- 1 runner runner    98082 Nov 28 17:59 sipen_resumen_a.xlsx
+-rw-r--r-- 1 runner runner    96768 Nov 28 17:59 sipen_resumen_b.xlsx
+-rw-r--r-- 1 runner runner    97492 Nov 28 17:59 sipen_resumen_c.xlsx
