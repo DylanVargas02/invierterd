@@ -90,6 +90,15 @@
    "documento": "bcrd_noticias",
    "nuevas": 150,
    "cambiadas": 0
+  },
+  {
+   "id": "20261128T133542_sb_simbad_1d027281",
+   "archivo": "20261128T133542_sb_simbad_1d027281.json",
+   "sha256": "33a547ed6e6e35b55b5f25698913f026de4c0e4378125743ee9a5fe5835c64bf",
+   "fuente": "sb_simbad",
+   "documento": "sb_simbad",
+   "nuevas": 0,
+   "cambiadas": 13
   }
  ],
  "corridas": [
@@ -239,6 +248,24 @@
      "fin": "2026-11-28T13:35:08-04:00"
     }
    ]
+  },
+  {
+   "id": "20261128T133542",
+   "inicio": "2026-11-28T13:35:42-04:00",
+   "fin": "2026-11-28T13:35:45-04:00",
+   "resultados": [
+    {
+     "fuente": "sb_simbad",
+     "documento": "sb_simbad",
+     "inicio": "2026-11-28T13:35:42-04:00",
+     "estado": "exito",
+     "lote": "20261128T133542_sb_simbad_1d027281",
+     "nuevos": 0,
+     "modificados": 13,
+     "mensaje": "0 nuevos, 13 cambiados, 0 pendientes.",
+     "fin": "2026-11-28T13:35:45-04:00"
+    }
+   ]
   }
  ],
  "estado": {
@@ -335,13 +362,13 @@
   "sb_simbad": {
    "fuente": "sb_simbad",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-11-28T13:35:05-04:00",
-   "sha256": "1d0272819cbc741e85d0eaa75a27b36e1ef3de46195dd45a5f4a8371ce015772",
+   "ultima_consulta": "2026-11-28T13:35:42-04:00",
    "bytes": 2831579,
    "ultima_observacion": "2026-10-31",
    "estado": "al_dia",
-   "mensaje": "El archivo no cambió desde la última consulta."
+   "mensaje": "0 nuevos, 13 cambiados, 0 pendientes.",
+   "sha256": "1d0272819cbc741e85d0eaa75a27b36e1ef3de46195dd45a5f4a8371ce015772"
   }
  },
- "actualizado": "2026-11-28T13:35:08-04:00"
+ "actualizado": "2026-11-28T13:35:45-04:00"
 }

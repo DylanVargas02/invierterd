@@ -92,10 +92,11 @@
  "sb_simbad": {
   "fuente": "sb_simbad",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-11-28T13:35:05-04:00",
+  "ultima_consulta": "2026-11-28T13:35:42-04:00",
   "bytes": 2831579,
   "ultima_observacion": "2026-10-31",
   "estado": "al_dia",
-  "mensaje": "El archivo no cambió desde la última consulta."
+  "mensaje": "0 nuevos, 13 cambiados, 0 pendientes.",
+  "sha256": "1d0272819cbc741e85d0eaa75a27b36e1ef3de46195dd45a5f4a8371ce015772"
  }
 }
