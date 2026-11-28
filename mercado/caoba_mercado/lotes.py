@@ -48,6 +48,9 @@ def filas_de(lote: Lote) -> dict[tuple[str, str], str]:
         out[('nota', n['isin'])] = json.dumps(n, default=_json, sort_keys=True, ensure_ascii=False)
     for n in lote.extra.get('noticias', []):
         out[('noticia', n['id'])] = json.dumps(n, default=_json, sort_keys=True, ensure_ascii=False)
+    if lote.fuente != 'simv_fondos_cerrados':
+        for f in lote.extra.get('fondos', []):
+            out[('fondo', f['codigo'])] = json.dumps(f, default=_json, sort_keys=True, ensure_ascii=False)
     for i in lote.extra.get('instituciones', []):
         out[('inst', i['codigo'])] = json.dumps(i, default=_json, sort_keys=True, ensure_ascii=False)
     return out
@@ -87,6 +90,7 @@ def armar(lote: Lote, anterior: dict, corrida: str) -> tuple[dict, dict]:
     notas = [json.loads(json.dumps(n, default=_json)) for n in lote.extra.get('notas', []) if ('nota', n['isin']) in nuevas | cambiadas]
     noticias = [n for n in lote.extra.get('noticias', []) if ('noticia', n['id']) in nuevas | cambiadas]
     instituciones = [i for i in lote.extra.get('instituciones', []) if ('inst', i['codigo']) in nuevas | cambiadas]
+    fondos = [f for f in lote.extra.get('fondos', []) if ('fondo', f['codigo']) in nuevas | cambiadas]
     usadas = {o[0] for o in obs}
     d = lote.documento
     out = {
@@ -102,6 +106,7 @@ def armar(lote: Lote, anterior: dict, corrida: str) -> tuple[dict, dict]:
         'notas': notas,
         'noticias': noticias,
         'instituciones': instituciones,
+        'fondos': fondos,
         'pendientes': [asdict(p) for p in lote.pendientes],
         'resumen': {'nuevas': len(nuevas), 'cambiadas': len(cambiadas), 'desaparecidas': len(desaparecidas),
                     'ultima_observacion': max((o.fecha_ref for o in lote.obs), default=None).isoformat() if lote.obs else

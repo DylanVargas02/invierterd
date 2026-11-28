@@ -6,11 +6,11 @@
 const MKF={c:'bcrd.usd_dop.compra.diaria',v:'bcrd.usd_dop.venta.diaria',cm:'bcrd.usd_dop.compra.prom_mensual',vm:'bcrd.usd_dop.venta.prom_mensual'};
 const MKM={tpm:'bcrd.tpm',ipc:'bcrd.ipc.var_interanual',ipcm:'bcrd.ipc.var_mensual',ipca:'bcrd.ipc.var_acumulada',sub:'bcrd.ipc_sub.var_interanual'};
 const MK_SRC={bcrd:'https://www.bancentral.gov.do/SectorExterno/HistoricoTasas',precios:'https://www.bancentral.gov.do/a/d/2534-precios',monetario:'https://www.bancentral.gov.do/a/d/2536-sector-monetario-y-financiero',notas:'https://www.bancentral.gov.do/a/d/2711-notas-del-banco-central',simv:'https://datos.gob.do/dataset/variacion-del-valor-cuota-de-los-instrumentos-de-renta-variable'};
-let mk={seg:'moneda',inv:'notas',per:'1a',fcur:'',ftipo:'',fsort:'v12',fact:1,tb:'pasiva_dop',ep:'consumo',em:'DOP',nt:'',ntn:30};
+let mk={seg:'moneda',inv:'banca',per:'1a',fcur:'',ftipo:'',fsort:'v12',fact:1,tb:'pasiva_dop',ep:'consumo',em:'DOP',nt:'',ntn:30,fa:'DOP',fas:'r365'};
 try{Object.assign(mk,JSON.parse(localStorage.getItem(KEY+'.mk2')||'{}'))}catch(e){}
 const mkKeep=()=>{try{localStorage.setItem(KEY+'.mk2',JSON.stringify(mk))}catch(e){}};
-let mkt={fx:null,fxm:null,notas:null,fondos:null,fobs:null,estado:null,macro:null,tbm:null,ent:null,news:null,at:0,err:'',loading:false};
-try{const c=JSON.parse(localStorage.getItem(KEY+'.mkt')||'null');if(c&&c.v===4)Object.assign(mkt,c.d,{at:c.at})}catch(e){}
+let mkt={fx:null,fxm:null,notas:null,fondos:null,fobs:null,estado:null,macro:null,tbm:null,ent:null,news:null,frend:null,pen:null,at:0,err:'',loading:false};
+try{const c=JSON.parse(localStorage.getItem(KEY+'.mkt')||'null');if(c&&c.v===5)Object.assign(mkt,c.d,{at:c.at})}catch(e){}
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const dIso=s=>new Date(s+'T12:00:00');
 const dLong=new Intl.DateTimeFormat('es-DO',{day:'numeric',month:'short',year:'numeric'});
@@ -34,7 +34,7 @@ async function loadMkt(force){
   try{
     const t=new Date(),d5=new Date(t.getFullYear()-5,t.getMonth(),t.getDate()-10),d14=new Date(t.getFullYear(),t.getMonth()-14,1);
     const d3=new Date(t.getFullYear()-3,t.getMonth()-1,1),d10=new Date(t.getFullYear()-10,0,1);
-    const [fx,fxm,notas,fondos,fobs,estado,macro,tbm,ent,news]=await Promise.all([
+    const [fx,fxm,notas,fondos,fobs,estado,macro,tbm,ent,news,frend,penO,penS]=await Promise.all([
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${MKF.c},${MKF.v})&fecha_ref=gte.${iso(d5)}&order=fecha_ref`),
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${MKF.cm},${MKF.vm})&order=fecha_ref`),
       restAll('mkt_notas?select=*&order=vencimiento'),
@@ -44,11 +44,15 @@ async function loadMkt(force){
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${Object.values(MKM).join(',')})&fecha_ref=gte.${iso(d10)}&order=fecha_ref`).catch(()=>[]),
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=like.bcrd.tbm.*&fecha_ref=gte.${iso(d3)}&order=fecha_ref`).catch(()=>[]),
       restAll('mkt_tasas_entidad?select=producto,moneda,tipo_tasa,institucion,nombre,subtipo,serie,fecha,tasa,monto,fecha_anterior,tasa_anterior,en_revision').catch(()=>[]),
-      restAll('mkt_noticias?select=id,categoria,titulo,resumen,url,fecha,temas&order=fecha.desc').catch(()=>[])]);
+      restAll('mkt_noticias?select=id,categoria,titulo,resumen,url,fecha,temas&order=fecha.desc').catch(()=>[]),
+      restAll('mkt_fondos_rend?select=*').catch(()=>[]),
+      restAll('mkt_obs?select=serie,fecha_ref,valor&serie=like.sipen.*&order=fecha_ref').catch(()=>[]),
+      restAll('mkt_series?select=codigo,nombre,institucion&fuente=eq.sipen').catch(()=>[])]);
+    const pen={};penO.forEach(o=>{(pen[o.serie]=pen[o.serie]||[]).push({d:o.fecha_ref,v:+o.valor})});const penN={};penS.forEach(x=>penN[x.codigo]={n:x.nombre.split(':')[0],i:x.institucion});
     const M={};Object.entries(MKM).forEach(([k,c])=>M[k]=byDate(macro,c));
     const B={};tbm.forEach(o=>{(B[o.serie]=B[o.serie]||[]).push({d:o.fecha_ref,v:+o.valor})});Object.values(B).forEach(a=>a.sort((x,y)=>x.d<y.d?-1:1));
-    Object.assign(mkt,{fx:{c:byDate(fx,MKF.c),v:byDate(fx,MKF.v)},fxm:{c:byDate(fxm,MKF.cm),v:byDate(fxm,MKF.vm)},notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,at:Date.now(),err:''});
-    try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:4,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas,fondos,fobs,estado,macro:M,tbm:B,ent,news}}))}catch(e){}
+    Object.assign(mkt,{fx:{c:byDate(fx,MKF.c),v:byDate(fx,MKF.v)},fxm:{c:byDate(fxm,MKF.cm),v:byDate(fxm,MKF.vm)},notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:{o:pen,n:penN},at:Date.now(),err:''});
+    try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:5,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:mkt.pen}}))}catch(e){}
     widgetSync();
   }catch(e){mkt.err=mkt.fx?'Sin conexión: se muestran los datos guardados el '+dtFmt.format(new Date(mkt.at))+'.':'No se pudieron cargar los datos del mercado. Revisa tu conexión.'}
   mkt.loading=false;if(view==='mercado')render();
@@ -220,6 +224,70 @@ async function openEntMk(serie){
     <p class="mk2-src-l">Fuente: <a href="${MK_SB}" target="_blank" rel="noopener">Superintendencia de Bancos, SIMBAD</a> · ${P.length} meses de datos.</p>`;
   bindT('mkEn');
 }
+/* ---------- Fondos abiertos (boletín de ADOSAFI) ---------- */
+const MK_ADOSAFI='https://adosafi.org/boletines-informativos/';
+const nM=v=>v==null?'—':'RD$'+(v/1e6).toLocaleString('en-US',{maximumFractionDigits:0})+' M';
+function abiertosHTML(){
+  const A=(mkt.frend||[]).filter(f=>f.tipo==='abierto');if(!A.length)return '<p class="hint center">Todavía no hay datos de fondos abiertos.</p>';
+  const k=mk.fas==='r30'?'r30':'r365',L=A.filter(f=>f.moneda===mk.fa).sort((a,b)=>(b[k]??-1e9)-(a[k]??-1e9)),f0=A.map(f=>f.fecha).sort().at(-1);
+  const cv=v=>v==null?'—':esc((+v).toFixed(2)+' %');
+  return `<p class="mk2-lead">Rendimiento de los fondos de inversión abiertos según el boletín mensual de ADOSAFI, la asociación de las administradoras. Un fondo abierto permite entrar y salir; su rendimiento cambia cada día y el pasado no garantiza el futuro. Los fondos en pesos y en dólares no se comparan entre sí.</p>
+    <div class="mk2-flt"><div class="seg tiny" role="group" aria-label="Moneda">${[['DOP','RD$'],['USD','US$']].map(([v,l])=>`<button type="button" data-mkfa="${v}" aria-pressed="${mk.fa===v}">${l}</button>`).join('')}</div><div class="seg tiny" role="group" aria-label="Ordenar">${[['r365','Por último año'],['r30','Por 30 días']].map(([v,l])=>`<button type="button" data-mkfas="${v}" aria-pressed="${k===v}">${l}</button>`).join('')}</div></div>
+    <div class="mk2-list">${L.map((f,i)=>`<button type="button" class="mk2-row mk2-rk" data-mkfab="${esc(f.codigo)}"><span class="mk2-pos num">${i+1}</span>${inst(f.administradora||f.nombre,1)}<span class="mk2-rt"><b>${esc(f.nombre)}</b><small>${esc(f.administradora||'Administradora no indicada')} · patrimonio ${esc(nM(+f.aum))}</small></span>
+      <span class="mk2-rv num"><b>${cv(f[k])}</b><small>${k==='r365'?'30 días '+cv(f.r30):'último año '+cv(f.r365)}</small></span></button>`).join('')||'<p class="hint center">No hay fondos en esta moneda.</p>'}</div>
+    <p class="mk2-src-l">Fuente: <a href="${MK_ADOSAFI}" target="_blank" rel="noopener">ADOSAFI, boletín de ${esc(fM(f0))}</a>. Fuente privada: Caoba muestra los rendimientos tal como se publican. «—» = sin historia suficiente.</p>`;
+}
+async function openAbierto(code){
+  const f=(mkt.frend||[]).find(x=>x.codigo===code);if(!f)return;const b='adosafi.'+code.slice(8);
+  sheet(`<h3>${esc(f.nombre)}</h3><p class="hint center" id="faLoad">Cargando historial…</p>`,'var(--market)');
+  let O=[];try{O=await restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${b}.r30,${b}.r365,${b}.aum)&order=fecha_ref`)}catch(e){$('#faLoad').textContent='No se pudo cargar el historial.';return}
+  const S=suf=>O.filter(o=>o.serie===b+'.'+suf).map(o=>({d:o.fecha_ref,v:+o.valor})),r30=S('r30'),r365=S('r365'),ser=[{n:'Últimos 30 días',c:'var(--market)',p:r30},{n:'Último año',c:'var(--brand)',p:r365}].filter(x=>x.p.length>1);
+  const D=(mkt.frend||[]).filter(x=>x.tipo==='abierto'&&x.moneda===f.moneda&&x.r365!=null).sort((a,b)=>b.r365-a.r365),pos=D.findIndex(x=>x.codigo===code)+1;
+  const why=f.r365!=null?`En el último año, ${esc(f.nombre)} rindió ${(+f.r365).toFixed(2)} % según ADOSAFI, puesto ${pos} de ${D.length} fondos abiertos en ${f.moneda==='USD'?'dólares':'pesos'}. En los últimos 30 días, ${f.r30!=null?(+f.r30).toFixed(2)+' %':'sin dato'}. Un rendimiento de 30 días muy distinto al del año suele reflejar movimientos de precios de corto plazo. Cálculo de Caoba sobre lo publicado; no indica la causa.`:'Este fondo aún no tiene un año de historia en el boletín.';
+  $('.sheet').innerHTML=`<div class="grab"></div><h3>${esc(f.nombre)}</h3><p class="lead-s">Fondo abierto · ${f.moneda==='USD'?'dólares':'pesos'} · ${esc(f.administradora||'')}</p>
+    <div class="la-kpi num"><div><span>Último año</span><b>${f.r365!=null?(+f.r365).toFixed(2)+' %':'—'}</b><small>${esc(fM(f.fecha))}</small></div><div><span>30 días</span><b>${f.r30!=null?(+f.r30).toFixed(2)+' %':'—'}</b></div><div><span>180 días</span><b>${f.r180!=null?(+f.r180).toFixed(2)+' %':'—'}</b></div><div><span>Patrimonio</span><b>${esc(nM(+f.aum))}</b><small>en pesos</small></div></div>
+    ${ser.length?tChart(ser,'mkFa',v=>v.toFixed(2)+' %')+`<div class="ch-leg">${ser.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.n)}</span>`).join('')}</div>`:'<p class="hint">El historial se irá formando con cada boletín mensual.</p>'}
+    <h4 class="menu-g">¿Qué significa este movimiento?</h4><p class="mk2-why">${why}</p>
+    <p class="mk2-src-l">Fuente: <a href="${MK_ADOSAFI}" target="_blank" rel="noopener">ADOSAFI</a> · ${r30.length} ${r30.length===1?'boletín':'boletines'}.</p>`;
+  bindT('mkFa');
+}
+/* ---------- Pensiones (SIPEN) ---------- */
+const MK_SIPEN='https://sipen.gob.do/estadisticas/resumenes-estadisticos';
+function penData(){
+  const P=mkt.pen||{o:{},n:{}},R=Object.keys(P.o).filter(k=>k.startsWith('sipen.rentabilidad.')&&k!=='sipen.rentabilidad.sistema');
+  const sis=P.o['sipen.rentabilidad.sistema']||[],L=sis.at(-1);if(!L)return null;
+  const row=k=>{const a=P.o[k]||[],x=a.find(p=>p.d===L.d);if(!x)return null;const e=k.split('.').pop(),pa=(P.o['sipen.patrimonio.'+e]||[]).find(p=>p.d===L.d),af=(P.o['sipen.afiliados.'+e]||[]).find(p=>p.d===L.d),pv=a.filter(p=>p.d<L.d).at(-1);
+    return {k,e,n:(P.n[k]||{}).n||e,afp:String((P.n[k]||{}).i||'').startsWith('afp_'),v:x.v,ant:pv?pv.v:null,pat:pa?pa.v:null,afil:af?af.v:null}};
+  const all=R.map(row).filter(Boolean),afp=all.filter(r=>r.afp).sort((a,b)=>b.v-a.v),otros=all.filter(r=>!r.afp).sort((a,b)=>b.v-a.v);
+  const patT=(P.o['sipen.patrimonio.sistema']||[]).find(p=>p.d===L.d),patA=afp.reduce((a,r)=>a+(r.pat||0),0);
+  return {L,sis,afp,otros,patT,patA,afil:(P.o['sipen.afiliados.sistema']||[]).find(p=>p.d===L.d),cot:(P.o['sipen.cotizantes.sistema']||[]).find(p=>p.d===L.d)};
+}
+function pensionesHTML(){
+  const D=penData();if(!D)return '<p class="hint center">Todavía no hay datos de pensiones.</p>';
+  const ipc=onOrBefore((mkt.macro||{}).ipc||[],D.L.d),real=ipc&&ipc.d===D.L.d?((1+D.L.v/100)/(1+ipc.v/100)-1)*100:null;
+  const ser=[{n:'Promedio del sistema',c:'var(--brand)',p:D.sis}].concat(ipc?[{n:'Inflación interanual',c:'var(--ink-3)',p:((mkt.macro||{}).ipc||[]).filter(p=>p.d>=D.sis[0].d&&p.d<=D.L.d)}]:[]).filter(x=>x.p.length>1);
+  const row=(r,i)=>`<button type="button" class="mk2-row mk2-rk" data-mkpen="${esc(r.k)}"><span class="mk2-pos num">${r.afp?i+1:''}</span>${inst(r.n,1)}<span class="mk2-rt"><b>${esc(r.n)}</b><small>${r.pat!=null?'patrimonio '+esc(fmtBig(r.pat)):''}${r.afil!=null?' · '+esc((+r.afil).toLocaleString('en-US'))+' afiliados':''}</small></span>
+    <span class="mk2-rv num"><b>${r.v.toFixed(2)} %</b><small>${r.ant!=null?(Math.abs(r.v-r.ant)<0.005?'igual que el mes anterior':esc(pb(r.v-r.ant))+' frente al mes anterior'):''}</small></span></button>`;
+  const why=`En los 12 meses hasta ${esc(fM(D.L.d))}, los fondos de pensiones rindieron ${D.L.v.toFixed(2)} % en promedio (ponderado por patrimonio), según la SIPEN.${real!=null?` Con una inflación interanual de ${ipc.v.toFixed(2)} %, eso equivale a unos ${real.toFixed(2)} % por encima de la inflación (cálculo de Caoba).`:''}${D.sis.length>1?` El mes anterior el promedio era ${D.sis.at(-2).v.toFixed(2)} %.`:''} La rentabilidad de un año no indica la de los años siguientes; tu pensión depende de lo que aportes y del tiempo.`;
+  return `<p class="mk2-lead">Rentabilidad nominal de los últimos 12 meses de los fondos de pensiones que administran las AFP, según el resumen mensual de la Superintendencia de Pensiones.</p>
+    <div class="la-kpi mk2-kpi"><div><span>Promedio del sistema</span><b class="num">${D.L.v.toFixed(2)} %</b><small>${esc(fM(D.L.d))}</small></div>${real!=null?`<div><span>Por encima de la inflación</span><b class="num">${esc(pct(real))}</b><small>cálculo de Caoba</small></div>`:''}${D.patT?`<div><span>Patrimonio total</span><b class="num">${esc(fmtBig(D.patT.v))}</b><small>todos los fondos</small></div>`:''}${D.cot?`<div><span>Cotizantes</span><b class="num">${esc((+D.cot.v).toLocaleString('en-US'))}</b><small>de ${esc((+D.afil.v).toLocaleString('en-US'))} afiliados</small></div>`:''}</div>
+    ${ser.length?tChart(ser,'mkPen',v=>v.toFixed(1)+' %')+`<div class="ch-leg">${ser.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.n)}</span>`).join('')}</div>`:''}
+    <h4 class="menu-g">¿Qué significa este movimiento?</h4><p class="mk2-why">${why}</p>
+    <h4 class="menu-g">AFP · ${esc(fM(D.L.d))}</h4><div class="mk2-list">${D.afp.map(row).join('')}</div>
+    ${D.otros.length?`<details class="mk2-more"><summary>Otros fondos de pensiones (reparto, INABIMA y solidaridad social)</summary><div class="mk2-list">${D.otros.map(row).join('')}</div></details>`:''}
+    <p class="mk2-src-l">Fuente: <a href="${MK_SIPEN}" target="_blank" rel="noopener">SIPEN, resúmenes estadísticos</a>. Datos preliminares según la SIPEN.</p>`;
+}
+const fmtBig=v=>{v=+v;return v>=1e12?'RD$'+(v/1e12).toFixed(2)+' billones':v>=1e9?'RD$'+(v/1e9).toLocaleString('en-US',{maximumFractionDigits:1})+' mil M':'RD$'+(v/1e6).toLocaleString('en-US',{maximumFractionDigits:0})+' M'};
+function openPen(k){
+  const D=penData();if(!D)return;const r=D.afp.concat(D.otros).find(x=>x.k===k);if(!r)return;const P=mkt.pen.o,h=P[k]||[],pat=P['sipen.patrimonio.'+r.e]||[];
+  const why=`${esc(r.n)} rindió ${r.v.toFixed(2)} % en los 12 meses hasta ${esc(fM(D.L.d))}: ${esc(Math.abs(Math.round((r.v-D.L.v)*100))+' pb')} ${r.v>=D.L.v?'por encima':'por debajo'} del promedio del sistema (${D.L.v.toFixed(2)} %).${r.ant!=null?` El mes anterior, ${r.ant.toFixed(2)} %.`:''} Cálculo de Caoba sobre los datos de la SIPEN; no indica la causa.`;
+  sheet(`<h3>${esc(r.n)}</h3><p class="lead-s">Fondo de pensiones · rentabilidad nominal de 12 meses</p>
+    <div class="la-kpi num"><div><span>${esc(fM(D.L.d))}</span><b>${r.v.toFixed(2)} %</b></div><div><span>Promedio del sistema</span><b>${D.L.v.toFixed(2)} %</b></div>${r.pat!=null?`<div><span>Patrimonio</span><b>${esc(fmtBig(r.pat))}</b><small>${D.patT?((r.pat/D.patT.v)*100).toFixed(1)+' % del total':''}</small></div>`:''}${r.afil!=null?`<div><span>Afiliados</span><b>${esc((+r.afil).toLocaleString('en-US'))}</b></div>`:''}</div>
+    ${h.length>1?tChart([{n:r.n,c:'var(--market)',p:h},{n:'Promedio del sistema',c:'var(--ink-3)',p:D.sis}],'mkPn',v=>v.toFixed(2)+' %'):''}
+    <h4 class="menu-g">¿Qué significa este movimiento?</h4><p class="mk2-why">${why}</p>
+    <p class="mk2-src-l">Fuente: <a href="${MK_SIPEN}" target="_blank" rel="noopener">SIPEN</a> · ${h.length} meses de datos${pat.length?'':''}.</p>`,'var(--market)');
+  bindT('mkPn');
+}
 /* ---------- Noticias oficiales ---------- */
 const NT_TEMAS=[['','Todas'],['tasa_politica','Política monetaria'],['inflacion','Inflación'],['tipo_cambio','Dólar'],['crecimiento','Crecimiento'],['remesas','Remesas'],['sistema_financiero','Banca y crédito'],['notas_bcrd','Notas y subastas'],['fmi','FMI']];
 const NT_IR={inflacion:['moneda','Ver inflación'],tipo_cambio:['moneda','Ver el dólar'],tasa_politica:['banca','Ver tasas de la banca'],notas_bcrd:['notas','Ver Notas del BCRD'],sistema_financiero:['entidades','Ver tasas por entidad']};
@@ -268,7 +336,7 @@ async function openNota(isin){
 function fondosData(){
   const by={};(mkt.fobs||[]).forEach(o=>{(by[o.serie]=by[o.serie]||[]).push({d:o.fecha_ref,v:+o.valor})});
   const ult=Object.values(by).map(a=>a.at(-1).d).sort().at(-1);
-  return (mkt.fondos||[]).map(f=>{const a=(by[f.serie]||[]).sort((x,y)=>x.d<y.d?-1:1),L=a.at(-1);if(!L)return f.ultima_fecha?{...f,last:{d:f.ultima_fecha,v:null},v1:null,v12:null,al:false}:null;
+  return (mkt.fondos||[]).filter(f=>!String(f.codigo).startsWith('adosafi_')).map(f=>{const a=(by[f.serie]||[]).sort((x,y)=>x.d<y.d?-1:1),L=a.at(-1);if(!L)return f.ultima_fecha?{...f,last:{d:f.ultima_fecha,v:null},v1:null,v12:null,al:false}:null;
     const m1=a.find(p=>p.d===shiftIso(L.d.slice(0,8)+'01',{d:-1})),y12=a.find(p=>p.d.slice(0,7)===shiftIso(L.d.slice(0,8)+'01',{y:-1}).slice(0,7));
     return {...f,last:L,v1:m1?(L.v/m1.v-1)*100:null,v12:y12?(L.v/y12.v-1)*100:null,al:L.d===ult}}).filter(Boolean);
 }
@@ -304,7 +372,7 @@ async function openFondo(code){
 /* ---------- Vista ---------- */
 function vMercado(){
   if(!['noticias','moneda','inversion'].includes(mk.seg))mk.seg='moneda';
-  if(!['banca','notas','fondos','entidades'].includes(mk.inv))mk.inv='notas';
+  if(!['banca','entidades','notas','abiertos','fondos','pensiones'].includes(mk.inv))mk.inv='banca';
   loadMkt();
   const seg=`<div class="seg seg-top mk-types" role="group" aria-label="Sección">${[['noticias','Noticias'],['moneda','Moneda'],['inversion','Tasas e inversiones']].map(([k,l])=>`<button type="button" data-mks="${k}" aria-pressed="${mk.seg===k}">${l}</button>`).join('')}</div>`;
   let body;
@@ -312,11 +380,15 @@ function vMercado(){
   else if(!mkt.fx)body=`<p class="mk-note warn">${esc(mkt.err)}</p>`;
   else if(mk.seg==='moneda')body=monedaHTML();
   else if(mk.seg==='noticias')body=noticiasHTML();
-  else body=`<div class="mk-types mk2-sub" role="group" aria-label="Instrumento">${[['banca','Tasas de la banca'],['notas','Notas del BCRD'],['fondos','Fondos cerrados'],['entidades','Tasas por entidad']].map(([k,l])=>`<button type="button" data-mkinv="${k}" aria-pressed="${mk.inv===k}">${l}</button>`).join('')}</div>`+(mk.inv==='banca'?bancaHTML():mk.inv==='notas'?notasHTML():mk.inv==='fondos'?fondosHTML():entHTML());
+  else body=`<div class="mk-types mk2-sub" role="group" aria-label="Instrumento">${[['banca','Tasas de la banca'],['entidades','Tasas por entidad'],['notas','Notas del BCRD'],['abiertos','Fondos abiertos'],['fondos','Fondos cerrados'],['pensiones','Pensiones']].map(([k,l])=>`<button type="button" data-mkinv="${k}" aria-pressed="${mk.inv===k}">${l}</button>`).join('')}</div>`+(mk.inv==='banca'?bancaHTML():mk.inv==='notas'?notasHTML():mk.inv==='fondos'?fondosHTML():mk.inv==='abiertos'?abiertosHTML():mk.inv==='pensiones'?pensionesHTML():entHTML());
   $('#view').innerHTML=`<div class="mk2">${mkIndHTML()}${mkStatusHTML()}${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${seg}${body}</div>${promoHTML('mercado')}`;
   document.querySelectorAll('[data-mks]').forEach(b=>b.onclick=()=>{mk.seg=b.dataset.mks;mkKeep();render();track('mercado_'+mk.seg)});
   document.querySelectorAll('[data-mkgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.mkgo;if(g==='banca'){mk.seg='inversion';mk.inv='banca'}else mk.seg='moneda';mkKeep();render()});
   const keep=f=>{mkKeep();const y=scrollY;render();scrollTo(0,y)};
+  document.querySelectorAll('[data-mkfa]').forEach(b=>b.onclick=()=>{mk.fa=b.dataset.mkfa;keep()});
+  document.querySelectorAll('[data-mkfas]').forEach(b=>b.onclick=()=>{mk.fas=b.dataset.mkfas;keep()});
+  document.querySelectorAll('[data-mkfab]').forEach(b=>b.onclick=()=>openAbierto(b.dataset.mkfab));
+  document.querySelectorAll('[data-mkpen]').forEach(b=>b.onclick=()=>openPen(b.dataset.mkpen));
   document.querySelectorAll('[data-mkep]').forEach(b=>b.onclick=()=>{mk.ep=b.dataset.mkep;keep()});
   document.querySelectorAll('[data-mkem]').forEach(b=>b.onclick=()=>{mk.em=b.dataset.mkem;keep()});
   document.querySelectorAll('[data-mkent]').forEach(b=>b.onclick=()=>openEntMk(b.dataset.mkent));
@@ -330,5 +402,5 @@ function vMercado(){
   document.querySelectorAll('[data-nota]').forEach(b=>b.onclick=()=>openNota(b.dataset.nota));
   document.querySelectorAll('[data-fondo]').forEach(b=>b.onclick=()=>openFondo(b.dataset.fondo));
   document.querySelectorAll('[data-mkr]').forEach(b=>b.onclick=()=>{mkr.prod=b.dataset.mkr;render()});
-  bindT('mkFx');bindT('mkIpc');bindT('mkTb');
+  bindT('mkFx');bindT('mkIpc');bindT('mkTb');bindT('mkPen');
 }

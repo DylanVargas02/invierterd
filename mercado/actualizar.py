@@ -26,7 +26,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 
 from caoba_mercado import lotes  # noqa: E402
-from caoba_mercado.conectores import bcrd_ipc, bcrd_notas, bcrd_noticias, bcrd_tasas_bm, bcrd_tipo_cambio, bcrd_tpm, sb_simbad  # noqa: E402
+from caoba_mercado.conectores import bcrd_ipc, bcrd_notas, bcrd_noticias, bcrd_tasas_bm, bcrd_tipo_cambio, bcrd_tpm, sb_simbad, sipen, adosafi  # noqa: E402
 from caoba_mercado.nucleo import ZONA, sha256  # noqa: E402
 
 TZ = ZoneInfo(ZONA)
@@ -46,6 +46,8 @@ FUENTES = {
     'bcrd_noticias': ('bcrd_noticias', bcrd_noticias.SITIO + '/a/d/2686-noticias', '.json', lambda r, c, u: bcrd_noticias.leer(r, c, u),
                       bcrd_noticias.descargar),
     'sb_simbad': ('sb_simbad', sb_simbad.URL, '.json', lambda r, c, u: sb_simbad.leer(r, c, u), sb_simbad.descargar),
+    'sipen': ('sipen', sipen.RAIZ, '.zip', lambda r, c, u: sipen.leer(r, c, u), sipen.descargar),
+    'adosafi': ('adosafi', adosafi.PAGINA, '.zip', lambda r, c, u: adosafi.leer(r, c, u), adosafi.descargar),
 }
 
 
@@ -122,7 +124,7 @@ def main():
                 inst = dir_datos / f'{clave}.csv'
                 lj, filas = lotes.armar(lote, lotes.leer_instantanea(inst), corrida)
                 r = lj['resumen']
-                if not any(lj[k] for k in ('obs', 'subastas', 'notas', 'noticias', 'instituciones')):
+                if not any(lj[k] for k in ('obs', 'subastas', 'notas', 'noticias', 'instituciones', 'fondos')):
                     res.update(estado='sin_novedad', mensaje=f'El archivo cambió pero sin datos nuevos ({r["desaparecidas"]} filas ya no aparecen).')
                 else:
                     nombre = f'{corrida}_{clave}_{huella[:8]}'
