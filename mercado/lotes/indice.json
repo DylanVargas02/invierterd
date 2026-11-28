@@ -81,6 +81,15 @@
    "documento": "sb_simbad",
    "nuevas": 18768,
    "cambiadas": 0
+  },
+  {
+   "id": "20261128T133504_bcrd_noticias_2248e35b",
+   "archivo": "20261128T133504_bcrd_noticias_2248e35b.json",
+   "sha256": "dad0acc050ea473ad00f1bdc288f33f3a75bbeeb2f3415134050193ab63cf017",
+   "fuente": "bcrd_noticias",
+   "documento": "bcrd_noticias",
+   "nuevas": 150,
+   "cambiadas": 0
   }
  ],
  "corridas": [
@@ -204,6 +213,32 @@
      "fin": "2026-11-28T13:33:38-04:00"
     }
    ]
+  },
+  {
+   "id": "20261128T133504",
+   "inicio": "2026-11-28T13:35:04-04:00",
+   "fin": "2026-11-28T13:35:08-04:00",
+   "resultados": [
+    {
+     "fuente": "bcrd_noticias",
+     "documento": "bcrd_noticias",
+     "inicio": "2026-11-28T13:35:04-04:00",
+     "estado": "exito",
+     "lote": "20261128T133504_bcrd_noticias_2248e35b",
+     "nuevos": 150,
+     "modificados": 0,
+     "mensaje": "150 nuevos, 0 cambiados, 0 pendientes.",
+     "fin": "2026-11-28T13:35:05-04:00"
+    },
+    {
+     "fuente": "sb_simbad",
+     "documento": "sb_simbad",
+     "inicio": "2026-11-28T13:35:05-04:00",
+     "estado": "sin_novedad",
+     "mensaje": "El archivo no cambió desde la última consulta.",
+     "fin": "2026-11-28T13:35:08-04:00"
+    }
+   ]
   }
  ],
  "estado": {
@@ -290,23 +325,23 @@
   "bcrd_noticias": {
    "fuente": "bcrd_noticias",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-11-28T13:33:30-04:00",
-   "sha256": "2248e35bb76cb3dc7ab3cad835e70f9d86e45516a7f9d3363c3671728936947e",
+   "ultima_consulta": "2026-11-28T13:35:04-04:00",
    "bytes": 75742,
    "ultima_observacion": "2026-11-25",
    "estado": "al_dia",
-   "mensaje": "El archivo cambió pero sin datos nuevos (0 filas ya no aparecen)."
+   "mensaje": "150 nuevos, 0 cambiados, 0 pendientes.",
+   "sha256": "2248e35bb76cb3dc7ab3cad835e70f9d86e45516a7f9d3363c3671728936947e"
   },
   "sb_simbad": {
    "fuente": "sb_simbad",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-11-28T13:33:30-04:00",
+   "ultima_consulta": "2026-11-28T13:35:05-04:00",
    "sha256": "1d0272819cbc741e85d0eaa75a27b36e1ef3de46195dd45a5f4a8371ce015772",
    "bytes": 2831579,
    "ultima_observacion": "2026-10-31",
    "estado": "al_dia",
-   "mensaje": "18768 nuevos, 0 cambiados, 0 pendientes."
+   "mensaje": "El archivo no cambió desde la última consulta."
   }
  },
- "actualizado": "2026-11-28T13:33:38-04:00"
+ "actualizado": "2026-11-28T13:35:08-04:00"
 }
