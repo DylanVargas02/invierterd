@@ -98,5 +98,25 @@
   "estado": "al_dia",
   "mensaje": "0 nuevos, 13 cambiados, 0 pendientes.",
   "sha256": "1d0272819cbc741e85d0eaa75a27b36e1ef3de46195dd45a5f4a8371ce015772"
+ },
+ "sipen": {
+  "fuente": "sipen",
+  "fallos_seguidos": 0,
+  "ultima_consulta": "2026-11-28T13:57:39-04:00",
+  "sha256": "7822e28448a5cfd743efbfb29a5804828030958c1aa380ee983a27dff900f8c3",
+  "bytes": 1853415,
+  "ultima_observacion": "2026-10-31",
+  "estado": "al_dia",
+  "mensaje": "935 nuevos, 0 cambiados, 1 pendientes."
+ },
+ "adosafi": {
+  "fuente": "adosafi",
+  "fallos_seguidos": 0,
+  "ultima_consulta": "2026-11-28T13:58:09-04:00",
+  "sha256": "59511029daccca526a4d94b6cfab778e9d2394a9fae42c4299d4fe0d29146106",
+  "bytes": 29674354,
+  "ultima_observacion": "2026-09-30",
+  "estado": "al_dia",
+  "mensaje": "2475 nuevos, 0 cambiados, 62 pendientes."
  }
 }

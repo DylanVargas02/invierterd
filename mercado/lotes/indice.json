@@ -99,6 +99,24 @@
    "documento": "sb_simbad",
    "nuevas": 0,
    "cambiadas": 13
+  },
+  {
+   "id": "20261128T135739_sipen_7822e284",
+   "archivo": "20261128T135739_sipen_7822e284.json",
+   "sha256": "555c79e998826935bc3d690c368771b8aebdffd2bf39fb186d6349ce59ee8e2c",
+   "fuente": "sipen",
+   "documento": "sipen",
+   "nuevas": 935,
+   "cambiadas": 0
+  },
+  {
+   "id": "20261128T135739_adosafi_59511029",
+   "archivo": "20261128T135739_adosafi_59511029.json",
+   "sha256": "97fd2ba64963fe41f3be12a8c40c16b56492f53745f2fff8cbc85ec3617e6117",
+   "fuente": "adosafi",
+   "documento": "adosafi",
+   "nuevas": 2475,
+   "cambiadas": 0
   }
  ],
  "corridas": [
@@ -266,6 +284,35 @@
      "fin": "2026-11-28T13:35:45-04:00"
     }
    ]
+  },
+  {
+   "id": "20261128T135739",
+   "inicio": "2026-11-28T13:57:39-04:00",
+   "fin": "2026-11-28T13:58:43-04:00",
+   "resultados": [
+    {
+     "fuente": "sipen",
+     "documento": "sipen",
+     "inicio": "2026-11-28T13:57:39-04:00",
+     "estado": "exito",
+     "lote": "20261128T135739_sipen_7822e284",
+     "nuevos": 935,
+     "modificados": 0,
+     "mensaje": "935 nuevos, 0 cambiados, 1 pendientes.",
+     "fin": "2026-11-28T13:58:09-04:00"
+    },
+    {
+     "fuente": "adosafi",
+     "documento": "adosafi",
+     "inicio": "2026-11-28T13:58:09-04:00",
+     "estado": "exito",
+     "lote": "20261128T135739_adosafi_59511029",
+     "nuevos": 2475,
+     "modificados": 0,
+     "mensaje": "2475 nuevos, 0 cambiados, 62 pendientes.",
+     "fin": "2026-11-28T13:58:43-04:00"
+    }
+   ]
   }
  ],
  "estado": {
@@ -368,7 +415,27 @@
    "estado": "al_dia",
    "mensaje": "0 nuevos, 13 cambiados, 0 pendientes.",
    "sha256": "1d0272819cbc741e85d0eaa75a27b36e1ef3de46195dd45a5f4a8371ce015772"
+  },
+  "sipen": {
+   "fuente": "sipen",
+   "fallos_seguidos": 0,
+   "ultima_consulta": "2026-11-28T13:57:39-04:00",
+   "sha256": "7822e28448a5cfd743efbfb29a5804828030958c1aa380ee983a27dff900f8c3",
+   "bytes": 1853415,
+   "ultima_observacion": "2026-10-31",
+   "estado": "al_dia",
+   "mensaje": "935 nuevos, 0 cambiados, 1 pendientes."
+  },
+  "adosafi": {
+   "fuente": "adosafi",
+   "fallos_seguidos": 0,
+   "ultima_consulta": "2026-11-28T13:58:09-04:00",
+   "sha256": "59511029daccca526a4d94b6cfab778e9d2394a9fae42c4299d4fe0d29146106",
+   "bytes": 29674354,
+   "ultima_observacion": "2026-09-30",
+   "estado": "al_dia",
+   "mensaje": "2475 nuevos, 0 cambiados, 62 pendientes."
   }
  },
- "actualizado": "2026-11-28T13:35:45-04:00"
+ "actualizado": "2026-11-28T13:58:43-04:00"
 }
