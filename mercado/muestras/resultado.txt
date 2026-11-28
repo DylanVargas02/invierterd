@@ -1,25 +1,29 @@
-bcrd_tpm.xlsx | 200 application/octet-stream 37210 | https://cdn.bancentral.gov.do/documents/estadisticas/sector-monetario-y-financiero/documents/Serie_TPM.xlsx
-bcrd_tasas_semanales_bm_2026.xlsx | 200 application/octet-stream 397543 | https://cdn.bancentral.gov.do/documents/estadisticas/sector-monetario-y-financiero/documents/tasas_semanalesBM-2026.xlsx
-bcrd_tasas_semanales_aap_2026.xls | 200 application/octet-stream 107008 | https://cdn.bancentral.gov.do/documents/estadisticas/sector-monetario-y-financiero/documents/tasas_semanalesAAP-2026.xls
-bcrd_tbm_pasivad.xlsx | 200 application/octet-stream 150333 | https://cdn.bancentral.gov.do/documents/estadisticas/sector-monetario-y-financiero/documents/tbm_pasivad.xlsx
-bcrd_tbm_activad.xlsx | 200 application/octet-stream 40592 | https://cdn.bancentral.gov.do/documents/estadisticas/sector-monetario-y-financiero/documents/tbm_activad.xlsx
-bcrd_tbm_pasivad_usd.xlsx | 200 application/octet-stream 146969 | https://cdn.bancentral.gov.do/documents/estadisticas/sector-monetario-y-financiero/documents/tbm-pasivad-usd.xlsx
-total 2016
-drwxr-xr-x 2 runner runner   4096 Nov 28 02:37 .
-drwxr-xr-x 6 runner runner   4096 Nov 28 02:37 ..
--rw-r--r-- 1 runner runner 117248 Nov 28 02:37 bcrd_ipc.xls
--rw-r--r-- 1 runner runner  61239 Nov 28 02:37 bcrd_ipc_subyacente.xlsx
--rw-r--r-- 1 runner runner  95330 Nov 28 02:37 bcrd_monetario.html
--rw-r--r-- 1 runner runner  53598 Nov 28 02:37 bcrd_notas_subastas.xlsx
--rw-r--r-- 1 runner runner  19957 Nov 28 02:37 bcrd_notas_vigentes.xlsx
--rw-r--r-- 1 runner runner  95176 Nov 28 02:37 bcrd_politica_monetaria.html
--rw-r--r-- 1 runner runner 359025 Nov 28 02:37 bcrd_tasa_dolar.xlsx
--rw-r--r-- 1 runner runner 107008 Nov 28 02:37 bcrd_tasas_semanales_aap_2026.xls
--rw-r--r-- 1 runner runner 397543 Nov 28 02:37 bcrd_tasas_semanales_bm_2026.xlsx
--rw-r--r-- 1 runner runner  40592 Nov 28 02:37 bcrd_tbm_activad.xlsx
--rw-r--r-- 1 runner runner 150333 Nov 28 02:37 bcrd_tbm_pasivad.xlsx
--rw-r--r-- 1 runner runner 146969 Nov 28 02:37 bcrd_tbm_pasivad_usd.xlsx
--rw-r--r-- 1 runner runner  37210 Nov 28 02:37 bcrd_tpm.xlsx
--rw-r--r-- 1 runner runner   1074 Nov 28 02:37 resultado.txt
--rw-r--r-- 1 runner runner   5506 Nov 28 02:37 simv_fondos_cerrados.xlsx
--rw-r--r-- 1 runner runner 332789 Nov 28 02:37 sipen_listado.html
+sipen_resumen_a.xlsx | 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet 98082 | https://sipen.gob.do/descarga/resumenes-estadisticos-2026_2026_11_1795033712.xlsx
+sipen_resumen_b.xlsx | 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet 96768 | https://sipen.gob.do/descarga/resumenes-estadisticos-2026_2026_11_1795033724.xlsx
+sipen_resumen_c.xlsx | 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet 97492 | https://sipen.gob.do/descarga/resumenes-estadisticos-2026_2026_11_1795033744.xlsx
+bvrd_emisiones.html | 403 text/html; charset=UTF-8 5514 | https://bvrd.com.do/inversionistas/emisiones-vigentes/
+adosafi_boletines.html | 200 text/html; charset=UTF-8 133245 | https://adosafi.org/boletines-informativos/
+total 2444
+drwxr-xr-x 2 runner runner   4096 Nov 28 17:46 .
+drwxr-xr-x 8 runner runner   4096 Nov 28 17:46 ..
+-rw-r--r-- 1 runner runner 133245 Nov 28 17:46 adosafi_boletines.html
+-rw-r--r-- 1 runner runner 117248 Nov 28 17:46 bcrd_ipc.xls
+-rw-r--r-- 1 runner runner  61239 Nov 28 17:46 bcrd_ipc_subyacente.xlsx
+-rw-r--r-- 1 runner runner  95330 Nov 28 17:46 bcrd_monetario.html
+-rw-r--r-- 1 runner runner  53598 Nov 28 17:46 bcrd_notas_subastas.xlsx
+-rw-r--r-- 1 runner runner  19957 Nov 28 17:46 bcrd_notas_vigentes.xlsx
+-rw-r--r-- 1 runner runner  95176 Nov 28 17:46 bcrd_politica_monetaria.html
+-rw-r--r-- 1 runner runner 359025 Nov 28 17:46 bcrd_tasa_dolar.xlsx
+-rw-r--r-- 1 runner runner 107008 Nov 28 17:46 bcrd_tasas_semanales_aap_2026.xls
+-rw-r--r-- 1 runner runner 397543 Nov 28 17:46 bcrd_tasas_semanales_bm_2026.xlsx
+-rw-r--r-- 1 runner runner  40592 Nov 28 17:46 bcrd_tbm_activad.xlsx
+-rw-r--r-- 1 runner runner 150333 Nov 28 17:46 bcrd_tbm_pasivad.xlsx
+-rw-r--r-- 1 runner runner 146969 Nov 28 17:46 bcrd_tbm_pasivad_usd.xlsx
+-rw-r--r-- 1 runner runner  37210 Nov 28 17:46 bcrd_tpm.xlsx
+-rw-r--r-- 1 runner runner   5514 Nov 28 17:46 bvrd_emisiones.html
+-rw-r--r-- 1 runner runner    769 Nov 28 17:46 resultado.txt
+-rw-r--r-- 1 runner runner   5506 Nov 28 17:46 simv_fondos_cerrados.xlsx
+-rw-r--r-- 1 runner runner 332789 Nov 28 17:46 sipen_listado.html
+-rw-r--r-- 1 runner runner  98082 Nov 28 17:46 sipen_resumen_a.xlsx
+-rw-r--r-- 1 runner runner  96768 Nov 28 17:46 sipen_resumen_b.xlsx
+-rw-r--r-- 1 runner runner  97492 Nov 28 17:46 sipen_resumen_c.xlsx
