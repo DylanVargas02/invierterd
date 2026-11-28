@@ -1,11 +1,11 @@
 name: Mercado · actualizar fuentes
 # Descarga las fuentes oficiales, guarda lo nuevo como lotes en mercado/lotes y actualiza el índice.
 # Supabase lee el índice cada hora (minuto 40) y aplica los lotes. No usa claves ni secretos.
-# Horario en UTC. Santo Domingo = UTC-4: 9:15, 13:15 y 18:15 de lunes a viernes; 10:15 los sábados.
+# Horario en UTC. Santo Domingo = UTC-4: 9:15, 13:15 y 18:15 de lunes a viernes; 10:15 sábados y domingos.
 on:
   schedule:
     - cron: '15 13,17,22 * * 1-5'
-    - cron: '15 14 * * 6'
+    - cron: '15 14 * * 0,6'
   workflow_dispatch:
     inputs:
       solo:
