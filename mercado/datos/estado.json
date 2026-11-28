@@ -78,5 +78,25 @@
   "ultima_observacion": "2026-11-25",
   "estado": "al_dia",
   "mensaje": "1350 nuevos, 0 cambiados, 0 pendientes."
+ },
+ "bcrd_noticias": {
+  "fuente": "bcrd_noticias",
+  "fallos_seguidos": 0,
+  "ultima_consulta": "2026-11-28T13:33:30-04:00",
+  "sha256": "2248e35bb76cb3dc7ab3cad835e70f9d86e45516a7f9d3363c3671728936947e",
+  "bytes": 75742,
+  "ultima_observacion": "2026-11-25",
+  "estado": "al_dia",
+  "mensaje": "El archivo cambió pero sin datos nuevos (0 filas ya no aparecen)."
+ },
+ "sb_simbad": {
+  "fuente": "sb_simbad",
+  "fallos_seguidos": 0,
+  "ultima_consulta": "2026-11-28T13:33:30-04:00",
+  "sha256": "1d0272819cbc741e85d0eaa75a27b36e1ef3de46195dd45a5f4a8371ce015772",
+  "bytes": 2831579,
+  "ultima_observacion": "2026-10-31",
+  "estado": "al_dia",
+  "mensaje": "18768 nuevos, 0 cambiados, 0 pendientes."
  }
 }

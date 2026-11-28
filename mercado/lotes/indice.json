@@ -72,6 +72,15 @@
    "documento": "bcrd_tbm_activa_dop",
    "nuevas": 1350,
    "cambiadas": 0
+  },
+  {
+   "id": "20261128T133330_sb_simbad_1d027281",
+   "archivo": "20261128T133330_sb_simbad_1d027281.json",
+   "sha256": "0601f8a9a69e3ff228678fa648a30533346a24b3f6ff5b52ffa9397cb9047961",
+   "fuente": "sb_simbad",
+   "documento": "sb_simbad",
+   "nuevas": 18768,
+   "cambiadas": 0
   }
  ],
  "corridas": [
@@ -169,6 +178,32 @@
      "fin": "2026-11-27T22:44:17-04:00"
     }
    ]
+  },
+  {
+   "id": "20261128T133330",
+   "inicio": "2026-11-28T13:33:30-04:00",
+   "fin": "2026-11-28T13:33:38-04:00",
+   "resultados": [
+    {
+     "fuente": "bcrd_noticias",
+     "documento": "bcrd_noticias",
+     "inicio": "2026-11-28T13:33:30-04:00",
+     "estado": "sin_novedad",
+     "mensaje": "El archivo cambió pero sin datos nuevos (0 filas ya no aparecen).",
+     "fin": "2026-11-28T13:33:30-04:00"
+    },
+    {
+     "fuente": "sb_simbad",
+     "documento": "sb_simbad",
+     "inicio": "2026-11-28T13:33:30-04:00",
+     "estado": "exito",
+     "lote": "20261128T133330_sb_simbad_1d027281",
+     "nuevos": 18768,
+     "modificados": 0,
+     "mensaje": "18768 nuevos, 0 cambiados, 0 pendientes.",
+     "fin": "2026-11-28T13:33:38-04:00"
+    }
+   ]
   }
  ],
  "estado": {
@@ -251,7 +286,27 @@
    "ultima_observacion": "2026-11-25",
    "estado": "al_dia",
    "mensaje": "1350 nuevos, 0 cambiados, 0 pendientes."
+  },
+  "bcrd_noticias": {
+   "fuente": "bcrd_noticias",
+   "fallos_seguidos": 0,
+   "ultima_consulta": "2026-11-28T13:33:30-04:00",
+   "sha256": "2248e35bb76cb3dc7ab3cad835e70f9d86e45516a7f9d3363c3671728936947e",
+   "bytes": 75742,
+   "ultima_observacion": "2026-11-25",
+   "estado": "al_dia",
+   "mensaje": "El archivo cambió pero sin datos nuevos (0 filas ya no aparecen)."
+  },
+  "sb_simbad": {
+   "fuente": "sb_simbad",
+   "fallos_seguidos": 0,
+   "ultima_consulta": "2026-11-28T13:33:30-04:00",
+   "sha256": "1d0272819cbc741e85d0eaa75a27b36e1ef3de46195dd45a5f4a8371ce015772",
+   "bytes": 2831579,
+   "ultima_observacion": "2026-10-31",
+   "estado": "al_dia",
+   "mensaje": "18768 nuevos, 0 cambiados, 0 pendientes."
   }
  },
- "actualizado": "2026-11-27T22:44:17-04:00"
+ "actualizado": "2026-11-28T13:33:38-04:00"
 }
