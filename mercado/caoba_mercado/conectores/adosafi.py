@@ -24,7 +24,7 @@ PAGINA = 'https://adosafi.org/boletines-informativos/'
 UA = 'Mozilla/5.0 (compatible; CaobaMercado/1.0)'
 PLAZOS = [('r30', 'últimos 30 días'), ('r90', 'últimos 90 días'), ('r180', 'últimos 180 días'), ('r365', 'último año'), ('rini', 'desde el inicio')]
 VAL = r'(?:-?[\d,]+\.\d+%|-)'
-RX_REND = re.compile(rf'(SIVFI[AC]-\d{{3}})\s+({VAL})\s+({VAL})\s+({VAL})\s+({VAL})\s+({VAL})\s*$')
+RX_REND = re.compile(rf'(SIVFI[AC]-\d{{3}})\s+({VAL})\s+({VAL})\s+({VAL})\s+({VAL})\s+({VAL})\s*\**\s*$')
 RX_DATOS = re.compile(r'^(?P<nombre>.+?)\s+(?P<cod>SIVFI[AC]-\d{3})\s+(?:(?P<afi>.+?)\s+)?(?P<mon>DOP|USD)\s+DOP\$\s*(?P<aum>[\d,]+)')
 AFIS = ['BHD Fondos', 'AFI Universal', 'AFI Reservas', 'AFI Popular', 'JMMB Fondos', 'Excel', 'Altio', 'Advanced', 'Pioneer Funds', 'Interval Safi',
         'Latitude (TC Latam)', 'United Capital']
