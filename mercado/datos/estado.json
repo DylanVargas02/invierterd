@@ -112,10 +112,11 @@
  "adosafi": {
   "fuente": "adosafi",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-11-28T13:58:09-04:00",
+  "ultima_consulta": "2026-11-28T14:01:34-04:00",
   "bytes": 29674354,
   "ultima_observacion": "2026-09-30",
   "estado": "al_dia",
-  "mensaje": "2475 nuevos, 0 cambiados, 62 pendientes."
+  "mensaje": "657 nuevos, 0 cambiados, 1 pendientes.",
+  "sha256": "59511029daccca526a4d94b6cfab778e9d2394a9fae42c4299d4fe0d29146106"
  }
 }

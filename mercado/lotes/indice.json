@@ -117,6 +117,15 @@
    "documento": "adosafi",
    "nuevas": 2475,
    "cambiadas": 0
+  },
+  {
+   "id": "20261128T140134_adosafi_59511029",
+   "archivo": "20261128T140134_adosafi_59511029.json",
+   "sha256": "402adbd15b21c5c456dea553aff66741802d43a15a4e519c9662b7060aeeeda3",
+   "fuente": "adosafi",
+   "documento": "adosafi",
+   "nuevas": 657,
+   "cambiadas": 0
   }
  ],
  "corridas": [
@@ -313,6 +322,24 @@
      "fin": "2026-11-28T13:58:43-04:00"
     }
    ]
+  },
+  {
+   "id": "20261128T140134",
+   "inicio": "2026-11-28T14:01:34-04:00",
+   "fin": "2026-11-28T14:02:22-04:00",
+   "resultados": [
+    {
+     "fuente": "adosafi",
+     "documento": "adosafi",
+     "inicio": "2026-11-28T14:01:34-04:00",
+     "estado": "exito",
+     "lote": "20261128T140134_adosafi_59511029",
+     "nuevos": 657,
+     "modificados": 0,
+     "mensaje": "657 nuevos, 0 cambiados, 1 pendientes.",
+     "fin": "2026-11-28T14:02:22-04:00"
+    }
+   ]
   }
  ],
  "estado": {
@@ -429,13 +456,13 @@
   "adosafi": {
    "fuente": "adosafi",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-11-28T13:58:09-04:00",
-   "sha256": "59511029daccca526a4d94b6cfab778e9d2394a9fae42c4299d4fe0d29146106",
+   "ultima_consulta": "2026-11-28T14:01:34-04:00",
    "bytes": 29674354,
    "ultima_observacion": "2026-09-30",
    "estado": "al_dia",
-   "mensaje": "2475 nuevos, 0 cambiados, 62 pendientes."
+   "mensaje": "657 nuevos, 0 cambiados, 1 pendientes.",
+   "sha256": "59511029daccca526a4d94b6cfab778e9d2394a9fae42c4299d4fe0d29146106"
   }
  },
- "actualizado": "2026-11-28T13:58:43-04:00"
+ "actualizado": "2026-11-28T14:02:22-04:00"
 }
