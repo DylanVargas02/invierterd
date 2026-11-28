@@ -52,3 +52,7 @@
   .mk2-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mk2-list{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
 }
+/* Fase 3: indicadores secundarios (TPM, inflación) */
+.mk2-ind.sm{padding:10px 14px}
+.mk2-ind.sm b{font-size:18px}
+.mk2-infl{margin-top:12px}

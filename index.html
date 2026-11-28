@@ -3123,6 +3123,10 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);b
   .mk2-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mk2-list{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
 }
+/* Fase 3: indicadores secundarios (TPM, inflación) */
+.mk2-ind.sm{padding:10px 14px}
+.mk2-ind.sm b{font-size:18px}
+.mk2-infl{margin-top:12px}
 /* ===== Estabilidad (etapa 1): reglas que corrigen desajustes en cualquier tamaño ===== */
 
 /* Campos: 16 px o más para que iPhone no haga zoom al tocarlos */
@@ -3697,12 +3701,13 @@ function bindSim(){const upd=(id,k)=>{const el=$(id);if(!el)return;el.oninput=ev
    Convenciones: las variaciones del dólar se muestran en gris (no son buenas ni malas); la del valor cuota
    de un fondo en verde o rojo para quien tiene cuotas. */
 const MKF={c:'bcrd.usd_dop.compra.diaria',v:'bcrd.usd_dop.venta.diaria',cm:'bcrd.usd_dop.compra.prom_mensual',vm:'bcrd.usd_dop.venta.prom_mensual'};
-const MK_SRC={bcrd:'https://www.bancentral.gov.do/SectorExterno/HistoricoTasas',notas:'https://www.bancentral.gov.do/a/d/2711-notas-del-banco-central',simv:'https://datos.gob.do/dataset/variacion-del-valor-cuota-de-los-instrumentos-de-renta-variable'};
-let mk={seg:'moneda',inv:'notas',per:'1a',fcur:'',ftipo:'',fsort:'v12',fact:1};
+const MKM={tpm:'bcrd.tpm',ipc:'bcrd.ipc.var_interanual',ipcm:'bcrd.ipc.var_mensual',ipca:'bcrd.ipc.var_acumulada',sub:'bcrd.ipc_sub.var_interanual'};
+const MK_SRC={bcrd:'https://www.bancentral.gov.do/SectorExterno/HistoricoTasas',precios:'https://www.bancentral.gov.do/a/d/2534-precios',monetario:'https://www.bancentral.gov.do/a/d/2536-sector-monetario-y-financiero',notas:'https://www.bancentral.gov.do/a/d/2711-notas-del-banco-central',simv:'https://datos.gob.do/dataset/variacion-del-valor-cuota-de-los-instrumentos-de-renta-variable'};
+let mk={seg:'moneda',inv:'notas',per:'1a',fcur:'',ftipo:'',fsort:'v12',fact:1,tb:'pasiva_dop'};
 try{Object.assign(mk,JSON.parse(localStorage.getItem(KEY+'.mk2')||'{}'))}catch(e){}
 const mkKeep=()=>{try{localStorage.setItem(KEY+'.mk2',JSON.stringify(mk))}catch(e){}};
-let mkt={fx:null,fxm:null,notas:null,fondos:null,fobs:null,estado:null,at:0,err:'',loading:false};
-try{const c=JSON.parse(localStorage.getItem(KEY+'.mkt')||'null');if(c&&c.v===2)Object.assign(mkt,c.d,{at:c.at})}catch(e){}
+let mkt={fx:null,fxm:null,notas:null,fondos:null,fobs:null,estado:null,macro:null,tbm:null,at:0,err:'',loading:false};
+try{const c=JSON.parse(localStorage.getItem(KEY+'.mkt')||'null');if(c&&c.v===3)Object.assign(mkt,c.d,{at:c.at})}catch(e){}
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const dIso=s=>new Date(s+'T12:00:00');
 const dLong=new Intl.DateTimeFormat('es-DO',{day:'numeric',month:'short',year:'numeric'});
@@ -3725,15 +3730,20 @@ async function loadMkt(force){
   if(!canCloud())return;mkt.loading=true;
   try{
     const t=new Date(),d5=new Date(t.getFullYear()-5,t.getMonth(),t.getDate()-10),d14=new Date(t.getFullYear(),t.getMonth()-14,1);
-    const [fx,fxm,notas,fondos,fobs,estado]=await Promise.all([
+    const d3=new Date(t.getFullYear()-3,t.getMonth()-1,1),d10=new Date(t.getFullYear()-10,0,1);
+    const [fx,fxm,notas,fondos,fobs,estado,macro,tbm]=await Promise.all([
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${MKF.c},${MKF.v})&fecha_ref=gte.${iso(d5)}&order=fecha_ref`),
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${MKF.cm},${MKF.vm})&order=fecha_ref`),
       restAll('mkt_notas?select=*&order=vencimiento'),
       restAll('mkt_fondos?select=*&order=nombre'),
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=like.simv.vc.*&fecha_ref=gte.${iso(d14)}&order=fecha_ref`),
-      restAll('mkt_estado?select=*')]);
-    Object.assign(mkt,{fx:{c:byDate(fx,MKF.c),v:byDate(fx,MKF.v)},fxm:{c:byDate(fxm,MKF.cm),v:byDate(fxm,MKF.vm)},notas,fondos,fobs,estado,at:Date.now(),err:''});
-    try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:2,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas,fondos,fobs,estado}}))}catch(e){}
+      restAll('mkt_estado?select=*'),
+      restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${Object.values(MKM).join(',')})&fecha_ref=gte.${iso(d10)}&order=fecha_ref`).catch(()=>[]),
+      restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=like.bcrd.tbm.*&fecha_ref=gte.${iso(d3)}&order=fecha_ref`).catch(()=>[])]);
+    const M={};Object.entries(MKM).forEach(([k,c])=>M[k]=byDate(macro,c));
+    const B={};tbm.forEach(o=>{(B[o.serie]=B[o.serie]||[]).push({d:o.fecha_ref,v:+o.valor})});Object.values(B).forEach(a=>a.sort((x,y)=>x.d<y.d?-1:1));
+    Object.assign(mkt,{fx:{c:byDate(fx,MKF.c),v:byDate(fx,MKF.v)},fxm:{c:byDate(fxm,MKF.cm),v:byDate(fxm,MKF.vm)},notas,fondos,fobs,estado,macro:M,tbm:B,at:Date.now(),err:''});
+    try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:3,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas,fondos,fobs,estado,macro:M,tbm:B}}))}catch(e){}
     widgetSync();
   }catch(e){mkt.err=mkt.fx?'Sin conexión: se muestran los datos guardados el '+dtFmt.format(new Date(mkt.at))+'.':'No se pudieron cargar los datos del mercado. Revisa tu conexión.'}
   mkt.loading=false;if(view==='mercado')render();
@@ -3747,6 +3757,13 @@ function fxStats(arr){
   const ch=x=>x?{from:x,abs:L.v-x.v,rel:(L.v/x.v-1)*100}:null;
   return {last:L,prev:P,day:ch(P),mon:ch(m1),year:ch(y1),ytd:ch(ye),pesoYtd:ye?(ye.v/L.v-1)*100:null};
 }
+/* TPM: valor vigente y desde cuándo (la serie es mensual; un cambio se fecha en el mes en que aparece) */
+function tpmInfo(){
+  const a=(mkt.macro||{}).tpm||[];if(!a.length)return null;const L=a.at(-1);let i=a.length-1;while(i>0&&a[i-1].v===L.v)i--;
+  const prev=i>0?a[i-1]:null,bp=prev?Math.round((L.v-prev.v)*100):0;
+  return {v:L.v,d:L.d,desde:a[i].d,prev,bp,txt:prev?(bp>0?'subió ':'bajó ')+Math.abs(bp)+' pb en '+fM(a[i].d):'desde '+fM(a[i].d)};
+}
+const pb=v=>(v>0?'+':v<0?'−':'')+Math.abs(Math.round(v*100))+' pb';
 /* ---------- Gráfico de líneas con fechas reales ---------- */
 const mkCharts={};
 function tChart(ser,id,fv){
@@ -3776,7 +3793,10 @@ function mkIndHTML(){
   const S1=fxStats(mkt.fx&&mkt.fx.c),S2=fxStats(mkt.fx&&mkt.fx.v);
   const card=(lbl,s,k)=>s?`<button type="button" class="mk2-ind" data-mkgo="moneda" aria-label="${esc(lbl)}: ${esc(fx4(s.last.v))}"><span class="mk2-il">${esc(lbl)}</span><b class="num">${esc(fx4(s.last.v))}</b>
     <span class="mk2-ch num">${s.day.abs>=0?'▲':'▼'} ${esc(Math.abs(s.day.abs).toFixed(4))} · ${esc(pct(s.day.rel))} <small>frente al ${esc(fD(s.prev.d))}</small></span><small class="mk2-src">${esc(fD(s.last.d))} · BCRD</small></button>`:'';
-  return S1?`<div class="mk2-inds">${card('Dólar, tasa de compra',S1)}${card('Dólar, tasa de venta',S2)}</div>`:'';
+  const M=mkt.macro||{},T=tpmInfo(),I=(M.ipc||[]).at(-1);
+  const small=(go,lbl,val,sub)=>`<button type="button" class="mk2-ind sm" data-mkgo="${go}" aria-label="${esc(lbl)}: ${esc(val)}"><span class="mk2-il">${esc(lbl)}</span><b class="num">${esc(val)}</b><small class="mk2-src">${esc(sub)}</small></button>`;
+  const extra=(T?small('banca','Tasa de política monetaria',T.v.toFixed(2)+' %',T.txt):'')+(I?small('moneda','Inflación interanual',I.v.toFixed(2)+' %',fM(I.d)+' · BCRD'):'');
+  return S1?`<div class="mk2-inds">${card('Dólar, tasa de compra',S1)}${card('Dólar, tasa de venta',S2)}${extra}</div>`:'';
 }
 function mkStatusHTML(){
   const E=(mkt.estado||[]).filter(e=>e.ultima_observacion);if(!E.length)return '';
@@ -3804,7 +3824,49 @@ function monedaHTML(){
     <div class="mk2-tbl" role="table" aria-label="Últimos días"><div role="row" class="mk2-th"><span role="columnheader">Fecha</span><span role="columnheader">Compra</span><span role="columnheader">Venta</span><span role="columnheader">Diferencia</span></div>
       ${C.slice(-6).reverse().map((p,i)=>{const q=onOrBefore(V,p.d);return `<div role="row"><span role="cell">${esc(fD(p.d))}</span><span role="cell" class="num">${p.v.toFixed(4)}</span><span role="cell" class="num">${q?q.v.toFixed(4):''}</span><span role="cell" class="num">${q?(q.v-p.v).toFixed(4):''}</span></div>`}).join('')}</div>
     <p class="mk2-src-l">Fuente: <a href="${MK_SRC.bcrd}" target="_blank" rel="noopener">Banco Central de la República Dominicana</a> · datos al ${esc(fD(S.last.d))}. Diferencia = venta − compra.</p></section>
+    ${inflHTML()}
     <section class="panel mk2-empty"><b>Tasas de bancos y casas de cambio</b><p>Todavía no hay una fuente verificable que publique estas tasas de forma que se puedan comprobar. Se mostrarán cuando cada tasa tenga su fuente y su fecha.</p></section>`;
+}
+/* ---------- Inflación (en Moneda: mide cuánto poder de compra pierde el peso) ---------- */
+function inflHTML(){
+  const M=mkt.macro||{},G=M.ipc||[],Sb=M.sub||[];if(G.length<13)return '';
+  const L=G.at(-1),P=G.at(-2),Lm=(M.ipcm||[]).at(-1),La=(M.ipca||[]).at(-1),Ls=Sb.at(-1),from=shiftIso(L.d,{y:-5});
+  const ser=[{n:'General',c:'var(--brand)',p:G.filter(p=>p.d>=from)},{n:'Subyacente',c:'var(--market)',p:Sb.filter(p=>p.d>=from)}].filter(s=>s.p.length>1);
+  const pos=L.v>5?'por encima del rango meta':L.v<3?'por debajo del rango meta':'dentro del rango meta';
+  const why=`Los precios al consumidor subieron ${esc(L.v.toFixed(2))} % en los 12 meses hasta ${esc(fM(L.d))}, ${pos} del BCRD (4 % ± 1 %). En ${esc(fM(P.d))} la tasa interanual fue ${esc(P.v.toFixed(2))} %, así que ${L.v>P.v?'aumentó':L.v<P.v?'bajó':'se mantuvo'}${L.v!==P.v?' '+esc(Math.abs(L.v-P.v).toFixed(2))+' puntos':''}. ${Ls?`La subyacente, que excluye los bienes de precios más volátiles, fue ${esc(Ls.v.toFixed(2))} %.`:''} Datos publicados por el BCRD; Caoba no estima la causa.`;
+  return `<section class="panel mk2-infl"><div class="panel-h"><b>Inflación</b><span class="panel-s">Índice de precios al consumidor · variación en 12 meses</span></div>
+    ${tChart(ser,'mkIpc',v=>v.toFixed(1)+' %')}
+    <div class="ch-leg">${ser.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}<span>Últimos 5 años · meta 4 % ± 1 %</span></div>
+    <div class="la-kpi mk2-kpi"><div><span>Interanual</span><b class="num">${esc(L.v.toFixed(2))} %</b><small>${esc(fM(L.d))}</small></div>${Ls?`<div><span>Subyacente</span><b class="num">${esc(Ls.v.toFixed(2))} %</b><small>${esc(fM(Ls.d))}</small></div>`:''}
+      ${Lm?`<div><span>En el mes</span><b class="num">${esc(pct(Lm.v))}</b><small>${esc(fM(Lm.d))}</small></div>`:''}${La?`<div><span>En lo que va de ${La.d.slice(0,4)}</span><b class="num">${esc(pct(La.v))}</b><small>desde diciembre</small></div>`:''}</div>
+    <h4 class="menu-g">¿Qué significa este movimiento?</h4><p class="mk2-why">${why}</p>
+    <p class="mk2-src-l">Fuente: <a href="${MK_SRC.precios}" target="_blank" rel="noopener">Banco Central, índice de precios al consumidor</a> (base oct 2019 – sep 2020 = 100).</p></section>`;
+}
+/* ---------- Tasas de la banca (promedio del sistema de bancos múltiples) ---------- */
+const TB_TIPOS=[['pasiva_dop','Depósitos RD$'],['pasiva_usd','Depósitos US$'],['activa_dop','Préstamos RD$']];
+const TB_FILAS={pasiva_dop:[['0_30','Hasta 30 días'],['31_60','31 a 60 días'],['61_90','61 a 90 días'],['91_180','91 a 180 días'],['181_360','181 a 360 días'],['361_720','1 a 2 años'],['2a_5a','2 a 5 años'],['mas_5a','Más de 5 años'],['ahorros','Cuentas de ahorro'],['interbancaria','Interbancaria']],
+  activa_dop:[['comercio','Comerciales'],['consumo','Consumo y personales'],['hipotecario','Hipotecarios'],['0_90','Hasta 90 días'],['91_180','91 a 180 días'],['181_360','181 a 360 días'],['361_720','1 a 2 años'],['2a_5a','2 a 5 años'],['mas_5a','Más de 5 años']]};
+TB_FILAS.pasiva_usd=TB_FILAS.pasiva_dop.filter(r=>r[0]!=='interbancaria');
+function bancaHTML(){
+  const B=mkt.tbm||{},k=TB_TIPOS.some(t=>t[0]===mk.tb)?mk.tb:'pasiva_dop',S=c=>B[`bcrd.tbm.${k}.${c}.men`]||[],Dd=c=>B[`bcrd.tbm.${k}.${c}.dia`]||[];
+  const P=S('ponderado');if(P.length<2)return '<p class="hint center">Todavía no hay tasas de la banca cargadas.</p>';
+  const L=P.at(-1),Pm=P.at(-2),y12=P.find(p=>p.d===shiftIso(L.d.slice(0,8)+'01',{y:-1,m:1,d:-1})),T=tpmInfo(),tp=((mkt.macro||{}).tpm||[]).filter(p=>p.d>=P[0].d&&p.d<=L.d);
+  const ser=[{n:'Promedio ponderado',c:'var(--brand)',p:P}].concat(k!=='pasiva_usd'&&tp.length>1?[{n:'Tasa de política monetaria',c:'var(--ink-3)',p:tp}]:[]);
+  const tpL=k!=='pasiva_usd'?onOrBefore((mkt.macro||{}).tpm||[],L.d):null,dd=Dd('ponderado').at(-1);
+  const rows=TB_FILAS[k].map(([c,l])=>{const a=S(c),x=a.at(-1);if(!x||x.d!==L.d)return '';const pm=a.at(-2),py=a.find(p=>p.d===(y12&&y12.d));
+    return `<div role="row"><span role="cell">${esc(l)}</span><span role="cell" class="num">${x.v.toFixed(2)} %</span><span role="cell" class="num">${pm?esc(pb(x.v-pm.v)):''}</span><span role="cell" class="num">${py?esc(pb(x.v-py.v)):''}</span></div>`}).join('');
+  const lado=k.startsWith('pasiva')?'pagaron por los depósitos a plazo':'cobraron por los préstamos';
+  const why=`En ${esc(fM(L.d))}, los bancos múltiples ${lado} ${esc(L.v.toFixed(2))} % en promedio ponderado${k==='pasiva_usd'?' (en dólares)':''}, ${esc(pb(L.v-Pm.v))} frente a ${esc(fM(Pm.d))}${y12?` y ${esc(pb(L.v-y12.v))} frente a un año antes`:''}.${tpL?` La tasa de política monetaria estaba en ${esc(tpL.v.toFixed(2))} %: el promedio quedó ${esc(Math.abs(Math.round((L.v-tpL.v)*100)))} pb ${L.v>=tpL.v?'por encima':'por debajo'}.`:''} Es el promedio de todo el sistema que calcula el BCRD; cada banco paga o cobra distinto según el monto, el plazo y el cliente. Cálculo de Caoba sobre los datos publicados; no indica la causa.`;
+  return `<p class="mk2-lead">Tasas de interés promedio de los bancos múltiples, ponderadas por monto, que publica el Banco Central. Sirven para saber si una oferta está por encima o por debajo de lo que paga o cobra el sistema; no son la tasa de un banco en particular.</p>
+    <div class="mk2-flt"><div class="seg tiny" role="group" aria-label="Tipo de tasa">${TB_TIPOS.map(([v,l])=>`<button type="button" data-mktb="${v}" aria-pressed="${k===v}">${l}</button>`).join('')}</div></div>
+    <section class="panel"><div class="panel-h"><b>${esc(TB_TIPOS.find(t=>t[0]===k)[1])}: promedio ponderado</b><span class="panel-s">% nominal anual · meses cerrados</span></div>
+    ${tChart(ser,'mkTb',v=>v.toFixed(2)+' %')}
+    <div class="ch-leg">${ser.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div>
+    <div class="la-kpi mk2-kpi"><div><span>${esc(fM(L.d))}</span><b class="num">${L.v.toFixed(2)} %</b><small>${esc(pb(L.v-Pm.v))} en el mes</small></div><div><span>Hace un año</span><b class="num">${y12?y12.v.toFixed(2)+' %':'—'}</b><small>${y12?esc(pb(L.v-y12.v))+' desde entonces':''}</small></div>
+      ${tpL?`<div><span>Tasa de política monetaria</span><b class="num">${tpL.v.toFixed(2)} %</b><small>${T?esc(T.txt):''}</small></div>`:''}${dd?`<div><span>Último dato diario</span><b class="num">${dd.v.toFixed(2)} %</b><small>${esc(fD(dd.d))} · preliminar</small></div>`:''}</div>
+    <h4 class="menu-g">¿Qué significa este movimiento?</h4><p class="mk2-why">${why}</p>
+    <div class="mk2-tbl" role="table" aria-label="Tasas por plazo"><div role="row" class="mk2-th"><span role="columnheader">${esc(fM(L.d))}</span><span role="columnheader">Tasa</span><span role="columnheader">En el mes</span><span role="columnheader">En 12 meses</span></div>${rows}</div>
+    <p class="mk2-src-l">Fuente: <a href="${MK_SRC.monetario}" target="_blank" rel="noopener">Banco Central, tasas de interés de los bancos múltiples</a>. pb = puntos básicos (100 pb = 1 punto porcentual).</p></section>`;
 }
 /* ---------- Notas del Banco Central ---------- */
 const yrs=(a,b)=>(dIso(b)-dIso(a))/(365.25*864e5);
@@ -3875,24 +3937,25 @@ async function openFondo(code){
 /* ---------- Vista ---------- */
 function vMercado(){
   if(!['moneda','inversion'].includes(mk.seg))mk.seg='moneda';
-  if(!['notas','fondos','entidades'].includes(mk.inv))mk.inv='notas';
+  if(!['banca','notas','fondos','entidades'].includes(mk.inv))mk.inv='notas';
   loadMkt();
   const seg=`<div class="seg seg-top mk-types" role="group" aria-label="Sección"><button type="button" data-mks="moneda" aria-pressed="${mk.seg==='moneda'}">Moneda</button><button type="button" data-mks="inversion" aria-pressed="${mk.seg==='inversion'}">Tasas e inversiones</button></div>`;
   let body;
   if(!mkt.fx&&!mkt.err)body='<p class="hint center" style="margin:28px 0">Cargando datos del mercado…</p>';
   else if(!mkt.fx)body=`<p class="mk-note warn">${esc(mkt.err)}</p>`;
   else if(mk.seg==='moneda')body=monedaHTML();
-  else body=`<div class="mk-types mk2-sub" role="group" aria-label="Instrumento">${[['notas','Notas del BCRD'],['fondos','Fondos cerrados'],['entidades','Tasas por entidad']].map(([k,l])=>`<button type="button" data-mkinv="${k}" aria-pressed="${mk.inv===k}">${l}</button>`).join('')}</div>`+(mk.inv==='notas'?notasHTML():mk.inv==='fondos'?fondosHTML():realHTML());
+  else body=`<div class="mk-types mk2-sub" role="group" aria-label="Instrumento">${[['banca','Tasas de la banca'],['notas','Notas del BCRD'],['fondos','Fondos cerrados'],['entidades','Tasas por entidad']].map(([k,l])=>`<button type="button" data-mkinv="${k}" aria-pressed="${mk.inv===k}">${l}</button>`).join('')}</div>`+(mk.inv==='banca'?bancaHTML():mk.inv==='notas'?notasHTML():mk.inv==='fondos'?fondosHTML():realHTML());
   $('#view').innerHTML=`<div class="mk2">${mkIndHTML()}${mkStatusHTML()}${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${seg}${body}</div>${promoHTML('mercado')}`;
   document.querySelectorAll('[data-mks]').forEach(b=>b.onclick=()=>{mk.seg=b.dataset.mks;mkKeep();render();track('mercado_'+mk.seg)});
-  document.querySelectorAll('[data-mkgo]').forEach(b=>b.onclick=()=>{mk.seg='moneda';mkKeep();render()});
+  document.querySelectorAll('[data-mkgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.mkgo;if(g==='banca'){mk.seg='inversion';mk.inv='banca'}else mk.seg='moneda';mkKeep();render()});
+  document.querySelectorAll('[data-mktb]').forEach(b=>b.onclick=()=>{mk.tb=b.dataset.mktb;mkKeep();const y=scrollY;render();scrollTo(0,y)});
   document.querySelectorAll('[data-mkinv]').forEach(b=>b.onclick=()=>{mk.inv=b.dataset.mkinv;mkKeep();render();track('mercado_'+mk.inv)});
   document.querySelectorAll('[data-mkper]').forEach(b=>b.onclick=()=>{mk.per=b.dataset.mkper;mkKeep();const y=scrollY;render();scrollTo(0,y)});
   document.querySelectorAll('[data-mkf]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.mkf.split(':');mk[k]=k==='fact'?+v:v;mkKeep();const y=scrollY;render();scrollTo(0,y)});
   document.querySelectorAll('[data-nota]').forEach(b=>b.onclick=()=>openNota(b.dataset.nota));
   document.querySelectorAll('[data-fondo]').forEach(b=>b.onclick=()=>openFondo(b.dataset.fondo));
   document.querySelectorAll('[data-mkr]').forEach(b=>b.onclick=()=>{mkr.prod=b.dataset.mkr;render()});
-  bindT('mkFx');
+  bindT('mkFx');bindT('mkIpc');bindT('mkTb');
 }
 /* ---------- Ingresos, presupuesto, fijos, metas, plan de deudas y hogar compartido ---------- */
 const INC={salario:'Salario',independiente:'Trabajo independiente',remesa:'Remesas',negocio:'Negocio propio',renta:'Alquileres cobrados',otros:'Otro ingreso'};
