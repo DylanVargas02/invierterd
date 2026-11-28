@@ -122,7 +122,7 @@ def main():
                 inst = dir_datos / f'{clave}.csv'
                 lj, filas = lotes.armar(lote, lotes.leer_instantanea(inst), corrida)
                 r = lj['resumen']
-                if not (lj['obs'] or lj['subastas'] or lj['notas']):
+                if not any(lj[k] for k in ('obs', 'subastas', 'notas', 'noticias', 'instituciones')):
                     res.update(estado='sin_novedad', mensaje=f'El archivo cambió pero sin datos nuevos ({r["desaparecidas"]} filas ya no aparecen).')
                 else:
                     nombre = f'{corrida}_{clave}_{huella[:8]}'

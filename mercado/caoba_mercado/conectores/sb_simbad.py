@@ -47,8 +47,12 @@ PRODUCTOS = {  # código: (lado, nombre)
 }
 TIPO_INST = {'Bancos Múltiples': 'banco', 'Bancos de Ahorro y Crédito': 'banco', 'Asociaciones de Ahorros y Préstamos': 'asociacion',
              'Corporaciones de Crédito': 'otro', 'Entidades Públicas de Intermediación Financiera': 'banco'}
-SIGLAS = {'BHD', 'BDI', 'BACC', 'BLH', 'APAP', 'ACAP', 'ALNAP', 'ADEMI', 'ADOPEM', 'JMMB', 'LAFISE', 'BANESCO', 'FIHOGAR', 'ASPIRE',
-          'APAC', 'ABONAP', 'ALAVER', 'AAPLM', 'BONAO', 'BHD-LEON', 'CMS', 'CMSA', 'BAGRICOLA', 'BANDEX', 'BELLBANK', 'BCV', 'BPD', 'GBC'}
+SIGLAS = {'BHD', 'BDI', 'BACC', 'BLH', 'APAP', 'ACAP', 'ALNAP', 'JMMB', 'LAFISE', 'QIK', 'CMS', 'GBC', 'ABONAP', 'AAPLM'}
+# Nombres con su ortografía habitual (la SB los publica en mayúsculas y sin tildes)
+NOMBRES = {'LA NACIONAL': 'La Nacional', 'ATLANTICO': 'Atlántico', 'UNION': 'Unión', 'MOTOR CREDITO': 'Motor Crédito', 'ADEMI': 'Ademi',
+           'ADOPEM': 'Adopem', 'BANESCO': 'Banesco', 'FIHOGAR': 'Fihogar', 'BONAO': 'Bonao', 'ALAVER': 'Alaver', 'BANDEX': 'Bandex',
+           'OPTIMA': 'Óptima', 'PROMERICA': 'Promerica', 'BANCOTUI': 'Bancotui', 'BANFONDESA': 'Banfondesa', 'MOCANA': 'Mocana',
+           'BANCO BACC': 'Banco BACC', 'QIK BANCO DIGITAL': 'Qik Banco Digital', 'COFACI': 'Cofaci', 'GRUFICORP': 'Gruficorp'}
 
 
 def _m(sql: str, label: str) -> dict:
@@ -90,11 +94,11 @@ def descargar(destino: Path, hoy: dt.date | None = None) -> None:
 
 
 def nombre_bonito(n: str) -> str:
-    partes = []
-    for w in n.strip().split():
-        partes.append(w if w.upper() in SIGLAS or len(w) <= 3 and w.isupper() and w not in ('DEL', 'LOS', 'LAS', 'DE', 'Y') else w.capitalize())
-    s = ' '.join(partes)
-    return re.sub(r'\b(De|Del|Y|La|Los|Las)\b', lambda m: m.group().lower(), s)
+    n = re.sub(r'\s+', ' ', n.strip())
+    if n.upper() in NOMBRES:
+        return NOMBRES[n.upper()]
+    out = ' '.join(w if w.upper() in SIGLAS else w.capitalize() for w in n.split())
+    return re.sub(r'(?<=\s)(De|Del|Y|La|Los|Las)\b', lambda m: m.group().lower(), out)
 
 
 def _fecha(ms) -> dt.date:

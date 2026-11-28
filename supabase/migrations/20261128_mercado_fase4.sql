@@ -51,11 +51,11 @@ begin
   on conflict (fuente, sha256) do nothing;
   select id into v_doc from documentos where fuente = v_fuente and sha256 = d->>'sha256';
 
-  -- Instituciones nuevas (las existentes no se tocan)
+  -- Instituciones: nuevas o con nombre o tipo corregido por el conector (son metadatos, no datos históricos)
   insert into instituciones (codigo, nombre, tipo, regulador, subtipo, nombre_fuente)
   select i.codigo, i.nombre, i.tipo, i.regulador, i.subtipo, i.nombre_fuente
   from jsonb_to_recordset(coalesce(p->'instituciones', '[]')) as i(codigo text, nombre text, tipo text, regulador text, subtipo text, nombre_fuente text)
-  on conflict (codigo) do nothing;
+  on conflict (codigo) do update set nombre = excluded.nombre, tipo = excluded.tipo, subtipo = excluded.subtipo, nombre_fuente = excluded.nombre_fuente;
   get diagnostics n_inst = row_count;
 
   insert into series (codigo, nombre, categoria, variable, institucion, moneda, unidad, tipo_tasa, plazo_dias, frecuencia, agregacion, fuente, url, notas)
