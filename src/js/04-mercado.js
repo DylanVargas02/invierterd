@@ -54,6 +54,7 @@ async function loadMkt(force){
     Object.assign(mkt,{fx:{c:byDate(fx,MKF.c),v:byDate(fx,MKF.v)},fxm:{c:byDate(fxm,MKF.cm),v:byDate(fxm,MKF.vm)},notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:{o:pen,n:penN},at:Date.now(),err:''});
     try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:5,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:mkt.pen}}))}catch(e){}
     widgetSync();
+    mkAlertEval(true);
   }catch(e){mkt.err=mkt.fx?'Sin conexión: se muestran los datos guardados el '+dtFmt.format(new Date(mkt.at))+'.':'No se pudieron cargar los datos del mercado. Revisa tu conexión.'}
   mkt.loading=false;if(view==='mercado')render();
 }
@@ -130,6 +131,7 @@ function monedaHTML(){
     <div class="la-kpi mk2-kpi">${kpi('En el día',S.day)}${kpi('En un mes',S.mon)}${kpi('En un año',S.year)}<div><span>El peso en ${S.last.d.slice(0,4)}</span><b class="num">${peso>=0?'▲':'▼'} ${esc(Math.abs(peso).toFixed(1))} %</b><small>${peso>=0?'apreciación':'depreciación'} acumulada</small></div>
       <div><span>Máximo del período</span><b class="num">${esc(mxp.v.toFixed(4))}</b><small>${esc((all?fM:fD)(mxp.d))}</small></div><div><span>Mínimo del período</span><b class="num">${esc(mnp.v.toFixed(4))}</b><small>${esc((all?fM:fD)(mnp.d))}</small></div></div>
     <h4 class="menu-g">¿Qué significa este movimiento?</h4><p class="mk2-why">${why}</p>
+    <button type="button" class="link-btn" data-mkalq='{"tipo":"dolar"}'>Avisarme si el dólar llega a un valor</button>
     <div class="mk2-tbl" role="table" aria-label="Últimos días"><div role="row" class="mk2-th"><span role="columnheader">Fecha</span><span role="columnheader">Compra</span><span role="columnheader">Venta</span><span role="columnheader">Diferencia</span></div>
       ${C.slice(-6).reverse().map((p,i)=>{const q=onOrBefore(V,p.d);return `<div role="row"><span role="cell">${esc(fD(p.d))}</span><span role="cell" class="num">${p.v.toFixed(4)}</span><span role="cell" class="num">${q?q.v.toFixed(4):''}</span><span role="cell" class="num">${q?(q.v-p.v).toFixed(4):''}</span></div>`}).join('')}</div>
     <p class="mk2-src-l">Fuente: <a href="${MK_SRC.bcrd}" target="_blank" rel="noopener">Banco Central de la República Dominicana</a> · datos al ${esc(fD(S.last.d))}. Diferencia = venta − compra.</p></section>
@@ -207,6 +209,7 @@ function entHTML(){
     <div class="la-kpi mk2-kpi"><div><span>Promedio del sistema</span><b class="num">${D.prom.toFixed(2)} %</b><small>ponderado · ${esc(fM(D.f))}</small></div><div><span>${D.asc?'La más baja':'La más alta'}</span><b class="num">${D.main[0]?D.main[0].tasa.toFixed(2)+' %':'—'}</b><small>${D.main[0]?esc(D.main[0].nombre):''}</small></div></div>
     <div class="mk2-list">${D.main.map(row).join('')}</div>
     ${D.poco.length?`<details class="mk2-more"><summary>${D.poco.length} ${D.poco.length===1?'entidad':'entidades'} con menos del 1 % del ${D.lado==='activa'?'monto':'saldo'}</summary><p class="hint">Con tan poco volumen, su promedio puede salir de unas pocas operaciones.</p><div class="mk2-list">${D.poco.map((r,i)=>row(r,D.main.length+i)).join('')}</div></details>`:''}
+    <button type="button" class="link-btn" data-mkalq='${esc(JSON.stringify(D.lado==='pasiva'?{tipo:'deposito',moneda:mon}:{tipo:'prestamo',prod:D.ep[0],moneda:mon}))}'>${D.lado==='pasiva'?'Avisarme si alguna entidad paga más':'Avisarme si alguna entidad cobra menos'}</button>
     <p class="mk2-src-l">Fuente: <a href="${MK_SB}" target="_blank" rel="noopener">Superintendencia de Bancos, SIMBAD</a> · cálculo de la SB por entidad; el promedio del sistema reproduce el que publica la SB. La SB no publica la tasa por plazo de cada entidad: para plazos, ver «Tasas de la banca».</p>
     ${(mkr.rows||[]).some(o=>o.status==='real')?`<h4 class="menu-g">Ofertas publicadas por las entidades</h4>${realHTML()}`:''}`;
 }
@@ -287,6 +290,62 @@ function openPen(k){
     <h4 class="menu-g">¿Qué significa este movimiento?</h4><p class="mk2-why">${why}</p>
     <p class="mk2-src-l">Fuente: <a href="${MK_SIPEN}" target="_blank" rel="noopener">SIPEN</a> · ${h.length} meses de datos${pat.length?'':''}.</p>`,'var(--market)');
   bindT('mkPn');
+}
+/* ---------- Alertas de mercado (fase 6) ----------
+   Reglas que la persona define. Se evalúan con código en el teléfono cada vez que se cargan los datos;
+   no usan inteligencia artificial ni envían nada a ningún servidor (se guardan con el resto de sus datos). */
+const AL_TIPOS={dolar:'Dólar',tpm:'Tasa de política monetaria',inflacion:'Inflación',noticia:'Noticias',deposito:'Depósitos a plazo',prestamo:'Préstamos'};
+function alUlt(){const N=mkt.news||[];return N.length?N.map(n=>n.fecha).sort().at(-1):null}
+function alTexto(a){const m=a.moneda==='USD'?'US$':'RD$';return a.tipo==='dolar'?`Dólar (${a.lado}) ${a.op==='>='?'sube a':'baja a'} RD$${(+a.valor).toFixed(2)} o ${a.op==='>='?'más':'menos'}`
+  :a.tipo==='tpm'?'La tasa de política monetaria cambia':a.tipo==='inflacion'?`La inflación interanual ${a.op==='>='?'llega a':'baja a'} ${(+a.valor).toFixed(2)} % o ${a.op==='>='?'más':'menos'}`
+  :a.tipo==='noticia'?`Noticia nueva del BCRD${a.tema?' sobre «'+((NT_TEMAS.find(t=>t[0]===a.tema)||[0,a.tema])[1])+'»':''}`
+  :a.tipo==='deposito'?`Una entidad paga ${(+a.valor).toFixed(2)} % o más en depósitos a plazo en ${m}`
+  :`Una entidad presta ${EP_NOM[a.prod]||'préstamos'} en ${m} a ${(+a.valor).toFixed(2)} % o menos`}
+/* Devuelve {ok, ref, msg}: ok = la condición se cumple con un dato que aún no se había avisado */
+function alCheck(a){
+  if(a.tipo==='dolar'){const L=mkt.fx&&(a.lado==='compra'?mkt.fx.c:mkt.fx.v).at(-1);if(!L)return null;const ok=a.op==='>='?L.v>=+a.valor:L.v<=+a.valor;return {cumple:ok,ref:L.d,msg:`El dólar (${a.lado}) está en RD$${L.v.toFixed(4)} el ${fD(L.d)}.`}}
+  if(a.tipo==='tpm'){const T=tpmInfo();if(!T)return null;if(a.base==null){a.base=T.v;return {cumple:false,ref:T.d}}return {cumple:T.v!==+a.base,ref:T.d+':'+T.v,msg:`La tasa de política monetaria pasó de ${(+a.base).toFixed(2)} % a ${T.v.toFixed(2)} % (${fM(T.d)}).`,rebase:T.v}}
+  if(a.tipo==='inflacion'){const I=((mkt.macro||{}).ipc||[]).at(-1);if(!I)return null;const ok=a.op==='>='?I.v>=+a.valor:I.v<=+a.valor;return {cumple:ok,ref:I.d,msg:`La inflación interanual fue ${I.v.toFixed(2)} % en ${fM(I.d)}.`}}
+  if(a.tipo==='noticia'){const u=alUlt();if(!u)return null;if(!a.desde){a.desde=u;return {cumple:false,ref:u}}
+    const N=(mkt.news||[]).filter(n=>n.fecha>a.desde&&(!a.tema||(a.tema==='tasa_politica'?(n.categoria==='politica_monetaria'||(n.temas||[]).includes('tasa_politica')):(n.temas||[]).includes(a.tema)))).sort((x,y)=>x.fecha<y.fecha?1:-1);
+    return {cumple:N.length>0,ref:N[0]?N[0].fecha:a.desde,msg:N.length?`${N.length===1?'Noticia nueva':N.length+' noticias nuevas'}: «${N[0].titulo}».`:'',desde:N[0]?N[0].fecha:null,url:N[0]&&N[0].url}}
+  if(a.tipo==='deposito'||a.tipo==='prestamo'){const D=entData(a.tipo==='deposito'?'plazo':a.prod,a.moneda||'DOP');if(!D.L.length)return null;
+    const H=D.main.filter(r=>a.tipo==='deposito'?r.tasa>=+a.valor:r.tasa<=+a.valor);
+    return {cumple:H.length>0,ref:D.f+':'+H.map(r=>r.institucion).sort().join(','),msg:H.length?`${H.slice(0,3).map(r=>r.nombre+' ('+r.tasa.toFixed(2)+' %)').join(', ')}${H.length>3?' y '+(H.length-3)+' más':''} en ${fM(D.f)}, según la SB.`:''}}
+  return null;
+}
+function mkAlertEval(avisar){
+  const A=S.alertasMk||[];if(!A.length||!mkt.fx)return;let nuevas=[],cambio=false;
+  A.forEach(a=>{if(a.pausada)return;const r=alCheck(a);if(!r)return;
+    if(r.cumple&&r.ref!==a.ref){a.ref=r.ref;a.evento={msg:r.msg,fecha:new Date().toISOString(),visto:false,url:r.url||null};if(r.rebase!=null)a.base=r.rebase;if(r.desde)a.desde=r.desde;nuevas.push(a);cambio=true}
+    else if(!r.cumple&&a.ref&&a.tipo!=='noticia'&&a.tipo!=='tpm'){a.ref=null;cambio=true} /* se rearma cuando la condición deja de cumplirse */
+    if(a.base!=null&&a._b!==a.base||a.desde&&a._d!==a.desde){a._b=a.base;a._d=a.desde;cambio=true}});
+  if(cambio)save();
+  if(avisar&&nuevas.length){toast(nuevas.length===1?'Se cumplió tu alerta: '+alTexto(nuevas[0]):'Se cumplieron '+nuevas.length+' alertas de mercado');if(typeof renderTabs==='function')renderTabs()}
+}
+function mkAlertNuevas(){return (S.alertasMk||[]).filter(a=>a.evento&&!a.evento.visto).length}
+function openAlertas(pre){
+  const A=S.alertasMk||[];A.forEach(a=>{if(a.evento)a.evento.visto=true});save();renderTabs();
+  const row=a=>`<div class="al-r${a.pausada?' off':''}"><div><b>${esc(alTexto(a))}</b>${a.evento?`<small class="al-ev">${a.evento.url?`<a href="${esc(a.evento.url)}" target="_blank" rel="noopener">${esc(a.evento.msg)}</a>`:esc(a.evento.msg)} · avisado el ${esc(dtFmt.format(new Date(a.evento.fecha)))}</small>`:'<small>Aún no se ha cumplido.</small>'}</div>
+    <span class="al-a"><button type="button" class="link-btn" data-alp="${a.id}">${a.pausada?'Reanudar':'Pausar'}</button><button type="button" class="link-btn" data-ald="${a.id}">Borrar</button></span></div>`;
+  const opt=(v,l,sel)=>`<option value="${v}"${sel===v?' selected':''}>${esc(l)}</option>`,t=pre&&pre.tipo||'dolar',fxL=mkt.fx&&mkt.fx.v.at(-1);
+  sheet(`<h3>Alertas de mercado</h3><p class="lead-s">Caoba revisa tus alertas cada vez que se actualizan los datos y te avisa aquí. Se guardan con el resto de tus datos.</p>
+    ${A.length?`<div class="al-list">${A.map(row).join('')}</div>`:'<p class="hint">Todavía no tienes alertas.</p>'}
+    <h4 class="menu-g">Nueva alerta</h4>
+    <form id="alForm" class="al-f"><label>Avisarme cuando<select name="tipo" id="alTipo">${Object.entries(AL_TIPOS).map(([k,l])=>opt(k,l,t)).join('')}</select></label><div id="alCampos"></div>
+      <button type="submit" class="btn primary">Crear alerta</button></form>`,'var(--market)');
+  const campos=tp=>{const p=pre&&pre.tipo===tp?pre:{};const mon=`<label>Moneda<select name="moneda">${opt('DOP','RD$',p.moneda||'DOP')}${opt('USD','US$',p.moneda)}</select></label>`;
+    $('#alCampos').innerHTML=tp==='dolar'?`<label>Tasa<select name="lado">${opt('venta','Venta','venta')}${opt('compra','Compra')}</select></label><label>Condición<select name="op">${opt('>=','Sube a',p.op||'>=')}${opt('<=','Baja a',p.op)}</select></label><label>RD$<input name="valor" type="number" step="0.01" min="1" required value="${p.valor||(fxL?(fxL.v+0.5).toFixed(2):'')}"></label>`
+      :tp==='inflacion'?`<label>Condición<select name="op">${opt('>=','Llega a','>=')}${opt('<=','Baja a')}</select></label><label>Inflación interanual (%)<input name="valor" type="number" step="0.01" required value="5"></label>`
+      :tp==='noticia'?`<label>Tema<select name="tema">${NT_TEMAS.map(([k,l])=>opt(k,k?l:'Cualquier tema',p.tema||'')).join('')}</select></label>`
+      :tp==='deposito'?`${mon}<label>Tasa mínima (%)<input name="valor" type="number" step="0.01" min="0" required value="${p.valor||''}"></label>`
+      :tp==='prestamo'?`<label>Producto<select name="prod">${EP.filter(e=>e[2]==='activa').map(([k,l])=>opt(k,l,p.prod||'consumo')).join('')}</select></label>${mon}<label>Tasa máxima (%)<input name="valor" type="number" step="0.01" min="0" required value="${p.valor||''}"></label>`
+      :'<p class="hint">Te avisamos cuando el Banco Central suba o baje la tasa.</p>'};
+  campos(t);$('#alTipo').onchange=e=>campos(e.target.value);
+  $('#alForm').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const a={id:'al'+Date.now().toString(36),creada:new Date().toISOString(),...f};
+    if(a.valor!=null)a.valor=+a.valor;S.alertasMk=(S.alertasMk||[]).concat(a);alCheck(a);save();mkAlertEval(false);track('alerta_mercado_'+a.tipo);openAlertas();toast('Alerta creada')};
+  document.querySelectorAll('[data-ald]').forEach(b=>b.onclick=()=>{S.alertasMk=S.alertasMk.filter(a=>a.id!==b.dataset.ald);save();openAlertas()});
+  document.querySelectorAll('[data-alp]').forEach(b=>b.onclick=()=>{const a=S.alertasMk.find(x=>x.id===b.dataset.alp);a.pausada=!a.pausada;save();openAlertas()});
 }
 /* ---------- Noticias oficiales ---------- */
 const NT_TEMAS=[['','Todas'],['tasa_politica','Política monetaria'],['inflacion','Inflación'],['tipo_cambio','Dólar'],['crecimiento','Crecimiento'],['remesas','Remesas'],['sistema_financiero','Banca y crédito'],['notas_bcrd','Notas y subastas'],['fmi','FMI']];
@@ -381,10 +440,14 @@ function vMercado(){
   else if(mk.seg==='moneda')body=monedaHTML();
   else if(mk.seg==='noticias')body=noticiasHTML();
   else body=`<div class="mk-types mk2-sub" role="group" aria-label="Instrumento">${[['banca','Tasas de la banca'],['entidades','Tasas por entidad'],['notas','Notas del BCRD'],['abiertos','Fondos abiertos'],['fondos','Fondos cerrados'],['pensiones','Pensiones']].map(([k,l])=>`<button type="button" data-mkinv="${k}" aria-pressed="${mk.inv===k}">${l}</button>`).join('')}</div>`+(mk.inv==='banca'?bancaHTML():mk.inv==='notas'?notasHTML():mk.inv==='fondos'?fondosHTML():mk.inv==='abiertos'?abiertosHTML():mk.inv==='pensiones'?pensionesHTML():entHTML());
-  $('#view').innerHTML=`<div class="mk2">${mkIndHTML()}${mkStatusHTML()}${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${seg}${body}</div>${promoHTML('mercado')}`;
+  const nAl=mkAlertNuevas(),tAl=(S.alertasMk||[]).length;
+  const bell=`<button type="button" class="mk2-bell" id="mkAl" aria-label="Alertas de mercado${nAl?', '+nAl+' nuevas':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>${nAl?`<b>${nAl}</b>`:''}<span>${tAl?'Alertas':'Crear alerta'}</span></button>`;
+  $('#view').innerHTML=`<div class="mk2">${mkIndHTML()}<div class="mk2-bar">${mkStatusHTML()}${mkt.fx?bell:''}</div>${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${seg}${body}</div>${promoHTML('mercado')}`;
   document.querySelectorAll('[data-mks]').forEach(b=>b.onclick=()=>{mk.seg=b.dataset.mks;mkKeep();render();track('mercado_'+mk.seg)});
   document.querySelectorAll('[data-mkgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.mkgo;if(g==='banca'){mk.seg='inversion';mk.inv='banca'}else mk.seg='moneda';mkKeep();render()});
   const keep=f=>{mkKeep();const y=scrollY;render();scrollTo(0,y)};
+  const al=$('#mkAl');if(al)al.onclick=()=>openAlertas();
+  document.querySelectorAll('[data-mkalq]').forEach(b=>b.onclick=()=>openAlertas(JSON.parse(b.dataset.mkalq)));
   document.querySelectorAll('[data-mkfa]').forEach(b=>b.onclick=()=>{mk.fa=b.dataset.mkfa;keep()});
   document.querySelectorAll('[data-mkfas]').forEach(b=>b.onclick=()=>{mk.fas=b.dataset.mkfas;keep()});
   document.querySelectorAll('[data-mkfab]').forEach(b=>b.onclick=()=>openAbierto(b.dataset.mkfab));

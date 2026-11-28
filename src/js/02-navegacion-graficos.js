@@ -1,6 +1,6 @@
 /* ---------- Tabs y FAB ---------- */
 function renderTabs(){
-  $('#tabs').innerHTML=TABS.map(t=>{const on=t.id===view;return `<button role="tab" data-tab="${t.id}" aria-selected="${on}" aria-label="${t.t||t.n}" style="--tc:${t.c};--tcs:${t.s}"><span class="ic"><svg viewBox="0 0 24 24">${t.i}</svg></span>${t.n}</button>`}).join('');
+  $('#tabs').innerHTML=TABS.map(t=>{const on=t.id===view;return `<button role="tab" data-tab="${t.id}" aria-selected="${on}" aria-label="${t.t||t.n}" style="--tc:${t.c};--tcs:${t.s}"><span class="ic"><svg viewBox="0 0 24 24">${t.i}</svg>${t.id==='mercado'&&typeof mkAlertNuevas==='function'&&mkAlertNuevas()?'<i class="tab-dot" aria-hidden="true"></i>':''}</span>${t.n}</button>`}).join('');
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;setView(b.dataset.tab);render();window.scrollTo({top:0})});
 $('#curSeg').addEventListener('click',e=>{const b=e.target.closest('[data-base]');if(!b)return;if(b.dataset.base===S.base){if(!matchMedia('(max-width:430px)').matches)return;S.base=S.base==='USD'?'DOP':'USD'}else S.base=b.dataset.base;save();render();toast(S.base==='USD'?'Mostrando todo en dólares':'Mostrando todo en pesos')});
