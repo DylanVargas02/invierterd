@@ -26,14 +26,14 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 
 from caoba_mercado import lotes  # noqa: E402
-from caoba_mercado.conectores import bcrd_ipc, bcrd_notas, bcrd_tasas_bm, bcrd_tipo_cambio, bcrd_tpm  # noqa: E402
+from caoba_mercado.conectores import bcrd_ipc, bcrd_notas, bcrd_noticias, bcrd_tasas_bm, bcrd_tipo_cambio, bcrd_tpm, sb_simbad  # noqa: E402
 from caoba_mercado.nucleo import ZONA, sha256  # noqa: E402
 
 TZ = ZoneInfo(ZONA)
 UA = 'Mozilla/5.0 (compatible; CaobaMercado/1.0)'
 GUARDAR_LOTES = 60  # cuántos lotes recientes lista el índice
 
-# clave del documento: (fuente, url, extensión, función que lee)
+# clave del documento: (fuente, url, extensión, función que lee[, función que descarga en lugar de la URL])
 FUENTES = {
     'bcrd_tipo_cambio': ('bcrd_tipo_cambio', 'https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/TASA_DOLAR_REFERENCIA_MC.xlsx', '.xlsx',
                          lambda r, c, u: bcrd_tipo_cambio.leer(r, c, u)),
@@ -43,6 +43,9 @@ FUENTES = {
     'bcrd_ipc_subyacente': ('bcrd_ipc', bcrd_ipc.URL_SUBYACENTE, '.xlsx', lambda r, c, u: bcrd_ipc.leer(r, c, 'subyacente', u)),
     **{f'bcrd_tbm_{k}': ('bcrd_tasas_bm', bcrd_tasas_bm.url_de(k), Path(bcrd_tasas_bm.ARCHIVOS[k][0]).suffix,
                          (lambda k: lambda r, c, u: bcrd_tasas_bm.leer(r, c, k, u))(k)) for k in bcrd_tasas_bm.ARCHIVOS},
+    'bcrd_noticias': ('bcrd_noticias', bcrd_noticias.SITIO + '/a/d/2686-noticias', '.json', lambda r, c, u: bcrd_noticias.leer(r, c, u),
+                      bcrd_noticias.descargar),
+    'sb_simbad': ('sb_simbad', sb_simbad.URL, '.json', lambda r, c, u: sb_simbad.leer(r, c, u), sb_simbad.descargar),
 }
 
 
@@ -88,7 +91,7 @@ def main():
     corrida = dt.datetime.now(TZ).strftime('%Y%m%dT%H%M%S')
     solo = {s for s in a.solo.split(',') if s}
     resultados = []
-    for clave, (fuente, url, ext, leer) in FUENTES.items():
+    for clave, (fuente, url, ext, leer, *propia) in FUENTES.items():
         if solo and clave not in solo and fuente not in solo:
             continue
         e = estado.setdefault(clave, {'fuente': fuente, 'fallos_seguidos': 0})
@@ -97,6 +100,17 @@ def main():
             ruta = dir_orig / f'{clave}{ext}'
             if a.archivos:
                 shutil.copyfile(Path(a.archivos) / f'{clave}{ext}', ruta)
+            elif propia:
+                ultimo = None
+                for n in range(3):
+                    try:
+                        propia[0](ruta, dt.datetime.now(TZ).date())
+                        break
+                    except Exception as ex:  # noqa: BLE001
+                        ultimo = ex
+                        time.sleep(5 * (n + 1))
+                else:
+                    raise RuntimeError(f'no se pudo consultar tras 3 intentos: {ultimo}')
             else:
                 descargar(url, ruta)
             huella = sha256(ruta)

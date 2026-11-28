@@ -46,6 +46,10 @@ def filas_de(lote: Lote) -> dict[tuple[str, str], str]:
         out[('sub', k)] = json.dumps({c: v for c, v in s.items() if c != 'fila_original'}, default=_json, sort_keys=True, ensure_ascii=False)
     for n in lote.extra.get('notas', []):
         out[('nota', n['isin'])] = json.dumps(n, default=_json, sort_keys=True, ensure_ascii=False)
+    for n in lote.extra.get('noticias', []):
+        out[('noticia', n['id'])] = json.dumps(n, default=_json, sort_keys=True, ensure_ascii=False)
+    for i in lote.extra.get('instituciones', []):
+        out[('inst', i['codigo'])] = json.dumps(i, default=_json, sort_keys=True, ensure_ascii=False)
     return out
 
 
@@ -81,6 +85,8 @@ def armar(lote: Lote, anterior: dict, corrida: str) -> tuple[dict, dict]:
         if k in nuevas or k in cambiadas:
             subastas.append(json.loads(json.dumps(s, default=_json)))
     notas = [json.loads(json.dumps(n, default=_json)) for n in lote.extra.get('notas', []) if ('nota', n['isin']) in nuevas | cambiadas]
+    noticias = [n for n in lote.extra.get('noticias', []) if ('noticia', n['id']) in nuevas | cambiadas]
+    instituciones = [i for i in lote.extra.get('instituciones', []) if ('inst', i['codigo']) in nuevas | cambiadas]
     usadas = {o[0] for o in obs}
     d = lote.documento
     out = {
@@ -94,10 +100,13 @@ def armar(lote: Lote, anterior: dict, corrida: str) -> tuple[dict, dict]:
         'obs': obs,
         'subastas': subastas,
         'notas': notas,
+        'noticias': noticias,
+        'instituciones': instituciones,
         'pendientes': [asdict(p) for p in lote.pendientes],
         'resumen': {'nuevas': len(nuevas), 'cambiadas': len(cambiadas), 'desaparecidas': len(desaparecidas),
                     'ultima_observacion': max((o.fecha_ref for o in lote.obs), default=None).isoformat() if lote.obs else
-                    (max(s['fecha_subasta'] for s in lote.extra['subastas']).isoformat() if lote.extra.get('subastas') else None)},
+                    (max(s['fecha_subasta'] for s in lote.extra['subastas']).isoformat() if lote.extra.get('subastas') else
+                     (lote.extra['noticias'][0]['fecha'][:10] if lote.extra.get('noticias') else None))},
     }
     return out, actual
 
