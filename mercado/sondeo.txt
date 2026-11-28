@@ -1,5 +1,2 @@
-sipen_resumen_a.xlsx https://sipen.gob.do/descarga/resumenes-estadisticos-2026_2026_11_1795033712.xlsx
-sipen_resumen_b.xlsx https://sipen.gob.do/descarga/resumenes-estadisticos-2026_2026_11_1795033724.xlsx
-sipen_resumen_c.xlsx https://sipen.gob.do/descarga/resumenes-estadisticos-2026_2026_11_1795033744.xlsx
-bvrd_emisiones.html https://bvrd.com.do/inversionistas/emisiones-vigentes/
-adosafi_boletines.html https://adosafi.org/boletines-informativos/
+adosafi_sep2026.pdf https://adosafi.org/wp-content/uploads/2026/10/Boletin-Sep-2026.pdf
+sipen_raiz.html https://sipen.gob.do/estadisticas/resumenes-estadisticos
