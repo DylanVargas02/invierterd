@@ -3978,13 +3978,13 @@ const MK_ADOSAFI='https://adosafi.org/boletines-informativos/';
 const nM=v=>v==null?'—':'RD$'+(v/1e6).toLocaleString('en-US',{maximumFractionDigits:0})+' M';
 function abiertosHTML(){
   const A=(mkt.frend||[]).filter(f=>f.tipo==='abierto');if(!A.length)return '<p class="hint center">Todavía no hay datos de fondos abiertos.</p>';
-  const k=mk.fas==='r30'?'r30':'r365',L=A.filter(f=>f.moneda===mk.fa).sort((a,b)=>(b[k]??-1e9)-(a[k]??-1e9)),f0=A.map(f=>f.fecha).sort().at(-1);
+  const k=mk.fas==='r30'?'r30':'r365',f0=A.map(f=>f.fecha).sort().at(-1),L=A.filter(f=>f.moneda===mk.fa&&f.fecha===f0).sort((a,b)=>(b[k]??-1e9)-(a[k]??-1e9)),viejos=A.filter(f=>f.moneda===mk.fa&&f.fecha!==f0).length;
   const cv=v=>v==null?'—':esc((+v).toFixed(2)+' %');
   return `<p class="mk2-lead">Rendimiento de los fondos de inversión abiertos según el boletín mensual de ADOSAFI, la asociación de las administradoras. Un fondo abierto permite entrar y salir; su rendimiento cambia cada día y el pasado no garantiza el futuro. Los fondos en pesos y en dólares no se comparan entre sí.</p>
     <div class="mk2-flt"><div class="seg tiny" role="group" aria-label="Moneda">${[['DOP','RD$'],['USD','US$']].map(([v,l])=>`<button type="button" data-mkfa="${v}" aria-pressed="${mk.fa===v}">${l}</button>`).join('')}</div><div class="seg tiny" role="group" aria-label="Ordenar">${[['r365','Por último año'],['r30','Por 30 días']].map(([v,l])=>`<button type="button" data-mkfas="${v}" aria-pressed="${k===v}">${l}</button>`).join('')}</div></div>
     <div class="mk2-list">${L.map((f,i)=>`<button type="button" class="mk2-row mk2-rk" data-mkfab="${esc(f.codigo)}"><span class="mk2-pos num">${i+1}</span>${inst(f.administradora||f.nombre,1)}<span class="mk2-rt"><b>${esc(f.nombre)}</b><small>${esc(f.administradora||'Administradora no indicada')} · patrimonio ${esc(nM(+f.aum))}</small></span>
       <span class="mk2-rv num"><b>${cv(f[k])}</b><small>${k==='r365'?'30 días '+cv(f.r30):'último año '+cv(f.r365)}</small></span></button>`).join('')||'<p class="hint center">No hay fondos en esta moneda.</p>'}</div>
-    <p class="mk2-src-l">Fuente: <a href="${MK_ADOSAFI}" target="_blank" rel="noopener">ADOSAFI, boletín de ${esc(fM(f0))}</a>. Fuente privada: Caoba muestra los rendimientos tal como se publican. «—» = sin historia suficiente.</p>`;
+    <p class="mk2-src-l">Fuente: <a href="${MK_ADOSAFI}" target="_blank" rel="noopener">ADOSAFI, boletín de ${esc(fM(f0))}</a>. Fuente privada: Caoba muestra los rendimientos tal como se publican. «—» = sin historia suficiente.${viejos?` ${viejos} ${viejos===1?'fondo no aparece':'fondos no aparecen'} en el último boletín y no se muestra${viejos===1?'':'n'}.`:''}</p>`;
 }
 async function openAbierto(code){
   const f=(mkt.frend||[]).find(x=>x.codigo===code);if(!f)return;const b='adosafi.'+code.slice(8);
