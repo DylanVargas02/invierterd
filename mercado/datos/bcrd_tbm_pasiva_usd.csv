@@ -15,6 +15,7 @@ obs,bcrd.tbm.pasiva_usd.0_30.dia|2026-11-20,3.9539
 obs,bcrd.tbm.pasiva_usd.0_30.dia|2026-11-23,3.7657
 obs,bcrd.tbm.pasiva_usd.0_30.dia|2026-11-24,3.6994
 obs,bcrd.tbm.pasiva_usd.0_30.dia|2026-11-25,3.8778
+obs,bcrd.tbm.pasiva_usd.0_30.dia|2026-11-26,3.3382
 obs,bcrd.tbm.pasiva_usd.0_30.men|2017-01-31,1.72
 obs,bcrd.tbm.pasiva_usd.0_30.men|2017-02-28,1.87
 obs,bcrd.tbm.pasiva_usd.0_30.men|2017-03-31,1.83
@@ -150,6 +151,7 @@ obs,bcrd.tbm.pasiva_usd.181_360.dia|2026-11-20,2.8895
 obs,bcrd.tbm.pasiva_usd.181_360.dia|2026-11-23,3.0734
 obs,bcrd.tbm.pasiva_usd.181_360.dia|2026-11-24,3.0788
 obs,bcrd.tbm.pasiva_usd.181_360.dia|2026-11-25,3.6781
+obs,bcrd.tbm.pasiva_usd.181_360.dia|2026-11-26,3.12
 obs,bcrd.tbm.pasiva_usd.181_360.men|2017-01-31,1.63
 obs,bcrd.tbm.pasiva_usd.181_360.men|2017-02-28,2.14
 obs,bcrd.tbm.pasiva_usd.181_360.men|2017-03-31,1.79
@@ -412,6 +414,7 @@ obs,bcrd.tbm.pasiva_usd.31_60.dia|2026-11-20,1.8224
 obs,bcrd.tbm.pasiva_usd.31_60.dia|2026-11-23,4.8441
 obs,bcrd.tbm.pasiva_usd.31_60.dia|2026-11-24,4.5689
 obs,bcrd.tbm.pasiva_usd.31_60.dia|2026-11-25,3.3602
+obs,bcrd.tbm.pasiva_usd.31_60.dia|2026-11-26,4.2055
 obs,bcrd.tbm.pasiva_usd.31_60.men|2017-01-31,2.08
 obs,bcrd.tbm.pasiva_usd.31_60.men|2017-02-28,1.89
 obs,bcrd.tbm.pasiva_usd.31_60.men|2017-03-31,2.13
@@ -547,6 +550,7 @@ obs,bcrd.tbm.pasiva_usd.361_720.dia|2026-11-20,4.351
 obs,bcrd.tbm.pasiva_usd.361_720.dia|2026-11-23,3.3451
 obs,bcrd.tbm.pasiva_usd.361_720.dia|2026-11-24,3.7484
 obs,bcrd.tbm.pasiva_usd.361_720.dia|2026-11-25,4.1635
+obs,bcrd.tbm.pasiva_usd.361_720.dia|2026-11-26,2.5935
 obs,bcrd.tbm.pasiva_usd.361_720.men|2017-01-31,1.68
 obs,bcrd.tbm.pasiva_usd.361_720.men|2017-02-28,1.85
 obs,bcrd.tbm.pasiva_usd.361_720.men|2017-03-31,2.4
@@ -682,6 +686,7 @@ obs,bcrd.tbm.pasiva_usd.61_90.dia|2026-11-20,2.9808
 obs,bcrd.tbm.pasiva_usd.61_90.dia|2026-11-23,3.8846
 obs,bcrd.tbm.pasiva_usd.61_90.dia|2026-11-24,4.0176
 obs,bcrd.tbm.pasiva_usd.61_90.dia|2026-11-25,4.1624
+obs,bcrd.tbm.pasiva_usd.61_90.dia|2026-11-26,3.9833
 obs,bcrd.tbm.pasiva_usd.61_90.men|2017-01-31,1.61
 obs,bcrd.tbm.pasiva_usd.61_90.men|2017-02-28,2.15
 obs,bcrd.tbm.pasiva_usd.61_90.men|2017-03-31,1.88
@@ -817,6 +822,7 @@ obs,bcrd.tbm.pasiva_usd.91_180.dia|2026-11-20,3.2901
 obs,bcrd.tbm.pasiva_usd.91_180.dia|2026-11-23,3.476
 obs,bcrd.tbm.pasiva_usd.91_180.dia|2026-11-24,3.568
 obs,bcrd.tbm.pasiva_usd.91_180.dia|2026-11-25,3.4546
+obs,bcrd.tbm.pasiva_usd.91_180.dia|2026-11-26,3.6303
 obs,bcrd.tbm.pasiva_usd.91_180.men|2017-01-31,1.77
 obs,bcrd.tbm.pasiva_usd.91_180.men|2017-02-28,2.24
 obs,bcrd.tbm.pasiva_usd.91_180.men|2017-03-31,2.11
@@ -952,6 +958,7 @@ obs,bcrd.tbm.pasiva_usd.ahorros.dia|2026-11-20,0.8387
 obs,bcrd.tbm.pasiva_usd.ahorros.dia|2026-11-23,0.7769
 obs,bcrd.tbm.pasiva_usd.ahorros.dia|2026-11-24,1.1295
 obs,bcrd.tbm.pasiva_usd.ahorros.dia|2026-11-25,0.6598
+obs,bcrd.tbm.pasiva_usd.ahorros.dia|2026-11-26,1.1017
 obs,bcrd.tbm.pasiva_usd.ahorros.men|2017-01-31,0.66
 obs,bcrd.tbm.pasiva_usd.ahorros.men|2017-02-28,0.56
 obs,bcrd.tbm.pasiva_usd.ahorros.men|2017-03-31,0.54
@@ -1143,6 +1150,7 @@ obs,bcrd.tbm.pasiva_usd.ponderado.dia|2026-11-20,3.1333
 obs,bcrd.tbm.pasiva_usd.ponderado.dia|2026-11-23,4.0055
 obs,bcrd.tbm.pasiva_usd.ponderado.dia|2026-11-24,3.9509
 obs,bcrd.tbm.pasiva_usd.ponderado.dia|2026-11-25,3.8761
+obs,bcrd.tbm.pasiva_usd.ponderado.dia|2026-11-26,3.5552
 obs,bcrd.tbm.pasiva_usd.ponderado.men|2017-01-31,1.72
 obs,bcrd.tbm.pasiva_usd.ponderado.men|2017-02-28,2.02
 obs,bcrd.tbm.pasiva_usd.ponderado.men|2017-03-31,1.93
