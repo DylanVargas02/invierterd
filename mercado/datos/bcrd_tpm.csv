@@ -273,6 +273,7 @@ obs,bcrd.tpm.facilidad_deposito|2026-08-31,4.5
 obs,bcrd.tpm.facilidad_deposito|2026-09-30,4.5
 obs,bcrd.tpm.facilidad_deposito|2026-10-31,4.75
 obs,bcrd.tpm.facilidad_deposito|2026-11-30,4.75
+obs,bcrd.tpm.facilidad_deposito|2026-12-31,4.75
 obs,bcrd.tpm.facilidad_prestamo|2013-02-28,7
 obs,bcrd.tpm.facilidad_prestamo|2013-03-31,7
 obs,bcrd.tpm.facilidad_prestamo|2013-04-30,7
@@ -439,6 +440,7 @@ obs,bcrd.tpm.facilidad_prestamo|2026-08-31,5.75
 obs,bcrd.tpm.facilidad_prestamo|2026-09-30,5.75
 obs,bcrd.tpm.facilidad_prestamo|2026-10-31,6
 obs,bcrd.tpm.facilidad_prestamo|2026-11-30,6
+obs,bcrd.tpm.facilidad_prestamo|2026-12-31,6
 obs,bcrd.tpm.lombarda|2004-01-31,55
 obs,bcrd.tpm.lombarda|2004-02-29,60
 obs,bcrd.tpm.lombarda|2004-03-31,60
@@ -823,3 +825,4 @@ obs,bcrd.tpm|2026-08-31,5.25
 obs,bcrd.tpm|2026-09-30,5.25
 obs,bcrd.tpm|2026-10-31,5.5
 obs,bcrd.tpm|2026-11-30,5.5
+obs,bcrd.tpm|2026-12-31,5.5
