@@ -2,17 +2,17 @@
  "bcrd_tipo_cambio": {
   "fuente": "bcrd_tipo_cambio",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-02T07:46:16-04:00",
+  "ultima_consulta": "2026-12-03T11:50:50-04:00",
   "sha256": "1a4632b675566d34c37c5bedb53f4f8de338f566b2a83d3db9c59599249e6570",
   "bytes": 359085,
   "ultima_observacion": "2026-12-01",
   "estado": "al_dia",
-  "mensaje": "2 nuevos, 0 cambiados, 3 pendientes."
+  "mensaje": "El archivo no cambió desde la última consulta."
  },
  "bcrd_notas": {
   "fuente": "bcrd_notas",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-02T07:46:16-04:00",
+  "ultima_consulta": "2026-12-03T11:50:50-04:00",
   "sha256": "48b33711fe39ec9e8e55c5735f9695b83338717e2a17cd8524653cccafce9822",
   "bytes": 53598,
   "ultima_observacion": "2026-11-25",
@@ -22,17 +22,17 @@
  "bcrd_tpm": {
   "fuente": "bcrd_tpm",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-02T07:46:17-04:00",
+  "ultima_consulta": "2026-12-03T11:50:50-04:00",
   "sha256": "b9ea6227362f1090bad906ee4c026cf159591b8133723a5b1ea22566b6150334",
   "bytes": 37271,
   "ultima_observacion": "2026-12-31",
   "estado": "al_dia",
-  "mensaje": "3 nuevos, 0 cambiados, 0 pendientes."
+  "mensaje": "El archivo no cambió desde la última consulta."
  },
  "bcrd_ipc_general": {
   "fuente": "bcrd_ipc",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-02T07:46:17-04:00",
+  "ultima_consulta": "2026-12-03T11:50:50-04:00",
   "sha256": "3ff34bd97f7210fa73cddfb686e8d47575f723578fe2a237440e77b0d57af164",
   "bytes": 117248,
   "ultima_observacion": "2026-10-31",
@@ -42,7 +42,7 @@
  "bcrd_ipc_subyacente": {
   "fuente": "bcrd_ipc",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-02T07:46:17-04:00",
+  "ultima_consulta": "2026-12-03T11:50:50-04:00",
   "sha256": "c5b5f1f420f483e4476d47919f21402e2512e1b24453f505c123afdb70b979f3",
   "bytes": 61239,
   "ultima_observacion": "2026-10-31",
@@ -52,57 +52,57 @@
  "bcrd_tbm_pasiva_dop": {
   "fuente": "bcrd_tasas_bm",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-02T07:46:17-04:00",
-  "sha256": "4c56cd079bfc19ae0e8b2e75fc5f999d5ccb4f5126ee934a28bcf1fb2dce9f24",
-  "bytes": 151965,
-  "ultima_observacion": "2026-11-30",
+  "ultima_consulta": "2026-12-03T11:50:50-04:00",
+  "sha256": "4c27d6944321a5bea9b5821ba87ed6b182a2aaa70305ee7871b4466c685b3d33",
+  "bytes": 154152,
+  "ultima_observacion": "2026-12-01",
   "estado": "al_dia",
   "mensaje": "11 nuevos, 0 cambiados, 0 pendientes."
  },
  "bcrd_tbm_pasiva_usd": {
   "fuente": "bcrd_tasas_bm",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-02T07:46:18-04:00",
-  "sha256": "277da1b074c235523695f95c66f32573bb3b5a0eaaeec65af47c22c6d2c043ca",
-  "bytes": 148545,
-  "ultima_observacion": "2026-11-30",
+  "ultima_consulta": "2026-12-03T11:50:50-04:00",
+  "sha256": "ab318d80c103ff209b1413cff77a602a1266b8177c10b50068199085bc1df53d",
+  "bytes": 150773,
+  "ultima_observacion": "2026-12-01",
   "estado": "al_dia",
   "mensaje": "9 nuevos, 0 cambiados, 0 pendientes."
  },
  "bcrd_tbm_activa_dop": {
   "fuente": "bcrd_tasas_bm",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-02T07:46:18-04:00",
-  "sha256": "c97bc358232c94a88937eb4e6af8e43e1931465b35bf879ab92ca0ced20fcc43",
-  "bytes": 40706,
-  "ultima_observacion": "2026-11-27",
+  "ultima_consulta": "2026-12-03T11:50:51-04:00",
+  "sha256": "a166e2712a5ee74faa8603ed1806b5937f3f66f363760a14b8490f124a3ef21d",
+  "bytes": 41189,
+  "ultima_observacion": "2026-12-01",
   "estado": "al_dia",
-  "mensaje": "10 nuevos, 0 cambiados, 0 pendientes."
+  "mensaje": "20 nuevos, 0 cambiados, 0 pendientes."
  },
  "bcrd_noticias": {
   "fuente": "bcrd_noticias",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-02T07:46:18-04:00",
-  "bytes": 75776,
-  "ultima_observacion": "2026-11-30",
+  "ultima_consulta": "2026-12-03T11:50:51-04:00",
+  "bytes": 75820,
+  "ultima_observacion": "2026-12-02",
   "estado": "al_dia",
-  "mensaje": "El archivo no cambió desde la última consulta.",
-  "sha256": "143654f42c7189aee1cb4c6783060fe4d788892b92e33b3c0c45f5a79a5fd377"
+  "mensaje": "2 nuevos, 0 cambiados, 0 pendientes.",
+  "sha256": "848c0bdce840f868320e3276581f48678a9f2a10d5dce38c577a9d7e7accee45"
  },
  "sb_simbad": {
   "fuente": "sb_simbad",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-02T07:46:19-04:00",
+  "ultima_consulta": "2026-12-03T11:50:52-04:00",
   "bytes": 2715290,
   "ultima_observacion": "2026-10-31",
   "estado": "al_dia",
-  "mensaje": "El archivo cambió pero sin datos nuevos (762 filas ya no aparecen).",
-  "sha256": "685d90e19ae3025cf640ba0c209b154f780cbfe69d3afe8fbeb40c95c8d59bf0"
+  "mensaje": "El archivo cambió pero sin datos nuevos (0 filas ya no aparecen).",
+  "sha256": "e3af455b38272064ccc97ef5e2ae9f5e6b0245f0eea193393669a547b7257b99"
  },
  "sipen": {
   "fuente": "sipen",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-02T07:46:27-04:00",
+  "ultima_consulta": "2026-12-03T11:50:57-04:00",
   "sha256": "7822e28448a5cfd743efbfb29a5804828030958c1aa380ee983a27dff900f8c3",
   "bytes": 1853415,
   "ultima_observacion": "2026-10-31",
@@ -112,7 +112,7 @@
  "adosafi": {
   "fuente": "adosafi",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-02T07:46:57-04:00",
+  "ultima_consulta": "2026-12-03T11:51:19-04:00",
   "bytes": 29674354,
   "ultima_observacion": "2026-09-30",
   "estado": "al_dia",
