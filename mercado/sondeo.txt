@@ -1,0 +1,2 @@
+pagina_notas.html https://www.bancentral.gov.do/a/d/2711-notas-del-banco-central
+pagina_subastas.html https://www.bancentral.gov.do/a/d/2541-subastas
