@@ -35,6 +35,13 @@ android {
     }
 }
 
+// Las bibliotecas de prueba traen kotlin-stdlib-jdk7/jdk8 viejos que chocan con kotlin-stdlib 1.8: se alinean
+configurations.configureEach {
+    resolutionStrategy.eachDependency { d ->
+        if (d.requested.group == 'org.jetbrains.kotlin' && d.requested.name.startsWith('kotlin-stdlib-jdk')) d.useVersion('1.8.22')
+    }
+}
+
 repositories {
     flatDir{
         dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
