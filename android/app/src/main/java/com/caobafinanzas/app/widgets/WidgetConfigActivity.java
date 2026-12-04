@@ -8,6 +8,7 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.TypedValue;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -62,13 +63,15 @@ public class WidgetConfigActivity extends Activity {
         col.addView(text("Elige qué ver. Puedes cambiarlo después manteniendo presionado el widget.", 15, false, "#55656F"));
 
         RadioGroup curG = null;
+        RadioButton usdB = null;
         if (!WidgetRender.MKT.equals(kind) && !WidgetRender.ACC.equals(kind)) {
             col.addView(text("Moneda", 16, true, "#1E2A33"));
             curG = new RadioGroup(this);
             curG.setOrientation(RadioGroup.HORIZONTAL);
             RadioButton d = radio("RD$ pesos", 1), u = radio("US$ dólares", 2);
             curG.addView(d); curG.addView(u);
-            curG.check("USD".equals(cur0) ? 2 : 1);
+            ("USD".equals(cur0) ? u : d).setChecked(true);
+            usdB = u;
             col.addView(curG);
         }
 
@@ -114,12 +117,12 @@ public class WidgetConfigActivity extends Activity {
         lp.topMargin = dp(20);
         col.addView(save, lp);
 
-        final RadioGroup cg = curG;
+        final RadioButton usd = usdB;
         final Switch hs = hide;
         final String k = kind;
         save.setOnClickListener(x -> {
             SharedPreferences.Editor e = cfg.edit();
-            if (cg != null) e.putString("w" + id + "_cur", cg.getCheckedRadioButtonId() == 2 ? "USD" : "DOP");
+            if (usd != null) e.putString("w" + id + "_cur", usd.isChecked() ? "USD" : "DOP");
             if (hs != null) e.putBoolean("w" + id + "_hide", hs.isChecked());
             StringBuilder sb = new StringBuilder();
             int max = WidgetRender.INV.equals(k) ? 3 : 4, n = 0;
@@ -151,7 +154,7 @@ public class WidgetConfigActivity extends Activity {
 
     private RadioButton radio(String s, int rid) {
         RadioButton r = new RadioButton(this);
-        r.setId(rid);
+        r.setId(View.generateViewId());
         r.setText(s);
         r.setTextSize(15);
         r.setPadding(0, 0, dp(16), 0);
