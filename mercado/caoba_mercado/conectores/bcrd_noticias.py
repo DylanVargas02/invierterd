@@ -53,7 +53,9 @@ def descargar(destino: Path, hoy: dt.date | None = None) -> None:
         out[str(pid)] = [{'id': x['id'], 'titulo': x.get('title'), 'creado': x.get('creationTime'),
                           'publicado_desde': x.get('publicationDateFrom'), 'resumen_html': x.get('previewContent'),
                           'url_propia': x.get('customUrl') if x.get('hasCustomUrl') else None, 'activo': x.get('isActive'),
-                          'borrado': x.get('isDeleted')} for x in items]
+                          'borrado': x.get('isDeleted'), 'miniatura': x.get('thumbnailPath'),
+                          'archivos': [{'url': f.get('url'), 'miniatura': f.get('thumbUrl'), 'tipo': f.get('fileType'), 'ext': f.get('fileExt')}
+                                       for f in (x.get('articleFiles') or [])]} for x in items]
     destino.write_text(json.dumps({'formato': 1, 'paginas': out}, ensure_ascii=False, sort_keys=True), encoding='utf-8')
 
 

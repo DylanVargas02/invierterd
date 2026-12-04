@@ -1,0 +1,58 @@
+const {OUT,BASE,BASE_WWW}=require('./lib.js');
+const {chromium}=require('playwright');const {route,D}=require('./mkmock.js');
+const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
+(async()=>{const b=await chromium.launch();
+for(const [w,h] of [[390,844],[1440,900]]){
+const c=await b.newContext({viewport:{width:w,height:h}});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0')}catch(e){}});
+await route(c);const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
+await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
+await p.click('#wMkt');await p.waitForTimeout(1500);
+const t=await p.textContent('#view');const tag=`[${w}] `;
+ok(/RD\$60\.6460/.test(t)&&/RD\$61\.1019/.test(t),tag+'indicadores: compra 60.6460 y venta 61.1019 (BCRD 27 nov 2026)');
+ok(/0\.2094/.test(t)&&/\+0\.35 %/.test(t),tag+'variación diaria de la compra: +0.2094 (+0.35 %)');
+const comp=D.mkt_obs.filter(o=>o.serie==='bcrd.usd_dop.compra.diaria').sort((a,b)=>a.fecha_ref<b.fecha_ref?-1:1);
+const ye=comp.filter(o=>o.fecha_ref<='2025-12-31').at(-1),apr=(ye.valor/60.646-1)*100;
+ok(t.includes('▲ '+apr.toFixed(1)+' %')&&apr.toFixed(1)==='3.7',tag+`apreciación del peso en 2026: ${apr.toFixed(2)} % (BCRD publica ▲ 3.7 %; cierre 2025 = ${ye.valor} el ${ye.fecha_ref})`);
+ok(!/simulad/i.test(t),tag+'ningún dato simulado en Mercado');
+ok(/fuentes con datos/.test(t)&&/Banco Central de la República Dominicana/.test(t),tag+'estado de actualización y fuente visibles');
+ok(await p.$('#mkFx path[d^="M"]'),tag+'gráfico del dólar dibujado');
+const box=await p.$eval('#mkFx svg',e=>{const r=e.getBoundingClientRect();return [r.left+r.width-0.5,r.top+r.height/2]});
+await p.mouse.move(box[0],box[1]);await p.mouse.down();await p.waitForTimeout(150);const tip=await p.textContent('#mkFx .lc-tip');await p.mouse.up();
+ok(/27 nov( de)? 2026/.test(tip)&&/60\.65/.test(tip),tag+'al tocar el borde derecho muestra el 27 nov 2026: '+tip.replace(/\s+/g,' ').trim());
+await p.click('[data-mkper="todo"]');await p.waitForTimeout(300);
+ok(/Promedios mensuales desde 1985/.test(await p.textContent('#view'))&&/1985/.test(await p.textContent('#mkFx .lc-x')),tag+'«Todo» usa los promedios mensuales desde 1985');
+await p.click('[data-mkper="1m"]');await p.waitForTimeout(300);
+const xs=await p.textContent('#mkFx .lc-x');ok(/oct( de)? 2026/.test(xs)&&/27 nov( de)? 2026/.test(xs),tag+'1 mes: eje con fechas reales ('+xs.replace(/\s+/g,' ')+')');
+if(w===1440)await p.screenshot({path:OUT+'/mk2_moneda_d.png',fullPage:true});else await p.screenshot({path:OUT+'/mk2_moneda_m.png',fullPage:true});
+// Notas
+await p.click('[data-mks="inversion"]');await p.waitForTimeout(300);if(await p.$('[data-mkinv="notas"]'))await p.click('[data-mkinv="notas"]');await p.waitForTimeout(200);
+const tn=await p.textContent('#view');const hoyL=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),vig=D.mkt_notas.filter(n=>n.estado==='vigente'&&n.vencimiento>=hoyL).length;
+ok((await p.$$('[data-nota]')).length===vig,tag+`Notas vigentes listadas: ${vig}`);
+ok(/no es la tasa cupón/.test(tn)&&/Hasta 1 año/.test(tn)&&/De 3 a 5 años/.test(tn),tag+'aclaración y grupos por plazo restante');
+ok(/DO1002262322/.test(tn)&&/10\.99 %/.test(tn),tag+'DO1002262322: rendimiento 10.99 % de la última subasta');
+if(w===1440)await p.screenshot({path:OUT+'/mk2_notas_d.png',fullPage:true});
+await p.click('[data-nota="DO1002261621"]');await p.waitForTimeout(800);const sn=await p.textContent('.sheet');
+ok(/Sin adjudicación · en revisión/.test(sn)&&/10\.20 %/.test(sn)&&await p.$('#mkNt path'),tag+'ficha de Nota: gráfico, subastas y la del 25 nov sin adjudicación');
+ok(/puntos básicos|punto básico/.test(sn),tag+'ficha de Nota explica el cambio en puntos básicos');
+if(w===390)await p.screenshot({path:OUT+'/mk2_nota_m.png'});
+await p.keyboard.press('Escape');await p.waitForTimeout(200);
+await p.click('[data-nota="DO1002216625"]').catch(()=>{});
+// Fondos
+await p.click('[data-mkinv="fondos"]');await p.waitForTimeout(300);let tf=await p.textContent('#view');
+const n1=(await p.$$('[data-fondo]')).length;ok(n1===55,tag+'fondos con dato del último mes (oct 2026): '+n1);
+ok(/no incluye los beneficios/.test(tf)&&/no están auditados/.test(tf),tag+'advertencias de valor cuota y de auditoría');
+await p.click('[data-mkf="fcur:USD"]');await p.waitForTimeout(200);const nu=(await p.$$('[data-fondo]')).length;
+await p.click('[data-mkf="fact:0"]');await p.waitForTimeout(200);const na=(await p.$$('[data-fondo]')).length;
+ok(nu>0&&na>nu&&na<78,tag+`filtros: ${nu} en US$ con dato reciente, ${na} en US$ en total`);
+await p.click('[data-mkf="fcur:"]');await p.waitForTimeout(200);ok((await p.$$('[data-fondo]')).length===78,tag+'todos los fondos: 78');
+await p.click('[data-mkf="fact:1"]');await p.click('[data-mkf="fcur:"]');await p.waitForTimeout(200);
+if(w===1440)await p.screenshot({path:OUT+'/mk2_fondos_d.png',fullPage:true});
+const code=D.mkt_fondos.find(f=>f.nombre==='Fondo de Inversión Cerrado Inmobiliario Excel II').codigo;
+await p.click(`[data-fondo="${code}"]`);await p.waitForTimeout(800);const sf=await p.textContent('.sheet');
+const O=D.mkt_obs.filter(o=>o.serie==='simv.vc.'+code).sort((a,b)=>a.fecha_ref<b.fecha_ref?-1:1),L=O.at(-1);
+ok(sf.includes(L.valor.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))&&await p.$('#mkFd path'),tag+`ficha de fondo: valor cuota ${L.valor} (${L.fecha_ref}) y gráfico`);
+await p.keyboard.press('Escape');
+await p.click('[data-mkinv="entidades"]');await p.waitForTimeout(300);ok(/Superintendencia de Bancos, SIMBAD/.test(await p.textContent('#view'))&&!/simulad/i.test(await p.textContent('#view')),tag+'tasas por entidad: datos de la SB, nada simulado');
+ok(E.length===0,tag+'sin errores: '+E.join(' | '));
+await c.close();}
+await b.close()})();

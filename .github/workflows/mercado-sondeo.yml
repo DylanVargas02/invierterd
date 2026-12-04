@@ -19,6 +19,10 @@ jobs:
           while read -r n u; do [ -n "$n" ] && get "$n" "$u"; done < ../sondeo.txt
           ls -la >> resultado.txt
           cat resultado.txt
+      - name: Muestras de fuentes por API
+        run: |
+          pip install -q -r mercado/requirements.txt
+          python3 -I mercado/herramientas/muestras_api.py
       - name: Guardar muestras
         run: |
           git config user.name "caoba-mercado"
