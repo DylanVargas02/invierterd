@@ -1,2 +1,4 @@
-pagina_notas.html https://www.bancentral.gov.do/a/d/2711-notas-del-banco-central
-pagina_subastas.html https://www.bancentral.gov.do/a/d/2541-subastas
+notas_convocatoria.pdf https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/notas_convocatoria.pdf
+notas_convocatoria_b.pdf https://cdn.bancentral.gov.do/documents/notas_convocatoria.pdf
+notas_convocatoria_c.pdf https://cdn.bancentral.gov.do/documents/politica-monetaria/documents/notas_convocatoria.pdf
+notas_resultados.pdf https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/notas_resultados.pdf
