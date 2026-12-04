@@ -1,7 +1,7 @@
 const {OUT,BASE,BASE_WWW}=require('./lib.js');
 const {chromium}=require('playwright');const {fonts}=require('./lib.js');
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
-(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844}});await fonts(c);
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844}});await require('./lib.js').sinAviso(c);await fonts(c);
 const ROWS=[{id:1,institution:'Banco Central de la República Dominicana',institution_type:'gobierno',product:'tasa_cambio',product_name:'Dólar · tasa de referencia',currency:'USD',rate:60.0061,rate_type:'compra',term_days:null,min_amount:null,valid_from:null,valid_to:null,observed_at:'2026-11-17T12:00:00Z',source_name:'Banco Central',source_url:'https://www.bancentral.gov.do/',status:'real',notes:null},
  {id:2,institution:'Banco Popular',institution_type:'banco',product:'certificado',product_name:'Certificado financiero',currency:'DOP',rate:9.75,rate_type:'nominal',term_days:180,min_amount:10000,valid_from:null,valid_to:null,observed_at:'2026-11-20T12:00:00Z',source_name:'Tarifario',source_url:'https://example.org/t',status:'por_verificar',notes:null}];
 await c.route(/supabase\.co\/rest\/v1\/market_latest/,r=>r.fulfill({contentType:'application/json',body:JSON.stringify(ROWS)}));
@@ -9,12 +9,12 @@ await require('./mkmock.js').routeMkt(c);let EV=[];await c.route(/supabase\.co\/
 const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
 const sh=n=>p.screenshot({path:`${OUT}/f4_${n}.png`});
 await p.goto(BASE);await p.waitForTimeout(2900);
-ok(!(await p.$('#wGoogle'))&&await p.$('#wNew')&&await p.$('#wLogin')&&await p.$('#wStart')&&await p.$('#wDemo')&&await p.$('#wMkt')&&await p.$('#wForgot'),'bienvenida: crear cuenta, iniciar sesión, recuperar, sin cuenta, solo mercado y ejemplo');
+ok(!(await p.$('#wGoogle'))&&!(await p.$('#wNew'))&&await p.$('#wStart')&&await p.$('#wLogin')&&await p.$('#wDemo')&&await p.$('#wMkt'),'bienvenida: «Empezar», «Ya tengo cuenta», ejemplo y Mercado como enlaces');
 await p.click('#wStart');await p.waitForTimeout(400);ok(await p.$('.o-tree'),'guía');await sh('g1');
-await p.fill('#oName','Dylan');await p.click('#oNext');await p.waitForTimeout(300);
-// perfil
-await p.fill('#oAge','8');await p.click('#oNext');await p.waitForTimeout(200);ok(/edad/i.test(await p.textContent('#oErr')),'perfil: edad inválida no avanza');
-await p.fill('#oAge','29');await p.selectOption('#oProv','Santo Domingo');await p.selectOption('#oOcc','Empleado(a) del sector público');await p.click('label.pill:has(input[value="nd"])');await p.click('#oNext');await p.waitForTimeout(300);
+await p.fill('#oName','Dylan');await p.click('#oNext');await p.waitForTimeout(400);ok(/Hola, Dylan/.test(await p.textContent('body'))&&!(await p.$('#onbLayer .onb')),'inicio rápido: con el nombre va directo al resumen');
+// La guía paso a paso sigue en Ajustes, ya sin preguntas de perfil
+await p.click('#setBtn');await p.click('#aOnb');await p.waitForTimeout(300);await p.fill('#oName','Dylan');await p.click('#oNext');await p.waitForTimeout(300);
+ok(!(await p.$('#oAge')),'la guía ya no pregunta edad, provincia ni ocupación');
 // cuentas
 await p.selectOption('#ac_e0','Banco Popular');await p.fill('#ac_a0','50000');await p.fill('#ac_40','4521');await p.click('#oNext');await p.waitForTimeout(300);
 // ingresos: otro
@@ -33,7 +33,7 @@ await p.click('#oNext');await p.waitForTimeout(400);await sh('g9');
 ok(await p.$('.o-tree.big'),'listo con árbol grande');await p.click('#oNext');await p.waitForTimeout(900);
 ok(!(await p.$('#mcGo')),'no ofrece conectar Gmail');
 const st=await p.evaluate(()=>JSON.parse(localStorage.getItem('alcancia.v1')));
-ok(st.onboarded&&!st.example,'datos reales');ok(st.profile&&st.profile.age==='29'&&st.profile.prov==='Santo Domingo'&&st.profile.sex==='nd','perfil guardado');ok(st.customCats&&st.customCats.inc.some(x=>x.n==='Pensión'),'tipo de ingreso Pensión guardado');
+ok(st.onboarded&&!st.example,'datos reales');ok(!st.profile||!st.profile.age,'sin datos de perfil en el registro');ok(st.customCats&&st.customCats.inc.some(x=>x.n==='Pensión'),'tipo de ingreso Pensión guardado');
 ok(st.loans[0]&&st.loans[0].type==='Vehículo','préstamo creado');ok(!st.pending.length&&!st.pendingInv.length,'sin pendientes del correo');
 // préstamo: estado
 const ls=await p.evaluate(()=>{const S=JSON.parse(localStorage.getItem('alcancia.v1'));return S.loans[0]});

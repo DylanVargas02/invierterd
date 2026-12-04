@@ -10,7 +10,7 @@ function openSettings(){
   <section class="set-me"><span class="set-av" aria-hidden="true">${nm?esc(nm[0].toUpperCase()):sic('user')}</span>
     <div class="set-me-t"><label for="aName" class="sr">Tu nombre</label><input id="aName" value="${esc(nm)}" maxlength="30" placeholder="Escribe tu nombre" autocomplete="given-name">
       <small>${who?'Conectado como '+esc(who):'Sin cuenta: tus datos viven solo en este teléfono'}</small></div>
-    <button type="button" class="btn ${who?'ghost':''} set-acc" id="aAcc">${who?'Tu cuenta':'Iniciar sesión'}</button></section>
+    <button type="button" class="btn ${who?'ghost':''} set-acc" id="aAcc">${who?'Tu cuenta':'Guardar mis datos'}</button></section>
   <section class="set-g"><h4>Cómo ves tu dinero</h4><div class="set-card set-form">
     <div class="set-f"><span class="set-l" id="lBase">Moneda de tus totales</span><div aria-labelledby="lBase">${seg('aBase',[['DOP','Pesos · RD$'],['USD','Dólares · US$']],S.base==='USD'?'USD':'DOP')}</div></div>
     <div class="set-f"><label for="aUsd">Tasa del dólar</label><div class="set-rate"><span>US$1 =</span><span class="set-rd">RD$</span><input id="aUsd" inputmode="decimal" value="${S.rates.USD}"></div><small class="set-msg" id="aUsdMsg" aria-live="polite">Convierte tus montos en dólares a pesos.</small></div>
@@ -20,6 +20,8 @@ function openSettings(){
   <section class="set-g"><h4>Tus datos</h4><div class="set-card">
     ${setRow('aProf','user','Perfiles financieros',(S.profiles&&S.profiles.list.length>1?'En uso: '+esc(activeProfile().name)+' · ':'')+'Personal, familiar, compartido o negocio')}
     ${setRow('aPerf','user','Tu perfil','Edad, provincia y ocupación')}
+    ${who?setRow('aPw','shield','Contraseña (opcional)','Para entrar con correo y contraseña además del código'):''}
+    ${S.cmpHide&&!S.example?setRow('aCmp','guide','Completa tu Caoba','Vuelve a mostrar los pasos en tu resumen'):''}
     ${setRow('aCats','tag','Mis categorías','Agrega o quita categorías y tipos de ingreso')}
     ${setRow('aXl','tag','Exportar a Excel','Una hoja por sección, con filtros y totales')}
     ${setRow('aBkE','shield','Guardar un respaldo','Un archivo con tus datos, para pasarlos a otro teléfono o a la app')}
@@ -51,7 +53,8 @@ function openSettings(){
   const usd=$('#aUsd'),msg=$('#aUsdMsg');
   usd.onchange=()=>{const u=rate(usd.value);if(!(u>1&&u<1000)){msg.textContent='Escribe un número válido, por ejemplo 60.90.';msg.classList.add('bad');usd.value=S.rates.USD;return}
     S.rates=Object.assign({},S.rates,{USD:u});msg.classList.remove('bad');msg.textContent='Guardado. US$1 = '+fmt(u,'DOP');live()};
-  $('#aAcc').onclick=()=>{close();openAccount()};
+  $('#aAcc').onclick=()=>{close();if(!sbUser){accCtx=hasRealData()?'guardar':'entrar';accOrigen='ajustes';accMode='otp';accPromptAt=Date.now();accStep={email:'',sent:false};track('aviso_cuenta',{origen:'ajustes'})}openAccount()};
+  const pw=$('#aPw');if(pw)pw.onclick=()=>openNewPassword(false);const cm=$('#aCmp');if(cm)cm.onclick=()=>{S.cmpHide=false;save();close();setView('resumen');render();scrollTo(0,0)};
   $('#aPrv').onclick=()=>{close();openPrivacy()};$('#aTer').onclick=openTerms;$('#aSup').onclick=()=>openSupport();$('#aNov').onclick=()=>openChangelog(true);
   $('#aCats').onclick=openMyCats;
   $('#aTut').onclick=()=>{close();startTour()};

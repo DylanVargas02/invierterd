@@ -2,7 +2,9 @@
 const SUPABASE_URL='https://blvwglrfnwgndflfduir.supabase.co', SUPABASE_KEY='sb_publishable_I7WGlO8D0B0uflXjDOQcnQ_vrqCAnM6';
 const APP_URL='https://dylanvargas02.github.io/invierterd/';
 const SUPA_JS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
-let sb=null,sbUser=null,syncTimer=null,syncState='idle',accStep={email:'',sent:false},loginFor='',accMode='pw';
+let sb=null,sbUser=null,syncTimer=null,syncState='idle',accStep={email:'',sent:false},loginFor='',accMode='otp';
+/* Contexto de la hoja de cuenta: 'guardar' (crear cuenta para respaldar) o 'entrar' (ya tengo cuenta); origen y hora del aviso para medir */
+let accCtx='guardar',accOrigen='',accPromptAt=0;
 const canCloud=()=>/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(SUPABASE_URL);
 const isPublished=()=>/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 function persistLocal(){let j='';try{j=JSON.stringify(S);localStorage.setItem(KEY,j)}catch(e){}nativeMirror(j)}
@@ -37,7 +39,7 @@ async function afterLogin(){
   if(!sbUser||loginFor===sbUser.id)return;loginFor=sbUser.id;checkAdmin();rememberMail(sbUser.email);
   try{
     const row=await fetchRemote();
-    if(!row){if(!S.example){S._owner=sbUser.id;await pushNow();toast('Tus datos quedaron guardados en tu cuenta')}else{toast('Sesión iniciada. Organicemos tus finanzas.');S.onbDismissed=true;save();openOnboarding(true)}return}
+    if(!row){if(!S.example){S._owner=sbUser.id;await pushNow();toast('Tus datos quedaron guardados en tu cuenta')}else{toast('Sesión iniciada. Empecemos.');S.onbDismissed=true;save();openQuickStart()}return}
     const remoteT=Date.parse(row.updated_at)||0, mine=S._owner===sbUser.id, dirty=(S._upd||0)>(S._synced||0);
     if(S.example||(S._owner&&!mine)||(mine&&!dirty)){if(remoteT!==(S._synced||0)||!mine)applyRemote(row);syncState='ok';paintAcc();return}
     if(mine&&dirty&&remoteT<=(S._synced||0)){await pushNow();return}
@@ -88,21 +90,21 @@ function openAccount(){
     $('#aPriv').onclick=openPrivacy;return;
   }
   if(accStep.sent&&accStep.email)return openCodeStep();
-  const signup=accMode==='new',forgot=accMode==='forgot',otp=accMode==='otp';
-  sheet(`<h3>${signup?'Crea tu cuenta':forgot?'Recupera tu contraseña':otp?'Entra con un código':'Inicia sesión'}</h3><form class="form" id="f" novalidate>
-      <p class="lead-s">${signup?'Con tu cuenta, tus datos quedan guardados y los ves en cualquier teléfono o computadora.':forgot?'Escribe el correo de tu cuenta. Te enviaremos un código para crear una contraseña nueva.':otp?'Te enviaremos un código de '+OTP_LEN+' dígitos a tu correo.':'Entra con tu correo y tu contraseña.'}</p>
-      ${otp||forgot?'':`<div class="seg tiny acc-tabs" role="group" aria-label="Cuenta"><button type="button" data-am="pw" aria-pressed="${!signup}">Ya tengo cuenta</button><button type="button" data-am="new" aria-pressed="${signup}">Crear cuenta</button></div>`}
+  const signup=accMode==='new',forgot=accMode==='forgot',otp=accMode==='otp',entrar=accCtx==='entrar';
+  if(!accPromptAt)accPromptAt=Date.now();
+  sheet(`<h3>${forgot?'Recupera tu contraseña':otp?(entrar?'Entra a tu cuenta':'Guarda tus datos para verlos en otro teléfono'):'Entra con tu contraseña'}</h3><form class="form" id="f" novalidate>
+      <p class="lead-s">${forgot?'Escribe el correo de tu cuenta. Te enviaremos un código para crear una contraseña nueva.':otp?`Escribe tu correo y te enviamos un código de ${OTP_LEN} dígitos. No necesitas contraseña${entrar?': si es tu primera vez, la cuenta se crea con ese código.':'.'}`:'Si creaste una contraseña en Ajustes, entra con ella.'}</p>
       <div class="field"><label for="aEmail">Correo electrónico</label><input id="aEmail" type="email" inputmode="email" autocomplete="email" value="${esc(accStep.email)}" placeholder="tu@correo.com"></div>
-      ${otp||forgot?'':`<div class="field"><label for="aPass">Contraseña</label><div class="pw"><input id="aPass" type="password" autocomplete="${signup?'new-password':'current-password'}" placeholder="${signup?'Al menos 8 caracteres':'Tu contraseña'}"><button type="button" class="pw-eye" id="aEye" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div></div>
-      ${signup?'<div class="field"><label for="aPass2">Repite la contraseña</label><input id="aPass2" type="password" autocomplete="new-password"></div>':''}`}
+      ${otp||forgot?'':`<div class="field"><label for="aPass">Contraseña</label><div class="pw"><input id="aPass" type="password" autocomplete="current-password" placeholder="Tu contraseña"><button type="button" class="pw-eye" id="aEye" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div></div>`}
       <div class="err" id="err" role="alert"></div>
-      <button class="btn" type="submit">${otp?'Enviarme un código':forgot?'Enviarme el código':signup?'Crear mi cuenta':'Entrar'}</button>
-      <div class="acc-links">${accMode==='pw'?'<button class="link-btn" type="button" id="aForgot">¿Olvidaste tu contraseña?</button>':''}${forgot?'<button class="link-btn" type="button" id="aSwap" data-to="pw">Volver a iniciar sesión</button>':`<button class="link-btn" type="button" id="aSwap" data-to="${otp?'pw':'otp'}">${otp?'Usar contraseña':'Prefiero recibir un código por correo'}</button>`}</div>
-      <p class="hint">Si ya registraste datos en este teléfono, se guardan en tu cuenta al entrar. <button class="link-btn" type="button" id="aPriv">Privacidad</button></p>
+      <button class="btn" type="submit">${otp?'Enviarme un código':forgot?'Enviarme el código':'Entrar'}</button>
+      ${otp&&accOrigen==='movimiento'?'<button class="btn ghost" type="button" id="aLater">Ahora no</button>':''}
+      <div class="acc-links">${accMode==='pw'?'<button class="link-btn" type="button" id="aForgot">¿Olvidaste tu contraseña?</button>':''}${forgot?'<button class="link-btn" type="button" id="aSwap" data-to="pw">Volver</button>':`<button class="link-btn" type="button" id="aSwap" data-to="${otp?'pw':'otp'}">${otp?'Tengo contraseña':'Prefiero recibir un código por correo'}</button>`}</div>
+      <p class="hint">${entrar?'Si ya registraste datos en este teléfono, se guardan en tu cuenta al entrar.':'Tus datos siguen en este teléfono aunque no crees la cuenta.'} <button class="link-btn" type="button" id="aPriv">Privacidad</button></p>
   </form>`,'var(--brand)');
+  const lt=$('#aLater');if(lt)lt.onclick=()=>{accLuego();close()};
   const err=m=>{$('#err').textContent=m};
   const pv=$('#aPriv');if(pv)pv.onclick=openPrivacy;
-  document.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{accStep.email=$('#aEmail').value.trim();accMode=b.dataset.am;openAccount()});
   const sw=$('#aSwap');if(sw)sw.onclick=()=>{accStep.email=($('#aEmail')||{value:''}).value.trim();accMode=sw.dataset.to;accStep.sent=false;openAccount()};
   const eye=$('#aEye');if(eye)eye.onclick=()=>{const i=$('#aPass'),on=i.type==='password';i.type=on?'text':'password';eye.textContent=on?'Ocultar':'Ver';eye.setAttribute('aria-pressed',on)};
   const fg=$('#aForgot');if(fg)fg.onclick=()=>{accStep.email=$('#aEmail').value.trim();accMode='forgot';openAccount()};
@@ -170,7 +172,9 @@ function openCodeStep(){
     try{const c=await sbClient();const {data,error}=await c.auth.verifyOtp(lk?{token_hash:lk.hash,type:lk.type}:{email,token:c0,type:k==='signup'?'signup':k==='recovery'?'recovery':'email'});if(error)throw error;
       sbUser=data.user;accStep={email:'',sent:false};clearInterval(otpTimer);close();paintAcc();
       if(k==='recovery'){loginFor=sbUser.id;openNewPassword(true);return}
-      toast(k==='signup'?'Cuenta confirmada':'Sesión iniciada');track(k==='signup'?'cuenta_creada':'sesion_iniciada');afterLogin()}
+      const u=data.user||{},nuevo=k==='signup'||(u.created_at?Date.now()-Date.parse(u.created_at)<5*60e3:accCtx==='guardar');
+      track(nuevo?'cuenta_creada':'sesion_iniciada',{seg:accPromptAt?Math.min(999,Math.round((Date.now()-accPromptAt)/1000)):0,origen:accOrigen||'cuenta'});accPromptAt=0;
+      toast(nuevo?'Cuenta creada. Tus datos quedan guardados.':'Sesión iniciada');afterLogin()}
     catch(x){err(friendlyAuth(x));B.forEach(i=>i.value='');B[0].focus();b.disabled=false;b.textContent=lbl}};
 }
 function openNewPassword(thenSync){
@@ -218,3 +222,15 @@ function dueDate(c){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n
 function daysTo(d){const n=new Date();n.setHours(0,0,0,0);return Math.round((d-n)/DAY)}
 function utilColor(u){return u<.3?'var(--grow-glow)':u<.7?'var(--debt-glow)':'var(--spend-glow)'}
 
+
+/* ---------- Aviso para guardar los datos en una cuenta ----------
+   Sale después del primer movimiento registrado (y, si se pospone, como mucho una vez al día) o al abrir «Tu cuenta».
+   Solo correo y código: signInWithOtp con shouldCreateUser crea la cuenta y afterLogin() sube lo que hay en el teléfono. */
+const ACC_AVISO=KEY+'.avisoCuenta';
+function accLuego(){try{localStorage.setItem(ACC_AVISO,today())}catch(e){}track('aviso_cuenta_luego',{origen:accOrigen||'cuenta'})}
+function accAviso(origen){
+  if(sbUser||S.example||!canCloud()||!isPublished()||$('#scrim'))return;
+  let ult='';try{ult=localStorage.getItem(ACC_AVISO)||''}catch(e){}if(ult===today())return;
+  try{localStorage.setItem(ACC_AVISO,today())}catch(e){}
+  accCtx='guardar';accOrigen=origen;accMode='otp';accStep={email:'',sent:false};accPromptAt=Date.now();track('aviso_cuenta',{origen});openAccount();
+}

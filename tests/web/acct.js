@@ -32,10 +32,9 @@ const go=async(p,u)=>{await p.goto(u);await wait(300);await nosplash(p)};
 const st=p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)||'null'),KEY);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function gtest(p){await p.click('#accBtn');await p.click('#aGoogle');await wait(150);const a=await p.evaluate(()=>window.__oauth);await p.evaluate(()=>document.querySelector('#layer').innerHTML='');return a}
-async function login(p,email,how){await p.click(how==='onb'?'#wLogin':'#accBtn');if(how!=='onb')await p.click('#meLogin');await p.click('#aSwap');await p.fill('#aEmail',email);await p.click('#f [type=submit]');await p.waitForSelector('.otp-b')}
+async function login(p,email,how){await p.click(how==='onb'?'#wLogin':'#accBtn');if(how!=='onb')await p.click('#meLogin');await p.fill('#aEmail',email);await p.click('#f [type=submit]');await p.waitForSelector('.otp-b')}
 const code=async(p,c)=>{await p.fill('.otp-b >> nth=0',c);await wait(300)};
-async function onboard(p,nm){await p.click('#wStart');await p.fill('#oName',nm);await p.click('#oNext');await p.click('#oNext');await p.click('#oNext');await p.fill('#oSal','95,000');
- for(let i=0;i<20;i++){if(await p.$('#gNo'))await p.click('#gNo');else if(await p.$('#onbLayer #oNext'))await p.click('#oNext');else break;await wait(80)}await wait(1500);await p.evaluate(()=>{document.querySelector('#layer').innerHTML=''})}
+async function onboard(p,nm){await p.click('#wStart');await p.fill('#oName',nm);await p.fill('#qsAmt','95,000');await p.click('#oNext');await wait(800);await p.evaluate(()=>{document.querySelector('#layer').innerHTML=''})}
 (async()=>{const b=await chromium.launch();
  // A · teléfono 1: completa la guía y luego crea cuenta
  const p1=await device(b,'tel1');await go(p1,BASE);await onboard(p1,'Dylan');
@@ -87,16 +86,26 @@ async function onboard(p,nm){await p.click('#wStart');await p.fill('#oName',nm);
  ok(!cloud.has('u_dylan@x.com'),'eliminar cuenta borra los datos de la nube');ok((await st(p1)).example,'…y del teléfono');
  await p3.screenshot({path:OUT+'/acct_amigo.png'});
  // I · correo y contraseña
- const p6=await device(b,'tel6');await go(p6,BASE);ok(!(await p6.$('#wGoogle'))&&!(await p6.$('#wOutlook'))&&!!(await p6.$('#wNew')),'bienvenida solo con correo');
- await p6.click('#wLogin');ok(!(await p6.$('#aGoogle')),'la hoja de cuenta no ofrece Google');await p6.fill('#aEmail','nuevo@x.com');await p6.fill('#aPass','mala');await p6.click('#f [type=submit]');await wait(200);ok(/incorrectos/.test(await p6.textContent('#err')),'contraseña equivocada → mensaje claro');
+ const p6=await device(b,'tel6');await go(p6,BASE);ok(!(await p6.$('#wGoogle'))&&!(await p6.$('#wOutlook'))&&!(await p6.$('#wNew'))&&!!(await p6.$('#wLogin')),'bienvenida solo con correo: «Empezar» y «Ya tengo cuenta»');
+ await p6.click('#wLogin');ok(!(await p6.$('#aGoogle'))&&!(await p6.$('#aPass'))&&/Entra a tu cuenta/.test(await p6.textContent('.sheet h3')),'«Ya tengo cuenta»: correo y código, sin contraseña ni Google');await p6.click('#aSwap');await p6.fill('#aEmail','nuevo@x.com');await p6.fill('#aPass','mala');await p6.click('#f [type=submit]');await wait(200);ok(/incorrectos/.test(await p6.textContent('#err')),'contraseña equivocada → mensaje claro');
  await p6.fill('#aPass','clave1234');await p6.click('#f [type=submit]');await wait(1200);ok(await p6.$eval('#accBtn',e=>e.classList.contains('in')),'correo y contraseña → sesión iniciada');
- ok(!!(await p6.$('#onbLayer .onb2')),'cuenta nueva sin datos → abre la guía para organizar sus finanzas');
- const p8=await device(b,'tel8');await go(p8,BASE);await p8.click('#wNew');await wait(150);ok(/Crea tu cuenta/.test(await p8.textContent('.sheet h3')),'«Crear mi cuenta» abre el registro');
- await p8.fill('#aEmail','nueva@x.com');await p8.fill('#aPass','clave1234');await p8.fill('#aPass2','clave1234');await p8.click('#f [type=submit]');await wait(1200);ok(await p8.$eval('#accBtn',e=>e.classList.contains('in'))&&!!(await p8.$('#onbLayer .onb2')),'cuenta creada → entra y abre la guía');
- const p9=await device(b,'tel9');await go(p9,BASE);await p9.click('#wNew');await p9.fill('#aEmail','confirmar@x.com');await p9.fill('#aPass','clave1234');await p9.fill('#aPass2','clave1234');await p9.click('#f [type=submit]');await wait(600);
- ok(/Confirma tu correo/.test(await p9.textContent('.sheet h3'))&&(await p9.$$('.otp-b')).length===8,'registro con confirmación → pide el código de 8 dígitos');
- await code(p9,'12345678');await wait(1000);ok(await p9.$eval('#accBtn',e=>e.classList.contains('in')),'código de registro → cuenta confirmada');
- const p10=await device(b,'tel10');await go(p10,BASE);await p10.click('#wForgot');await wait(150);ok(/Recupera tu contraseña/.test(await p10.textContent('.sheet h3')),'«Olvidé mi contraseña» desde la bienvenida');
+ ok(!!(await p6.$('#onbLayer .qs')),'cuenta nueva sin datos → abre el inicio en una pantalla');
+ // J · cuenta nueva solo con correo y código, sin contraseña
+ const p8=await device(b,'tel8');await go(p8,BASE);await p8.click('#wLogin');await p8.fill('#aEmail','nueva@x.com');await p8.click('#f [type=submit]');await p8.waitForSelector('.otp-b');
+ ok(await p8.evaluate(()=>window.__sent&&window.__sent[0])==='nueva@x.com','envía el código con signInWithOtp (crea la cuenta si no existe)');
+ await code(p8,'12345678');await wait(1000);ok(await p8.$eval('#accBtn',e=>e.classList.contains('in'))&&!!(await p8.$('#onbLayer .qs')),'código → cuenta creada y abre el inicio');
+ // K · aviso «Guarda tus datos» tras el primer movimiento; se puede posponer y sale como mucho una vez al día
+ const p9=await device(b,'tel9');await go(p9,BASE);await p9.click('#wStart');await p9.fill('#oName','Rosa');await p9.click('#oNext');await wait(500);
+ ok(/Completa tu Caoba · \d de 7/.test(await p9.textContent('#view')),'resumen con «Completa tu Caoba · X de 7»');
+ await p9.click('#qaExp');await p9.fill('#eAmt','350');await p9.click('#layer [type=submit]');await wait(2300);
+ ok(/Guarda tus datos para verlos en otro teléfono/.test(await p9.textContent('.sheet h3'))&&!(await p9.$('#aPass'))&&!!(await p9.$('#aLater')),'tras el primer movimiento: aviso con correo y código, y «Ahora no»');
+ await p9.click('#aLater');await wait(200);await p9.click('#qaExp');await p9.fill('#eAmt','120');await p9.click('#layer [type=submit]');await wait(2300);
+ ok(!(await p9.$('#aLater')),'pospuesto: no vuelve a salir el mismo día');
+ await p9.click('#accBtn');await p9.click('#meLogin');ok(/Guarda tus datos/.test(await p9.textContent('.sheet h3')),'«Tu cuenta» muestra el mismo aviso');
+ await p9.fill('#aEmail','rosa@x.com');await p9.click('#f [type=submit]');await p9.waitForSelector('.otp-b');await code(p9,'12345678');await wait(1500);
+ ok(cloud.has('u_rosa@x.com')&&JSON.parse(cloud.get('u_rosa@x.com')).data.expenses.length===2,'cuenta creada con el código: los 2 gastos del teléfono quedan en la nube');
+ await p9.click('#setBtn');ok(!!(await p9.$('#aPw')),'contraseña opcional en Ajustes');await p9.keyboard.press('Escape');
+ const p10=await device(b,'tel10');await go(p10,BASE);await p10.click('#wLogin');await p10.click('#aSwap');await p10.click('#aForgot');await wait(150);ok(/Recupera tu contraseña/.test(await p10.textContent('.sheet h3')),'«Olvidé mi contraseña» desde «Ya tengo cuenta» → «Tengo contraseña»');
  await p10.fill('#aEmail','dylan@x.com');await p10.click('#f [type=submit]');await wait(400);ok(await p10.evaluate(()=>window.__reset)==='dylan@x.com'&&(await p10.$$('.otp-b')).length===8,'recuperar: envía y pide el código');
  await code(p10,'12345678');await wait(800);ok(/contraseña nueva/i.test(await p10.textContent('.sheet h3')),'código de recuperación → crear contraseña nueva');
  const errs=[p1,p2,p3,p4,p5,p6,p8,p9,p10].flatMap(p=>p.errs);ok(!errs.length,'sin errores de página '+errs.join(' | '));

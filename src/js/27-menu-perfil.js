@@ -24,12 +24,12 @@ function openMeMenu(){
       ${row('meAdm','<path d="M4 6h16M4 12h16M4 18h10"/>','Administrar perfiles','Cambiar nombre, tipo o eliminar')}</div>
     <h4 class="menu-g">Cuenta de acceso</h4>
     <div class="menu">${who?row('meAcc','<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>','Tu cuenta y sincronización',esc(syncLabel()))+row('meMail','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>','Entrar con otro correo','Otra persona o un acceso separado')+row('meOut','<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>','Cerrar sesión','Tus datos quedan guardados en tu cuenta','danger')
-      :row('meLogin','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>','Iniciar sesión o crear cuenta','Guarda tus datos y velos en cualquier teléfono')}</div>
+      :row('meLogin','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>','Guarda tus datos o entra a tu cuenta','Con tu correo y un código, sin contraseña')}</div>
     <p class="hint me-note"><b>Perfil</b> separa tus finanzas dentro de tu misma cuenta. <b>Otro correo</b> es otra cuenta: sus datos nunca se mezclan con los tuyos.</p>`,'var(--brand)');
   document.querySelectorAll('[data-me-prof]').forEach(b=>b.onclick=()=>{if(b.dataset.meProf===P.active)return close();switchProfile(b.dataset.meProf)});
   $('#meMine').onclick=openMyProfile;$('#meAdm').onclick=openProfiles;const a=$('#meAdd');if(a)a.onclick=()=>openProfileForm();
   const g=(id,f)=>{const e=$(id);if(e)e.onclick=f};
-  g('#meAcc',()=>openAccount());g('#meLogin',()=>{accMode='pw';accStep={email:'',sent:false};openAccount()});
+  g('#meAcc',()=>openAccount());g('#meLogin',()=>{accCtx=hasRealData()?'guardar':'entrar';accOrigen='cuenta';accMode='otp';accPromptAt=Date.now();accStep={email:'',sent:false};track('aviso_cuenta',{origen:'cuenta'});openAccount()});
   g('#meOut',()=>signOutHere('Sesión cerrada. Tus datos siguen en tu cuenta.'));g('#meMail',openOtherMail);
 }
 function openOtherMail(){
@@ -38,6 +38,6 @@ function openOtherMail(){
     ${L.length?`<h4 class="menu-g">Usados en este teléfono</h4><div class="menu">${L.map(e=>`<button type="button" class="menu-r" data-mail="${esc(e)}"><span class="menu-ic" style="--mc:var(--brand)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><b>${esc(e)}</b><small>Te pediremos la contraseña o un código</small></span>${chev}</button>`).join('')}</div>`:''}
     <button class="btn" type="button" id="omNew">${L.length?'Usar otro correo':'Continuar'}</button><button class="btn ghost" type="button" id="omNo">Cancelar</button>
     <p class="hint">Caoba recuerda solo los correos, nunca las contraseñas.</p></div>`,'var(--brand)');
-  const go=async e=>{await signOutHere();accMode='pw';accStep={email:e||'',sent:false};openAccount()};
+  const go=async e=>{await signOutHere();accCtx='entrar';accOrigen='otro_correo';accMode='otp';accStep={email:e||'',sent:false};openAccount()};
   document.querySelectorAll('[data-mail]').forEach(b=>b.onclick=()=>go(b.dataset.mail));$('#omNew').onclick=()=>go('');$('#omNo').onclick=openMeMenu;
 }

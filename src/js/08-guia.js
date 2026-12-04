@@ -15,7 +15,7 @@ const FX_IC={
 };
 const fxIc=(k,cat)=>`<span class="fx-ic" style="--c:${CATS[cat]?CATS[cat].c:'var(--ink-2)'}" aria-hidden="true"><svg viewBox="0 0 24 24">${FX_IC[k]||FX_IC.otro}</svg></span>`;
 const FIXED=[['alquiler','Alquiler','vivienda',1],['mant','Mantenimiento del edificio','vivienda',5],['luz','Luz','servicios',5],['agua','Agua','servicios',10],['internet','Internet y cable','servicios',10],['celular','Celular','servicios',15],['colegio','Colegio o universidad','educacion',5],['seguro','Seguro médico','salud',20],['gimnasio','Gimnasio','salud',1],['streaming','Plataformas de streaming','ocio',10],['domestica','Ayuda doméstica','vivienda',30]];
-const OSTEPS=['tu','perfil','cuentas','ingresos','inversiones','tarjetas','prestamos','fijos','listo'];
+const OSTEPS=['tu','cuentas','ingresos','inversiones','tarjetas','prestamos','fijos','listo'];
 const SAV_TYPES=['Cuenta de ahorro','Cuenta corriente','Certificado','Bono','Sell Buy Back (SBB)','Mutuo','Fondo de inversión','Acciones','Efectivo'];
 const INV_TYPES=['Certificado','Bono','Sell Buy Back (SBB)','Mutuo','Fondo de inversión','Acciones','Otro'];
 let W=null,oStep=0;
@@ -228,3 +228,85 @@ function finishOnb(){
   setView('resumen');render();window.scrollTo({top:0});toast(S.name?`Listo, ${S.name}. Este es tu resumen.`:'Listo. Este es tu resumen.');
 }
 
+
+/* ---------- Inicio en una sola pantalla: nombre y, si quieres, el saldo de tu cuenta principal ---------- */
+function openQuickStart(){
+  endTour();close();document.documentElement.classList.add('onb-open');
+  $('#onbLayer').innerHTML=`<div class="onb onb2 qs" role="dialog" aria-modal="true" aria-labelledby="qsT"><div class="qs-in">
+    <div class="o-top"><button type="button" class="o-link" id="qsBack">${oic('back')}<span>Volver</span></button></div>
+    ${treeSVG(.36,0,'o-tree qs-tree')}
+    <h2 id="qsT" tabindex="-1">Empecemos</h2><p class="o-lead">Tu nombre y listo. Lo demás lo completas cuando quieras, desde tu resumen.</p>
+    <form class="form" id="qsF" novalidate>
+      <div class="field"><label for="oName">¿Cómo te llamas?</label><input id="oName" class="o-big" maxlength="30" autocomplete="given-name" placeholder="Tu nombre" value="${esc(S.example?'':S.name||'')}"></div>
+      <div class="field"><label for="qsAmt">¿Cuánto tienes hoy en tu cuenta principal? <span class="opt">opcional</span></label><div class="o-amt"><input id="qsAmt" data-money="qsCur" inputmode="decimal" placeholder="0" autocomplete="off">${curTog('qsCur','DOP')}</div></div>
+      <p class="err" id="oErr" role="alert"></p>
+      <button class="btn o-next" type="submit" id="oNext">Ir a mi resumen</button>
+    </form>
+    <p class="o-note">${oic('lock')}<span>Se guarda en este teléfono. Después puedes crear tu cuenta con tu correo para verlo en otro.</span></p>
+  </div></div>`;
+  const L=$('#onbLayer');wireMoney(L);wireCurTog(L);setTimeout(()=>{const n=$('#qsF #oName');if(n)n.focus()},60);
+  $('#qsBack').onclick=()=>{$('#onbLayer').innerHTML='';document.documentElement.classList.remove('onb-open');if(!S.onboarded&&!hasRealData())openWelcome();else render()};
+  $('#qsF').onsubmit=e=>{e.preventDefault();const nm=$('#oName').value.trim();if(!nm){$('#oErr').textContent='Escribe tu nombre para saludarte.';$('#oName').focus();return}
+    const amt=num($('#qsAmt').value),cur=$('#qsCur').value||'DOP',t0=Date.now();
+    const n=blank();Object.assign(n,{example:false,onboarded:true,name:nm,base:S.example?'DOP':(S.base||'DOP'),profile:Object.assign({},S.example?{}:S.profile||{}),alta:t0,emTarget:6,home:{on:false,partner:'',adj:0},mail:S.mail,pendingInv:[],
+      customCats:S.example?undefined:S.customCats,catBudget:{}});
+    if(amt)n.savings.push({id:uid(),name:'Cuenta principal',entity:'Sin entidad',type:'Cuenta de ahorro',cur,principal:amt,rate:0,start:t0,months:1,open:true,isr:true,liquid:true});
+    S=n;delete S.onbDraft;save();$('#onbLayer').innerHTML='';document.documentElement.classList.remove('onb-open');
+    setView('resumen');render();window.scrollTo({top:0});toast(`Listo, ${nm}. Este es tu resumen.`);
+    track('registro_rapido',{seg:Math.min(999,Math.round(performance.now()/100)/10),saldo:!!amt});
+  };
+}
+/* ---------- «Completa tu Caoba · X de 7» en el resumen ---------- */
+let cmpOpen=false;
+function completaPasos(){
+  const no=S.cmpNo||{},acc=(S.savings||[]).filter(s=>ACCT_TYPES.includes(s.type)&&s.type!=='Efectivo'),inv=(S.savings||[]).filter(s=>!ACCT_TYPES.includes(s.type));
+  const sinEnt=acc.find(s=>!s.entity||s.entity==='Sin entidad');
+  return [
+    {k:'cuenta',t:'Tu cuenta principal',s:sinEnt?'Agrega el banco de «'+sinEnt.name+'»':'Banco, tipo y saldo',ok:acc.some(s=>s.entity&&s.entity!=='Sin entidad'),go:()=>sinEnt?openSaving({id:sinEnt.id}):openSaving({type:'Cuenta de ahorro'})},
+    {k:'ingreso',t:'Tu ingreso fijo',s:'Salario, pensión o lo que te llega cada mes',ok:(S.paydays||[]).length>0||!!no.ingreso,no:1,go:()=>openPayday()},
+    {k:'fijos',t:'Tus gastos fijos',s:'Alquiler, luz, internet…',ok:(S.recurring||[]).length>0||!!no.fijos,no:1,go:()=>openRecurring()},
+    {k:'presupuesto',t:'Tu presupuesto del mes',s:'Cuánto quieres gastar por categoría',ok:Object.values(S.catBudget||{}).some(v=>v>0),go:()=>openBudget()},
+    {k:'tarjetas',t:'Tus tarjetas de crédito',s:'Límite, corte y fecha de pago',ok:(S.cards||[]).length>0||!!no.tarjetas,no:1,go:()=>openCard()},
+    {k:'prestamos',t:'Tus préstamos',s:'Vehículo, vivienda, personal…',ok:(S.loans||[]).length>0||!!no.prestamos,no:1,go:()=>openLoan()},
+    {k:'inversiones',t:'Tus inversiones',s:'Certificados, bonos, fondos…',ok:inv.length>0||!!no.inversiones,no:1,go:()=>openInvChooser(true)}];
+}
+function completaHTML(){
+  if(S.example||!S.onboarded||S.cmpHide)return '';const P=completaPasos(),n=P.filter(p=>p.ok).length;if(n===P.length)return '';
+  const li=p=>`<li class="${p.ok?'ok':''}"><button type="button" class="cmp-b" data-cmp="${p.k}"><span class="cmp-ic" aria-hidden="true">${p.ok?oic('check'):''}</span><span class="cmp-t"><b>${esc(p.t)}</b><small>${p.ok?(S.cmpNo||{})[p.k]?'No tienes':'Listo':esc(p.s)}</small></span><span class="sr">${p.ok?', listo':', pendiente'}</span></button>${!p.ok&&p.no?`<button type="button" class="link-btn cmp-no" data-cmpno="${p.k}">No tengo</button>`:''}</li>`;
+  const O=P.filter(p=>!p.ok).concat(P.filter(p=>p.ok)),A=O.slice(0,3),B=O.slice(3);
+  return `<section class="cmp" aria-labelledby="cmpT"><div class="cmp-h"><h2 id="cmpT">Completa tu Caoba · ${n} de ${P.length}</h2><button type="button" class="link-btn" id="cmpHide">Ocultar</button></div>
+    <div class="cmp-bar" role="progressbar" aria-label="Pasos completados" aria-valuemin="0" aria-valuemax="${P.length}" aria-valuenow="${n}"><i style="width:${n/P.length*100}%"></i></div>
+    <ul class="cmp-l">${A.map(li).join('')}</ul>${B.length?`<details class="cmp-more"${cmpOpen?' open':''}><summary>Ver los ${P.length} pasos</summary><ul class="cmp-l">${B.map(li).join('')}</ul></details>`:''}</section>`;
+}
+function bindCompleta(){
+  const P=completaPasos();
+  document.querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>{const p=P.find(x=>x.k===b.dataset.cmp);if(p){track('completa_paso',{paso:p.k});p.go()}});
+  document.querySelectorAll('[data-cmpno]').forEach(b=>b.onclick=()=>{S.cmpNo=Object.assign({},S.cmpNo,{[b.dataset.cmpno]:1});save();render()});
+  const d=$('.cmp-more');if(d)d.ontoggle=()=>{cmpOpen=d.open};
+  const h=$('#cmpHide');if(h)h.onclick=()=>{S.cmpHide=true;save();render();toast('Listo. Puedes volver a verlo en Ajustes.')};
+}
+/* ---------- Preguntas del perfil: una a la vez, con «Omitir», desde el tercer día de uso ---------- */
+const PERF_Q=[['age','¿Cuántos años tienes?'],['prov','¿En qué provincia vives?'],['occ','¿A qué te dedicas?'],['sex','¿Cuál es tu sexo?']];
+function perfilPregunta(){
+  if(S.example||!S.onboarded||!S.alta||Date.now()-S.alta<2*864e5)return null;
+  const A=S.profAsk||{},P=S.profile||{};if(A.at&&isoLocal(new Date(A.at))===today())return null;
+  return PERF_Q.find(([k])=>!P[k]&&!(A.skip||[]).includes(k))||null;
+}
+function perfilHTML(){
+  const q=perfilPregunta();if(!q)return '';const [k,t]=q,i=PERF_Q.findIndex(x=>x[0]===k)+1;
+  const ctl=k==='age'?`<input id="pqV" inputmode="numeric" maxlength="3" placeholder="30" aria-labelledby="pqT">`
+    :k==='prov'?`<select id="pqV" aria-labelledby="pqT"><option value="">Elige</option>${PROVINCIAS.map(p=>`<option>${p}</option>`).join('')}</select>`
+    :k==='occ'?`<select id="pqV" aria-labelledby="pqT"><option value="">Elige</option>${OCUPACIONES.map(p=>`<option>${p}</option>`).join('')}</select>`
+    :`<div class="o-chips" role="radiogroup" aria-labelledby="pqT">${[['mujer','Mujer'],['hombre','Hombre'],['nd','Prefiero no decirlo']].map(([v,l])=>pill('pqS',v,l,false)).join('')}</div>`;
+  return `<section class="pq" aria-labelledby="pqT"><p class="pq-n">Una pregunta rápida · ${i} de ${PERF_Q.length}</p><h2 id="pqT">${t}</h2>${ctl}
+    <p class="hint">Así te mostramos información para tu etapa de vida. Es opcional y solo lo ves tú.</p><p class="err" id="pqErr" role="alert"></p>
+    <div class="pq-b"><button type="button" class="btn" id="pqOk">Guardar</button><button type="button" class="btn ghost" id="pqSkip">Omitir</button></div></section>`;
+}
+function bindPerfil(){
+  const q=perfilPregunta(),ok=$('#pqOk');if(!q||!ok)return;const k=q[0],A=()=>(S.profAsk=S.profAsk||{skip:[]},S.profAsk.skip=S.profAsk.skip||[],S.profAsk);
+  ok.onclick=()=>{let v=k==='sex'?((document.querySelector('[name=pqS]:checked')||{}).value||''):($('#pqV').value||'').trim();
+    if(k==='age'){v=v.replace(/\D/g,'');if(v&&(+v<16||+v>110)){$('#pqErr').textContent='Escribe solo el número de años.';return}}
+    if(!v){$('#pqErr').textContent='Elige una opción o toca «Omitir».';return}
+    S.profile=Object.assign({},S.profile,{[k]:v});A().at=Date.now();save();track('perfil_respuesta',{campo:k});render();toast('Guardado')};
+  $('#pqSkip').onclick=()=>{A().skip.push(k);A().at=Date.now();save();track('perfil_omitida',{campo:k});render()};
+}

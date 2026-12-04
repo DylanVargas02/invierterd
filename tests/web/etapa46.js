@@ -23,7 +23,7 @@ ok(EV.some(e=>e.event==='pantalla'&&e.screen==='mercado')&&EV.every(e=>/^[a-z0-9
 ok(EV.every(e=>Object.keys(e).sort().join()==='anon_id,app_version,event,platform,props,screen,session_id'),'solo los campos permitidos');
 await p.evaluate(()=>{Object.defineProperty(document,'visibilityState',{value:'visible',configurable:true})});
 // administrador
-await p.click('#accBtn');await p.click('#meLogin');await p.fill('#aEmail','admin@x.com');await p.fill('#aPass','clave1234');await p.click('#f [type=submit]');await p.waitForTimeout(1200);if(await p.$('#oLater'))await p.click('#oLater');await p.evaluate(()=>document.querySelector('#layer').innerHTML='');
+await p.click('#accBtn');await p.click('#meLogin');await p.click('#aSwap');await p.fill('#aEmail','admin@x.com');await p.fill('#aPass','clave1234');await p.click('#f [type=submit]');await p.waitForTimeout(1200);if(await p.$('#qsF')){await p.fill('#oName','Admin');await p.click('#oNext');await p.waitForTimeout(300)}await p.evaluate(()=>document.querySelector('#layer').innerHTML='');
 await p.click('#setBtn');await p.waitForTimeout(300);ok(!!(await p.$('#aAdm')),'Ajustes muestra el panel solo a administradores');await p.click('#aAdm');await p.waitForTimeout(300);
 if(await p.$('[data-adm="cargar"]'))await p.click('[data-adm="cargar"]');await p.waitForTimeout(200);await p.fill('#amI','Banco Popular');await p.fill('#amR','9,75');await p.fill('#amS','Tarifario');await p.click('label.pill:has(input[name=amSt][value=real])');await p.click('#admF [type=submit]');await p.waitForTimeout(200);
 ok(/enlace de la fuente/.test(await p.textContent('#err')),'«Dato real» exige el enlace de la fuente');

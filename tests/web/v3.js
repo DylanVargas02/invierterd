@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 const st=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('alcancia.v1')));
 const iso=t=>{const d=new Date(t);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844}});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no')}catch(e){}});
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844}});await require('./lib.js').sinAviso(c);await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no')}catch(e){}});
 await c.route(/rest\/v1\//,r=>r.fulfill({contentType:'application/json',body:'[]'}));const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
 await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
 await p.click('#wStart');await p.fill('#oName','Dylan');for(let i=0;i<12;i++){if(await p.$('#gNo'))await p.click('#gNo');else if(await p.$('#onbLayer #oNext'))await p.click('#oNext');else break;await p.waitForTimeout(120)}

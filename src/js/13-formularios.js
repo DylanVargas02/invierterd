@@ -121,7 +121,7 @@ function openExpense(kind='gasto',keep={},editId){
     const x=inc?{...base,src:catV,nat:(document.querySelector('[name=eNat]:checked')||{}).value||'variable'}:{...base,cat:catV};
     if(ed){x.id=ed.id;Object.assign(ed,x);applyVia(ed,1,k)}else{applyVia(x,1,k);(inc?S.incomes:S.expenses).push(x)}
     S.lastVia=Object.assign({},S.lastVia||{},{[k]:v});if(!ed)track(inc?'ingreso_registrado':'gasto_registrado');
-    save();close();render();toast(ed?'Cambios guardados':inc?'Ingreso guardado':o&&o.k==='c'?'Gasto guardado en la tarjeta':'Gasto guardado')};
+    save();close();render();toast(ed?'Cambios guardados':inc?'Ingreso guardado':o&&o.k==='c'?'Gasto guardado en la tarjeta':'Gasto guardado');if(!ed)setTimeout(()=>accAviso('movimiento'),1800)};
 }
 
 /* openSaving vive ahora en 24-producto.js (formulario por bloques) */

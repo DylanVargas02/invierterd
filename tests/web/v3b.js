@@ -2,7 +2,7 @@ const {OUT,BASE,BASE_WWW}=require('./lib.js');
 const {chromium}=require('playwright');const {execSync}=require('child_process');
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 const st=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('alcancia.v1')));
-(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},acceptDownloads:true});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no')}catch(e){}});
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},acceptDownloads:true});await require('./lib.js').sinAviso(c);await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no')}catch(e){}});
 let SUP=[];await c.route(/rest\/v1\/support_tickets/,r=>{SUP.push(JSON.parse(r.request().postData()));r.fulfill({status:201,body:''})});
 await c.route(/rest\/v1\/market_latest/,r=>r.fulfill({contentType:'application/json',body:'[]'}));
 const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));

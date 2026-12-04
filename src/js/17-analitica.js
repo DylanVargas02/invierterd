@@ -46,9 +46,26 @@ async function admUsage(){
     const tbl=(o,h)=>`<table class="adm-t"><thead><tr><th>${h}</th><th class="num">Veces</th></tr></thead><tbody>${Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${v.toLocaleString('es-DO')}</td></tr>`).join('')}</tbody></table>`;
     $('#admBody').innerHTML=`<div class="adm-kpi num"><div><small>Eventos · 30 días</small><b>${tot.toLocaleString('es-DO')}</b></div><div><small>Días con uso</small><b>${days.length}</b></div><div><small>Dispositivos en el mejor día</small><b>${Math.max(...days.map(d=>byDay[d].d))}</b></div></div>
       <h4 class="menu-g">Eventos por día</h4><div class="adm-bars" role="img" aria-label="Eventos por día en los últimos 30 días">${days.map(d=>`<span title="${d}: ${byDay[d].n}" style="--h:${(byDay[d].n/mx*100).toFixed(1)}%"></span>`).join('')}</div><div class="adm-bx num"><span>${esc(days[0])}</span><span>${esc(days[days.length-1])}</span></div>
+      <div id="admReg"></div>
       <h4 class="menu-g">Pantallas más vistas</h4>${tbl(bySc,'Pantalla')}
       <h4 class="menu-g">Acciones</h4>${tbl(byEv,'Evento')}
       <h4 class="menu-g">Plataforma</h4>${tbl(byPl,'Dónde')}
       <p class="hint">Solo cuenta a quienes aceptaron compartir estadísticas. No incluye montos, nombres ni datos de cuentas.</p>`;
+    admRegistro(c);
   }catch(x){$('#admBody').innerHTML='<p class="err">No se pudo cargar el resumen. Revisa tu conexión.</p>'}
+}
+/* Registro sin fricción: tiempo hasta el resumen (meta < 10 s), del aviso a la cuenta creada (meta < 40 s) y % que guarda su cuenta */
+async function admRegistro(c){
+  const el=$('#admReg');if(!el)return;
+  try{const desde=new Date(Date.now()-30*864e5).toISOString();
+    const {data,error}=await c.from('usage_events').select('event,anon_id,props').in('event',['registro_rapido','aviso_cuenta','cuenta_creada']).gte('at',desde).limit(5000);if(error)throw error;
+    const med=a=>{if(!a.length)return null;a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+    const seg=ev=>data.filter(r=>r.event===ev&&r.props&&typeof r.props.seg==='number').map(r=>r.props.seg);
+    const R=seg('registro_rapido'),C=seg('cuenta_creada'),dev=ev=>new Set(data.filter(r=>r.event===ev).map(r=>r.anon_id)).size,av=dev('aviso_cuenta'),cc=dev('cuenta_creada');
+    const pc=(a,lim)=>a.length?Math.round(a.filter(x=>x<lim).length/a.length*100)+' %':'—',f=v=>v==null?'—':v.toFixed(1)+' s';
+    el.innerHTML=`<h4 class="menu-g">Registro · 30 días</h4><div class="adm-kpi num">
+      <div><small>Abrir → resumen (mediana)</small><b>${f(med(R))}</b><small>${pc(R,10)} en menos de 10 s · ${R.length} registros</small></div>
+      <div><small>Aviso → cuenta creada (mediana)</small><b>${f(med(C))}</b><small>${pc(C,40)} en menos de 40 s · ${C.length} cuentas</small></div>
+      <div><small>Guardan su cuenta</small><b>${av?Math.round(cc/av*100)+' %':'—'}</b><small>${cc} de ${av} dispositivos que vieron el aviso</small></div></div>`;
+  }catch(x){el.innerHTML='<p class="hint">No se pudieron calcular las métricas de registro.</p>'}
 }

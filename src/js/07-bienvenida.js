@@ -45,21 +45,17 @@ function openWelcome(){
       <ul class="wel-trust"><li>Nunca te pedimos claves bancarias</li><li>Sin cuenta, tus datos se quedan en tu teléfono</li><li>Con cuenta, los ves en cualquier dispositivo</li></ul>
     </div>
     <div class="wel-act">
-      <button type="button" class="btn wel-start" id="wNew">Crear mi cuenta</button>
-      <button type="button" class="sso" id="wLogin"><svg viewBox="0 0 24 24" aria-hidden="true">${W_IC.mail}</svg><span>Iniciar sesión</span></button>
-      <button type="button" class="o-link wel-forgot" id="wForgot">Olvidé mi contraseña</button>
-      <p class="wel-or"><span>o</span></p>
-      <div class="wel-two"><button type="button" class="wel-solo" id="wStart">Continuar sin cuenta</button><button type="button" class="wel-solo wel-mkt" id="wMkt">Explorar el Mercado</button></div>
-      <p class="wel-note">Sin cuenta, tus datos se guardan solo en este teléfono.</p>
-      <button type="button" class="o-link wel-demo" id="wDemo">Conocer Caoba con un ejemplo</button>
+      <button type="button" class="btn wel-start" id="wStart">Empezar</button>
+      <button type="button" class="o-link wel-login" id="wLogin">Ya tengo cuenta</button>
+      <p class="wel-note">No necesitas cuenta para empezar: tus datos se guardan en este teléfono.</p>
+      <p class="wel-sec"><button type="button" class="link-btn" id="wDemo">Ver un ejemplo</button><button type="button" class="link-btn" id="wMkt">Explorar el Mercado</button></p>
       <p class="wel-legal"><button type="button" class="link-btn" id="wPriv">Privacidad</button><button type="button" class="link-btn" id="wTerms">Términos de uso</button></p>
     </div></div></div>`;
   $('#wPriv').onclick=openPrivacy;$('#wTerms').onclick=openTerms;
   $('#welT').focus({preventScroll:true});
-  $('#wStart').onclick=()=>openOnboarding(true);
+  $('#wStart').onclick=()=>{track('empezar');openQuickStart()};
   $('#wDemo').onclick=()=>{S.onbDismissed=true;if(!S.example){const keep={base:S.base,rates:S.rates,theme:S.theme,mail:S.mail};S=Object.assign(sample(),keep);normalizeS()}save();closeOnbLayer();setView('resumen');render();window.scrollTo({top:0});startTour()};
-  const acc=m=>{closeOnbLayer();S.onbDismissed=true;save();accMode=m;accStep={email:'',sent:false};openAccount()};
-  $('#wNew').onclick=()=>acc('new');$('#wLogin').onclick=()=>acc('pw');$('#wForgot').onclick=()=>acc('forgot');
+  $('#wLogin').onclick=()=>{closeOnbLayer();S.onbDismissed=true;save();accCtx='entrar';accOrigen='bienvenida';accMode='otp';accPromptAt=Date.now();accStep={email:'',sent:false};openAccount()};
   $('#wMkt').onclick=()=>{S.onbDismissed=true;S.mktOnly=true;save();closeOnbLayer();goTo('mercado');track('ver_mercado_sin_registro')};
 }
 /* ---------- Recorrido con datos de ejemplo ---------- */
@@ -78,8 +74,8 @@ function startTour(){tourI=0;tourStep()}
 function endTour(){tourI=-1;const t=$('#tour');if(t)t.remove();document.documentElement.classList.remove('tour-open')}
 function tourStep(){
   if(tourI<0)return;let t=$('#tour');if(!t){t=document.createElement('div');t.id='tour';document.body.appendChild(t);document.documentElement.classList.add('tour-open')}
-  if(tourI>=TOUR.length){t.innerHTML=`<div class="tour-dim"></div><div class="tour-card end" role="dialog" aria-modal="true" aria-labelledby="tourT">${treeSVG(1,0,'tour-tree')}<h3 id="tourT" tabindex="-1">Ahora coloca tus datos y empieza tu organización financiera</h3><p>Toma unos 5 minutos. Puedes saltar lo que no sepas.</p><button type="button" class="btn" id="tGo">Empezar con mis datos</button><button type="button" class="o-link" id="tStay">Seguir viendo el ejemplo</button></div>`;
-    $('#tourT').focus();$('#tGo').onclick=()=>{endTour();openOnboarding(true)};$('#tStay').onclick=endTour;return}
+  if(tourI>=TOUR.length){t.innerHTML=`<div class="tour-dim"></div><div class="tour-card end" role="dialog" aria-modal="true" aria-labelledby="tourT">${treeSVG(1,0,'tour-tree')}<h3 id="tourT" tabindex="-1">Ahora coloca tus datos y empieza tu organización financiera</h3><p>Solo tu nombre para empezar. Lo demás, cuando quieras.</p><button type="button" class="btn" id="tGo">Empezar con mis datos</button><button type="button" class="o-link" id="tStay">Seguir viendo el ejemplo</button></div>`;
+    $('#tourT').focus();$('#tGo').onclick=()=>{endTour();openQuickStart()};$('#tStay').onclick=endTour;return}
   const [v,sel,title,text]=TOUR[tourI];{const pv=view+movSeg+cuSeg;setView(v);if(view+movSeg+cuSeg!==pv)render()}
   const el=document.querySelector(sel);if(!el){tourI++;return tourStep()}
   el.scrollIntoView({block:'center',behavior:'auto'});
@@ -94,6 +90,6 @@ addEventListener('resize',()=>{if(tourI>=0&&tourI<TOUR.length)tourStep()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&tourI>=0)endTour()});
 function renderNotice(){
   $('#notice').innerHTML=S.example?`<div class="notice ex"><span class="ex-t"><b>Estás viendo un ejemplo.</b> Ahora coloca tus datos y empieza tu organización financiera.</span><button type="button" id="clearEx">Empezar</button></div>`:'';
-  const b=$('#clearEx'); if(b)b.onclick=()=>openOnboarding(true);
+  const b=$('#clearEx'); if(b)b.onclick=()=>openQuickStart();
 }
 

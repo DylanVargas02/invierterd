@@ -3035,6 +3035,47 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);b
 /* Fechas en dos columnas: que no se salgan de la pantalla en teléfonos de 320 px */
 .two>.field{min-width:0}
 .field input[type=date]{min-width:0;max-width:100%;width:100%}
+
+/* Bienvenida: un botón principal y enlaces secundarios */
+.wel-login{align-self:center;color:var(--brand);font-size:15.5px;font-weight:700;min-height:44px}
+.wel-sec{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin:2px 0 0}
+.wel-sec .link-btn{min-height:44px;font-size:14.5px;font-weight:600;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+/* Inicio en una pantalla */
+.qs-in{max-width:460px;margin:0 auto;padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;min-height:100%;box-sizing:border-box}
+.qs .qs-tree{width:96px;height:96px;align-self:center;margin:8px 0 0}
+.qs h2{font-size:26px;margin:6px 0 0;text-align:center}
+.qs .o-lead{text-align:center;color:var(--ink-2);margin:0 0 14px}
+.qs .o-next{min-height:54px;font-size:16px;margin-top:6px}
+.qs .o-note{margin-top:12px}
+/* Completa tu Caoba */
+.cmp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card,14px);padding:14px 16px 6px;margin:0 0 14px}
+.cmp-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cmp-h h2{font-size:16px;margin:0}
+.cmp-h .link-btn{min-height:40px;color:var(--ink-2);font-size:13.5px}
+.cmp-bar{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin:6px 0 4px}
+.cmp-bar i{display:block;height:100%;background:var(--grow);border-radius:inherit}
+.cmp-l{list-style:none;margin:0;padding:0}
+.cmp-l li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.cmp-l li:first-child{border-top:0}
+.cmp-b{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0}
+.cmp-b:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+.cmp-ic{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;box-sizing:border-box}
+.cmp-ic svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cmp-l li.ok .cmp-ic{background:var(--grow);border-color:var(--grow)}
+.cmp-t{display:flex;flex-direction:column;min-width:0}
+.cmp-t b{font-size:14.5px}.cmp-t small{font-size:12.5px;color:var(--ink-2)}
+.cmp-l li.ok .cmp-t b{color:var(--ink-2);font-weight:600}
+.cmp-no{flex:none;min-height:40px;font-size:13px;color:var(--ink-2)}
+/* Pregunta del perfil */
+.pq{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card,14px);padding:14px 16px;margin:0 0 14px}
+.pq-n{margin:0;font-size:12.5px;color:var(--ink-2);font-weight:600}
+.pq h2{font-size:16px;margin:4px 0 10px}
+.pq input,.pq select{width:100%;min-height:44px;box-sizing:border-box}
+.pq .hint{margin:8px 0 0}
+.pq-b{display:flex;gap:10px;margin-top:10px}.pq-b .btn{flex:1;min-height:44px}
+.cmp-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--ink-2);border-top:1px solid var(--line)}
+.qs .o-top .o-link{display:inline-flex;align-items:center;gap:4px}.qs .o-top .o-link svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.qa+.cmp,.qa+.pq{margin-top:14px}
 /* ===== Escritorio (1000 px o más) =====
    Solo cambia la disposición, así que vale para las cinco identidades; Azul financiero es la base.
    - Los formularios se abren en un panel lateral a toda la altura, sin tapar la lista que se está editando.
@@ -3487,6 +3528,7 @@ if(S.example&&(S.ver||0)<4){const keep={base:S.base,rates:S.rates,theme:S.theme}
 S.alertasMk=S.alertasMk||[];S.cards=S.cards||[];S.incomes=S.incomes||[];S.recurring=S.recurring||[];S.goals=S.goals||[];S.pending=S.pending||[];
 if(!S.catBudget){S.catBudget={};if(S.budget>0)S.catBudget.otros=S.budget}
 S.home=S.home||{on:false,partner:'',adj:0};
+if(S.onboarded&&!S.example&&!S.alta)S.alta=Date.now();
 function save(){S._upd=Date.now();persistLocal();schedulePush()}
 let view='resumen'; try{view=localStorage.getItem(KEY+'.view')||'resumen'}catch(e){}
 let movSeg='gastos', cuSeg='cuentas';
@@ -5090,21 +5132,17 @@ function openWelcome(){
       <ul class="wel-trust"><li>Nunca te pedimos claves bancarias</li><li>Sin cuenta, tus datos se quedan en tu teléfono</li><li>Con cuenta, los ves en cualquier dispositivo</li></ul>
     </div>
     <div class="wel-act">
-      <button type="button" class="btn wel-start" id="wNew">Crear mi cuenta</button>
-      <button type="button" class="sso" id="wLogin"><svg viewBox="0 0 24 24" aria-hidden="true">${W_IC.mail}</svg><span>Iniciar sesión</span></button>
-      <button type="button" class="o-link wel-forgot" id="wForgot">Olvidé mi contraseña</button>
-      <p class="wel-or"><span>o</span></p>
-      <div class="wel-two"><button type="button" class="wel-solo" id="wStart">Continuar sin cuenta</button><button type="button" class="wel-solo wel-mkt" id="wMkt">Explorar el Mercado</button></div>
-      <p class="wel-note">Sin cuenta, tus datos se guardan solo en este teléfono.</p>
-      <button type="button" class="o-link wel-demo" id="wDemo">Conocer Caoba con un ejemplo</button>
+      <button type="button" class="btn wel-start" id="wStart">Empezar</button>
+      <button type="button" class="o-link wel-login" id="wLogin">Ya tengo cuenta</button>
+      <p class="wel-note">No necesitas cuenta para empezar: tus datos se guardan en este teléfono.</p>
+      <p class="wel-sec"><button type="button" class="link-btn" id="wDemo">Ver un ejemplo</button><button type="button" class="link-btn" id="wMkt">Explorar el Mercado</button></p>
       <p class="wel-legal"><button type="button" class="link-btn" id="wPriv">Privacidad</button><button type="button" class="link-btn" id="wTerms">Términos de uso</button></p>
     </div></div></div>`;
   $('#wPriv').onclick=openPrivacy;$('#wTerms').onclick=openTerms;
   $('#welT').focus({preventScroll:true});
-  $('#wStart').onclick=()=>openOnboarding(true);
+  $('#wStart').onclick=()=>{track('empezar');openQuickStart()};
   $('#wDemo').onclick=()=>{S.onbDismissed=true;if(!S.example){const keep={base:S.base,rates:S.rates,theme:S.theme,mail:S.mail};S=Object.assign(sample(),keep);normalizeS()}save();closeOnbLayer();setView('resumen');render();window.scrollTo({top:0});startTour()};
-  const acc=m=>{closeOnbLayer();S.onbDismissed=true;save();accMode=m;accStep={email:'',sent:false};openAccount()};
-  $('#wNew').onclick=()=>acc('new');$('#wLogin').onclick=()=>acc('pw');$('#wForgot').onclick=()=>acc('forgot');
+  $('#wLogin').onclick=()=>{closeOnbLayer();S.onbDismissed=true;save();accCtx='entrar';accOrigen='bienvenida';accMode='otp';accPromptAt=Date.now();accStep={email:'',sent:false};openAccount()};
   $('#wMkt').onclick=()=>{S.onbDismissed=true;S.mktOnly=true;save();closeOnbLayer();goTo('mercado');track('ver_mercado_sin_registro')};
 }
 /* ---------- Recorrido con datos de ejemplo ---------- */
@@ -5123,8 +5161,8 @@ function startTour(){tourI=0;tourStep()}
 function endTour(){tourI=-1;const t=$('#tour');if(t)t.remove();document.documentElement.classList.remove('tour-open')}
 function tourStep(){
   if(tourI<0)return;let t=$('#tour');if(!t){t=document.createElement('div');t.id='tour';document.body.appendChild(t);document.documentElement.classList.add('tour-open')}
-  if(tourI>=TOUR.length){t.innerHTML=`<div class="tour-dim"></div><div class="tour-card end" role="dialog" aria-modal="true" aria-labelledby="tourT">${treeSVG(1,0,'tour-tree')}<h3 id="tourT" tabindex="-1">Ahora coloca tus datos y empieza tu organización financiera</h3><p>Toma unos 5 minutos. Puedes saltar lo que no sepas.</p><button type="button" class="btn" id="tGo">Empezar con mis datos</button><button type="button" class="o-link" id="tStay">Seguir viendo el ejemplo</button></div>`;
-    $('#tourT').focus();$('#tGo').onclick=()=>{endTour();openOnboarding(true)};$('#tStay').onclick=endTour;return}
+  if(tourI>=TOUR.length){t.innerHTML=`<div class="tour-dim"></div><div class="tour-card end" role="dialog" aria-modal="true" aria-labelledby="tourT">${treeSVG(1,0,'tour-tree')}<h3 id="tourT" tabindex="-1">Ahora coloca tus datos y empieza tu organización financiera</h3><p>Solo tu nombre para empezar. Lo demás, cuando quieras.</p><button type="button" class="btn" id="tGo">Empezar con mis datos</button><button type="button" class="o-link" id="tStay">Seguir viendo el ejemplo</button></div>`;
+    $('#tourT').focus();$('#tGo').onclick=()=>{endTour();openQuickStart()};$('#tStay').onclick=endTour;return}
   const [v,sel,title,text]=TOUR[tourI];{const pv=view+movSeg+cuSeg;setView(v);if(view+movSeg+cuSeg!==pv)render()}
   const el=document.querySelector(sel);if(!el){tourI++;return tourStep()}
   el.scrollIntoView({block:'center',behavior:'auto'});
@@ -5139,7 +5177,7 @@ addEventListener('resize',()=>{if(tourI>=0&&tourI<TOUR.length)tourStep()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&tourI>=0)endTour()});
 function renderNotice(){
   $('#notice').innerHTML=S.example?`<div class="notice ex"><span class="ex-t"><b>Estás viendo un ejemplo.</b> Ahora coloca tus datos y empieza tu organización financiera.</span><button type="button" id="clearEx">Empezar</button></div>`:'';
-  const b=$('#clearEx'); if(b)b.onclick=()=>openOnboarding(true);
+  const b=$('#clearEx'); if(b)b.onclick=()=>openQuickStart();
 }
 
 /* ---------- Guía inicial: «Dedica 5 minutos a contarnos de ti» ---------- */
@@ -5159,7 +5197,7 @@ const FX_IC={
 };
 const fxIc=(k,cat)=>`<span class="fx-ic" style="--c:${CATS[cat]?CATS[cat].c:'var(--ink-2)'}" aria-hidden="true"><svg viewBox="0 0 24 24">${FX_IC[k]||FX_IC.otro}</svg></span>`;
 const FIXED=[['alquiler','Alquiler','vivienda',1],['mant','Mantenimiento del edificio','vivienda',5],['luz','Luz','servicios',5],['agua','Agua','servicios',10],['internet','Internet y cable','servicios',10],['celular','Celular','servicios',15],['colegio','Colegio o universidad','educacion',5],['seguro','Seguro médico','salud',20],['gimnasio','Gimnasio','salud',1],['streaming','Plataformas de streaming','ocio',10],['domestica','Ayuda doméstica','vivienda',30]];
-const OSTEPS=['tu','perfil','cuentas','ingresos','inversiones','tarjetas','prestamos','fijos','listo'];
+const OSTEPS=['tu','cuentas','ingresos','inversiones','tarjetas','prestamos','fijos','listo'];
 const SAV_TYPES=['Cuenta de ahorro','Cuenta corriente','Certificado','Bono','Sell Buy Back (SBB)','Mutuo','Fondo de inversión','Acciones','Efectivo'];
 const INV_TYPES=['Certificado','Bono','Sell Buy Back (SBB)','Mutuo','Fondo de inversión','Acciones','Otro'];
 let W=null,oStep=0;
@@ -5372,11 +5410,95 @@ function finishOnb(){
   setView('resumen');render();window.scrollTo({top:0});toast(S.name?`Listo, ${S.name}. Este es tu resumen.`:'Listo. Este es tu resumen.');
 }
 
+
+/* ---------- Inicio en una sola pantalla: nombre y, si quieres, el saldo de tu cuenta principal ---------- */
+function openQuickStart(){
+  endTour();close();document.documentElement.classList.add('onb-open');
+  $('#onbLayer').innerHTML=`<div class="onb onb2 qs" role="dialog" aria-modal="true" aria-labelledby="qsT"><div class="qs-in">
+    <div class="o-top"><button type="button" class="o-link" id="qsBack">${oic('back')}<span>Volver</span></button></div>
+    ${treeSVG(.36,0,'o-tree qs-tree')}
+    <h2 id="qsT" tabindex="-1">Empecemos</h2><p class="o-lead">Tu nombre y listo. Lo demás lo completas cuando quieras, desde tu resumen.</p>
+    <form class="form" id="qsF" novalidate>
+      <div class="field"><label for="oName">¿Cómo te llamas?</label><input id="oName" class="o-big" maxlength="30" autocomplete="given-name" placeholder="Tu nombre" value="${esc(S.example?'':S.name||'')}"></div>
+      <div class="field"><label for="qsAmt">¿Cuánto tienes hoy en tu cuenta principal? <span class="opt">opcional</span></label><div class="o-amt"><input id="qsAmt" data-money="qsCur" inputmode="decimal" placeholder="0" autocomplete="off">${curTog('qsCur','DOP')}</div></div>
+      <p class="err" id="oErr" role="alert"></p>
+      <button class="btn o-next" type="submit" id="oNext">Ir a mi resumen</button>
+    </form>
+    <p class="o-note">${oic('lock')}<span>Se guarda en este teléfono. Después puedes crear tu cuenta con tu correo para verlo en otro.</span></p>
+  </div></div>`;
+  const L=$('#onbLayer');wireMoney(L);wireCurTog(L);setTimeout(()=>{const n=$('#qsF #oName');if(n)n.focus()},60);
+  $('#qsBack').onclick=()=>{$('#onbLayer').innerHTML='';document.documentElement.classList.remove('onb-open');if(!S.onboarded&&!hasRealData())openWelcome();else render()};
+  $('#qsF').onsubmit=e=>{e.preventDefault();const nm=$('#oName').value.trim();if(!nm){$('#oErr').textContent='Escribe tu nombre para saludarte.';$('#oName').focus();return}
+    const amt=num($('#qsAmt').value),cur=$('#qsCur').value||'DOP',t0=Date.now();
+    const n=blank();Object.assign(n,{example:false,onboarded:true,name:nm,base:S.example?'DOP':(S.base||'DOP'),profile:Object.assign({},S.example?{}:S.profile||{}),alta:t0,emTarget:6,home:{on:false,partner:'',adj:0},mail:S.mail,pendingInv:[],
+      customCats:S.example?undefined:S.customCats,catBudget:{}});
+    if(amt)n.savings.push({id:uid(),name:'Cuenta principal',entity:'Sin entidad',type:'Cuenta de ahorro',cur,principal:amt,rate:0,start:t0,months:1,open:true,isr:true,liquid:true});
+    S=n;delete S.onbDraft;save();$('#onbLayer').innerHTML='';document.documentElement.classList.remove('onb-open');
+    setView('resumen');render();window.scrollTo({top:0});toast(`Listo, ${nm}. Este es tu resumen.`);
+    track('registro_rapido',{seg:Math.min(999,Math.round(performance.now()/100)/10),saldo:!!amt});
+  };
+}
+/* ---------- «Completa tu Caoba · X de 7» en el resumen ---------- */
+let cmpOpen=false;
+function completaPasos(){
+  const no=S.cmpNo||{},acc=(S.savings||[]).filter(s=>ACCT_TYPES.includes(s.type)&&s.type!=='Efectivo'),inv=(S.savings||[]).filter(s=>!ACCT_TYPES.includes(s.type));
+  const sinEnt=acc.find(s=>!s.entity||s.entity==='Sin entidad');
+  return [
+    {k:'cuenta',t:'Tu cuenta principal',s:sinEnt?'Agrega el banco de «'+sinEnt.name+'»':'Banco, tipo y saldo',ok:acc.some(s=>s.entity&&s.entity!=='Sin entidad'),go:()=>sinEnt?openSaving({id:sinEnt.id}):openSaving({type:'Cuenta de ahorro'})},
+    {k:'ingreso',t:'Tu ingreso fijo',s:'Salario, pensión o lo que te llega cada mes',ok:(S.paydays||[]).length>0||!!no.ingreso,no:1,go:()=>openPayday()},
+    {k:'fijos',t:'Tus gastos fijos',s:'Alquiler, luz, internet…',ok:(S.recurring||[]).length>0||!!no.fijos,no:1,go:()=>openRecurring()},
+    {k:'presupuesto',t:'Tu presupuesto del mes',s:'Cuánto quieres gastar por categoría',ok:Object.values(S.catBudget||{}).some(v=>v>0),go:()=>openBudget()},
+    {k:'tarjetas',t:'Tus tarjetas de crédito',s:'Límite, corte y fecha de pago',ok:(S.cards||[]).length>0||!!no.tarjetas,no:1,go:()=>openCard()},
+    {k:'prestamos',t:'Tus préstamos',s:'Vehículo, vivienda, personal…',ok:(S.loans||[]).length>0||!!no.prestamos,no:1,go:()=>openLoan()},
+    {k:'inversiones',t:'Tus inversiones',s:'Certificados, bonos, fondos…',ok:inv.length>0||!!no.inversiones,no:1,go:()=>openInvChooser(true)}];
+}
+function completaHTML(){
+  if(S.example||!S.onboarded||S.cmpHide)return '';const P=completaPasos(),n=P.filter(p=>p.ok).length;if(n===P.length)return '';
+  const li=p=>`<li class="${p.ok?'ok':''}"><button type="button" class="cmp-b" data-cmp="${p.k}"><span class="cmp-ic" aria-hidden="true">${p.ok?oic('check'):''}</span><span class="cmp-t"><b>${esc(p.t)}</b><small>${p.ok?(S.cmpNo||{})[p.k]?'No tienes':'Listo':esc(p.s)}</small></span><span class="sr">${p.ok?', listo':', pendiente'}</span></button>${!p.ok&&p.no?`<button type="button" class="link-btn cmp-no" data-cmpno="${p.k}">No tengo</button>`:''}</li>`;
+  const O=P.filter(p=>!p.ok).concat(P.filter(p=>p.ok)),A=O.slice(0,3),B=O.slice(3);
+  return `<section class="cmp" aria-labelledby="cmpT"><div class="cmp-h"><h2 id="cmpT">Completa tu Caoba · ${n} de ${P.length}</h2><button type="button" class="link-btn" id="cmpHide">Ocultar</button></div>
+    <div class="cmp-bar" role="progressbar" aria-label="Pasos completados" aria-valuemin="0" aria-valuemax="${P.length}" aria-valuenow="${n}"><i style="width:${n/P.length*100}%"></i></div>
+    <ul class="cmp-l">${A.map(li).join('')}</ul>${B.length?`<details class="cmp-more"${cmpOpen?' open':''}><summary>Ver los ${P.length} pasos</summary><ul class="cmp-l">${B.map(li).join('')}</ul></details>`:''}</section>`;
+}
+function bindCompleta(){
+  const P=completaPasos();
+  document.querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>{const p=P.find(x=>x.k===b.dataset.cmp);if(p){track('completa_paso',{paso:p.k});p.go()}});
+  document.querySelectorAll('[data-cmpno]').forEach(b=>b.onclick=()=>{S.cmpNo=Object.assign({},S.cmpNo,{[b.dataset.cmpno]:1});save();render()});
+  const d=$('.cmp-more');if(d)d.ontoggle=()=>{cmpOpen=d.open};
+  const h=$('#cmpHide');if(h)h.onclick=()=>{S.cmpHide=true;save();render();toast('Listo. Puedes volver a verlo en Ajustes.')};
+}
+/* ---------- Preguntas del perfil: una a la vez, con «Omitir», desde el tercer día de uso ---------- */
+const PERF_Q=[['age','¿Cuántos años tienes?'],['prov','¿En qué provincia vives?'],['occ','¿A qué te dedicas?'],['sex','¿Cuál es tu sexo?']];
+function perfilPregunta(){
+  if(S.example||!S.onboarded||!S.alta||Date.now()-S.alta<2*864e5)return null;
+  const A=S.profAsk||{},P=S.profile||{};if(A.at&&isoLocal(new Date(A.at))===today())return null;
+  return PERF_Q.find(([k])=>!P[k]&&!(A.skip||[]).includes(k))||null;
+}
+function perfilHTML(){
+  const q=perfilPregunta();if(!q)return '';const [k,t]=q,i=PERF_Q.findIndex(x=>x[0]===k)+1;
+  const ctl=k==='age'?`<input id="pqV" inputmode="numeric" maxlength="3" placeholder="30" aria-labelledby="pqT">`
+    :k==='prov'?`<select id="pqV" aria-labelledby="pqT"><option value="">Elige</option>${PROVINCIAS.map(p=>`<option>${p}</option>`).join('')}</select>`
+    :k==='occ'?`<select id="pqV" aria-labelledby="pqT"><option value="">Elige</option>${OCUPACIONES.map(p=>`<option>${p}</option>`).join('')}</select>`
+    :`<div class="o-chips" role="radiogroup" aria-labelledby="pqT">${[['mujer','Mujer'],['hombre','Hombre'],['nd','Prefiero no decirlo']].map(([v,l])=>pill('pqS',v,l,false)).join('')}</div>`;
+  return `<section class="pq" aria-labelledby="pqT"><p class="pq-n">Una pregunta rápida · ${i} de ${PERF_Q.length}</p><h2 id="pqT">${t}</h2>${ctl}
+    <p class="hint">Así te mostramos información para tu etapa de vida. Es opcional y solo lo ves tú.</p><p class="err" id="pqErr" role="alert"></p>
+    <div class="pq-b"><button type="button" class="btn" id="pqOk">Guardar</button><button type="button" class="btn ghost" id="pqSkip">Omitir</button></div></section>`;
+}
+function bindPerfil(){
+  const q=perfilPregunta(),ok=$('#pqOk');if(!q||!ok)return;const k=q[0],A=()=>(S.profAsk=S.profAsk||{skip:[]},S.profAsk.skip=S.profAsk.skip||[],S.profAsk);
+  ok.onclick=()=>{let v=k==='sex'?((document.querySelector('[name=pqS]:checked')||{}).value||''):($('#pqV').value||'').trim();
+    if(k==='age'){v=v.replace(/\D/g,'');if(v&&(+v<16||+v>110)){$('#pqErr').textContent='Escribe solo el número de años.';return}}
+    if(!v){$('#pqErr').textContent='Elige una opción o toca «Omitir».';return}
+    S.profile=Object.assign({},S.profile,{[k]:v});A().at=Date.now();save();track('perfil_respuesta',{campo:k});render();toast('Guardado')};
+  $('#pqSkip').onclick=()=>{A().skip.push(k);A().at=Date.now();save();track('perfil_omitida',{campo:k});render()};
+}
 /* ---------- Cuenta y sincronización en la nube (Supabase) ---------- */
 const SUPABASE_URL='https://blvwglrfnwgndflfduir.supabase.co', SUPABASE_KEY='sb_publishable_I7WGlO8D0B0uflXjDOQcnQ_vrqCAnM6';
 const APP_URL='https://dylanvargas02.github.io/invierterd/';
 const SUPA_JS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
-let sb=null,sbUser=null,syncTimer=null,syncState='idle',accStep={email:'',sent:false},loginFor='',accMode='pw';
+let sb=null,sbUser=null,syncTimer=null,syncState='idle',accStep={email:'',sent:false},loginFor='',accMode='otp';
+/* Contexto de la hoja de cuenta: 'guardar' (crear cuenta para respaldar) o 'entrar' (ya tengo cuenta); origen y hora del aviso para medir */
+let accCtx='guardar',accOrigen='',accPromptAt=0;
 const canCloud=()=>/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(SUPABASE_URL);
 const isPublished=()=>/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 function persistLocal(){let j='';try{j=JSON.stringify(S);localStorage.setItem(KEY,j)}catch(e){}nativeMirror(j)}
@@ -5411,7 +5533,7 @@ async function afterLogin(){
   if(!sbUser||loginFor===sbUser.id)return;loginFor=sbUser.id;checkAdmin();rememberMail(sbUser.email);
   try{
     const row=await fetchRemote();
-    if(!row){if(!S.example){S._owner=sbUser.id;await pushNow();toast('Tus datos quedaron guardados en tu cuenta')}else{toast('Sesión iniciada. Organicemos tus finanzas.');S.onbDismissed=true;save();openOnboarding(true)}return}
+    if(!row){if(!S.example){S._owner=sbUser.id;await pushNow();toast('Tus datos quedaron guardados en tu cuenta')}else{toast('Sesión iniciada. Empecemos.');S.onbDismissed=true;save();openQuickStart()}return}
     const remoteT=Date.parse(row.updated_at)||0, mine=S._owner===sbUser.id, dirty=(S._upd||0)>(S._synced||0);
     if(S.example||(S._owner&&!mine)||(mine&&!dirty)){if(remoteT!==(S._synced||0)||!mine)applyRemote(row);syncState='ok';paintAcc();return}
     if(mine&&dirty&&remoteT<=(S._synced||0)){await pushNow();return}
@@ -5462,21 +5584,21 @@ function openAccount(){
     $('#aPriv').onclick=openPrivacy;return;
   }
   if(accStep.sent&&accStep.email)return openCodeStep();
-  const signup=accMode==='new',forgot=accMode==='forgot',otp=accMode==='otp';
-  sheet(`<h3>${signup?'Crea tu cuenta':forgot?'Recupera tu contraseña':otp?'Entra con un código':'Inicia sesión'}</h3><form class="form" id="f" novalidate>
-      <p class="lead-s">${signup?'Con tu cuenta, tus datos quedan guardados y los ves en cualquier teléfono o computadora.':forgot?'Escribe el correo de tu cuenta. Te enviaremos un código para crear una contraseña nueva.':otp?'Te enviaremos un código de '+OTP_LEN+' dígitos a tu correo.':'Entra con tu correo y tu contraseña.'}</p>
-      ${otp||forgot?'':`<div class="seg tiny acc-tabs" role="group" aria-label="Cuenta"><button type="button" data-am="pw" aria-pressed="${!signup}">Ya tengo cuenta</button><button type="button" data-am="new" aria-pressed="${signup}">Crear cuenta</button></div>`}
+  const signup=accMode==='new',forgot=accMode==='forgot',otp=accMode==='otp',entrar=accCtx==='entrar';
+  if(!accPromptAt)accPromptAt=Date.now();
+  sheet(`<h3>${forgot?'Recupera tu contraseña':otp?(entrar?'Entra a tu cuenta':'Guarda tus datos para verlos en otro teléfono'):'Entra con tu contraseña'}</h3><form class="form" id="f" novalidate>
+      <p class="lead-s">${forgot?'Escribe el correo de tu cuenta. Te enviaremos un código para crear una contraseña nueva.':otp?`Escribe tu correo y te enviamos un código de ${OTP_LEN} dígitos. No necesitas contraseña${entrar?': si es tu primera vez, la cuenta se crea con ese código.':'.'}`:'Si creaste una contraseña en Ajustes, entra con ella.'}</p>
       <div class="field"><label for="aEmail">Correo electrónico</label><input id="aEmail" type="email" inputmode="email" autocomplete="email" value="${esc(accStep.email)}" placeholder="tu@correo.com"></div>
-      ${otp||forgot?'':`<div class="field"><label for="aPass">Contraseña</label><div class="pw"><input id="aPass" type="password" autocomplete="${signup?'new-password':'current-password'}" placeholder="${signup?'Al menos 8 caracteres':'Tu contraseña'}"><button type="button" class="pw-eye" id="aEye" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div></div>
-      ${signup?'<div class="field"><label for="aPass2">Repite la contraseña</label><input id="aPass2" type="password" autocomplete="new-password"></div>':''}`}
+      ${otp||forgot?'':`<div class="field"><label for="aPass">Contraseña</label><div class="pw"><input id="aPass" type="password" autocomplete="current-password" placeholder="Tu contraseña"><button type="button" class="pw-eye" id="aEye" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div></div>`}
       <div class="err" id="err" role="alert"></div>
-      <button class="btn" type="submit">${otp?'Enviarme un código':forgot?'Enviarme el código':signup?'Crear mi cuenta':'Entrar'}</button>
-      <div class="acc-links">${accMode==='pw'?'<button class="link-btn" type="button" id="aForgot">¿Olvidaste tu contraseña?</button>':''}${forgot?'<button class="link-btn" type="button" id="aSwap" data-to="pw">Volver a iniciar sesión</button>':`<button class="link-btn" type="button" id="aSwap" data-to="${otp?'pw':'otp'}">${otp?'Usar contraseña':'Prefiero recibir un código por correo'}</button>`}</div>
-      <p class="hint">Si ya registraste datos en este teléfono, se guardan en tu cuenta al entrar. <button class="link-btn" type="button" id="aPriv">Privacidad</button></p>
+      <button class="btn" type="submit">${otp?'Enviarme un código':forgot?'Enviarme el código':'Entrar'}</button>
+      ${otp&&accOrigen==='movimiento'?'<button class="btn ghost" type="button" id="aLater">Ahora no</button>':''}
+      <div class="acc-links">${accMode==='pw'?'<button class="link-btn" type="button" id="aForgot">¿Olvidaste tu contraseña?</button>':''}${forgot?'<button class="link-btn" type="button" id="aSwap" data-to="pw">Volver</button>':`<button class="link-btn" type="button" id="aSwap" data-to="${otp?'pw':'otp'}">${otp?'Tengo contraseña':'Prefiero recibir un código por correo'}</button>`}</div>
+      <p class="hint">${entrar?'Si ya registraste datos en este teléfono, se guardan en tu cuenta al entrar.':'Tus datos siguen en este teléfono aunque no crees la cuenta.'} <button class="link-btn" type="button" id="aPriv">Privacidad</button></p>
   </form>`,'var(--brand)');
+  const lt=$('#aLater');if(lt)lt.onclick=()=>{accLuego();close()};
   const err=m=>{$('#err').textContent=m};
   const pv=$('#aPriv');if(pv)pv.onclick=openPrivacy;
-  document.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{accStep.email=$('#aEmail').value.trim();accMode=b.dataset.am;openAccount()});
   const sw=$('#aSwap');if(sw)sw.onclick=()=>{accStep.email=($('#aEmail')||{value:''}).value.trim();accMode=sw.dataset.to;accStep.sent=false;openAccount()};
   const eye=$('#aEye');if(eye)eye.onclick=()=>{const i=$('#aPass'),on=i.type==='password';i.type=on?'text':'password';eye.textContent=on?'Ocultar':'Ver';eye.setAttribute('aria-pressed',on)};
   const fg=$('#aForgot');if(fg)fg.onclick=()=>{accStep.email=$('#aEmail').value.trim();accMode='forgot';openAccount()};
@@ -5544,7 +5666,9 @@ function openCodeStep(){
     try{const c=await sbClient();const {data,error}=await c.auth.verifyOtp(lk?{token_hash:lk.hash,type:lk.type}:{email,token:c0,type:k==='signup'?'signup':k==='recovery'?'recovery':'email'});if(error)throw error;
       sbUser=data.user;accStep={email:'',sent:false};clearInterval(otpTimer);close();paintAcc();
       if(k==='recovery'){loginFor=sbUser.id;openNewPassword(true);return}
-      toast(k==='signup'?'Cuenta confirmada':'Sesión iniciada');track(k==='signup'?'cuenta_creada':'sesion_iniciada');afterLogin()}
+      const u=data.user||{},nuevo=k==='signup'||(u.created_at?Date.now()-Date.parse(u.created_at)<5*60e3:accCtx==='guardar');
+      track(nuevo?'cuenta_creada':'sesion_iniciada',{seg:accPromptAt?Math.min(999,Math.round((Date.now()-accPromptAt)/1000)):0,origen:accOrigen||'cuenta'});accPromptAt=0;
+      toast(nuevo?'Cuenta creada. Tus datos quedan guardados.':'Sesión iniciada');afterLogin()}
     catch(x){err(friendlyAuth(x));B.forEach(i=>i.value='');B[0].focus();b.disabled=false;b.textContent=lbl}};
 }
 function openNewPassword(thenSync){
@@ -5592,6 +5716,18 @@ function dueDate(c){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n
 function daysTo(d){const n=new Date();n.setHours(0,0,0,0);return Math.round((d-n)/DAY)}
 function utilColor(u){return u<.3?'var(--grow-glow)':u<.7?'var(--debt-glow)':'var(--spend-glow)'}
 
+
+/* ---------- Aviso para guardar los datos en una cuenta ----------
+   Sale después del primer movimiento registrado (y, si se pospone, como mucho una vez al día) o al abrir «Tu cuenta».
+   Solo correo y código: signInWithOtp con shouldCreateUser crea la cuenta y afterLogin() sube lo que hay en el teléfono. */
+const ACC_AVISO=KEY+'.avisoCuenta';
+function accLuego(){try{localStorage.setItem(ACC_AVISO,today())}catch(e){}track('aviso_cuenta_luego',{origen:accOrigen||'cuenta'})}
+function accAviso(origen){
+  if(sbUser||S.example||!canCloud()||!isPublished()||$('#scrim'))return;
+  let ult='';try{ult=localStorage.getItem(ACC_AVISO)||''}catch(e){}if(ult===today())return;
+  try{localStorage.setItem(ACC_AVISO,today())}catch(e){}
+  accCtx='guardar';accOrigen=origen;accMode='otp';accStep={email:'',sent:false};accPromptAt=Date.now();track('aviso_cuenta',{origen});openAccount();
+}
 /* ---------- Foto financiera ---------- */
 function snapshot(t){
   const T=totals(t);
@@ -5700,12 +5836,13 @@ function vResumen(){
   ];
   const full=groups.filter(g=>g.items.length),miss=groups.filter(g=>!g.items.length);
   $('#view').innerHTML=`<div class="res-g"><div class="col-a">
-    ${S.onboarded||S.example?'':`<button class="onb-cta" id="goOnb"><span><b>Empieza tu organización financiera</b><small>${S.onbDraft&&S.onbDraft.step>1?'Sigue donde lo dejaste · paso '+Math.min(S.onbDraft.step,total)+' de '+total:'Unos 5 minutos, paso a paso.'}</small></span><span aria-hidden="true">›</span></button>`}
+    ${S.onboarded||S.example?'':`<button class="onb-cta" id="goOnb"><span><b>Empieza tu organización financiera</b><small>Tu nombre y listo.</small></span><span aria-hidden="true">›</span></button>`}
     <div class="qa" role="group" aria-label="Registrar">
       <button type="button" class="qa-b inc" id="qaInc"><span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Ingreso</button>
       <button type="button" class="qa-b exp" id="qaExp"><span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>Gasto</button>
       <button type="button" class="qa-b more" id="qaMore" aria-label="Agregar cuentas, tarjetas, préstamos, inversiones y más"><span class="qa-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>Agregar</button>
     </div>
+    ${completaHTML()}${perfilHTML()}
     ${payBannerHTML()}
     <section class="deep hero brandc${neg?' neg':''}">
       <div class="hero-top"><span class="lbl">Saldo neto · ${S.base}</span>${F.debt>0?`<div class="seg-mini" role="group" aria-label="Incluir deudas"><button data-nm="con" aria-pressed="${netMode==='con'}">Con deudas</button><button data-nm="sin" aria-pressed="${netMode==='sin'}">Sin deudas</button></div>`:''}</div>
@@ -5727,7 +5864,7 @@ function vResumen(){
     </div></div>`;
   document.querySelectorAll('[data-nm]').forEach(b=>b.onclick=()=>{netMode=b.dataset.nm;render()});
   document.querySelectorAll('details.grp,details.ent').forEach(d=>d.ontoggle=()=>{openG[d.dataset.g]=d.open});
-  const go=$('#goOnb');if(go)go.onclick=()=>openOnboarding(false);
+  const go=$('#goOnb');if(go)go.onclick=()=>openQuickStart();bindCompleta();bindPerfil();
   $('#qaInc').onclick=()=>openExpense('ingreso');$('#qaExp').onclick=()=>openExpense('gasto');$('#qaMore').onclick=openAddMenu;
   $('#addAcc').onclick=()=>openSaving({type:'Cuenta de ahorro'});$('#addCard').onclick=()=>openCard();$('#addInv').onclick=()=>openInvChooser();
   $('#calOpen').onclick=()=>openCalendar();
@@ -6439,7 +6576,7 @@ function openExpense(kind='gasto',keep={},editId){
     const x=inc?{...base,src:catV,nat:(document.querySelector('[name=eNat]:checked')||{}).value||'variable'}:{...base,cat:catV};
     if(ed){x.id=ed.id;Object.assign(ed,x);applyVia(ed,1,k)}else{applyVia(x,1,k);(inc?S.incomes:S.expenses).push(x)}
     S.lastVia=Object.assign({},S.lastVia||{},{[k]:v});if(!ed)track(inc?'ingreso_registrado':'gasto_registrado');
-    save();close();render();toast(ed?'Cambios guardados':inc?'Ingreso guardado':o&&o.k==='c'?'Gasto guardado en la tarjeta':'Gasto guardado')};
+    save();close();render();toast(ed?'Cambios guardados':inc?'Ingreso guardado':o&&o.k==='c'?'Gasto guardado en la tarjeta':'Gasto guardado');if(!ed)setTimeout(()=>accAviso('movimiento'),1800)};
 }
 
 /* openSaving vive ahora en 24-producto.js (formulario por bloques) */
@@ -6519,7 +6656,7 @@ function openSettings(){
   <section class="set-me"><span class="set-av" aria-hidden="true">${nm?esc(nm[0].toUpperCase()):sic('user')}</span>
     <div class="set-me-t"><label for="aName" class="sr">Tu nombre</label><input id="aName" value="${esc(nm)}" maxlength="30" placeholder="Escribe tu nombre" autocomplete="given-name">
       <small>${who?'Conectado como '+esc(who):'Sin cuenta: tus datos viven solo en este teléfono'}</small></div>
-    <button type="button" class="btn ${who?'ghost':''} set-acc" id="aAcc">${who?'Tu cuenta':'Iniciar sesión'}</button></section>
+    <button type="button" class="btn ${who?'ghost':''} set-acc" id="aAcc">${who?'Tu cuenta':'Guardar mis datos'}</button></section>
   <section class="set-g"><h4>Cómo ves tu dinero</h4><div class="set-card set-form">
     <div class="set-f"><span class="set-l" id="lBase">Moneda de tus totales</span><div aria-labelledby="lBase">${seg('aBase',[['DOP','Pesos · RD$'],['USD','Dólares · US$']],S.base==='USD'?'USD':'DOP')}</div></div>
     <div class="set-f"><label for="aUsd">Tasa del dólar</label><div class="set-rate"><span>US$1 =</span><span class="set-rd">RD$</span><input id="aUsd" inputmode="decimal" value="${S.rates.USD}"></div><small class="set-msg" id="aUsdMsg" aria-live="polite">Convierte tus montos en dólares a pesos.</small></div>
@@ -6529,6 +6666,8 @@ function openSettings(){
   <section class="set-g"><h4>Tus datos</h4><div class="set-card">
     ${setRow('aProf','user','Perfiles financieros',(S.profiles&&S.profiles.list.length>1?'En uso: '+esc(activeProfile().name)+' · ':'')+'Personal, familiar, compartido o negocio')}
     ${setRow('aPerf','user','Tu perfil','Edad, provincia y ocupación')}
+    ${who?setRow('aPw','shield','Contraseña (opcional)','Para entrar con correo y contraseña además del código'):''}
+    ${S.cmpHide&&!S.example?setRow('aCmp','guide','Completa tu Caoba','Vuelve a mostrar los pasos en tu resumen'):''}
     ${setRow('aCats','tag','Mis categorías','Agrega o quita categorías y tipos de ingreso')}
     ${setRow('aXl','tag','Exportar a Excel','Una hoja por sección, con filtros y totales')}
     ${setRow('aBkE','shield','Guardar un respaldo','Un archivo con tus datos, para pasarlos a otro teléfono o a la app')}
@@ -6560,7 +6699,8 @@ function openSettings(){
   const usd=$('#aUsd'),msg=$('#aUsdMsg');
   usd.onchange=()=>{const u=rate(usd.value);if(!(u>1&&u<1000)){msg.textContent='Escribe un número válido, por ejemplo 60.90.';msg.classList.add('bad');usd.value=S.rates.USD;return}
     S.rates=Object.assign({},S.rates,{USD:u});msg.classList.remove('bad');msg.textContent='Guardado. US$1 = '+fmt(u,'DOP');live()};
-  $('#aAcc').onclick=()=>{close();openAccount()};
+  $('#aAcc').onclick=()=>{close();if(!sbUser){accCtx=hasRealData()?'guardar':'entrar';accOrigen='ajustes';accMode='otp';accPromptAt=Date.now();accStep={email:'',sent:false};track('aviso_cuenta',{origen:'ajustes'})}openAccount()};
+  const pw=$('#aPw');if(pw)pw.onclick=()=>openNewPassword(false);const cm=$('#aCmp');if(cm)cm.onclick=()=>{S.cmpHide=false;save();close();setView('resumen');render();scrollTo(0,0)};
   $('#aPrv').onclick=()=>{close();openPrivacy()};$('#aTer').onclick=openTerms;$('#aSup').onclick=()=>openSupport();$('#aNov').onclick=()=>openChangelog(true);
   $('#aCats').onclick=openMyCats;
   $('#aTut').onclick=()=>{close();startTour()};
@@ -6747,11 +6887,28 @@ async function admUsage(){
     const tbl=(o,h)=>`<table class="adm-t"><thead><tr><th>${h}</th><th class="num">Veces</th></tr></thead><tbody>${Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${v.toLocaleString('es-DO')}</td></tr>`).join('')}</tbody></table>`;
     $('#admBody').innerHTML=`<div class="adm-kpi num"><div><small>Eventos · 30 días</small><b>${tot.toLocaleString('es-DO')}</b></div><div><small>Días con uso</small><b>${days.length}</b></div><div><small>Dispositivos en el mejor día</small><b>${Math.max(...days.map(d=>byDay[d].d))}</b></div></div>
       <h4 class="menu-g">Eventos por día</h4><div class="adm-bars" role="img" aria-label="Eventos por día en los últimos 30 días">${days.map(d=>`<span title="${d}: ${byDay[d].n}" style="--h:${(byDay[d].n/mx*100).toFixed(1)}%"></span>`).join('')}</div><div class="adm-bx num"><span>${esc(days[0])}</span><span>${esc(days[days.length-1])}</span></div>
+      <div id="admReg"></div>
       <h4 class="menu-g">Pantallas más vistas</h4>${tbl(bySc,'Pantalla')}
       <h4 class="menu-g">Acciones</h4>${tbl(byEv,'Evento')}
       <h4 class="menu-g">Plataforma</h4>${tbl(byPl,'Dónde')}
       <p class="hint">Solo cuenta a quienes aceptaron compartir estadísticas. No incluye montos, nombres ni datos de cuentas.</p>`;
+    admRegistro(c);
   }catch(x){$('#admBody').innerHTML='<p class="err">No se pudo cargar el resumen. Revisa tu conexión.</p>'}
+}
+/* Registro sin fricción: tiempo hasta el resumen (meta < 10 s), del aviso a la cuenta creada (meta < 40 s) y % que guarda su cuenta */
+async function admRegistro(c){
+  const el=$('#admReg');if(!el)return;
+  try{const desde=new Date(Date.now()-30*864e5).toISOString();
+    const {data,error}=await c.from('usage_events').select('event,anon_id,props').in('event',['registro_rapido','aviso_cuenta','cuenta_creada']).gte('at',desde).limit(5000);if(error)throw error;
+    const med=a=>{if(!a.length)return null;a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+    const seg=ev=>data.filter(r=>r.event===ev&&r.props&&typeof r.props.seg==='number').map(r=>r.props.seg);
+    const R=seg('registro_rapido'),C=seg('cuenta_creada'),dev=ev=>new Set(data.filter(r=>r.event===ev).map(r=>r.anon_id)).size,av=dev('aviso_cuenta'),cc=dev('cuenta_creada');
+    const pc=(a,lim)=>a.length?Math.round(a.filter(x=>x<lim).length/a.length*100)+' %':'—',f=v=>v==null?'—':v.toFixed(1)+' s';
+    el.innerHTML=`<h4 class="menu-g">Registro · 30 días</h4><div class="adm-kpi num">
+      <div><small>Abrir → resumen (mediana)</small><b>${f(med(R))}</b><small>${pc(R,10)} en menos de 10 s · ${R.length} registros</small></div>
+      <div><small>Aviso → cuenta creada (mediana)</small><b>${f(med(C))}</b><small>${pc(C,40)} en menos de 40 s · ${C.length} cuentas</small></div>
+      <div><small>Guardan su cuenta</small><b>${av?Math.round(cc/av*100)+' %':'—'}</b><small>${cc} de ${av} dispositivos que vieron el aviso</small></div></div>`;
+  }catch(x){el.innerHTML='<p class="hint">No se pudieron calcular las métricas de registro.</p>'}
 }
 /* ---------- Perfiles financieros: Personal, Familiar, Compartido o Negocio ----------
    Una sola cuenta de acceso con varios conjuntos de finanzas. El perfil activo vive en S como siempre;
@@ -7415,12 +7572,12 @@ function openMeMenu(){
       ${row('meAdm','<path d="M4 6h16M4 12h16M4 18h10"/>','Administrar perfiles','Cambiar nombre, tipo o eliminar')}</div>
     <h4 class="menu-g">Cuenta de acceso</h4>
     <div class="menu">${who?row('meAcc','<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>','Tu cuenta y sincronización',esc(syncLabel()))+row('meMail','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>','Entrar con otro correo','Otra persona o un acceso separado')+row('meOut','<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>','Cerrar sesión','Tus datos quedan guardados en tu cuenta','danger')
-      :row('meLogin','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>','Iniciar sesión o crear cuenta','Guarda tus datos y velos en cualquier teléfono')}</div>
+      :row('meLogin','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>','Guarda tus datos o entra a tu cuenta','Con tu correo y un código, sin contraseña')}</div>
     <p class="hint me-note"><b>Perfil</b> separa tus finanzas dentro de tu misma cuenta. <b>Otro correo</b> es otra cuenta: sus datos nunca se mezclan con los tuyos.</p>`,'var(--brand)');
   document.querySelectorAll('[data-me-prof]').forEach(b=>b.onclick=()=>{if(b.dataset.meProf===P.active)return close();switchProfile(b.dataset.meProf)});
   $('#meMine').onclick=openMyProfile;$('#meAdm').onclick=openProfiles;const a=$('#meAdd');if(a)a.onclick=()=>openProfileForm();
   const g=(id,f)=>{const e=$(id);if(e)e.onclick=f};
-  g('#meAcc',()=>openAccount());g('#meLogin',()=>{accMode='pw';accStep={email:'',sent:false};openAccount()});
+  g('#meAcc',()=>openAccount());g('#meLogin',()=>{accCtx=hasRealData()?'guardar':'entrar';accOrigen='cuenta';accMode='otp';accPromptAt=Date.now();accStep={email:'',sent:false};track('aviso_cuenta',{origen:'cuenta'});openAccount()});
   g('#meOut',()=>signOutHere('Sesión cerrada. Tus datos siguen en tu cuenta.'));g('#meMail',openOtherMail);
 }
 function openOtherMail(){
@@ -7429,7 +7586,7 @@ function openOtherMail(){
     ${L.length?`<h4 class="menu-g">Usados en este teléfono</h4><div class="menu">${L.map(e=>`<button type="button" class="menu-r" data-mail="${esc(e)}"><span class="menu-ic" style="--mc:var(--brand)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><b>${esc(e)}</b><small>Te pediremos la contraseña o un código</small></span>${chev}</button>`).join('')}</div>`:''}
     <button class="btn" type="button" id="omNew">${L.length?'Usar otro correo':'Continuar'}</button><button class="btn ghost" type="button" id="omNo">Cancelar</button>
     <p class="hint">Caoba recuerda solo los correos, nunca las contraseñas.</p></div>`,'var(--brand)');
-  const go=async e=>{await signOutHere();accMode='pw';accStep={email:e||'',sent:false};openAccount()};
+  const go=async e=>{await signOutHere();accCtx='entrar';accOrigen='otro_correo';accMode='otp';accStep={email:e||'',sent:false};openAccount()};
   document.querySelectorAll('[data-mail]').forEach(b=>b.onclick=()=>go(b.dataset.mail));$('#omNew').onclick=()=>go('');$('#omNo').onclick=openMeMenu;
 }
 /* ---------- Privacidad, términos de uso y soporte ----------

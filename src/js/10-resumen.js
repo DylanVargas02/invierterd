@@ -106,12 +106,13 @@ function vResumen(){
   ];
   const full=groups.filter(g=>g.items.length),miss=groups.filter(g=>!g.items.length);
   $('#view').innerHTML=`<div class="res-g"><div class="col-a">
-    ${S.onboarded||S.example?'':`<button class="onb-cta" id="goOnb"><span><b>Empieza tu organización financiera</b><small>${S.onbDraft&&S.onbDraft.step>1?'Sigue donde lo dejaste · paso '+Math.min(S.onbDraft.step,total)+' de '+total:'Unos 5 minutos, paso a paso.'}</small></span><span aria-hidden="true">›</span></button>`}
+    ${S.onboarded||S.example?'':`<button class="onb-cta" id="goOnb"><span><b>Empieza tu organización financiera</b><small>Tu nombre y listo.</small></span><span aria-hidden="true">›</span></button>`}
     <div class="qa" role="group" aria-label="Registrar">
       <button type="button" class="qa-b inc" id="qaInc"><span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Ingreso</button>
       <button type="button" class="qa-b exp" id="qaExp"><span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>Gasto</button>
       <button type="button" class="qa-b more" id="qaMore" aria-label="Agregar cuentas, tarjetas, préstamos, inversiones y más"><span class="qa-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>Agregar</button>
     </div>
+    ${completaHTML()}${perfilHTML()}
     ${payBannerHTML()}
     <section class="deep hero brandc${neg?' neg':''}">
       <div class="hero-top"><span class="lbl">Saldo neto · ${S.base}</span>${F.debt>0?`<div class="seg-mini" role="group" aria-label="Incluir deudas"><button data-nm="con" aria-pressed="${netMode==='con'}">Con deudas</button><button data-nm="sin" aria-pressed="${netMode==='sin'}">Sin deudas</button></div>`:''}</div>
@@ -133,7 +134,7 @@ function vResumen(){
     </div></div>`;
   document.querySelectorAll('[data-nm]').forEach(b=>b.onclick=()=>{netMode=b.dataset.nm;render()});
   document.querySelectorAll('details.grp,details.ent').forEach(d=>d.ontoggle=()=>{openG[d.dataset.g]=d.open});
-  const go=$('#goOnb');if(go)go.onclick=()=>openOnboarding(false);
+  const go=$('#goOnb');if(go)go.onclick=()=>openQuickStart();bindCompleta();bindPerfil();
   $('#qaInc').onclick=()=>openExpense('ingreso');$('#qaExp').onclick=()=>openExpense('gasto');$('#qaMore').onclick=openAddMenu;
   $('#addAcc').onclick=()=>openSaving({type:'Cuenta de ahorro'});$('#addCard').onclick=()=>openCard();$('#addInv').onclick=()=>openInvChooser();
   $('#calOpen').onclick=()=>openCalendar();

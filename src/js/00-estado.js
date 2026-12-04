@@ -91,6 +91,7 @@ if(S.example&&(S.ver||0)<4){const keep={base:S.base,rates:S.rates,theme:S.theme}
 S.alertasMk=S.alertasMk||[];S.cards=S.cards||[];S.incomes=S.incomes||[];S.recurring=S.recurring||[];S.goals=S.goals||[];S.pending=S.pending||[];
 if(!S.catBudget){S.catBudget={};if(S.budget>0)S.catBudget.otros=S.budget}
 S.home=S.home||{on:false,partner:'',adj:0};
+if(S.onboarded&&!S.example&&!S.alta)S.alta=Date.now();
 function save(){S._upd=Date.now();persistLocal();schedulePush()}
 let view='resumen'; try{view=localStorage.getItem(KEY+'.view')||'resumen'}catch(e){}
 let movSeg='gastos', cuSeg='cuentas';

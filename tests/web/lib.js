@@ -9,4 +9,6 @@ const cache={};
 function datos(n){if(!cache[n])cache[n]=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(__dirname,'datos',n+'.json.gz'))).toString('utf8'));return cache[n]}
 // Las fuentes web externas no hacen falta en las pruebas: se bloquean para que no haya esperas de red
 async function fonts(ctx){await ctx.route(/fonts\.googleapis\.com|fonts\.gstatic\.com/,r=>r.abort())}
-module.exports={OUT,BASE,BASE_WWW,datos,fonts};
+/* El aviso «Guarda tus datos» sale tras el primer movimiento; las pruebas que no lo revisan lo marcan como ya visto hoy */
+const sinAviso=ctx=>ctx.addInitScript(()=>{try{const d=new Date();localStorage.setItem('alcancia.v1.avisoCuenta',d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}catch(e){}});
+module.exports={sinAviso,OUT,BASE,BASE_WWW,datos,fonts};

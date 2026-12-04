@@ -8,7 +8,7 @@ const APP=`window.capacitorApp={App:{addListener:(e,f)=>{window.__L[e]=f},getLau
 const PREF=`window.capacitorPreferences={Preferences:{set:async a=>{window.__prefs[a.key]=a.value},get:async a=>({value:window.__prefs[a.key]||null})}};`;
 (async()=>{const b=await chromium.launch();
 // --- Web: respaldo
-let c=await b.newContext({viewport:{width:390,height:844},acceptDownloads:true});let p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
+let c=await b.newContext({viewport:{width:390,height:844},acceptDownloads:true});await require('./lib.js').sinAviso(c);let p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
 await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
 await p.click('#wStart');await p.fill('#oName','Web');for(let i=0;i<12;i++){if(await p.$('#gNo'))await p.click('#gNo');else if(await p.$('#onbLayer #oNext'))await p.click('#oNext');else break;await p.waitForTimeout(100)}
 await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#layer').innerHTML='');
@@ -17,7 +17,7 @@ await p.click('#setBtn');const [dl]=await Promise.all([p.waitForEvent('download'
 const bk=JSON.parse(fs.readFileSync(path,'utf8'));ok(bk.app==='caoba'&&bk.datos.expenses.some(e=>e.amt===777)&&dl.suggestedFilename().startsWith('caoba-respaldo-'),'web: respaldo descargado con los datos');
 await c.close();
 // --- App Android (www) simulada
-c=await b.newContext({viewport:{width:390,height:844}});
+c=await b.newContext({viewport:{width:390,height:844}});await require('./lib.js').sinAviso(c);
 await c.route(/vendor\/capacitor\.js/,r=>r.fulfill({contentType:'text/javascript',body:CAP}));await c.route(/vendor\/cap-app\.js/,r=>r.fulfill({contentType:'text/javascript',body:APP}));await c.route(/vendor\/cap-preferences\.js/,r=>r.fulfill({contentType:'text/javascript',body:PREF}));
 await c.route(/rest\/v1\/market_latest/,r=>r.fulfill({contentType:'application/json',body:JSON.stringify([{id:7,institution:'Banco Central',product:'tasa_cambio',currency:'USD',rate:60.0061,rate_type:'compra',observed_at:'2026-11-17T12:00:00Z',source_name:'BCRD',status:'real'}])}));
 p=await c.newPage();p.on('pageerror',x=>E.push('app: '+x.message));
@@ -25,7 +25,7 @@ await p.goto(BASE_WWW);await p.waitForTimeout(500);await p.evaluate(()=>document
 ok(await p.evaluate(()=>document.documentElement.classList.contains('native')),'app: detecta Android');
 ok(!(await p.evaluate(()=>navigator.serviceWorker&&navigator.serviceWorker.controller)),'app: sin service worker');
 // importar el respaldo de la web
-await p.click('#wStart');await p.click('#oLater');await p.waitForTimeout(200);
+await p.click('#wStart');await p.fill('#oName','Tmp');await p.click('#oNext');await p.waitForTimeout(200);
 await p.click('#setBtn');const [fc]=await Promise.all([p.waitForEvent('filechooser'),p.click('#aBkI')]);await fc.setFiles(path);await p.waitForTimeout(300);
 ok(/Restaurar este respaldo/.test(await p.textContent('.sheet')),'app: pide confirmar antes de restaurar');await p.click('#bkYes');await p.waitForTimeout(1500);
 let st=await p.evaluate(()=>JSON.parse(localStorage.getItem('alcancia.v1')));ok(st.name==='Web'&&st.expenses.some(e=>e.amt===777),'app: los datos de la web llegaron completos');

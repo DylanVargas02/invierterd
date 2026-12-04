@@ -7,7 +7,7 @@ window.capacitorExports={registerPlugin:n=>n==='CaobaWidgets'?{update:async a=>{
 const APP=`window.capacitorApp={App:{addListener:(e,f)=>{window.__L[e]=f},getLaunchUrl:async()=>({}),exitApp:()=>{}}};`;
 const PREF=`window.capacitorPreferences={Preferences:{set:async()=>{},get:async()=>({value:null})}};`;
 (async()=>{const b=await chromium.launch();
-const c=await b.newContext({viewport:{width:390,height:844}});
+const c=await b.newContext({viewport:{width:390,height:844}});await require('./lib.js').sinAviso(c);
 await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0')}catch(e){}});
 await c.route(/vendor\/capacitor\.js/,r=>r.fulfill({contentType:'text/javascript',body:CAP}));
 await c.route(/vendor\/cap-app\.js/,r=>r.fulfill({contentType:'text/javascript',body:APP}));
