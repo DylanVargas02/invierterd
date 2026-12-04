@@ -1,38 +1,50 @@
 name: Mercado · actualizar fuentes
-# Descarga las fuentes oficiales, guarda lo nuevo como lotes en mercado/lotes y actualiza el índice.
-# Supabase lee el índice cada hora (minuto 40) y aplica los lotes. No usa claves ni secretos.
-# Horario en UTC. Santo Domingo = UTC-4: 9:15, 13:15 y 18:15 de lunes a viernes; 10:15 sábados y domingos.
+# Descarga las fuentes oficiales, valida lo nuevo, guarda lotes en mercado/lotes y actualiza el índice.
+# Supabase lee el índice cada hora (minuto 40) y aplica los lotes. No usa claves ni secretos propios.
+#
+# Horario en UTC (Santo Domingo = UTC-4). GitHub retrasa o salta corridas programadas cuando tiene mucha carga,
+# así que hay muchas oportunidades: cada hora de 7:07 a. m. a 7:07 p. m. de lunes a viernes, y dos los fines de semana.
+# Cada fuente decide si toca consultarla (las mensuales no se bajan cada hora). Si no hay nada nuevo, no se hace commit.
+# Respaldo: Supabase puede disparar esta tarea si el índice lleva más de 3 horas sin actualizarse (ver mercado/README.md).
 on:
   schedule:
-    - cron: '15 13,17,22 * * 1-5'
-    - cron: '15 14 * * 0,6'
+    - cron: '7 11-23 * * 1-5'
+    - cron: '7 13,21 * * 0,6'
   workflow_dispatch:
     inputs:
       solo:
-        description: 'Fuentes o documentos separados por coma (vacío = todos)'
+        description: 'Fuentes o documentos separados por coma (vacío = todas las que toque)'
         required: false
         default: ''
+      forzar:
+        description: 'Consultar todas aunque se hayan consultado hace poco'
+        type: boolean
+        default: false
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: mercado-actualizar
   cancel-in-progress: false
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: mercado/requirements.txt
       - name: Dependencias
         run: pip install -r mercado/requirements.txt
       - name: Corrida
         env:
           TZ: America/Santo_Domingo
           SOLO: ${{ github.event.inputs.solo }}
-        run: python3 -I mercado/actualizar.py --solo "$SOLO"
+          FORZAR: ${{ github.event.inputs.forzar }}
+        run: python3 -I mercado/actualizar.py --solo "$SOLO" $([ "$FORZAR" = "true" ] && echo --forzar)
       - name: Guardar originales (90 días)
         if: always()
         uses: actions/upload-artifact@v4
@@ -44,9 +56,18 @@ jobs:
       - name: Publicar lotes e índice
         if: always()
         run: |
+          if [ -f mercado/_corrida.json ] && ! grep -q '"publicar": true' mercado/_corrida.json; then
+            echo "Sin novedades ni cambios de salud: no se publica."; exit 0
+          fi
           git config user.name "caoba-mercado"
           git config user.email "actions@users.noreply.github.com"
           git add mercado/lotes mercado/datos
           git commit -q -m "Mercado: corrida $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "Sin cambios"; exit 0; }
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done
+          # Las corridas no se pisan (grupo de concurrencia); si alguien subió otro cambio mientras tanto, rebase y reintento
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && exit 0; sleep $((i*5)); done
           exit 1
+      - name: Avisos (issues)
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I mercado/avisos.py

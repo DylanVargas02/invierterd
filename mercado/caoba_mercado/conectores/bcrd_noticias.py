@@ -54,9 +54,26 @@ def descargar(destino: Path, hoy: dt.date | None = None) -> None:
                           'publicado_desde': x.get('publicationDateFrom'), 'resumen_html': x.get('previewContent'),
                           'url_propia': x.get('customUrl') if x.get('hasCustomUrl') else None, 'activo': x.get('isActive'),
                           'borrado': x.get('isDeleted'), 'miniatura': x.get('thumbnailPath'),
-                          'archivos': [{'url': f.get('url'), 'miniatura': f.get('thumbUrl'), 'tipo': f.get('fileType'), 'ext': f.get('fileExt')}
+                          'archivos': [{'url': f.get('fileName'), 'miniatura': f.get('thumbUrl'), 'tipo': f.get('fileType'), 'ext': f.get('fileExt'),
+                                        'alt': f.get('captionTitle')}
                                        for f in (x.get('articleFiles') or [])]} for x in items]
     destino.write_text(json.dumps({'formato': 1, 'paginas': out}, ensure_ascii=False, sort_keys=True), encoding='utf-8')
+
+
+# Las imágenes solo se aceptan si las publica el propio BCRD (su sitio o su almacenamiento de archivos)
+IMG_ORIGENES = re.compile(r'^https://(bcrdgdcprod\.blob\.core\.windows\.net|cdn\.bancentral\.gov\.do|www\.bancentral\.gov\.do)/')
+
+
+def imagen(x: dict) -> tuple[str | None, str | None]:
+    """Primera imagen publicada con la noticia (miniatura si existe). Devuelve (url, texto alternativo)."""
+    for f in x.get('archivos') or []:
+        u = f.get('miniatura') or f.get('url')
+        if u and IMG_ORIGENES.match(u) and str(f.get('ext') or '').lower() in ('.jpg', '.jpeg', '.png', '.webp'):
+            return u, limpiar(f.get('alt'))[:200] or None
+    m = x.get('miniatura')
+    if m and IMG_ORIGENES.match(m):
+        return m, None
+    return None, None
 
 
 def limpiar(h: str | None) -> str:
@@ -92,8 +109,10 @@ def leer(ruta: Path, captura: str, url_archivo: str | None = None) -> Lote:
             titulo = limpiar(x['titulo'])
             resumen = limpiar(x.get('resumen_html'))[:600]
             url = x.get('url_propia') if (x.get('url_propia') or '').startswith('http') else f'{SITIO}/a/d/{x["id"]}'
+            img, alt = imagen(x)
             noticias.append({'id': nid, 'fuente': FUENTE, 'categoria': cat, 'titulo': titulo, 'resumen': resumen or None, 'url': url,
-                             'fecha': fecha.isoformat(timespec='seconds'), 'temas': temas(titulo + ' ' + resumen)})
+                             'fecha': fecha.isoformat(timespec='seconds'), 'temas': temas(titulo + ' ' + resumen),
+                             'imagen': img, 'imagen_alt': alt})
     if not noticias:
         raise ValueError('No se leyó ninguna noticia')
     lote.extra['noticias'] = sorted(noticias, key=lambda n: n['fecha'], reverse=True)

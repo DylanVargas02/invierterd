@@ -26,6 +26,8 @@ COLS = ['isin', 'plazo_anios', 'cupon', 'fecha_subasta', 'fecha_liquidacion', 'f
 
 def leer(ruta: Path, captura: str, hoy: dt.date) -> Lote:
     wb = openpyxl.load_workbook(ruta, data_only=True)
+    if 'Detalle Notas' not in wb.sheetnames:
+        raise ValueError(f'El archivo cambió de formato: falta la hoja «Detalle Notas» (hojas: {wb.sheetnames[:5]})')
     ws = wb['Detalle Notas']
     enc = [str(c.value or '').replace('\n', ' ').strip() for c in ws[7][1:15]]
     if not (enc[0].startswith('Código ISIN') and enc[3] == 'Fecha Subasta' and enc[12].startswith('Tasas de Rendimiento')):

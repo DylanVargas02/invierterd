@@ -9,3 +9,5 @@ tools/caoba-artefacto.html
 mercado/_originales/
 __pycache__/
 tests/out/
+mercado/_corrida.json
+mercado/.pytest_cache/
