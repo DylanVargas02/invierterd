@@ -3133,15 +3133,7 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);b
 .mk2-row .inst{flex:none}
 .mk2-more{margin-top:10px}
 .mk2-more>summary{cursor:pointer;font-size:13px;color:var(--ink-2);padding:8px 2px}
-.mk2-news{display:flex;flex-direction:column;gap:10px}
-.mk2-nw{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.mk2-nw h4{margin:2px 0 6px;font-size:15px;line-height:1.35}
-.mk2-nw h4 a{color:inherit;text-decoration:none}
-.mk2-nw h4 a:hover,.mk2-nw h4 a:focus-visible{text-decoration:underline}
-.mk2-nw p{margin:0 0 6px;font-size:13.5px;line-height:1.5;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.mk2-nw .mk2-nwm{font-size:12px;color:var(--ink-3);-webkit-line-clamp:1}
 .mk2-moreb{margin:12px auto 0;display:block}
-@media (min-width:900px){.mk2-news{display:grid;grid-template-columns:1fr 1fr}}
 .mk2-row.mk2-rk{grid-template-columns:22px auto minmax(0,1fr) auto}
 .seg.tiny.mk2-wrap{flex-wrap:wrap;flex-shrink:1;min-width:0}
 .mk2-flt:has(.mk2-wrap){flex-wrap:wrap}
@@ -3176,6 +3168,87 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);b
 .adm-p small{display:block;font-size:12px;color:var(--ink-2)}
 .adm-p p{margin:6px 0 0;font-size:13px}
 .adm-pa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* ---------- Noticias en tarjetas ---------- */
+.nw-card{display:flex;flex-direction:column;width:100%;padding:0;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.nw-card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.nw-card:hover .nw-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.nw-dest{margin-bottom:12px}
+.nw-img,.nw-cover{position:relative;display:block;width:100%;aspect-ratio:16/9;background:color-mix(in srgb,var(--nc) 16%,var(--surface-2));overflow:hidden;flex:none}
+.nw-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.nw-img .nw-fb{display:none}
+.nw-img.err{background:linear-gradient(135deg,var(--nc),color-mix(in srgb,var(--nc) 62%,#000))}
+.nw-img.err .nw-fb,.nw-cover svg{display:block;position:absolute;left:50%;top:50%;width:30%;max-width:72px;height:auto;transform:translate(-50%,-50%);fill:none;stroke:rgba(255,255,255,.92);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nw-cover{background:linear-gradient(135deg,var(--nc),color-mix(in srgb,var(--nc) 62%,#000))}
+.nw-cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.16),transparent 55%)}
+.nw-b{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px 12px;min-width:0}
+.nw-chip{display:inline-block;font-size:12px;font-weight:700;line-height:1.2;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--nc) 13%,transparent);color:color-mix(in srgb,var(--nc) 78%,var(--ink));max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-theme="dark"] .nw-chip{background:color-mix(in srgb,var(--nc) 34%,transparent);color:color-mix(in srgb,var(--nc) 25%,var(--ink))}
+.nw-t{font-size:14.5px;line-height:1.35;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.nw-dest .nw-t{font-size:17px}
+.nw-meta{font-size:12px;color:var(--ink-2)}
+.nw-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.nw-grid .nw-card{flex-direction:row;align-items:stretch}
+.nw-grid .nw-img,.nw-grid .nw-cover{width:112px;aspect-ratio:auto;min-height:84px}
+.nw-grid .nw-cover svg,.nw-grid .nw-img.err .nw-fb{width:40%}
+@media (min-width:700px){.nw-grid{grid-template-columns:1fr 1fr}.nw-grid .nw-card{flex-direction:column}.nw-grid .nw-img,.nw-grid .nw-cover{width:100%;aspect-ratio:16/9;min-height:0}.nw-grid .nw-cover svg{width:22%}
+  .nw-dest{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.nw-dest .nw-b{padding:16px 18px;justify-content:center}.nw-dest .nw-t{-webkit-line-clamp:3;font-size:19px}}
+@media (min-width:1100px){.nw-grid{grid-template-columns:1fr 1fr 1fr}}
+.sheet .nw-img,.sheet .nw-cover{border-radius:12px;margin:4px 0 12px}
+.nw-h{margin:8px 0 4px;font-size:18px;line-height:1.3}
+.nw-res{font-size:14.5px;line-height:1.55;margin:10px 0 4px}
+.nw-acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.nw-acc .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+/* ---------- Historias (últimas 24 horas) ---------- */
+.hist{margin:0 0 10px}
+.hist-row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hist-row::-webkit-scrollbar{display:none}
+.hist-b{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;width:66px;padding:0;background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+.hist-b:focus-visible{outline:none}.hist-b:focus-visible .hist-ring{outline:2px solid var(--brand);outline-offset:2px}
+.hist-ring{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;padding:3px;background:conic-gradient(var(--hc),color-mix(in srgb,var(--hc) 45%,#E7B04A),var(--hc))}
+.hist-b.visto .hist-ring{background:var(--line)}
+.hist-c{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--hc);border:2.5px solid var(--bg)}
+.hist-c svg{width:46%;height:46%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hist-c.sm{width:36px;height:36px;flex:none;border:0}
+.hist-b.visto .hist-c{opacity:.78}
+.hist-l{font-size:12px;line-height:1.2;color:var(--ink);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-b.visto .hist-l{color:var(--ink-2)}
+.hist-strip{display:none}
+@media (min-width:700px){.hist-row{display:none}
+  .hist-strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+  .hist-card{flex:0 0 auto;display:flex;align-items:center;gap:10px;max-width:300px;min-height:56px;padding:8px 14px 8px 8px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--hc);border-radius:12px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+  .hist-card.visto{border-left-color:var(--line)}
+  .hist-card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .hist-card .hist-c{background:var(--hc)}
+  .hist-ct{display:flex;flex-direction:column;min-width:0}
+  .hist-ct small{font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hist-ct b{font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-variant-numeric:tabular-nums}}
+/* Visor a pantalla completa */
+body.hv-open{overflow:hidden}
+.hv{position:fixed;inset:0;z-index:300;background:#05080C;color:#fff;display:flex;justify-content:center}
+.hv-in{position:relative;display:flex;flex-direction:column;width:100%;max-width:480px;height:100%;padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,color-mix(in srgb,var(--hc) 70%,#05080C),#05080C 70%)}
+.hv-bars{display:flex;gap:4px;position:relative;z-index:2}
+.hv-bars span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.hv-bars i{display:block;height:100%;background:#fff}
+.hv-top{display:flex;align-items:center;gap:10px;margin-top:10px;position:relative;z-index:2}
+.hv-top b{font-size:15px}.hv-top small{font-size:12px;color:rgba(255,255,255,.8);flex:1}
+.hv-top .hist-c{border:0}
+.hv-pp,.hv-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:16px;cursor:pointer}
+.hv-pp:focus-visible,.hv-x:focus-visible,.hv-det:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hv-img{margin:16px 0 0;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:rgba(255,255,255,.06)}
+.hv-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hv-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:0;overflow:auto}
+.hv-tit{font-size:13px;color:rgba(255,255,255,.82)}
+.hv-dato{margin:0;font-size:26px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hv-txt{margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.92)}
+.hv-f{margin:6px 0 0;font-size:12.5px;color:rgba(255,255,255,.75)}
+.hv-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:2}
+.hv .hv-det{min-height:48px;padding:0 22px;background:#fff;color:#0B1620;border:0;font-weight:700}
+.hv-pos{font-size:12.5px;color:rgba(255,255,255,.75)}
+.hv-prev,.hv-next{position:absolute;top:96px;bottom:88px;border:0;background:transparent;z-index:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hv-prev{left:0;width:33%}.hv-next{right:0;width:67%}
+.hv-prev:focus-visible,.hv-next:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:-4px}
+.hv-body,.hv-img{position:relative;pointer-events:none}
 /* ===== Estabilidad (etapa 1): reglas que corrigen desajustes en cualquier tamaño ===== */
 
 /* Campos: 16 px o más para que iPhone no haga zoom al tocarlos */
@@ -3755,8 +3828,10 @@ const MK_SRC={bcrd:'https://www.bancentral.gov.do/SectorExterno/HistoricoTasas',
 let mk={seg:'moneda',inv:'banca',per:'1a',fcur:'',ftipo:'',fsort:'v12',fact:1,tb:'pasiva_dop',ep:'consumo',em:'DOP',nt:'',ntn:30,fa:'DOP',fas:'r365'};
 try{Object.assign(mk,JSON.parse(localStorage.getItem(KEY+'.mk2')||'{}'))}catch(e){}
 const mkKeep=()=>{try{localStorage.setItem(KEY+'.mk2',JSON.stringify(mk))}catch(e){}};
-let mkt={fx:null,fxm:null,notas:null,fondos:null,fobs:null,estado:null,macro:null,tbm:null,ent:null,news:null,frend:null,pen:null,at:0,err:'',loading:false};
-try{const c=JSON.parse(localStorage.getItem(KEY+'.mkt')||'null');if(c&&c.v===5)Object.assign(mkt,c.d,{at:c.at})}catch(e){}
+/* Salud de cada fuente (cuándo llegó el último dato nuevo), publicada por el actualizador en el repositorio */
+const MK_SALUD='https://raw.githubusercontent.com/DylanVargas02/invierterd/main/mercado/datos/estado.json';
+let mkt={salud:null,fx:null,fxm:null,notas:null,fondos:null,fobs:null,estado:null,macro:null,tbm:null,ent:null,news:null,frend:null,pen:null,at:0,err:'',loading:false};
+try{const c=JSON.parse(localStorage.getItem(KEY+'.mkt')||'null');if(c&&c.v===6)Object.assign(mkt,c.d,{at:c.at})}catch(e){}
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const dIso=s=>new Date(s+'T12:00:00');
 const dLong=new Intl.DateTimeFormat('es-DO',{day:'numeric',month:'short',year:'numeric'});
@@ -3780,7 +3855,7 @@ async function loadMkt(force){
   try{
     const t=new Date(),d5=new Date(t.getFullYear()-5,t.getMonth(),t.getDate()-10),d14=new Date(t.getFullYear(),t.getMonth()-14,1);
     const d3=new Date(t.getFullYear()-3,t.getMonth()-1,1),d10=new Date(t.getFullYear()-10,0,1);
-    const [fx,fxm,notas,fondos,fobs,estado,macro,tbm,ent,news,frend,penO,penS]=await Promise.all([
+    const [fx,fxm,notas,fondos,fobs,estado,macro,tbm,ent,news,frend,penO,penS,salud]=await Promise.all([
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${MKF.c},${MKF.v})&fecha_ref=gte.${iso(d5)}&order=fecha_ref`),
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${MKF.cm},${MKF.vm})&order=fecha_ref`),
       restAll('mkt_notas?select=*&order=vencimiento'),
@@ -3790,15 +3865,16 @@ async function loadMkt(force){
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${Object.values(MKM).join(',')})&fecha_ref=gte.${iso(d10)}&order=fecha_ref`).catch(()=>[]),
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=like.bcrd.tbm.*&fecha_ref=gte.${iso(d3)}&order=fecha_ref`).catch(()=>[]),
       restAll('mkt_tasas_entidad?select=producto,moneda,tipo_tasa,institucion,nombre,subtipo,serie,fecha,tasa,monto,fecha_anterior,tasa_anterior,en_revision').catch(()=>[]),
-      restAll('mkt_noticias?select=id,categoria,titulo,resumen,url,fecha,temas&order=fecha.desc').catch(()=>[]),
+      restAll('mkt_noticias?select=id,categoria,titulo,resumen,url,fecha,temas,imagen,imagen_alt&order=fecha.desc').catch(()=>[]),
       restAll('mkt_fondos_rend?select=*').catch(()=>[]),
       restAll('mkt_obs?select=serie,fecha_ref,valor&serie=like.sipen.*&order=fecha_ref').catch(()=>[]),
-      restAll('mkt_series?select=codigo,nombre,institucion&fuente=eq.sipen').catch(()=>[])]);
+      restAll('mkt_series?select=codigo,nombre,institucion&fuente=eq.sipen').catch(()=>[]),
+      fetch(MK_SALUD,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
     const pen={};penO.forEach(o=>{(pen[o.serie]=pen[o.serie]||[]).push({d:o.fecha_ref,v:+o.valor})});const penN={};penS.forEach(x=>penN[x.codigo]={n:x.nombre.split(':')[0],i:x.institucion});
     const M={};Object.entries(MKM).forEach(([k,c])=>M[k]=byDate(macro,c));
     const B={};tbm.forEach(o=>{(B[o.serie]=B[o.serie]||[]).push({d:o.fecha_ref,v:+o.valor})});Object.values(B).forEach(a=>a.sort((x,y)=>x.d<y.d?-1:1));
-    Object.assign(mkt,{fx:{c:byDate(fx,MKF.c),v:byDate(fx,MKF.v)},fxm:{c:byDate(fxm,MKF.cm),v:byDate(fxm,MKF.vm)},notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:{o:pen,n:penN},at:Date.now(),err:''});
-    try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:5,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:mkt.pen}}))}catch(e){}
+    Object.assign(mkt,{fx:{c:byDate(fx,MKF.c),v:byDate(fx,MKF.v)},fxm:{c:byDate(fxm,MKF.cm),v:byDate(fxm,MKF.vm)},notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:{o:pen,n:penN},salud,at:Date.now(),err:''});
+    try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:6,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:mkt.pen,salud}}))}catch(e){}
     widgetSync();
     mkAlertEval(true);
   }catch(e){mkt.err=mkt.fx?'Sin conexión: se muestran los datos guardados el '+dtFmt.format(new Date(mkt.at))+'.':'No se pudieron cargar los datos del mercado. Revisa tu conexión.'}
@@ -4096,18 +4172,6 @@ function openAlertas(pre){
 /* ---------- Noticias oficiales ---------- */
 const NT_TEMAS=[['','Todas'],['tasa_politica','Política monetaria'],['inflacion','Inflación'],['tipo_cambio','Dólar'],['crecimiento','Crecimiento'],['remesas','Remesas'],['sistema_financiero','Banca y crédito'],['notas_bcrd','Notas y subastas'],['fmi','FMI']];
 const NT_IR={inflacion:['moneda','Ver inflación'],tipo_cambio:['moneda','Ver el dólar'],tasa_politica:['banca','Ver tasas de la banca'],notas_bcrd:['notas','Ver Notas del BCRD'],sistema_financiero:['entidades','Ver tasas por entidad']};
-const dNews=new Intl.DateTimeFormat('es-DO',{day:'numeric',month:'long',year:'numeric'});
-function noticiasHTML(){
-  const N=mkt.news||[];if(!N.length)return '<p class="hint center">Todavía no hay noticias cargadas.</p>';
-  const L=N.filter(n=>!mk.nt||(mk.nt==='tasa_politica'?(n.categoria==='politica_monetaria'||(n.temas||[]).includes('tasa_politica')):(n.temas||[]).includes(mk.nt))),V=L.slice(0,mk.ntn);
-  return `<p class="mk2-lead">Noticias y comunicados de política monetaria publicados por el Banco Central. Cada resumen es el primer párrafo que publicó el BCRD; el enlace abre la nota completa.</p>
-    <div class="mk2-flt"><div class="seg tiny mk2-wrap" role="group" aria-label="Tema">${NT_TEMAS.map(([k,l])=>`<button type="button" data-mknt="${k}" aria-pressed="${mk.nt===k}">${l}</button>`).join('')}</div></div>
-    <div class="mk2-news">${V.map(n=>{const go=(n.temas||[]).map(t=>NT_IR[t]).find(Boolean);return `<article class="mk2-nw"><p class="mk2-nwm">${esc(dNews.format(new Date(n.fecha)))} · ${n.categoria==='politica_monetaria'?'Comunicado de política monetaria':'Banco Central'}</p>
-      <h4><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.titulo)}</a></h4>${n.resumen?`<p>${esc(n.resumen)}</p>`:''}
-      ${go?`<button type="button" class="link-btn" data-mknwgo="${go[0]}">${go[1]}</button>`:''}</article>`}).join('')||'<p class="hint center">No hay noticias con ese tema.</p>'}</div>
-    ${L.length>V.length?`<button type="button" class="btn ghost mk2-moreb" data-mkntmore>Ver más noticias (${L.length-V.length})</button>`:''}
-    <p class="mk2-src-l">Fuente: <a href="https://www.bancentral.gov.do/a/d/2686-noticias" target="_blank" rel="noopener">Banco Central, sala de prensa</a>. Los temas se asignan por palabras clave.</p>`;
-}
 /* ---------- Notas del Banco Central ---------- */
 const yrs=(a,b)=>(dIso(b)-dIso(a))/(365.25*864e5);
 const plazoRest=(a,b)=>{const d=Math.round((dIso(b)-dIso(a))/864e5);return d<=0?'vence hoy':d<60?d+(d===1?' día':' días'):d<365?Math.round(d/30.44)+' meses':yrs(a,b).toFixed(1)+' años'};
@@ -4188,7 +4252,7 @@ function vMercado(){
   else body=`<div class="mk-types mk2-sub" role="group" aria-label="Instrumento">${[['banca','Tasas de la banca'],['entidades','Tasas por entidad'],['notas','Notas del BCRD'],['abiertos','Fondos abiertos'],['fondos','Fondos cerrados'],['pensiones','Pensiones']].map(([k,l])=>`<button type="button" data-mkinv="${k}" aria-pressed="${mk.inv===k}">${l}</button>`).join('')}</div>`+(mk.inv==='banca'?bancaHTML():mk.inv==='notas'?notasHTML():mk.inv==='fondos'?fondosHTML():mk.inv==='abiertos'?abiertosHTML():mk.inv==='pensiones'?pensionesHTML():entHTML());
   const nAl=mkAlertNuevas(),tAl=(S.alertasMk||[]).length;
   const bell=`<button type="button" class="mk2-bell" id="mkAl" aria-label="Alertas de mercado${nAl?', '+nAl+' nuevas':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>${nAl?`<b>${nAl}</b>`:''}<span>${tAl?'Alertas':'Crear alerta'}</span></button>`;
-  $('#view').innerHTML=`<div class="mk2">${mkIndHTML()}<div class="mk2-bar">${mkStatusHTML()}${mkt.fx?bell:''}</div>${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${seg}${body}</div>${promoHTML('mercado')}`;
+  $('#view').innerHTML=`<div class="mk2">${mkt.fx?historiasHTML():''}${mkIndHTML()}<div class="mk2-bar">${mkStatusHTML()}${mkt.fx?bell:''}</div>${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${seg}${body}</div>${promoHTML('mercado')}`;
   document.querySelectorAll('[data-mks]').forEach(b=>b.onclick=()=>{mk.seg=b.dataset.mks;mkKeep();render();track('mercado_'+mk.seg)});
   document.querySelectorAll('[data-mkgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.mkgo;if(g==='banca'){mk.seg='inversion';mk.inv='banca'}else mk.seg='moneda';mkKeep();render()});
   const keep=f=>{mkKeep();const y=scrollY;render();scrollTo(0,y)};
@@ -4203,7 +4267,8 @@ function vMercado(){
   document.querySelectorAll('[data-mkent]').forEach(b=>b.onclick=()=>openEntMk(b.dataset.mkent));
   document.querySelectorAll('[data-mknt]').forEach(b=>b.onclick=()=>{mk.nt=b.dataset.mknt;mk.ntn=30;keep()});
   document.querySelectorAll('[data-mkntmore]').forEach(b=>b.onclick=()=>{mk.ntn+=30;keep()});
-  document.querySelectorAll('[data-mknwgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.mknwgo;if(g==='moneda')mk.seg='moneda';else{mk.seg='inversion';mk.inv=g}mkKeep();render();scrollTo(0,0)});
+  document.querySelectorAll('[data-mknw]').forEach(b=>b.onclick=()=>openNoticia(b.dataset.mknw));
+  document.querySelectorAll('[data-hist]').forEach(b=>b.onclick=()=>openHistoria(+b.dataset.hist));
   document.querySelectorAll('[data-mktb]').forEach(b=>b.onclick=()=>{mk.tb=b.dataset.mktb;mkKeep();const y=scrollY;render();scrollTo(0,y)});
   document.querySelectorAll('[data-mkinv]').forEach(b=>b.onclick=()=>{mk.inv=b.dataset.mkinv;mkKeep();render();track('mercado_'+mk.inv)});
   document.querySelectorAll('[data-mkper]').forEach(b=>b.onclick=()=>{mk.per=b.dataset.mkper;mkKeep();const y=scrollY;render();scrollTo(0,y)});
@@ -4212,6 +4277,112 @@ function vMercado(){
   document.querySelectorAll('[data-fondo]').forEach(b=>b.onclick=()=>openFondo(b.dataset.fondo));
   document.querySelectorAll('[data-mkr]').forEach(b=>b.onclick=()=>{mkr.prod=b.dataset.mkr;render()});
   bindT('mkFx');bindT('mkIpc');bindT('mkTb');bindT('mkPen');
+}
+/* ---------- Mercado: noticias en tarjetas e Historias de las últimas 24 horas ----------
+   Las imágenes son las que publica el BCRD con cada noticia (el conector solo acepta sus dominios). Si una noticia
+   no trae imagen, se muestra una portada generada con el color y el ícono de su tema: nunca fotos de terceros. */
+const NT_COLOR={tasa_politica:'#3F4C9A',inflacion:'#8A3F1C',tipo_cambio:'#1F6B4E',crecimiento:'#2F5D8C',remesas:'#6F3C82',sistema_financiero:'#23505F',notas_bcrd:'#6B5418',fmi:'#3B4A5A',reservas:'#2C5E5A',turismo:'#2D6A8A',_:'#123B5C'};
+const NT_NOM={tasa_politica:'Política monetaria',inflacion:'Inflación',tipo_cambio:'Dólar',crecimiento:'Crecimiento',remesas:'Remesas',sistema_financiero:'Banca y crédito',notas_bcrd:'Notas y subastas',fmi:'FMI',reservas:'Reservas',turismo:'Turismo',_:'Banco Central'};
+/* Íconos genéricos dibujados con trazos simples (no son logos) */
+const NT_ICO={tasa_politica:'<circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M18 6 6 18"/>',
+  inflacion:'<path d="M4 18 10 12l4 4 6-8"/><path d="M15 8h5v5"/>',tipo_cambio:'<path d="M12 3v18"/><path d="M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.2-4.5 3 1.8 2.6 4.5 3.2 4.5 1.5 4.5 3.3-2 3-4.5 3-4.5-1.3-4.5-3"/>',
+  crecimiento:'<path d="M5 19V12"/><path d="M10 19V8"/><path d="M15 19v-5"/><path d="M20 19V5"/>',remesas:'<path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/>',
+  sistema_financiero:'<path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>',notas_bcrd:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>',
+  fmi:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><path d="M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/>',reservas:'<path d="M4 9h16v10H4z"/><path d="M8 9V6h8v3"/><circle cx="12" cy="14" r="2"/>',
+  turismo:'<path d="M3 15 21 8l-4 9-5-2-3 4-1-5z"/>',_:'<path d="M5 5h14v14H5z"/><path d="M8 9h8M8 12h8M8 15h5"/>'};
+const ntTema=n=>n.categoria==='politica_monetaria'?'tasa_politica':(NT_TEMAS.map(t=>t[0]).find(t=>t&&(n.temas||[]).includes(t))||(n.temas||[])[0]||'_');
+const ntRel=f=>{const s=(Date.now()-new Date(f))/1e3;if(s<60)return 'hace un momento';if(s<3600)return 'hace '+Math.floor(s/60)+' min';if(s<86400)return 'hace '+Math.floor(s/3600)+' h';
+  const d=Math.floor(s/86400);return d===1?'ayer':d<7?'hace '+d+' días':dLong.format(new Date(f))};
+function ntPortada(t,cls){const c=NT_COLOR[t]||NT_COLOR._;return `<span class="nw-cover ${cls||''}" style="--nc:${c}" aria-hidden="true"><svg viewBox="0 0 24 24">${NT_ICO[t]||NT_ICO._}</svg></span>`}
+function ntImg(n,cls){const t=ntTema(n);return n.imagen?`<span class="nw-img ${cls||''}" style="--nc:${NT_COLOR[t]||NT_COLOR._}"><img src="${esc(n.imagen)}" alt="${esc(n.imagen_alt||'Foto publicada por el Banco Central con la noticia')}" loading="lazy" decoding="async" width="640" height="360" onerror="this.parentNode.classList.add('err');this.remove()"><svg class="nw-fb" viewBox="0 0 24 24" aria-hidden="true">${NT_ICO[t]||NT_ICO._}</svg></span>`:ntPortada(t,cls)}
+function ntFiltro(N){return N.filter(n=>!mk.nt||(mk.nt==='tasa_politica'?(n.categoria==='politica_monetaria'||(n.temas||[]).includes('tasa_politica')):(n.temas||[]).includes(mk.nt)))}
+function noticiasHTML(){
+  const N=mkt.news||[];if(!N.length)return '<p class="hint center">Todavía no hay noticias cargadas.</p>';
+  const L=ntFiltro(N),V=L.slice(0,mk.ntn),D=V[0],R=V.slice(1);
+  const meta=n=>`<span class="nw-meta">${n.categoria==='politica_monetaria'?'BCRD · comunicado':'BCRD'} · <time datetime="${esc(n.fecha)}">${esc(ntRel(n.fecha))}</time></span>`;
+  const chip=n=>{const t=ntTema(n);return `<span class="nw-chip" style="--nc:${NT_COLOR[t]||NT_COLOR._}">${esc(NT_NOM[t]||NT_NOM._)}</span>`};
+  return `<div class="mk2-flt"><div class="seg tiny mk2-wrap" role="group" aria-label="Tema">${NT_TEMAS.map(([k,l])=>`<button type="button" data-mknt="${k}" aria-pressed="${mk.nt===k}">${l}</button>`).join('')}</div></div>
+    ${D?`<button type="button" class="nw-card nw-dest" data-mknw="${esc(D.id)}">${ntImg(D,'big')}<span class="nw-b">${chip(D)}<b class="nw-t">${esc(D.titulo)}</b>${meta(D)}</span></button>`:'<p class="hint center">No hay noticias con ese tema.</p>'}
+    ${R.length?`<div class="nw-grid">${R.map(n=>`<button type="button" class="nw-card" data-mknw="${esc(n.id)}">${ntImg(n)}<span class="nw-b">${chip(n)}<b class="nw-t">${esc(n.titulo)}</b>${meta(n)}</span></button>`).join('')}</div>`:''}
+    ${L.length>V.length?`<button type="button" class="btn ghost mk2-moreb" data-mkntmore>Ver más noticias (${L.length-V.length})</button>`:''}
+    <p class="mk2-src-l">Fuente: <a href="https://www.bancentral.gov.do/a/d/2686-noticias" target="_blank" rel="noopener">Banco Central, sala de prensa</a>. Fotos del BCRD; las portadas de color son de Caoba. Los temas se asignan por palabras clave.</p>`;
+}
+function openNoticia(id){
+  const n=(mkt.news||[]).find(x=>x.id===id);if(!n)return;const t=ntTema(n),go=(n.temas||[]).concat(n.categoria==='politica_monetaria'?['tasa_politica']:[]).map(x=>NT_IR[x]).find(Boolean);
+  sheet(`${ntImg(n,'big')}<span class="nw-chip" style="--nc:${NT_COLOR[t]||NT_COLOR._}">${esc(NT_NOM[t]||NT_NOM._)}</span><h3 class="nw-h">${esc(n.titulo)}</h3>
+    <p class="lead-s">${n.categoria==='politica_monetaria'?'Comunicado de política monetaria':'Noticia'} del Banco Central · ${esc(dtFmt.format(new Date(n.fecha)))}</p>
+    ${n.resumen?`<p class="nw-res">${esc(n.resumen)}</p><p class="hint">Primer párrafo publicado por el BCRD.</p>`:''}
+    <div class="nw-acc"><a class="btn primary" href="${esc(n.url)}" target="_blank" rel="noopener">Leer en el Banco Central</a>${go?`<button type="button" class="btn ghost" id="nwGo">${go[1]}</button>`:''}</div>`,'var(--market)');
+  const g=$('#nwGo');if(g)g.onclick=()=>{close();if(go[0]==='moneda')mk.seg='moneda';else{mk.seg='inversion';mk.inv=go[0]}mkKeep();render();scrollTo(0,0)};
+  track('noticia_abierta');
+}
+/* ---------- Historias: novedades de las últimas 24 horas ---------- */
+const HIST_VISTO=KEY+'.historias';
+let histVis={};try{histVis=JSON.parse(localStorage.getItem(HIST_VISTO)||'{}')}catch(e){}
+const histGuardar=()=>{try{const lim=Date.now()-7*864e5;Object.keys(histVis).forEach(k=>{if(histVis[k]<lim)delete histVis[k]});localStorage.setItem(HIST_VISTO,JSON.stringify(histVis))}catch(e){}};
+const H24=t=>t&&Date.now()-new Date(t).getTime()<864e5&&new Date(t).getTime()<=Date.now()+6e4;
+const nov=doc=>((mkt.salud||{})[doc]||{}).ultima_novedad;
+/* Cada historia tiene marcos; cada marco: dato, variación, fuente, hora y a dónde lleva «Ver detalle» */
+function historias(){
+  const H=[];
+  const N=(mkt.news||[]).filter(n=>H24(n.fecha));
+  if(N.length)H.push({id:'noticias',lbl:'Noticias',color:NT_COLOR.tasa_politica,ico:NT_ICO._,marcos:N.map(n=>({id:'nw:'+n.id,tit:NT_NOM[ntTema(n)]||'Noticia',dato:n.titulo,txt:n.resumen?n.resumen.slice(0,220)+(n.resumen.length>220?'…':''):'',fuente:'Banco Central',hora:n.fecha,img:n.imagen,ir:{noticia:n.id}}))});
+  const S=fxStats(mkt.fx&&mkt.fx.v),Sc=fxStats(mkt.fx&&mkt.fx.c);
+  if(S&&H24(nov('bcrd_tipo_cambio')))H.push({id:'dolar',lbl:'Dólar',color:NT_COLOR.tipo_cambio,ico:NT_ICO.tipo_cambio,marcos:[{id:'fx:'+S.last.d,tit:'Dólar de referencia',dato:'Venta '+fx4(S.last.v)+' · compra '+fx4(Sc.last.v),corto:'Venta '+fx4(S.last.v)+' ('+pct(S.day.rel)+')',
+    txt:`${S.day.abs>=0?'Subió':'Bajó'} ${Math.abs(S.day.abs).toFixed(4)} (${pct(S.day.rel)}) frente al ${fD(S.prev.d)}.`,fuente:'Banco Central · tasa del '+fD(S.last.d),hora:nov('bcrd_tipo_cambio'),ir:{seg:'moneda'}}]});
+  const T=tpmInfo(),pm=(mkt.news||[]).find(n=>n.categoria==='politica_monetaria'&&H24(n.fecha));
+  if(T&&(pm||(H24(nov('bcrd_tpm'))&&T.prev&&T.desde===T.d)))H.push({id:'tpm',lbl:'TPM',color:NT_COLOR.tasa_politica,ico:NT_ICO.tasa_politica,marcos:[{id:'tpm:'+(pm?pm.id:T.d),tit:'Tasa de política monetaria',
+    dato:T.v.toFixed(2)+' %',txt:pm?pm.titulo:(T.bp>0?'Subió ':'Bajó ')+Math.abs(T.bp)+' puntos básicos.',fuente:'Banco Central',hora:pm?pm.fecha:nov('bcrd_tpm'),ir:pm?{noticia:pm.id}:{inv:'banca'}}]});
+  const ns=(mkt.notas||[]).map(n=>n.ultima_subasta).filter(Boolean).sort().at(-1);
+  if(ns&&H24(nov('bcrd_notas'))){const A=(mkt.notas||[]).filter(n=>n.ultima_adjudicacion===ns&&n.ultimo_rendimiento!=null);
+    H.push({id:'notas',lbl:'Notas',color:NT_COLOR.notas_bcrd,ico:NT_ICO.notas_bcrd,marcos:[{id:'notas:'+ns,tit:'Subasta de Notas del '+fD(ns),dato:A.length?A.map(n=>(+n.ultimo_rendimiento*100).toFixed(2)+' %').join(' · '):'Sin adjudicación',
+      txt:A.length?'Rendimiento promedio ponderado de '+(A.length===1?'la Nota adjudicada':'las '+A.length+' Notas adjudicadas')+'.':'',fuente:'Banco Central',hora:nov('bcrd_notas'),ir:{inv:'notas'}}]})}
+  if(H24(nov('sb_simbad'))){const C=(mkt.ent||[]).filter(r=>r.tasa!=null&&r.tasa_anterior!=null&&Math.abs(r.tasa-r.tasa_anterior)>=0.25&&+r.monto>0)
+      .sort((a,b)=>Math.abs(b.tasa-b.tasa_anterior)-Math.abs(a.tasa-a.tasa_anterior)).slice(0,5);
+    if(C.length)H.push({id:'entidades',lbl:'Tasas',color:NT_COLOR.sistema_financiero,ico:NT_ICO.sistema_financiero,marcos:C.map(r=>{const p=r.producto.replace(/^sb_(activa|pasiva)_/,'');return {id:'ent:'+r.serie+':'+r.fecha,
+      tit:r.nombre,dato:(+r.tasa).toFixed(2)+' %',corto:r.nombre+': '+(+r.tasa).toFixed(2)+' %',txt:`${(EP_NOM[p]||p).replace(/^./,c=>c.toUpperCase())} en ${r.moneda==='USD'?'US$':'RD$'}: ${pb(r.tasa-r.tasa_anterior)} frente al mes anterior.`,fuente:'Superintendencia de Bancos · '+fM(r.fecha),hora:nov('sb_simbad'),ir:{inv:'entidades',ep:p,em:r.moneda}}})})}
+  const A=(S_alertas()).filter(a=>a.evento&&H24(a.evento.fecha));
+  if(A.length)H.push({id:'alertas',lbl:'Alertas',color:'#7A2E3A',ico:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',marcos:A.map(a=>({id:'al:'+a.id+':'+a.evento.fecha,tit:'Se cumplió tu alerta',dato:alTexto(a),txt:a.evento.msg,fuente:'Caoba',hora:a.evento.fecha,ir:{alertas:1}}))});
+  H.forEach(h=>h.visto=h.marcos.every(m=>histVis[m.id]));
+  return H.sort((a,b)=>a.visto-b.visto);
+}
+const S_alertas=()=>(typeof S!=='undefined'&&S.alertasMk)||[];
+function historiasHTML(){
+  const H=historias();if(!H.length)return '';
+  const ico=h=>`<svg viewBox="0 0 24 24" aria-hidden="true">${h.ico}</svg>`;
+  return `<section class="hist" aria-label="Novedades de las últimas 24 horas"><div class="hist-row" role="list">${H.map((h,i)=>`<button type="button" role="listitem" class="hist-b${h.visto?' visto':''}" data-hist="${i}" aria-label="${esc(h.lbl)}: ${h.marcos.length} ${h.marcos.length===1?'novedad':'novedades'}${h.visto?', vista':', sin ver'}">
+      <span class="hist-ring" style="--hc:${h.color}"><span class="hist-c" style="--hc:${h.color}">${ico(h)}</span></span><span class="hist-l">${esc(h.lbl)}</span></button>`).join('')}</div>
+    <div class="hist-strip" role="list">${H.map((h,i)=>{const m=h.marcos[0];return `<button type="button" role="listitem" class="hist-card${h.visto?' visto':''}" data-hist="${i}" style="--hc:${h.color}"><span class="hist-c sm">${ico(h)}</span><span class="hist-ct"><small>${esc(h.lbl)}${h.marcos.length>1?' · '+h.marcos.length:''} · ${esc(ntRel(m.hora))}</small><b>${esc(m.corto||m.dato)}</b></span></button>`}).join('')}</div></section>`;
+}
+/* Visor a pantalla completa: avanza cada 5 s, tocar a la derecha o izquierda cambia, mantener presionado pausa, deslizar hacia abajo cierra */
+function openHistoria(i){
+  const H=historias(),red=matchMedia('(prefers-reduced-motion: reduce)').matches,DUR=5000;if(!H[i])return;
+  let hi=i,mi=0,t0=0,acum=0,pausa=red,raf=0,y0=null,pressT=0,prevFoco=document.activeElement;
+  const el=document.createElement('div');el.className='hv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Novedades');
+  document.body.appendChild(el);document.body.classList.add('hv-open');
+  const pinta=()=>{const h=H[hi],m=h.marcos[mi];histVis[m.id]=Date.now();histGuardar();
+    el.innerHTML=`<div class="hv-in" style="--hc:${h.color}"><div class="hv-bars" aria-hidden="true">${h.marcos.map((_,k)=>`<span><i style="width:${k<mi?100:0}%"></i></span>`).join('')}</div>
+      <div class="hv-top"><span class="hist-c sm" style="--hc:${h.color}"><svg viewBox="0 0 24 24" aria-hidden="true">${h.ico}</svg></span><b>${esc(h.lbl)}</b><small>${esc(ntRel(m.hora))}</small>
+        <button type="button" class="hv-pp" aria-label="${pausa?'Reanudar':'Pausar'}">${pausa?'▶':'❚❚'}</button><button type="button" class="hv-x" aria-label="Cerrar">✕</button></div>
+      ${m.img?`<div class="hv-img"><img src="${esc(m.img)}" alt="" decoding="async" onerror="this.remove()"></div>`:''}
+      <div class="hv-body" aria-live="polite"><small class="hv-tit">${esc(m.tit)}</small><p class="hv-dato">${esc(m.dato)}</p>${m.txt?`<p class="hv-txt">${esc(m.txt)}</p>`:''}<p class="hv-f">Fuente: ${esc(m.fuente)} · ${esc(dtFmt.format(new Date(m.hora)))}</p></div>
+      <div class="hv-foot"><button type="button" class="btn primary hv-det">Ver detalle</button><span class="hv-pos">${mi+1} de ${h.marcos.length}</span></div>
+      <button type="button" class="hv-prev" aria-label="Anterior"></button><button type="button" class="hv-next" aria-label="Siguiente"></button></div>`;
+    el.querySelector('.hv-x').onclick=cerrar;el.querySelector('.hv-pp').onclick=()=>{pausa=!pausa;if(!pausa)t0=performance.now()-acum;pinta()};
+    el.querySelector('.hv-det').onclick=()=>{const ir=m.ir;cerrar();if(ir.noticia){mk.seg='noticias';mkKeep();render();openNoticia(ir.noticia)}else if(ir.alertas)openAlertas();else{if(ir.seg)mk.seg=ir.seg;else{mk.seg='inversion';mk.inv=ir.inv;if(ir.ep)mk.ep=ir.ep;if(ir.em)mk.em=ir.em}mkKeep();render();scrollTo(0,0)}};
+    const zona=(sel,f)=>{const b=el.querySelector(sel);b.onpointerdown=()=>{pressT=performance.now();pausaTmp(true)};b.onpointerup=()=>{const largo=performance.now()-pressT>350;pausaTmp(false);if(!largo)f()}};
+    zona('.hv-prev',atras);zona('.hv-next',adelante);
+    el.querySelector('.hv-det').focus({preventScroll:true});};
+  let pausaPrev=false;const pausaTmp=on=>{if(on){pausaPrev=pausa;pausa=true}else{pausa=pausaPrev;if(!pausa)t0=performance.now()-acum}};
+  const adelante=()=>{acum=0;t0=performance.now();if(mi<H[hi].marcos.length-1)mi++;else if(hi<H.length-1){hi++;mi=0}else return cerrar();pinta()};
+  const atras=()=>{acum=0;t0=performance.now();if(mi>0)mi--;else if(hi>0){hi--;mi=H[hi].marcos.length-1}pinta()};
+  const tick=now=>{if(!el.isConnected)return;if(!pausa){acum=now-t0;const b=el.querySelectorAll('.hv-bars i')[mi];if(b)b.style.width=Math.min(100,acum/DUR*100)+'%';if(acum>=DUR)adelante()}raf=requestAnimationFrame(tick)};
+  const tecla=e=>{if(e.key==='Escape')cerrar();else if(e.key==='ArrowRight')adelante();else if(e.key==='ArrowLeft')atras();else if(e.key===' '&&e.target===document.body){e.preventDefault();el.querySelector('.hv-pp').click()}};
+  function cerrar(){cancelAnimationFrame(raf);document.removeEventListener('keydown',tecla);el.remove();document.body.classList.remove('hv-open');if(view==='mercado'){const y=scrollY;render();scrollTo(0,y)}if(prevFoco&&prevFoco.focus)try{prevFoco.focus({preventScroll:true})}catch(e){}}
+  el.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+  el.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>90)cerrar();y0=null},{passive:true});
+  document.addEventListener('keydown',tecla);
+  t0=performance.now();pinta();raf=requestAnimationFrame(tick);track('historias_abiertas');
 }
 /* ---------- Ingresos, presupuesto, fijos, metas, plan de deudas y hogar compartido ---------- */
 const INC={salario:'Salario',independiente:'Trabajo independiente',remesa:'Remesas',negocio:'Negocio propio',renta:'Alquileres cobrados',otros:'Otro ingreso'};

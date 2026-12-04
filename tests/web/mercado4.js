@@ -12,14 +12,18 @@ await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.get
 await p.click('#wMkt');await p.waitForTimeout(1800);const tag=`[${w}] `;
 // Noticias
 await p.click('[data-mks="noticias"]');await p.waitForTimeout(300);let t=await p.textContent('#view');
-ok(/creció 5\.4 % interanual en octubre 2026/.test(t)&&/25 de noviembre de 2026/.test(t),tag+'noticias: la del IMAE de octubre (25 nov 2026) aparece');
-const first=await p.$eval('.mk2-nw h4 a',a=>a.href);ok(/^https:\/\/www\.bancentral\.gov\.do\/a\/d\/\d+/.test(first),tag+'cada noticia enlaza al BCRD: '+first);
-ok((await p.$$('.mk2-nw')).length===30&&/Ver más noticias \(\d+\)/.test(t),tag+'30 noticias y botón «Ver más»');
+ok(/creció 5\.4 % interanual en octubre 2026/.test(t),tag+'noticias: la del IMAE de octubre (25 nov 2026) aparece');
+ok((await p.$$('.nw-card')).length===30&&(await p.$$('.nw-dest')).length===1&&/Ver más noticias \(\d+\)/.test(t),tag+'30 noticias (1 destacada) y botón «Ver más»');
+ok(!(await p.$$eval('.nw-card',e=>e.some(x=>/El Banco Central de la República Dominicana \(BCRD\) informa/.test(x.textContent)))),tag+'la lista no muestra el resumen');
+await p.click('.nw-card >> text=/creció 5\\.4 %/');await p.waitForTimeout(300);
+const shN=await p.textContent('.sheet'),first=await p.$eval('.sheet a.btn',a=>a.href);
+ok(/25 nov/.test(shN)&&/indicador mensual de actividad económica/.test(shN)&&/^https:\/\/www\.bancentral\.gov\.do\/a\/d\/\d+/.test(first),tag+'el detalle trae fecha, resumen y enlace al BCRD: '+first);
+await p.keyboard.press('Escape');await p.waitForTimeout(200);
 await p.click('[data-mknt="remesas"]');await p.waitForTimeout(300);t=await p.textContent('#view');
 const rem=D.mkt_noticias.filter(n=>(n.temas||[]).includes('remesas')).length;
-ok((await p.$$('.mk2-nw')).length===Math.min(30,rem)&&/remesas/i.test(t),tag+`filtro «Remesas»: ${rem} noticias`);
+ok((await p.$$('.nw-card')).length===Math.min(30,rem)&&/remesas/i.test(t),tag+`filtro «Remesas»: ${rem} noticias`);
 await p.click('[data-mknt="tasa_politica"]');await p.waitForTimeout(300);t=await p.textContent('#view');
-ok(/Comunicado de política monetaria/.test(t),tag+'filtro «Política monetaria» incluye los comunicados');
+ok(/BCRD · comunicado/.test(t),tag+'filtro «Política monetaria» incluye los comunicados');
 if(w===1440)await p.screenshot({path:OUT+'/mk4_noticias_d.png',fullPage:true});else await p.screenshot({path:OUT+'/mk4_noticias_m.png'});
 // Tasas por entidad
 await p.click('[data-mks="inversion"]');await p.waitForTimeout(200);await p.click('[data-mkinv="entidades"]');await p.waitForTimeout(300);t=await p.textContent('#view');

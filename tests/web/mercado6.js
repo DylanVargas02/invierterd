@@ -7,7 +7,7 @@ for(const [w,h] of [[390,844],[1440,900]]){
 const c=await b.newContext({viewport:{width:w,height:h}});await c.addInitScript(()=>{try{if(!sessionStorage.getItem('ini')){sessionStorage.setItem('ini','1');localStorage.clear();localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0')}}catch(e){}});
 let extra=false;
 await route(c);
-await c.route(/rest\/v1\/mkt_noticias/,r=>{const L=[...D.mkt_noticias];if(extra)L.unshift({id:'bcrd:9999',categoria:'noticia',titulo:'BCRD informa que las remesas crecieron en noviembre',resumen:'Prueba',url:'https://www.bancentral.gov.do/a/d/9999',fecha:'2026-11-28T12:00:00-04:00',temas:['remesas']});const off=+new URL(r.request().url()).searchParams.get('offset')||0;r.fulfill({contentType:'application/json',body:JSON.stringify(L.slice(off,off+1000))})});
+await c.route(/rest\/v1\/mkt_noticias/,r=>{const L=[...D.mkt_noticias];if(extra)L.unshift({id:'bcrd:9999',categoria:'noticia',titulo:'BCRD informa que las remesas crecieron en noviembre',resumen:'Prueba',url:'https://www.bancentral.gov.do/a/d/9999',fecha:'2026-12-03T12:00:00-04:00',temas:['remesas']});const off=+new URL(r.request().url()).searchParams.get('offset')||0;r.fulfill({contentType:'application/json',body:JSON.stringify(L.slice(off,off+1000))})});
 const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
 await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
 await p.click('#wMkt');await p.waitForTimeout(1800);const tag=`[${w}] `;

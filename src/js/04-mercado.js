@@ -9,8 +9,10 @@ const MK_SRC={bcrd:'https://www.bancentral.gov.do/SectorExterno/HistoricoTasas',
 let mk={seg:'moneda',inv:'banca',per:'1a',fcur:'',ftipo:'',fsort:'v12',fact:1,tb:'pasiva_dop',ep:'consumo',em:'DOP',nt:'',ntn:30,fa:'DOP',fas:'r365'};
 try{Object.assign(mk,JSON.parse(localStorage.getItem(KEY+'.mk2')||'{}'))}catch(e){}
 const mkKeep=()=>{try{localStorage.setItem(KEY+'.mk2',JSON.stringify(mk))}catch(e){}};
-let mkt={fx:null,fxm:null,notas:null,fondos:null,fobs:null,estado:null,macro:null,tbm:null,ent:null,news:null,frend:null,pen:null,at:0,err:'',loading:false};
-try{const c=JSON.parse(localStorage.getItem(KEY+'.mkt')||'null');if(c&&c.v===5)Object.assign(mkt,c.d,{at:c.at})}catch(e){}
+/* Salud de cada fuente (cuándo llegó el último dato nuevo), publicada por el actualizador en el repositorio */
+const MK_SALUD='https://raw.githubusercontent.com/DylanVargas02/invierterd/main/mercado/datos/estado.json';
+let mkt={salud:null,fx:null,fxm:null,notas:null,fondos:null,fobs:null,estado:null,macro:null,tbm:null,ent:null,news:null,frend:null,pen:null,at:0,err:'',loading:false};
+try{const c=JSON.parse(localStorage.getItem(KEY+'.mkt')||'null');if(c&&c.v===6)Object.assign(mkt,c.d,{at:c.at})}catch(e){}
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const dIso=s=>new Date(s+'T12:00:00');
 const dLong=new Intl.DateTimeFormat('es-DO',{day:'numeric',month:'short',year:'numeric'});
@@ -34,7 +36,7 @@ async function loadMkt(force){
   try{
     const t=new Date(),d5=new Date(t.getFullYear()-5,t.getMonth(),t.getDate()-10),d14=new Date(t.getFullYear(),t.getMonth()-14,1);
     const d3=new Date(t.getFullYear()-3,t.getMonth()-1,1),d10=new Date(t.getFullYear()-10,0,1);
-    const [fx,fxm,notas,fondos,fobs,estado,macro,tbm,ent,news,frend,penO,penS]=await Promise.all([
+    const [fx,fxm,notas,fondos,fobs,estado,macro,tbm,ent,news,frend,penO,penS,salud]=await Promise.all([
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${MKF.c},${MKF.v})&fecha_ref=gte.${iso(d5)}&order=fecha_ref`),
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${MKF.cm},${MKF.vm})&order=fecha_ref`),
       restAll('mkt_notas?select=*&order=vencimiento'),
@@ -44,15 +46,16 @@ async function loadMkt(force){
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${Object.values(MKM).join(',')})&fecha_ref=gte.${iso(d10)}&order=fecha_ref`).catch(()=>[]),
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=like.bcrd.tbm.*&fecha_ref=gte.${iso(d3)}&order=fecha_ref`).catch(()=>[]),
       restAll('mkt_tasas_entidad?select=producto,moneda,tipo_tasa,institucion,nombre,subtipo,serie,fecha,tasa,monto,fecha_anterior,tasa_anterior,en_revision').catch(()=>[]),
-      restAll('mkt_noticias?select=id,categoria,titulo,resumen,url,fecha,temas&order=fecha.desc').catch(()=>[]),
+      restAll('mkt_noticias?select=id,categoria,titulo,resumen,url,fecha,temas,imagen,imagen_alt&order=fecha.desc').catch(()=>[]),
       restAll('mkt_fondos_rend?select=*').catch(()=>[]),
       restAll('mkt_obs?select=serie,fecha_ref,valor&serie=like.sipen.*&order=fecha_ref').catch(()=>[]),
-      restAll('mkt_series?select=codigo,nombre,institucion&fuente=eq.sipen').catch(()=>[])]);
+      restAll('mkt_series?select=codigo,nombre,institucion&fuente=eq.sipen').catch(()=>[]),
+      fetch(MK_SALUD,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
     const pen={};penO.forEach(o=>{(pen[o.serie]=pen[o.serie]||[]).push({d:o.fecha_ref,v:+o.valor})});const penN={};penS.forEach(x=>penN[x.codigo]={n:x.nombre.split(':')[0],i:x.institucion});
     const M={};Object.entries(MKM).forEach(([k,c])=>M[k]=byDate(macro,c));
     const B={};tbm.forEach(o=>{(B[o.serie]=B[o.serie]||[]).push({d:o.fecha_ref,v:+o.valor})});Object.values(B).forEach(a=>a.sort((x,y)=>x.d<y.d?-1:1));
-    Object.assign(mkt,{fx:{c:byDate(fx,MKF.c),v:byDate(fx,MKF.v)},fxm:{c:byDate(fxm,MKF.cm),v:byDate(fxm,MKF.vm)},notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:{o:pen,n:penN},at:Date.now(),err:''});
-    try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:5,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:mkt.pen}}))}catch(e){}
+    Object.assign(mkt,{fx:{c:byDate(fx,MKF.c),v:byDate(fx,MKF.v)},fxm:{c:byDate(fxm,MKF.cm),v:byDate(fxm,MKF.vm)},notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:{o:pen,n:penN},salud,at:Date.now(),err:''});
+    try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:6,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:mkt.pen,salud}}))}catch(e){}
     widgetSync();
     mkAlertEval(true);
   }catch(e){mkt.err=mkt.fx?'Sin conexión: se muestran los datos guardados el '+dtFmt.format(new Date(mkt.at))+'.':'No se pudieron cargar los datos del mercado. Revisa tu conexión.'}
@@ -350,18 +353,6 @@ function openAlertas(pre){
 /* ---------- Noticias oficiales ---------- */
 const NT_TEMAS=[['','Todas'],['tasa_politica','Política monetaria'],['inflacion','Inflación'],['tipo_cambio','Dólar'],['crecimiento','Crecimiento'],['remesas','Remesas'],['sistema_financiero','Banca y crédito'],['notas_bcrd','Notas y subastas'],['fmi','FMI']];
 const NT_IR={inflacion:['moneda','Ver inflación'],tipo_cambio:['moneda','Ver el dólar'],tasa_politica:['banca','Ver tasas de la banca'],notas_bcrd:['notas','Ver Notas del BCRD'],sistema_financiero:['entidades','Ver tasas por entidad']};
-const dNews=new Intl.DateTimeFormat('es-DO',{day:'numeric',month:'long',year:'numeric'});
-function noticiasHTML(){
-  const N=mkt.news||[];if(!N.length)return '<p class="hint center">Todavía no hay noticias cargadas.</p>';
-  const L=N.filter(n=>!mk.nt||(mk.nt==='tasa_politica'?(n.categoria==='politica_monetaria'||(n.temas||[]).includes('tasa_politica')):(n.temas||[]).includes(mk.nt))),V=L.slice(0,mk.ntn);
-  return `<p class="mk2-lead">Noticias y comunicados de política monetaria publicados por el Banco Central. Cada resumen es el primer párrafo que publicó el BCRD; el enlace abre la nota completa.</p>
-    <div class="mk2-flt"><div class="seg tiny mk2-wrap" role="group" aria-label="Tema">${NT_TEMAS.map(([k,l])=>`<button type="button" data-mknt="${k}" aria-pressed="${mk.nt===k}">${l}</button>`).join('')}</div></div>
-    <div class="mk2-news">${V.map(n=>{const go=(n.temas||[]).map(t=>NT_IR[t]).find(Boolean);return `<article class="mk2-nw"><p class="mk2-nwm">${esc(dNews.format(new Date(n.fecha)))} · ${n.categoria==='politica_monetaria'?'Comunicado de política monetaria':'Banco Central'}</p>
-      <h4><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.titulo)}</a></h4>${n.resumen?`<p>${esc(n.resumen)}</p>`:''}
-      ${go?`<button type="button" class="link-btn" data-mknwgo="${go[0]}">${go[1]}</button>`:''}</article>`}).join('')||'<p class="hint center">No hay noticias con ese tema.</p>'}</div>
-    ${L.length>V.length?`<button type="button" class="btn ghost mk2-moreb" data-mkntmore>Ver más noticias (${L.length-V.length})</button>`:''}
-    <p class="mk2-src-l">Fuente: <a href="https://www.bancentral.gov.do/a/d/2686-noticias" target="_blank" rel="noopener">Banco Central, sala de prensa</a>. Los temas se asignan por palabras clave.</p>`;
-}
 /* ---------- Notas del Banco Central ---------- */
 const yrs=(a,b)=>(dIso(b)-dIso(a))/(365.25*864e5);
 const plazoRest=(a,b)=>{const d=Math.round((dIso(b)-dIso(a))/864e5);return d<=0?'vence hoy':d<60?d+(d===1?' día':' días'):d<365?Math.round(d/30.44)+' meses':yrs(a,b).toFixed(1)+' años'};
@@ -442,7 +433,7 @@ function vMercado(){
   else body=`<div class="mk-types mk2-sub" role="group" aria-label="Instrumento">${[['banca','Tasas de la banca'],['entidades','Tasas por entidad'],['notas','Notas del BCRD'],['abiertos','Fondos abiertos'],['fondos','Fondos cerrados'],['pensiones','Pensiones']].map(([k,l])=>`<button type="button" data-mkinv="${k}" aria-pressed="${mk.inv===k}">${l}</button>`).join('')}</div>`+(mk.inv==='banca'?bancaHTML():mk.inv==='notas'?notasHTML():mk.inv==='fondos'?fondosHTML():mk.inv==='abiertos'?abiertosHTML():mk.inv==='pensiones'?pensionesHTML():entHTML());
   const nAl=mkAlertNuevas(),tAl=(S.alertasMk||[]).length;
   const bell=`<button type="button" class="mk2-bell" id="mkAl" aria-label="Alertas de mercado${nAl?', '+nAl+' nuevas':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>${nAl?`<b>${nAl}</b>`:''}<span>${tAl?'Alertas':'Crear alerta'}</span></button>`;
-  $('#view').innerHTML=`<div class="mk2">${mkIndHTML()}<div class="mk2-bar">${mkStatusHTML()}${mkt.fx?bell:''}</div>${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${seg}${body}</div>${promoHTML('mercado')}`;
+  $('#view').innerHTML=`<div class="mk2">${mkt.fx?historiasHTML():''}${mkIndHTML()}<div class="mk2-bar">${mkStatusHTML()}${mkt.fx?bell:''}</div>${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${seg}${body}</div>${promoHTML('mercado')}`;
   document.querySelectorAll('[data-mks]').forEach(b=>b.onclick=()=>{mk.seg=b.dataset.mks;mkKeep();render();track('mercado_'+mk.seg)});
   document.querySelectorAll('[data-mkgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.mkgo;if(g==='banca'){mk.seg='inversion';mk.inv='banca'}else mk.seg='moneda';mkKeep();render()});
   const keep=f=>{mkKeep();const y=scrollY;render();scrollTo(0,y)};
@@ -457,7 +448,8 @@ function vMercado(){
   document.querySelectorAll('[data-mkent]').forEach(b=>b.onclick=()=>openEntMk(b.dataset.mkent));
   document.querySelectorAll('[data-mknt]').forEach(b=>b.onclick=()=>{mk.nt=b.dataset.mknt;mk.ntn=30;keep()});
   document.querySelectorAll('[data-mkntmore]').forEach(b=>b.onclick=()=>{mk.ntn+=30;keep()});
-  document.querySelectorAll('[data-mknwgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.mknwgo;if(g==='moneda')mk.seg='moneda';else{mk.seg='inversion';mk.inv=g}mkKeep();render();scrollTo(0,0)});
+  document.querySelectorAll('[data-mknw]').forEach(b=>b.onclick=()=>openNoticia(b.dataset.mknw));
+  document.querySelectorAll('[data-hist]').forEach(b=>b.onclick=()=>openHistoria(+b.dataset.hist));
   document.querySelectorAll('[data-mktb]').forEach(b=>b.onclick=()=>{mk.tb=b.dataset.mktb;mkKeep();const y=scrollY;render();scrollTo(0,y)});
   document.querySelectorAll('[data-mkinv]').forEach(b=>b.onclick=()=>{mk.inv=b.dataset.mkinv;mkKeep();render();track('mercado_'+mk.inv)});
   document.querySelectorAll('[data-mkper]').forEach(b=>b.onclick=()=>{mk.per=b.dataset.mkper;mkKeep();const y=scrollY;render();scrollTo(0,y)});

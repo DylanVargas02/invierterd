@@ -17,9 +17,16 @@ function query(url){
   if(order){const [c,dir]=order.split('.');rows=[...rows].sort((a,b)=>(a[c]<b[c]?-1:a[c]>b[c]?1:0)*(dir==='desc'?-1:1))}
   return rows.slice(off,off+Math.min(limit,1000));
 }
-async function route(ctx){
+const FOTO=require('fs').readFileSync(require('path').join(__dirname,'datos','foto.jpg'));
+// Fotos del BCRD: una imagen local en su lugar. Salud de las fuentes (estado.json): sin datos salvo que la prueba la indique.
+async function extras(ctx,salud){
+  await ctx.route(/bcrdgdcprod\.blob\.core\.windows\.net|cdn\.bancentral\.gov\.do/,r=>r.fulfill({contentType:'image/jpeg',body:FOTO}));
+  await ctx.route(/raw\.githubusercontent\.com\/.*estado\.json/,r=>r.fulfill(salud?{contentType:'application/json',body:JSON.stringify(salud)}:{status:404,body:'{}'}));
+}
+async function route(ctx,salud){
+  await extras(ctx,salud);
   await ctx.route(/rest\/v1\/mkt_/,r=>{const q=query(r.request().url());r.fulfill(q?{contentType:'application/json',body:JSON.stringify(q)}:{status:404,body:'{}'})});
   await ctx.route(/rest\/v1\/market_latest/,r=>r.fulfill({contentType:'application/json',body:'[]'}));
 }
-async function routeMkt(ctx){await ctx.route(/rest\/v1\/mkt_/,r=>{const q=query(r.request().url());r.fulfill(q?{contentType:'application/json',body:JSON.stringify(q)}:{status:404,body:'{}'})})}
+async function routeMkt(ctx,salud){await extras(ctx,salud);await ctx.route(/rest\/v1\/mkt_/,r=>{const q=query(r.request().url());r.fulfill(q?{contentType:'application/json',body:JSON.stringify(q)}:{status:404,body:'{}'})})}
 module.exports={route,routeMkt,D};
