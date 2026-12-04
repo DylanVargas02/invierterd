@@ -213,7 +213,7 @@ public final class WidgetRender {
         double net = pick(d.fin.optJSONObject("net"), d.cur) + pick(d.fin.optJSONObject("ps"), d.cur) * d.secs;
         String desc = d.hide ? "Patrimonio neto oculto" : "Patrimonio neto " + moneyC(net, d.cur, cls);
         if (!m) {
-            v.setTextViewText(R.id.w_title, "Patrimonio · " + sym(d.cur));
+            v.setTextViewText(R.id.w_title, "DOP".equals(d.cur) ? "Patrimonio" : "Patrimonio " + sym(d.cur));
             hero(v, null, d.hide ? MASK : amount(net, cls), desc, false);
             return;
         }
@@ -228,7 +228,7 @@ public final class WidgetRender {
         JSONObject f = d.fin != null ? d.fin.optJSONObject("flow") : null;
         if (f == null) {
             empty(v, ctx.getString(R.string.w_flow_title), true, l ? "Tus datos no salen del teléfono" : null);
-            v.setViewVisibility(R.id.w_bar, View.GONE);
+            v.setViewVisibility(R.id.w_bar_row, View.GONE);
             v.setViewVisibility(R.id.w_tiles, View.GONE);
             if (l) gone(v, 1, 2);
             return;
@@ -237,9 +237,13 @@ public final class WidgetRender {
         long used = in > 0 ? Math.round(out / in * 100) : 0;
         head(v, left >= 0 ? "Te queda este mes" : "Gastaste de más", l ? cap(f.optString("label", "").split(" ")[0]) : "");
         hero(v, sym(d.cur), d.hide ? MASK : amount(Math.abs(left), cls), d.hide ? "Balance oculto" : (left >= 0 ? "Te queda " : "Gastaste de más ") + moneyC(Math.abs(left), d.cur, cls), true);
-        v.setViewVisibility(R.id.w_bar, in > 0 ? View.VISIBLE : View.INVISIBLE);
-        if (in > 0) v.setProgressBar(R.id.w_bar, 100, (int) Math.min(100, used), false);
-        tiles(v, "Ingresos", d.hide ? MASK : amount(in, cls), in > 0 && !d.hide ? "Gastos · " + used + " %" : "Gastos", d.hide ? MASK : amount(out, cls));
+        v.setViewVisibility(R.id.w_bar_row, in > 0 ? View.VISIBLE : View.INVISIBLE);
+        if (in > 0) {
+            v.setProgressBar(R.id.w_bar, 100, (int) Math.min(100, used), false);
+            v.setTextViewText(R.id.w_bar_t, d.hide ? "" : used + " %");
+            v.setContentDescription(R.id.w_bar_row, "Has usado el " + used + " % de tus ingresos");
+        }
+        tiles(v, "Ingresos", d.hide ? MASK : amount(in, cls), "Gastos", d.hide ? MASK : amount(out, cls));
         if (!l) return;
         JSONObject pv = f.optJSONObject("prev");
         double pin = pv != null ? pick(pv.optJSONObject("inc"), d.cur) : 0, pout = pv != null ? pick(pv.optJSONObject("exp"), d.cur) : 0;
@@ -254,8 +258,8 @@ public final class WidgetRender {
         JSONObject in = d.fin != null ? d.fin.optJSONObject("inv") : null;
         if (in == null) {
             empty(v, ctx.getString(R.string.w_inv_title), true, "Tus datos no salen del teléfono");
-            v.setViewVisibility(R.id.w_sub, View.GONE);
-            if (l) gone(v, 1, 3);
+            if (l) { v.setViewVisibility(R.id.w_sub, View.GONE); gone(v, 1, 3); }
+            else v.setViewVisibility(R.id.w_tiles, View.GONE);
             return;
         }
         JSONArray all = in.optJSONArray("items");
@@ -264,9 +268,11 @@ public final class WidgetRender {
         double gain = pick(in.optJSONObject("gain"), d.cur) + ps * d.secs;
         head(v, "Inversiones", n == 0 ? "" : n == 1 ? "1 activo" : n + " activos");
         hero(v, sym(d.cur), d.hide ? MASK : amount(total, cls), d.hide ? "Monto oculto" : "Tus inversiones " + moneyC(total, d.cur, cls), true);
-        v.setViewVisibility(R.id.w_sub, View.VISIBLE);
-        v.setTextViewText(R.id.w_sub, d.hide ? "Ganancia oculta" : (gain >= 0 ? "+" : "") + amount(gain, cls) + " de ganancia" + (ps > 0 ? " · +" + amount(ps * 86400, WidgetSizes.L) + " al día" : ""));
+        String g = (gain >= 0 ? "+" : "") + amount(gain, cls), perDay = "+" + amount(ps * 86400, WidgetSizes.L);
+        if (!l) tiles(v, "Ganancia", d.hide ? MASK : g, "Al día", d.hide ? MASK : ps > 0 ? perDay : "0");
         if (l) {
+            v.setViewVisibility(R.id.w_sub, View.VISIBLE);
+            v.setTextViewText(R.id.w_sub, d.hide ? "Ganancia oculta" : g + " de ganancia" + (ps > 0 ? " · " + perDay + " al día" : ""));
             List<JSONObject> items = chosen(all, d.sel, 3);
             for (int i = 0; i < 3; i++) {
                 if (i >= items.size()) { v.setViewVisibility(RID[i + 1], View.GONE); continue; }
@@ -307,16 +313,17 @@ public final class WidgetRender {
         boolean fx = top.optBoolean("fx");
         String val = fx ? FX.format(top.optDouble("rate")) : pct(top.optDouble("rate"));
         String name = fx ? top.optString("label") + " · " + top.optString("rt") : top.optString("label");
+        String small = fx ? top.optString("label") + " " + top.optString("rt") : top.optString("label");
         String desc = top.optString("inst") + ", " + top.optString("label") + " " + top.optString("rt") + ": " + rateTxt(top);
         if (!m) {
-            v.setTextViewText(R.id.w_title, fx ? name + " · RD$" : name);
+            v.setTextViewText(R.id.w_title, small);
             hero(v, null, val, desc, false);
             return;
         }
         head(v, name, day(top.optLong("date")));
         hero(v, fx ? "RD$" : "", val, desc, true);
         String sub;
-        if (top == venta && compra != null) sub = "Compra " + FX.format(compra.optDouble("rate")) + " · " + top.optString("inst");
+        if (top == venta && compra != null) sub = "Compra " + FX.format(compra.optDouble("rate"));
         else sub = top.optString("inst") + (fx ? "" : " · " + top.optString("rt"));
         if (top.has("prev") && top.optDouble("prev", 0) > 0) {
             double p = (top.optDouble("rate") - top.optDouble("prev")) / top.optDouble("prev") * 100;
@@ -328,7 +335,7 @@ public final class WidgetRender {
         List<String[]> extra = new ArrayList<>();
         if (d.sel.isEmpty() && ind != null) {
             JSONObject tpm = ind.optJSONObject("tpm"), ipc = ind.optJSONObject("ipc");
-            if (tpm != null) extra.add(new String[]{"Tasa de política monetaria", pct(tpm.optDouble("v"))});
+            if (tpm != null) extra.add(new String[]{"TPM del BCRD", pct(tpm.optDouble("v"))});
             if (ipc != null) extra.add(new String[]{"Inflación interanual", pct(ipc.optDouble("v"))});
         }
         if (extra.isEmpty()) for (JSONObject r : L) extra.add(new String[]{r.optString("label") + ", " + r.optString("rt"), rateTxt(r)});

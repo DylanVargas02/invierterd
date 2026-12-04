@@ -25,8 +25,8 @@ SPACER = '<FrameLayout android:layout_width="match_parent" android:layout_height
 def header(hero=False, meta=True):
     ink, mute, logo = ('w_hero_ink', 'w_hero_mute', 'w_logo_w') if hero else ('w_ink', 'w_mute', 'w_logo')
     return lin([f'<ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/{logo}" android:importantForAccessibility="no" />',
-                tv('w_title', 13, ink, bold=True, w='0dp', extra='android:layout_weight="1" android:layout_marginStart="8dp"'),
-                tv('w_meta', 12, mute, num=True, w='wrap_content', extra='android:layout_marginStart="8dp"') if meta else ''],
+                tv('w_title', 13, ink, bold=True, w='wrap_content', extra='android:layout_marginStart="8dp"'),
+                tv('w_meta', 12, mute, num=True, w='0dp', extra='android:layout_weight="1" android:gravity="end" android:layout_marginStart="8dp"') if meta else ''],
                extra='android:gravity="center_vertical" android:minHeight="20dp"')
 
 def hero(sp, hero=False, top=10, cur=True):
@@ -41,7 +41,8 @@ def hero(sp, hero=False, top=10, cur=True):
 
 def tile(i, hero=False, ms=0):
     bg, ink, mute = ('w_tile_hero', 'w_hero_ink', 'w_hero_mute') if hero else ('w_tile', 'w_ink', 'w_mute')
-    return lin([tv(f'w_t{i}l', 12, mute), tv(f'w_t{i}v', 16, ink, bold=True, num=True, extra='android:layout_marginTop="2dp"')], 'vertical',
+    fit = 'android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="16sp" android:autoSizeStepGranularity="1sp" android:gravity="center_vertical"'
+    return lin([tv(f'w_t{i}l', 12, mute), tv(f'w_t{i}v', 16, ink, bold=True, num=True, h='20dp', extra='android:layout_marginTop="2dp" ' + fit)], 'vertical',
                f'android:layout_weight="1" android:background="@drawable/{bg}" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="8dp" android:paddingBottom="8dp"'
                + (f' android:layout_marginStart="{ms}dp"' if ms else ''), w='0dp')
 
@@ -55,13 +56,15 @@ def row(i, top=6, lead=False):
     body.append(tv(f'w_r{i}v', 13, 'w_ink', bold=True, num=True, w='wrap_content', extra='android:layout_marginStart="8dp"'))
     return lin(body, extra=f'android:gravity="center_vertical" android:layout_marginTop="{top}dp"', id_=f'w_r{i}')
 
-BAR = ('<ProgressBar android:id="@+id/w_bar" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" '
-       'android:layout_height="8dp" android:layout_marginTop="10dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/w_bar" />')
+BAR = lin(['<ProgressBar android:id="@+id/w_bar" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="0dp" android:layout_weight="1" '
+           'android:layout_height="8dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/w_bar" />',
+           tv('w_bar_t', 12, 'w_mute', bold=True, num=True, w='wrap_content', extra='android:layout_marginStart="8dp"')],
+          extra='android:gravity="center_vertical" android:layout_marginTop="10dp"', id_='w_bar_row')
 FOOT = tv('w_foot', 12, 'w_accent', bold=True, extra='android:layout_marginTop="8dp"')
 
 def pill(id_, text, desc, bg, ink, icon=None, w='0dp', weight=True, ms=0, sp=14, pad=12):
     """Botón de 48 dp. Con texto vacío queda solo el ícono (barra de herramientas)."""
-    ic = (f'android:drawableStart="@drawable/{icon}" android:drawableTint="@color/{ink}" {"android:drawablePadding=\"6dp\" " if text else ""}' if icon else '')
+    ic = (f'android:drawableLeft="@drawable/{icon}" android:drawableTint="@color/{ink}" {"android:drawablePadding=\"6dp\" " if text else ""}' if icon else '')
     return (f'<TextView android:id="@+id/{id_}" android:layout_width="{w}" android:layout_height="48dp" '
             f'{"android:layout_weight=\"1\" " if weight else ""}{f"android:layout_marginStart=\"{ms}dp\" " if ms else ""}android:background="@drawable/{bg}" android:gravity="center" '
             f'android:textColor="@color/{ink}" android:textSize="{sp}sp" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" '
@@ -80,11 +83,20 @@ def root(body, orient='vertical', extra='', bg='w_card', pad='@dimen/w_pad'):
             f'android:orientation="{orient}" android:background="@drawable/{bg}" android:padding="{pad}" {extra}>\n  '
             + '\n  '.join(b for b in body if b) + '\n</LinearLayout>\n')
 
-def acc_row(i, sub):
-    return lin([tv(f'a_r{i}i', 12, 'w_accent', bold=True, w='32dp', h='32dp', extra='android:background="@drawable/w_dot" android:gravity="center" android:layout_marginEnd="10dp"'),
+def acc_row(i, sub, stacked=False):
+    dot = tv(f'a_r{i}i', 12, 'w_accent', bold=True, w='32dp', h='32dp', extra='android:background="@drawable/w_dot" android:gravity="center" android:layout_marginEnd="10dp"')
+    if stacked:  # 3 celdas: no cabe nombre y saldo en una línea
+        return lin([dot, lin([tv(f'a_r{i}n', 12, 'w_mute'), tv(f'a_r{i}v', 14, 'w_ink', bold=True, num=True, extra='android:layout_marginTop="1dp"')], 'vertical', 'android:layout_weight="1"', w='0dp')],
+                   extra=f'android:gravity="center_vertical" android:minHeight="44dp" android:layout_marginTop="{2 if i > 1 else 6}dp"', id_=f'a_r{i}')
+    return lin([dot,
                 lin([tv(f'a_r{i}n', 13, 'w_ink', bold=True), tv(f'a_r{i}s', 12, 'w_mute', extra='android:layout_marginTop="2dp"') if sub else ''], 'vertical', 'android:layout_weight="1"', w='0dp'),
                 tv(f'a_r{i}v', 15, 'w_ink', bold=True, num=True, w='wrap_content', extra='android:layout_marginStart="8dp"')],
-               extra=f'android:gravity="center_vertical" android:minHeight="{48 if sub else 40}dp" android:layout_marginTop="{2 if i > 1 else 8}dp"', id_=f'a_r{i}')
+               extra=f'android:gravity="center_vertical" android:minHeight="48dp" android:layout_marginTop="{2 if i > 1 else 8}dp"', id_=f'a_r{i}')
+
+def icon_btn(id_, desc, bg, ink, icon, ms=8):
+    """Botón de solo ícono, 48 × 48 dp (barra de herramientas)."""
+    return (f'<ImageView android:id="@+id/{id_}" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="{ms}dp" '
+            f'android:background="@drawable/{bg}" android:src="@drawable/{icon}" android:tint="@color/{ink}" android:scaleType="center" android:contentDescription="{desc}" />')
 
 EMPTY = tv('a_empty', 13, 'w_mute', lines=3, extra='android:layout_marginTop="10dp" android:visibility="gone"')
 
@@ -96,7 +108,7 @@ LAYOUTS = {
     'flow_m': root([header(), hero(28), BAR, SPACER, tiles()]),
     'flow_l': root([header(), hero(30), BAR, tiles(), row(1, 12), row(2), SPACER, FOOT]),
     # Inversiones: valor de la cartera, ganancia y próximo vencimiento; en grande, las tres principales
-    'inv_m': root([header(), hero(28), tv('w_sub', 13, 'w_accent', bold=True, num=True, extra='android:layout_marginTop="6dp"'), SPACER, FOOT]),
+    'inv_m': root([header(), hero(28), SPACER, tiles(), FOOT]),
     'inv_l': root([header(), hero(30), tv('w_sub', 13, 'w_accent', bold=True, num=True, extra='android:layout_marginTop="6dp"'),
                    row(1, 12, True), row(2, 6, True), row(3, 6, True), SPACER, FOOT]),
     # Mercado: dólar de referencia con su variación; en mediano, TPM e inflación
@@ -108,10 +120,10 @@ LAYOUTS = {
     'quick_m': root(['<ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/w_logo" android:importantForAccessibility="no" android:layout_marginEnd="10dp" />',
                      lin([tv('q_label', 12, 'w_mute'), tv('q_value', 17, 'w_ink', bold=True, num=True, extra='android:layout_marginTop="2dp"')], 'vertical',
                          'android:layout_weight="1" android:gravity="center_vertical" android:minHeight="48dp"', w='0dp', id_='q_head'),
-                     pill('q_in', '', 'Agregar un ingreso', 'w_btn_in', 'w_in_ink', 'w_ic_plus', w='48dp', weight=False, ms=8, pad=15),
-                     pill('q_out', '', 'Agregar un gasto', 'w_btn_out', 'w_out_ink', 'w_ic_minus', w='48dp', weight=False, ms=8, pad=15)], 'horizontal', 'android:gravity="center_vertical"', pad='12dp'),
+                     icon_btn('q_in', 'Agregar un ingreso', 'w_btn_in', 'w_in_ink', 'w_ic_plus'),
+                     icon_btn('q_out', 'Agregar un gasto', 'w_btn_out', 'w_out_ink', 'w_ic_minus')], 'horizontal', 'android:gravity="center_vertical"', pad='12dp'),
     # Cuentas: lista con acciones
-    'acc_m': root([header(), EMPTY, acc_row(1, False), acc_row(2, False), SPACER, actions(8, icons=False)]),
+    'acc_m': root([header(), EMPTY, acc_row(1, False, True), acc_row(2, False, True), SPACER, actions(6, icons=False)]),
     'acc_l': root([header(), EMPTY, acc_row(1, True), acc_row(2, True), acc_row(3, True), acc_row(4, True), SPACER, actions(8)]),
 }
 # (layout chico, layout grande, celdas por defecto, mínimas, máximas, descripción)
@@ -151,11 +163,11 @@ def info(kind):
 
 SAMPLE = {
     'net_m': {'w_title': 'Patrimonio neto', 'w_meta': 'Ejemplo', 'w_cur': 'RD$', 'w_value': '1,284,560', 'w_t1l': 'Tienes', 'w_t1v': '1,902,300', 'w_t2l': 'Debes', 'w_t2v': '617,740'},
-    'flow_m': {'w_title': 'Te queda este mes', 'w_meta': 'Ejemplo', 'w_cur': 'RD$', 'w_value': '18,450', 'w_t1l': 'Ingresos', 'w_t1v': '95,000', 'w_t2l': 'Gastos · 81 %', 'w_t2v': '76,550'},
-    'inv_m': {'w_title': 'Inversiones', 'w_meta': 'Ejemplo', 'w_cur': 'RD$', 'w_value': '642,180', 'w_sub': '+27,410 de ganancia', 'w_foot': 'Vence el 13 ene · Certificado'},
-    'mkt_m': {'w_title': 'Dólar · venta', 'w_meta': 'Ejemplo', 'w_cur': 'RD$', 'w_value': '61.73', 'w_sub': 'Compra 61.29 · Banco Central', 'w_r1l': 'Tasa de política monetaria', 'w_r1v': '5.50 %', 'w_r2l': 'Inflación interanual', 'w_r2v': '5.14 %'},
+    'flow_m': {'w_title': 'Te queda este mes', 'w_meta': 'Ejemplo', 'w_cur': 'RD$', 'w_value': '18,450', 'w_t1l': 'Ingresos', 'w_t1v': '95,000', 'w_t2l': 'Gastos', 'w_t2v': '76,550', 'w_bar_t': '81 %'},
+    'inv_m': {'w_title': 'Inversiones', 'w_meta': 'Ejemplo', 'w_cur': 'RD$', 'w_value': '642,180', 'w_t1l': 'Ganancia', 'w_t1v': '+27,410', 'w_t2l': 'Al día', 'w_t2v': '+138', 'w_foot': 'Vence el 13 ene · Certificado'},
+    'mkt_m': {'w_title': 'Dólar · venta', 'w_meta': 'Ejemplo', 'w_cur': 'RD$', 'w_value': '61.73', 'w_sub': 'Compra 61.29', 'w_r1l': 'TPM del BCRD', 'w_r1v': '5.50 %', 'w_r2l': 'Inflación interanual', 'w_r2v': '5.14 %'},
     'quick_m': {'q_label': 'Diciembre · RD$', 'q_value': '18,450'},
-    'acc_m': {'w_title': 'Cuentas', 'w_meta': 'Ejemplo', 'a_r1i': 'BP', 'a_r1n': 'Ahorro · Banco Popular', 'a_r1v': 'RD$84,200', 'a_r2i': 'EF', 'a_r2n': 'Efectivo', 'a_r2v': 'RD$3,500'},
+    'acc_m': {'w_title': 'Cuentas', 'w_meta': 'Ejemplo', 'a_r1i': 'BP', 'a_r1n': 'Ahorro · Popular', 'a_r1v': 'RD$84,200', 'a_r2i': 'EF', 'a_r2n': 'Efectivo', 'a_r2v': 'RD$3,500'},
 }
 
 def with_sample(xml, name):
