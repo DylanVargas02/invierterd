@@ -1,0 +1,7 @@
+sondeo_ventanilla_dolar.pdf https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/SONDEO_VENTANILLA_DOLAR.pdf
+sondeo_transferencia_dolar.pdf https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/SONDEO_TRANSFERENCIA_DOLAR.pdf
+sondeo_cheque_dolar.pdf https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/SONDEO_CHEQUE_DOLAR.pdf
+sondeo_ventanilla_euro.pdf https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/SONDEO_VENTANILLA_EURO.pdf
+sondeo_transferencia_euro.pdf https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/SONDEO_TRANSFERENCIA_EURO.pdf
+sondeo_cheque_euro.pdf https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/SONDEO_CHEQUE_EURO.pdf
+tasaus_mc.pdf https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/tasaus_mc.pdf
