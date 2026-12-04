@@ -23,7 +23,7 @@ const pos=p=>p.$eval('.hv',e=>e.querySelector('.hv-top b').textContent+' '+e.que
   ok(['Noticias','Dólar','Notas','Tasas'].every(x=>L.includes(x))&&!L.includes('TPM'),tag+'Historias de las últimas 24 h: '+L.join(', ')+' (la TPM no cambió)');
   ok(await p.isVisible('.hist-row')&&!(await p.isVisible('.hist-strip')),tag+'en el celular se ve la fila de círculos, no la tira');
   const nN=D.mkt_noticias.filter(n=>AHORA-new Date(n.fecha)<864e5).length;
-  ok((await p.getAttribute('.hist-b:has-text("Noticias")','aria-label'))===`Noticias: ${nN} novedades, sin ver`,tag+`círculo de Noticias: ${nN} novedades, sin ver (para lector de pantalla)`);
+  ok((await p.getAttribute('.hist-b:has-text("Noticias")','aria-label'))===`Noticias: ${nN} nuevas, sin ver`&&/\d+\.\d{2}/.test(await p.textContent('.hist-b:has-text("Dólar") .hist-p')),tag+`círculos con lo nuevo: Noticias «${nN} nuevas, sin ver» y el valor del dólar`);
   await p.screenshot({path:OUT+'/mk8_historias_m.png'});
   // Visor
   await p.click('.hist-b:has-text("Noticias")');await p.waitForSelector('.hv');
@@ -45,7 +45,8 @@ const pos=p=>p.$eval('.hv',e=>e.querySelector('.hv-top b').textContent+' '+e.que
   ok(await p.$eval('.hist-row .hist-b',e=>!e.classList.contains('visto')),tag+'las historias sin ver van primero');
   // Deslizar hacia abajo cierra
   await p.click('.hist-b:has-text("Dólar")');await p.waitForSelector('.hv');
-  const td=await p.textContent('.hv');ok(/Venta RD\$\d+\.\d{4} · compra RD\$\d+\.\d{4}/.test(td)&&/Banco Central · tasa del/.test(td),tag+'historia del dólar: venta, compra, variación y fuente');
+  const td=await p.textContent('.hv');await p.screenshot({path:OUT+'/mk8_visor_dolar_m.png'});
+  ok(/Compra · RD\$\s*\d+\.\d{4}/.test(td)&&/Venta · RD\$\s*\d+\.\d{4}/.test(td)&&/Banco Central · tasa del/.test(td)&&await p.$('.hv-spk polyline'),tag+'historia del dólar: compra, venta, variación, tendencia y fuente');
   await p.evaluate(()=>{const el=document.querySelector('.hv'),T=y=>new Touch({identifier:1,target:el,clientX:200,clientY:y});
     el.dispatchEvent(new TouchEvent('touchstart',{touches:[T(200)],changedTouches:[T(200)],bubbles:true}));el.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[T(420)],bubbles:true}))});
   await p.waitForTimeout(200);ok(!(await p.$('.hv')),tag+'deslizar hacia abajo cierra');

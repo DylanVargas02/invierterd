@@ -34,9 +34,10 @@ const prestDOP=D.mkt_tasas_entidad.filter(r=>r.producto==='sb_activa_consumo'&&r
   const r0=await p.$eval('.tz-list .tz-row',e=>({t:e.textContent.replace(/\s+/g,' '),h:e.getBoundingClientRect().height,inst:!!e.querySelector('.inst'),tt:(e.querySelector('.tz-tt')||{}).textContent,st:!!e.querySelector('.tz-st')}));
   ok(r0.inst&&r0.tt==='Nominal'&&r0.st&&/%/.test(r0.t)&&r0.h>=48,tag+'fila: monograma, entidad y producto, tasa grande, nominal/efectiva, plazo y estado');
   ok((await p.$$('.tz-row.best')).length>=1&&!(await p.$('.tz-row.sis.best')),tag+'mejor tasa de cada grupo destacada (nunca un promedio)');
-  // Logos: solo archivos oficiales; aquí no hay ninguno, así que todo es monograma
-  ok(!(await p.$('.inst.logo'))&&!(await p.$('.inst img')),tag+'sin archivos en icons/entidades: monogramas, ningún logo dibujado');
-  const con=await p.$$eval('.tz-row .inst:not(.tz-prom)',e=>{const L=c=>{const v=c.match(/\d+/g).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+  // Logos: cada entidad con su archivo en icons/entidades; las demás, monograma
+  const lg=await p.$$eval('.tz-list .tz-row',e=>e.map(x=>({n:x.querySelector('.tz-m b').textContent,logo:!!x.querySelector('.inst.logo img'),mono:!!x.querySelector('.inst:not(.logo):not(.tz-prom)')})));
+  ok(lg.some(r=>r.n==='Caribe'&&r.logo)&&lg.some(r=>r.n==='Banreservas'&&r.logo)&&lg.every(r=>r.logo||r.mono||/Promedio/.test(r.n)),tag+`logos en su entidad (${lg.filter(r=>r.logo).length} con logo, ${lg.filter(r=>r.mono).length} con monograma)`);
+  const con=await p.$$eval('.tz-row .inst:not(.tz-prom):not(.logo)',e=>{const L=c=>{const v=c.match(/\d+/g).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
     return Math.min(...e.map(x=>{const s=getComputedStyle(x),a=L(s.backgroundColor),b=L(s.color);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}))});
   ok(con>=4.5,tag+`contraste del monograma ≥ 4.5:1 (mínimo ${con.toFixed(2)})`);
   // Tus inversiones frente al mercado: solo el mismo tipo de tasa

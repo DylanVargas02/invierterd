@@ -42,37 +42,67 @@ let histVis={};try{histVis=JSON.parse(localStorage.getItem(HIST_VISTO)||'{}')}ca
 const histGuardar=()=>{try{const lim=Date.now()-7*864e5;Object.keys(histVis).forEach(k=>{if(histVis[k]<lim)delete histVis[k]});localStorage.setItem(HIST_VISTO,JSON.stringify(histVis))}catch(e){}};
 const H24=t=>t&&Date.now()-new Date(t).getTime()<864e5&&new Date(t).getTime()<=Date.now()+6e4;
 const nov=doc=>((mkt.salud||{})[doc]||{}).ultima_novedad;
-/* Cada historia tiene marcos; cada marco: dato, variación, fuente, hora y a dónde lleva «Ver detalle» */
+/* Cada historia tiene marcos; cada marco: tipo (k), dato principal, variación, fuente, hora y a dónde lleva «Ver detalle» */
+const dl=(v,txt)=>({dir:v>0?1:v<0?-1:0,txt});
 function historias(){
   const H=[];
   const N=(mkt.news||[]).filter(n=>H24(n.fecha));
-  if(N.length)H.push({id:'noticias',lbl:'Noticias',color:NT_COLOR.tasa_politica,ico:NT_ICO._,marcos:N.map(n=>({id:'nw:'+n.id,tit:NT_NOM[ntTema(n)]||'Noticia',dato:n.titulo,txt:n.resumen?n.resumen.slice(0,220)+(n.resumen.length>220?'…':''):'',fuente:'Banco Central',hora:n.fecha,img:n.imagen,ir:{noticia:n.id}}))});
+  if(N.length)H.push({id:'noticias',lbl:'Noticias',prev:N.length===1?'1 nueva':N.length+' nuevas',img:(N.find(n=>n.imagen)||{}).imagen,color:NT_COLOR.tasa_politica,ico:NT_ICO._,
+    marcos:N.map(n=>({k:'news',id:'nw:'+n.id,tit:NT_NOM[ntTema(n)]||'Noticia',dato:n.titulo,txt:n.resumen?n.resumen.slice(0,240)+(n.resumen.length>240?'…':''):'',fuente:'Banco Central',hora:n.fecha,img:n.imagen,ir:{noticia:n.id}}))});
   const S=fxStats(mkt.fx&&mkt.fx.v),Sc=fxStats(mkt.fx&&mkt.fx.c);
-  if(S&&H24(nov('bcrd_tipo_cambio')))H.push({id:'dolar',lbl:'Dólar',color:NT_COLOR.tipo_cambio,ico:NT_ICO.tipo_cambio,marcos:[{id:'fx:'+S.last.d,tit:'Dólar de referencia',dato:'Venta '+fx4(S.last.v)+' · compra '+fx4(Sc.last.v),corto:'Venta '+fx4(S.last.v)+' ('+pct(S.day.rel)+')',
-    txt:`${S.day.abs>=0?'Subió':'Bajó'} ${Math.abs(S.day.abs).toFixed(4)} (${pct(S.day.rel)}) frente al ${fD(S.prev.d)}.`,fuente:'Banco Central · tasa del '+fD(S.last.d),hora:nov('bcrd_tipo_cambio'),ir:{seg:'moneda'}}]});
+  if(S&&Sc&&H24(nov('bcrd_tipo_cambio')))H.push({id:'dolar',lbl:'Dólar',prev:S.last.v.toFixed(2),color:NT_COLOR.tipo_cambio,ico:NT_ICO.tipo_cambio,marcos:[{k:'fx',id:'fx:'+S.last.d,tit:'Dólar de referencia del BCRD',
+    compra:Sc.last.v,venta:S.last.v,delta:dl(S.day.abs,(S.day.abs>=0?'+':'−')+Math.abs(S.day.abs).toFixed(4)+' · '+pct(S.day.rel)),dvs:'venta frente al '+fD(S.prev.d),
+    spark:mkt.fx.v.slice(-66),dato:'Venta '+fx4(S.last.v)+' · compra '+fx4(Sc.last.v),corto:fx4(S.last.v),fuente:'Banco Central · tasa del '+fD(S.last.d),hora:nov('bcrd_tipo_cambio'),ir:{seg:'moneda'}}]});
   const T=tpmInfo(),pm=(mkt.news||[]).find(n=>n.categoria==='politica_monetaria'&&H24(n.fecha));
-  if(T&&(pm||(H24(nov('bcrd_tpm'))&&T.prev&&T.desde===T.d)))H.push({id:'tpm',lbl:'TPM',color:NT_COLOR.tasa_politica,ico:NT_ICO.tasa_politica,marcos:[{id:'tpm:'+(pm?pm.id:T.d),tit:'Tasa de política monetaria',
-    dato:T.v.toFixed(2)+' %',txt:pm?pm.titulo:(T.bp>0?'Subió ':'Bajó ')+Math.abs(T.bp)+' puntos básicos.',fuente:'Banco Central',hora:pm?pm.fecha:nov('bcrd_tpm'),ir:pm?{noticia:pm.id}:{tz:'dep'}}]});
+  if(T&&(pm||(H24(nov('bcrd_tpm'))&&T.prev&&T.desde===T.d)))H.push({id:'tpm',lbl:'TPM',prev:T.v.toFixed(2)+' %',color:NT_COLOR.tasa_politica,ico:NT_ICO.tasa_politica,marcos:[{k:'rate',id:'tpm:'+(pm?pm.id:T.d),tit:'Tasa de política monetaria',
+    v:T.v.toFixed(2)+' %',delta:dl(T.desde===T.d?T.bp:0,T.desde===T.d&&T.prev?(T.bp>0?'+':'−')+Math.abs(T.bp)+' pb':'sin cambio'),dvs:T.desde===T.d?'en '+fM(T.d):'desde '+fM(T.desde),
+    spark:((mkt.macro||{}).tpm||[]).slice(-24),dato:T.v.toFixed(2)+' %',txt:pm?pm.titulo:'',fuente:'Banco Central',hora:pm?pm.fecha:nov('bcrd_tpm'),ir:pm?{noticia:pm.id}:{tz:'dep'}}]});
   const ns=(mkt.notas||[]).map(n=>n.ultima_subasta).filter(Boolean).sort().at(-1);
   if(ns&&H24(nov('bcrd_notas'))){const A=(mkt.notas||[]).filter(n=>n.ultima_adjudicacion===ns&&n.ultimo_rendimiento!=null);
-    H.push({id:'notas',lbl:'Notas',color:NT_COLOR.notas_bcrd,ico:NT_ICO.notas_bcrd,marcos:[{id:'notas:'+ns,tit:'Subasta de Notas del '+fD(ns),dato:A.length?A.map(n=>(+n.ultimo_rendimiento*100).toFixed(2)+' %').join(' · '):'Sin adjudicación',
-      txt:A.length?'Rendimiento promedio ponderado de '+(A.length===1?'la Nota adjudicada':'las '+A.length+' Notas adjudicadas')+'.':'',fuente:'Banco Central',hora:nov('bcrd_notas'),ir:{tz:'notas'}}]})}
-  if(H24(nov('sb_simbad'))){const C=(mkt.ent||[]).filter(r=>r.tasa!=null&&r.tasa_anterior!=null&&Math.abs(r.tasa-r.tasa_anterior)>=0.25&&+r.monto>0)
+    H.push({id:'notas',lbl:'Notas',prev:A.length?(+A[0].ultimo_rendimiento*100).toFixed(2)+' %':'Subasta',color:NT_COLOR.notas_bcrd,ico:NT_ICO.notas_bcrd,marcos:[{k:'list',id:'notas:'+ns,tit:'Subasta de Notas del '+fD(ns),
+      items:A.map(n=>({l:n.isin,s:'vence el '+fD(n.vencimiento),v:(+n.ultimo_rendimiento*100).toFixed(2)+' %'})),dato:A.length?A.map(n=>(+n.ultimo_rendimiento*100).toFixed(2)+' %').join(' · '):'Sin adjudicación',
+      txt:A.length?'Rendimiento promedio ponderado de '+(A.length===1?'la Nota adjudicada':'las '+A.length+' Notas adjudicadas')+'.':'No se adjudicó ninguna Nota.',fuente:'Banco Central',hora:nov('bcrd_notas'),ir:{tz:'notas'}}]})}
+  if(H24(nov('sb_simbad'))){const tot={};(mkt.ent||[]).forEach(r=>{if(r.tasa!=null&&+r.monto>0){const g=r.producto+r.moneda+r.fecha;tot[g]=(tot[g]||0)+(+r.monto)}});
+    /* Solo entidades con 1 % o más del volumen del producto: en las pequeñas, un cambio grande puede salir de pocas operaciones */
+    const C=(mkt.ent||[]).filter(r=>r.tasa!=null&&r.tasa_anterior!=null&&Math.abs(r.tasa-r.tasa_anterior)>=0.25&&+r.monto>0&&(+r.monto)/tot[r.producto+r.moneda+r.fecha]>=0.01)
       .sort((a,b)=>Math.abs(b.tasa-b.tasa_anterior)-Math.abs(a.tasa-a.tasa_anterior)).slice(0,5);
-    if(C.length)H.push({id:'entidades',lbl:'Tasas',color:NT_COLOR.sistema_financiero,ico:NT_ICO.sistema_financiero,marcos:C.map(r=>{const p=r.producto.replace(/^sb_(activa|pasiva)_/,'');return {id:'ent:'+r.serie+':'+r.fecha,
-      tit:r.nombre,dato:(+r.tasa).toFixed(2)+' %',corto:r.nombre+': '+(+r.tasa).toFixed(2)+' %',txt:`${(EP_NOM[p]||p).replace(/^./,c=>c.toUpperCase())} en ${r.moneda==='USD'?'US$':'RD$'}: ${pb(r.tasa-r.tasa_anterior)} frente al mes anterior.`,fuente:'Superintendencia de Bancos · '+fM(r.fecha),hora:nov('sb_simbad'),ir:{tz:r.tipo_tasa==='activa'?'prest':p==='ahorro'?'ahorro':'dep',tzp:p,mon:r.moneda}}})})}
+    if(C.length)H.push({id:'entidades',lbl:'Tasas',prev:C.length===1?'1 cambio':C.length+' cambios',ent:C[0].nombre,color:NT_COLOR.sistema_financiero,ico:NT_ICO.sistema_financiero,marcos:C.map(r=>{const p=r.producto.replace(/^sb_(activa|pasiva)_/,'');return {k:'ent',id:'ent:'+r.serie+':'+r.fecha,
+      tit:r.nombre,ent:r.nombre,tipo:sbTipo(r.subtipo),prod:(EP_NOM[p]||p).replace(/^./,c=>c.toUpperCase())+' · '+(r.moneda==='USD'?'US$':'RD$'),v:(+r.tasa).toFixed(2)+' %',delta:dl(r.tasa-r.tasa_anterior,pb(r.tasa-r.tasa_anterior)),dvs:'frente a '+fM(r.fecha_anterior),
+      dato:(+r.tasa).toFixed(2)+' %',corto:r.nombre+': '+(+r.tasa).toFixed(2)+' %',fuente:'Superintendencia de Bancos · '+fM(r.fecha),hora:nov('sb_simbad'),ir:{tz:r.tipo_tasa==='activa'?'prest':p==='ahorro'?'ahorro':'dep',tzp:p,mon:r.moneda}}})})}
   const A=(S_alertas()).filter(a=>a.evento&&H24(a.evento.fecha));
-  if(A.length)H.push({id:'alertas',lbl:'Alertas',color:'#7A2E3A',ico:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',marcos:A.map(a=>({id:'al:'+a.id+':'+a.evento.fecha,tit:'Se cumplió tu alerta',dato:alTexto(a),txt:a.evento.msg,fuente:'Caoba',hora:a.evento.fecha,ir:{alertas:1}}))});
+  if(A.length)H.push({id:'alertas',lbl:'Alertas',prev:A.length===1?'1 cumplida':A.length+' cumplidas',color:'#7A2E3A',ico:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',marcos:A.map(a=>({k:'alert',id:'al:'+a.id+':'+a.evento.fecha,tit:'Se cumplió tu alerta',dato:alTexto(a),txt:a.evento.msg,fuente:'Caoba',hora:a.evento.fecha,ir:{alertas:1}}))});
   H.forEach(h=>h.visto=h.marcos.every(m=>histVis[m.id]));
   return H.sort((a,b)=>a.visto-b.visto);
 }
+/* Línea de tendencia del visor (blanca, con área suave) */
+function hvSpark(a,fmtV){if(!a||a.length<2)return '';const v=a.map(p=>p.v),mn=Math.min(...v),mx=Math.max(...v),W=300,H=84,X=k=>(k/(a.length-1)*W).toFixed(1),Y=x=>(H-6-(x-mn)/((mx-mn)||1)*(H-12)).toFixed(1);
+  const pts=a.map((p,k)=>X(k)+','+Y(p.v)).join(' ');
+  return `<figure class="hv-spk"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hvG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <polygon points="0,${H} ${pts} ${W},${H}" fill="url(#hvG)"/><polyline points="${pts}" fill="none" stroke="#fff" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(a.length-1)}" cy="${Y(a.at(-1).v)}" r="4" fill="#fff"/></svg>
+    <figcaption><span>${esc(fD(a[0].d))}</span><span>mín. ${esc(fmtV(mn))} · máx. ${esc(fmtV(mx))}</span><span>${esc(fD(a.at(-1).d))}</span></figcaption></figure>`}
+function hvCuerpo(m){
+  const chip=d=>d?`<span class="hv-chip ${d.dir>0?'up':d.dir<0?'dn':''}">${d.dir>0?'▲':d.dir<0?'▼':'='} ${esc(d.txt)}</span>`:'';
+  if(m.k==='news')return `${m.img?`<div class="hv-img"><img src="${esc(m.img)}" alt="" decoding="async" onerror="this.parentNode.remove()"></div>`:''}<p class="hv-kick">${esc(m.tit)}</p><p class="hv-title">${esc(m.dato)}</p>${m.txt?`<p class="hv-txt">${esc(m.txt)}</p>`:''}`;
+  if(m.k==='fx')return `<p class="hv-kick">${esc(m.tit)}</p><div class="hv-pair"><div><small>Compra · RD$</small><b>${esc(m.compra.toFixed(4))}</b></div><div><small>Venta · RD$</small><b>${esc(m.venta.toFixed(4))}</b></div></div>
+    <p class="hv-dl">${chip(m.delta)}<span>${esc(m.dvs)}</span></p>${hvSpark(m.spark,x=>x.toFixed(2))}`;
+  if(m.k==='rate')return `<p class="hv-kick">${esc(m.tit)}</p><p class="hv-big">${esc(m.v)}</p><p class="hv-dl">${chip(m.delta)}<span>${esc(m.dvs)}</span></p>${hvSpark(m.spark,x=>x.toFixed(2)+' %')}${m.txt?`<p class="hv-txt">${esc(m.txt)}</p>`:''}`;
+  if(m.k==='list')return `<p class="hv-kick">${esc(m.tit)}</p><ul class="hv-list">${(m.items||[]).map(x=>`<li><span><b>${esc(x.l)}</b><small>${esc(x.s)}</small></span><b>${esc(x.v)}</b></li>`).join('')}</ul><p class="hv-txt">${esc(m.txt)}</p>`;
+  if(m.k==='ent')return `<div class="hv-ent">${inst(m.ent,0,m.tipo)}<span><b>${esc(m.ent)}</b><small>${esc(m.prod)}</small></span></div><p class="hv-big">${esc(m.v)}</p><p class="hv-dl">${chip(m.delta)}<span>${esc(m.dvs)}</span></p>`;
+  return `<p class="hv-kick">${esc(m.tit)}</p><p class="hv-title">${esc(m.dato)}</p>${m.txt?`<p class="hv-txt">${esc(m.txt)}</p>`:''}`;
+}
 const S_alertas=()=>(typeof S!=='undefined'&&S.alertasMk)||[];
+function histCirc(h){
+  if(h.img)return `<span class="hist-c img" style="--hc:${h.color}"><img src="${esc(h.img)}" alt="" decoding="async" onerror="this.remove()"></span>`;
+  if(h.ent&&LOGOS_OF[entId(h.ent)])return `<span class="hist-c ent" style="--hc:${h.color}">${inst(h.ent)}</span>`;
+  return `<span class="hist-c" style="--hc:${h.color}"><svg viewBox="0 0 24 24" aria-hidden="true">${h.ico}</svg></span>`;
+}
 function historiasHTML(){
   const H=historias();if(!H.length)return '';
-  const ico=h=>`<svg viewBox="0 0 24 24" aria-hidden="true">${h.ico}</svg>`;
-  return `<section class="hist" aria-label="Novedades de las últimas 24 horas"><div class="hist-row" role="list">${H.map((h,i)=>`<button type="button" role="listitem" class="hist-b${h.visto?' visto':''}" data-hist="${i}" aria-label="${esc(h.lbl)}: ${h.marcos.length} ${h.marcos.length===1?'novedad':'novedades'}${h.visto?', vista':', sin ver'}">
-      <span class="hist-ring" style="--hc:${h.color}"><span class="hist-c" style="--hc:${h.color}">${ico(h)}</span></span><span class="hist-l">${esc(h.lbl)}</span></button>`).join('')}</div>
-    <div class="hist-strip" role="list">${H.map((h,i)=>{const m=h.marcos[0];return `<button type="button" role="listitem" class="hist-card${h.visto?' visto':''}" data-hist="${i}" style="--hc:${h.color}"><span class="hist-c sm">${ico(h)}</span><span class="hist-ct"><small>${esc(h.lbl)}${h.marcos.length>1?' · '+h.marcos.length:''} · ${esc(ntRel(m.hora))}</small><b>${esc(m.corto||m.dato)}</b></span></button>`}).join('')}</div></section>`;
+  return `<section class="hist" aria-label="Novedades de las últimas 24 horas"><div class="hist-row" role="list">${H.map((h,i)=>`<button type="button" role="listitem" class="hist-b${h.visto?' visto':''}" data-hist="${i}" aria-label="${esc(h.lbl)}: ${esc(h.prev)}${h.visto?', vista':', sin ver'}">
+      <span class="hist-ring" style="--hc:${h.color}">${histCirc(h)}</span><span class="hist-l">${esc(h.lbl)}</span><span class="hist-p num">${esc(h.prev)}</span></button>`).join('')}</div>
+    <div class="hist-strip" role="list">${H.map((h,i)=>{const m=h.marcos[0];return `<button type="button" role="listitem" class="hist-card${h.visto?' visto':''}" data-hist="${i}" style="--hc:${h.color}">
+      <span class="hist-ch">${histCirc(h)}<span><b>${esc(h.lbl)}</b><small>${esc(ntRel(m.hora))}${h.marcos.length>1?' · '+h.marcos.length+' novedades':''}</small></span>${h.visto?'':'<i class="hist-dot" aria-hidden="true"></i>'}</span>
+      <span class="hist-cv">${esc(m.k==='news'?m.dato:m.corto||m.v||m.dato)}</span>${m.delta?`<span class="hist-cd ${m.delta.dir>0?'up':m.delta.dir<0?'dn':''}">${m.delta.dir>0?'▲':m.delta.dir<0?'▼':'='} ${esc(m.delta.txt)}</span>`:''}</button>`}).join('')}</div></section>`;
 }
 /* Visor a pantalla completa: avanza cada 5 s, tocar a la derecha o izquierda cambia, mantener presionado pausa, deslizar hacia abajo cierra */
 function openHistoria(i){
@@ -81,11 +111,11 @@ function openHistoria(i){
   const el=document.createElement('div');el.className='hv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Novedades');
   document.body.appendChild(el);document.body.classList.add('hv-open');
   const pinta=()=>{const h=H[hi],m=h.marcos[mi];histVis[m.id]=Date.now();histGuardar();
-    el.innerHTML=`<div class="hv-in" style="--hc:${h.color}"><div class="hv-bars" aria-hidden="true">${h.marcos.map((_,k)=>`<span><i style="width:${k<mi?100:0}%"></i></span>`).join('')}</div>
-      <div class="hv-top"><span class="hist-c sm" style="--hc:${h.color}"><svg viewBox="0 0 24 24" aria-hidden="true">${h.ico}</svg></span><b>${esc(h.lbl)}</b><small>${esc(ntRel(m.hora))}</small>
+    el.innerHTML=`<div class="hv-in${m.img?' con-img':''}" style="--hc:${h.color}${m.img?`;--bgi:url('${esc(m.img)}')`:''}"><div class="hv-bars" aria-hidden="true">${h.marcos.map((_,k)=>`<span><i style="width:${k<mi?100:0}%"></i></span>`).join('')}</div>
+      <div class="hv-top">${histCirc(h).replace('class="hist-c','class="hist-c sm')}<span class="hv-who"><b>${esc(h.lbl)}</b><small>${esc(ntRel(m.hora))}</small></span>
         <button type="button" class="hv-pp" aria-label="${pausa?'Reanudar':'Pausar'}">${pausa?'▶':'❚❚'}</button><button type="button" class="hv-x" aria-label="Cerrar">✕</button></div>
-      ${m.img?`<div class="hv-img"><img src="${esc(m.img)}" alt="" decoding="async" onerror="this.remove()"></div>`:''}
-      <div class="hv-body" aria-live="polite"><small class="hv-tit">${esc(m.tit)}</small><p class="hv-dato">${esc(m.dato)}</p>${m.txt?`<p class="hv-txt">${esc(m.txt)}</p>`:''}<p class="hv-f">Fuente: ${esc(m.fuente)} · ${esc(dtFmt.format(new Date(m.hora)))}</p></div>
+      <div class="hv-body hv-${m.k}" aria-live="polite">${hvCuerpo(m)}</div>
+      <p class="hv-f">Fuente: ${esc(m.fuente)} · ${esc(dtFmt.format(new Date(m.hora)))}</p>
       <div class="hv-foot"><button type="button" class="btn primary hv-det">Ver detalle</button><span class="hv-pos">${mi+1} de ${h.marcos.length}</span></div>
       <button type="button" class="hv-prev" aria-label="Anterior"></button><button type="button" class="hv-next" aria-label="Siguiente"></button></div>`;
     el.querySelector('.hv-x').onclick=cerrar;el.querySelector('.hv-pp').onclick=()=>{pausa=!pausa;if(!pausa)t0=performance.now()-acum;pinta()};
