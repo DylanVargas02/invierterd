@@ -110,3 +110,12 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);b
 .cmp-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--ink-2);border-top:1px solid var(--line)}
 .qs .o-top .o-link{display:inline-flex;align-items:center;gap:4px}.qs .o-top .o-link svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .qa+.cmp,.qa+.pq{margin-top:14px}
+
+/* ---------- Aviso de versión nueva de la app Android (31-actualizar.js) ---------- */
+.upd-bar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:80;display:flex;align-items:center;gap:10px;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 8px 10px 14px;box-shadow:0 10px 30px -12px rgb(0 0 0 / .35)}
+.upd-bar>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.upd-bar b{font-size:14px}.upd-bar small{font-size:12px;color:var(--ink-2)}
+.upd-bar .btn{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--brand);color:var(--surface);font-weight:700;text-decoration:none;font-size:14px}
+.upd-bar .upd-x{min-width:40px;min-height:40px;border:0;background:none;color:var(--ink-2);font-size:22px;border-radius:999px;cursor:pointer}
+@media (min-width:1024px){.upd-bar{left:auto;right:24px;bottom:24px;max-width:420px}}

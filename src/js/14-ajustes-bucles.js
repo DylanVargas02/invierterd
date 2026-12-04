@@ -1,5 +1,5 @@
 /* ---------- Ajustes ---------- */
-const SET_IC={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',guide:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',chev:'<path d="M9 6l6 6-6 6"/>'};
+const SET_IC={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',guide:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',chev:'<path d="M9 6l6 6-6 6"/>',sync:'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/>'};
 const sic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SET_IC[k]}</svg>`;
 const seg=(name,opts,val)=>`<div class="seg" role="radiogroup">${opts.map(([v,l])=>`<label><input type="radio" name="${name}" value="${v}" ${v===val?'checked':''}><span>${l}</span></label>`).join('')}</div>`;
 const setRow=(id,ic,title,sub,cls)=>`<button type="button" class="set-row ${cls||''}" id="${id}"><span class="set-ic">${sic(ic)}</span><span class="set-t"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span><span class="set-go">${sic('chev')}</span></button>`;
@@ -42,7 +42,8 @@ function openSettings(){
     ${setRow('aBlank','trash','Borrar todos mis datos','Te pediremos confirmarlo dos veces','danger')}
   </div></section>
   ${isAdm?`<section class="set-g"><h4>Administración</h4><div class="set-card">${setRow('aAdm','shield','Panel de administrador','Cargar tasas del mercado y ver el uso de la app')}</div></section>`:''}
-  <p class="set-ver">Caoba ${APP_VER} · los cambios se guardan solos</p>`,'var(--brand)');
+  ${setRow('aUpd','sync','Buscar actualizaciones',isNative()?'La app revisa sola si hay una versión nueva':'Caoba se actualiza sola al abrirla')}
+  <p class="set-ver">Caoba ${APP_VER}${window.CAOBA_BUILD?' · versión '+esc(String(window.CAOBA_BUILD).slice(0,7)):''}${window.CAOBA_APK?' · app '+esc(String(window.CAOBA_APK)):''} · los cambios se guardan solos</p>`,'var(--brand)');
   const live=()=>{save();render()};
   document.querySelectorAll('[name=aSkin]').forEach(r=>r.onchange=()=>{S.skin=r.value==='azul'?undefined:r.value;applySkin();save();render();widgetSync();track('identidad_cambiada',{skin:r.value});toast('Identidad: '+SKINS.find(s=>s[0]===r.value)[1])});
   $('#aProf').onclick=openProfiles;$('#aBkE').onclick=exportBackup;$('#aXl').onclick=()=>openExport();$('#aBkI').onclick=importBackup;const wh=$('#aWh');if(wh)wh.onchange=()=>{S.wHide=wh.checked;save();widgetSync();toast(wh.checked?'Los widgets ocultan los montos':'Los widgets muestran los montos')};$('#aAn').onchange=()=>{setConsent($('#aAn').checked);toast($('#aAn').checked?'Gracias: compartes estadísticas anónimas':'Ya no compartes estadísticas')};const ad=$('#aAdm');if(ad)ad.onclick=openAdmin;$('#aPerf').onclick=openMyProfile;
@@ -54,7 +55,7 @@ function openSettings(){
   usd.onchange=()=>{const u=rate(usd.value);if(!(u>1&&u<1000)){msg.textContent='Escribe un número válido, por ejemplo 60.90.';msg.classList.add('bad');usd.value=S.rates.USD;return}
     S.rates=Object.assign({},S.rates,{USD:u});msg.classList.remove('bad');msg.textContent='Guardado. US$1 = '+fmt(u,'DOP');live()};
   $('#aAcc').onclick=()=>{close();if(!sbUser){accCtx=hasRealData()?'guardar':'entrar';accOrigen='ajustes';accMode='otp';accPromptAt=Date.now();accStep={email:'',sent:false};track('aviso_cuenta',{origen:'ajustes'})}openAccount()};
-  const pw=$('#aPw');if(pw)pw.onclick=()=>openNewPassword(false);const cm=$('#aCmp');if(cm)cm.onclick=()=>{S.cmpHide=false;save();close();setView('resumen');render();scrollTo(0,0)};
+  const up=$('#aUpd');if(up)up.onclick=()=>updRevisar();const pw=$('#aPw');if(pw)pw.onclick=()=>openNewPassword(false);const cm=$('#aCmp');if(cm)cm.onclick=()=>{S.cmpHide=false;save();close();setView('resumen');render();scrollTo(0,0)};
   $('#aPrv').onclick=()=>{close();openPrivacy()};$('#aTer').onclick=openTerms;$('#aSup').onclick=()=>openSupport();$('#aNov').onclick=()=>openChangelog(true);
   $('#aCats').onclick=openMyCats;
   $('#aTut').onclick=()=>{close();startTour()};

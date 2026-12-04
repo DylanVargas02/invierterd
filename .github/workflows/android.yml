@@ -19,6 +19,9 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      # Cada APK nuevo lleva un código mayor; la app lo compara con el publicado para avisar que hay versión nueva
+      CAOBA_VERSION_CODE: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
 
@@ -41,8 +44,26 @@ jobs:
           python3 tools/build.py --native
           npx cap sync android
 
+      # Firma estable (secretos del repositorio). Sin ellos, cada APK sale con otra firma y Android no deja instalarlo encima.
+      # Crear una vez: keytool -genkeypair -v -keystore caoba.jks -alias caoba -keyalg RSA -keysize 2048 -validity 10000
+      # y guardar en Settings → Secrets → Actions: CAOBA_KEYSTORE_B64 (base64 de caoba.jks) y CAOBA_KEYSTORE_PASS.
+      - name: Preparar la firma
+        env:
+          KS_B64: ${{ secrets.CAOBA_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/caoba.jks"
+            echo "CAOBA_KEYSTORE=$RUNNER_TEMP/caoba.jks" >> "$GITHUB_ENV"
+            echo "Firma estable: sí" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Sin la llave de firma en los secretos: este APK no se podrá instalar encima del anterior."
+            echo "Firma estable: no (faltan los secretos CAOBA_KEYSTORE_B64 y CAOBA_KEYSTORE_PASS)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Compilar el APK de prueba
         working-directory: android
+        env:
+          CAOBA_KEYSTORE_PASS: ${{ secrets.CAOBA_KEYSTORE_PASS }}
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
@@ -73,4 +94,4 @@ jobs:
           gh release delete android-prueba --yes --cleanup-tag || true
           gh release create android-prueba caoba-prueba.apk --prerelease \
             --title "Caoba para Android · versión de prueba" \
-            --notes "APK de prueba compilado desde ${GITHUB_SHA::7}. Para instalarlo, permite «instalar apps desconocidas» en tu navegador. No es la versión de Play Store."
+            --notes "APK de prueba compilado desde ${GITHUB_SHA::7}. Código de versión: ${CAOBA_VERSION_CODE}. Para instalarlo, permite «instalar apps desconocidas» en tu navegador. No es la versión de Play Store."

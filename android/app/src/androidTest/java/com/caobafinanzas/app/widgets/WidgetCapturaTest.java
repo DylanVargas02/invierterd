@@ -57,15 +57,16 @@ public class WidgetCapturaTest {
         for (int i = 0; i < 4; i++) acc.put(new JSONObject().put("id", "a" + i).put("name", A[i][0]).put("ent", A[i][1]).put("cur", A[i][2]).put("bal", largo ? big : 84200 - i * 20000).put("cash", i == 2).put("upd", System.currentTimeMillis()));
         fin.put("acc", acc);
         JSONArray items = new JSONArray();
-        for (int i = 0; i < 3; i++) items.put(new JSONObject().put("id", "i" + i).put("name", largo ? "Certificado financiero a 360 días con renovación automática " + i : "Certificado " + (i + 1)).put("v", both(largo ? big : 214060 - i * 30000)).put("rate", 9.25 - i));
+        for (int i = 0; i < 3; i++) items.put(new JSONObject().put("id", "i" + i).put("name", largo ? "Certificado financiero a 360 días con renovación automática " + i : "Certificado " + (i + 1)).put("ent", i == 0 ? "Banco Popular" : i == 1 ? "Banreservas" : "Asociación Cibao de Ahorros y Préstamos").put("v", both(largo ? big : 214060 - i * 30000)).put("rate", 9.25 - i));
         fin.put("inv", new JSONObject().put("total", both(largo ? big : 642180)).put("gain", both(largo ? big : 27410)).put("ps", both(0.0016))
             .put("next", new JSONObject().put("name", largo ? "Certificado financiero a 360 días con renovación automática" : "Certificado 1").put("date", System.currentTimeMillis() + 40L * 86400000)).put("items", items));
         o.put("fin", fin);
         JSONArray rows = new JSONArray();
-        rows.put(new JSONObject().put("id", "c").put("inst", "Banco Central").put("label", "Dólar").put("cur", "USD").put("rate", largo ? 61.10195 : 60.646).put("rt", "compra").put("st", "real").put("date", System.currentTimeMillis()).put("fx", true));
-        rows.put(new JSONObject().put("id", "v").put("inst", "Banco Central").put("label", "Dólar").put("cur", "USD").put("rate", 61.1019).put("rt", "venta").put("st", "real").put("date", System.currentTimeMillis()).put("fx", true));
+        rows.put(new JSONObject().put("id", "c").put("inst", "Banco Central").put("label", "Dólar").put("cur", "USD").put("rate", largo ? 61.10195 : 61.2851).put("prev", 61.2210).put("rt", "compra").put("st", "real").put("date", System.currentTimeMillis()).put("fx", true));
+        rows.put(new JSONObject().put("id", "v").put("inst", "Banco Central").put("label", "Dólar").put("cur", "USD").put("rate", 61.7282).put("prev", 61.6520).put("rt", "venta").put("st", "real").put("date", System.currentTimeMillis()).put("fx", true));
         rows.put(new JSONObject().put("id", "p").put("inst", largo ? "Asociación Popular de Ahorros y Préstamos" : "Banco Popular").put("label", largo ? "Certificado financiero DOP 360 días" : "Certificado DOP 180 días").put("cur", "DOP").put("rate", 9.75).put("rt", "nominal").put("st", "real").put("date", System.currentTimeMillis()).put("fx", false));
-        o.put("mkt", new JSONObject().put("at", System.currentTimeMillis()).put("rows", rows));
+        JSONObject ind = new JSONObject().put("tpm", new JSONObject().put("v", 5.5).put("d", "2026-12-31")).put("ipc", new JSONObject().put("v", 5.143097).put("d", "2026-10-31"));
+        o.put("mkt", new JSONObject().put("at", System.currentTimeMillis()).put("rows", rows).put("ind", ind));
         return o.toString();
     }
 

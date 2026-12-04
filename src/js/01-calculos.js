@@ -43,12 +43,12 @@ function instInfo(name){
   const W=words.map(w=>w.replace(/[^\p{L}\p{N}]/gu,'')).filter(Boolean),ab=((W.length>1?W[0][0]+W[1][0]:(W[0]||n.replace(/[^\p{L}\p{N}]/gu,'')).slice(0,2))||'?').toUpperCase();
   return [ab,type];
 }
-/* Logos: solo los archivos oficiales colocados en icons/entidades/<id>.svg|png (la lista la arma tools/assemble.py).
-   Sin archivo, un monograma con las iniciales sobre el color del tipo de entidad. Nunca se dibujan ni se recrean logos. */
-const LOGOS_OF=/*@LOGOS*/{};
-const entId=n=>String(n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' y ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+/* Logos de las entidades: icons/entidades/<id>.svg|png|webp (los arma tools/logos_entidades.py y los incrusta tools/assemble.py).
+   Sin logo, un monograma con las iniciales sobre el color del tipo de entidad. */
+const LOGOS_OF=/*@LOGOS*/{},LOGO_DATA=/*@LOGODATA*/{};
+const entId=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' y ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function instMono(name,sm,tipo){const [ab,t0]=instInfo(name),t=tipo||t0;return `<span class="inst ${t}${sm?' sm':''}" title="${esc(name)} · ${SECTOR[t]||''}" aria-hidden="true">${esc(ab)}</span>`}
-function inst(name,sm,tipo){const f=LOGOS_OF[entId(name)];if(f)return `<span class="inst logo${sm?' sm':''}" title="${esc(name)}" aria-hidden="true" data-mono="${esc(instMono(name,sm,tipo))}"><img src="${esc(f)}" alt="" decoding="async" onerror="this.parentNode.outerHTML=this.parentNode.dataset.mono"></span>`;return instMono(name,sm,tipo)}
+function inst(name,sm,tipo){const f=LOGOS_OF[entId(name)];if(f&&LOGO_DATA[f[0]])return `<span class="inst logo${sm?' sm':''}${f[1]?' tile':''}" title="${esc(name)}" aria-hidden="true"><img src="${LOGO_DATA[f[0]]}" alt="" decoding="async"></span>`;return instMono(name,sm,tipo)}
 function instLegend(){return `<div class="inst-legend">${Object.entries(SECTOR).map(([k,v])=>`<span><span class="inst ${k}"></span>${v}</span>`).join('')}</div>`}
 
 /* Ahorro: interés simple con retención ISR opcional y renovación automática al vencer (práctica común en certificados RD) */
