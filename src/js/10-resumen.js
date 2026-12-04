@@ -41,7 +41,7 @@ function holdGroup(g){
 /* ---- Lista única de gastos e ingresos con filtros ---- */
 let movF={per:'d30',type:'all',ent:'',cat:'',cur:'',from:'',to:'',lim:6};
 const NAT={fijo:'Fijo',variable:'Variable',extra:'Extraordinario'};
-const APP_VER='3.0 beta';window.__swUpdated=()=>undoToast('Hay una versión nueva de la app',()=>location.reload(),'Actualizar');
+const APP_VER='3.0 beta';
 function movRange(){const n=new Date(),sod=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),end=sod+DAY-1;
   if(movF.per==='m3')return [new Date(n.getFullYear(),n.getMonth()-3,n.getDate()).getTime(),end];
   if(movF.per==='y1')return [new Date(n.getFullYear()-1,n.getMonth(),n.getDate()).getTime(),end];

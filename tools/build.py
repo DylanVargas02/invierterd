@@ -41,6 +41,7 @@ img{{max-width:100%}}
 '''
 tail = f'''
 <script>
+window.CAOBA_BUILD='{version}';
 if('serviceWorker' in navigator){{const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{{if(had&&window.__swUpdated)window.__swUpdated()}});window.addEventListener('load',()=>{{navigator.serviceWorker.register('sw.js').catch(()=>{{}})}})}}
 </script>
 </body>
@@ -82,16 +83,19 @@ self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise
 self.addEventListener('fetch',e=>{{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET'||/googleapis\\.com$|google\\.com$|gstatic\\.com$/.test(u.hostname)&&!/fonts\\./.test(u.hostname))return;
+  if(u.origin===location.origin&&/\\/version\\.json$/.test(u.pathname))return;
   if(e.request.mode==='navigate'){{const sp=new URL(self.registration.scope).pathname;if(u.pathname!==sp&&u.pathname!==sp+'index.html'){{e.respondWith(fetch(e.request).then(r=>{{const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return r}}).catch(()=>caches.match(e.request)));return}}
-    e.respondWith(fetch(e.request).then(r=>{{const c=r.clone();caches.open(CACHE).then(x=>x.put('./index.html',c));return r}}).catch(()=>caches.match('./index.html')));return}}
+    e.respondWith(fetch(e.request,{{cache:'no-cache'}}).then(r=>{{const c=r.clone();caches.open(CACHE).then(x=>x.put('./index.html',c));return r}}).catch(()=>caches.match('./index.html')));return}}
   if(u.origin===location.origin||u.hostname==='cdnjs.cloudflare.com'||/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname)){{
     e.respondWith(caches.match(e.request).then(hit=>{{const net=fetch(e.request).then(r=>{{if(r.ok||r.type==='opaque'){{const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c))}}return r}}).catch(()=>hit);return hit||net}}));
   }}
 }});
 '''
 (ROOT / 'sw.js').write_text(sw, encoding='utf-8')
+# Versión publicada: la app la compara con la suya para actualizarse sola (src/js/31-actualizar.js)
+(ROOT / 'version.json').write_text(json.dumps({'v': version}) + '\n', encoding='utf-8')
 
-files = ['index.html', 'manifest.webmanifest', 'sw.js', 'LEEME.md'] + [f'icons/{p.name}' for p in sorted((ROOT / 'icons').glob('*.png'))]
+files = ['index.html', 'manifest.webmanifest', 'sw.js', 'version.json', 'LEEME.md'] + [f'icons/{p.name}' for p in sorted((ROOT / 'icons').glob('*.png'))]
 with zipfile.ZipFile(ROOT / 'tools' / 'Caoba-app.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for f in files:
         if (ROOT / f).exists():
@@ -100,7 +104,9 @@ print('versión', version, '·', len(files), 'archivos')
 
 # ---------- App Android (Capacitor): la misma app, sin service worker y con todo incluido ----------
 if '--native' in sys.argv:
-    import shutil
+    import shutil, os
+    # Código de versión del APK: lo pone el flujo «App Android» (número de corrida); 0 = compilación local, sin aviso de versión nueva
+    apk_code = int(os.environ.get('CAOBA_VERSION_CODE', '0') or 0)
     WWW = ROOT / 'www'
     if WWW.exists(): shutil.rmtree(WWW)
     (WWW / 'vendor').mkdir(parents=True)
@@ -114,7 +120,7 @@ if '--native' in sys.argv:
     assert nbody != body, 'no se encontró SUPA_JS'
     nhead = head.replace('<link rel="manifest" href="manifest.webmanifest">\n', '').replace(
         '<meta name="apple-mobile-web-app-capable" content="yes">',
-        '<meta name="apple-mobile-web-app-capable" content="yes">\n<script>window.CAOBA_NATIVE=true</script>\n<script src="vendor/capacitor.js"></script>\n<script src="vendor/cap-app.js"></script>\n<script src="vendor/cap-preferences.js"></script>')
+        '<meta name="apple-mobile-web-app-capable" content="yes">\n<script>window.CAOBA_NATIVE=true;window.CAOBA_BUILD=\''+version+'\';window.CAOBA_APK='+str(apk_code)+'</script>\n<script src="vendor/capacitor.js"></script>\n<script src="vendor/cap-app.js"></script>\n<script src="vendor/cap-preferences.js"></script>')
     (WWW / 'index.html').write_text(nhead + nbody + '\n</body>\n</html>\n', encoding='utf-8')
     shutil.copytree(ROOT / 'src' / 'fonts' / 'skins', WWW / 'fonts' / 'skins')
     for f in ['icons/icon-192.png', 'icons/favicon-32.png']:

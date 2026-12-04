@@ -7,8 +7,9 @@ android {
         applicationId "com.caobafinanzas.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // El flujo «App Android» pone el número de corrida: cada APK nuevo tiene un código mayor y se instala encima del anterior
+        versionCode((System.getenv("CAOBA_VERSION_CODE") ?: "1").toInteger())
+        versionName "1.0." + (System.getenv("CAOBA_VERSION_CODE") ?: "0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -26,6 +27,19 @@ android {
     }
     testOptions {
         unitTests.returnDefaultValues = true
+    }
+    // Firma estable: con la misma llave en cada APK, Android deja instalar la versión nueva encima sin borrar los datos.
+    // La llave vive en los secretos del repositorio (ver .github/workflows/android.yml); sin ellos, firma de depuración de cada máquina.
+    signingConfigs {
+        debug {
+            def ks = System.getenv("CAOBA_KEYSTORE")
+            if (ks && file(ks).exists()) {
+                storeFile file(ks)
+                storePassword System.getenv("CAOBA_KEYSTORE_PASS")
+                keyAlias System.getenv("CAOBA_KEY_ALIAS") ?: "caoba"
+                keyPassword System.getenv("CAOBA_KEY_PASS") ?: System.getenv("CAOBA_KEYSTORE_PASS")
+            }
+        }
     }
     buildTypes {
         release {

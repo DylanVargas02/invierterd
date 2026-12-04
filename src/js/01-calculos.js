@@ -46,7 +46,7 @@ function instInfo(name){
 /* Logos de las entidades: icons/entidades/<id>.svg|png|webp (los arma tools/logos_entidades.py y los incrusta tools/assemble.py).
    Sin logo, un monograma con las iniciales sobre el color del tipo de entidad. */
 const LOGOS_OF=/*@LOGOS*/{},LOGO_DATA=/*@LOGODATA*/{};
-const entId=n=>String(n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' y ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const entId=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' y ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function instMono(name,sm,tipo){const [ab,t0]=instInfo(name),t=tipo||t0;return `<span class="inst ${t}${sm?' sm':''}" title="${esc(name)} · ${SECTOR[t]||''}" aria-hidden="true">${esc(ab)}</span>`}
 function inst(name,sm,tipo){const f=LOGOS_OF[entId(name)];if(f&&LOGO_DATA[f[0]])return `<span class="inst logo${sm?' sm':''}${f[1]?' tile':''}" title="${esc(name)}" aria-hidden="true"><img src="${LOGO_DATA[f[0]]}" alt="" decoding="async"></span>`;return instMono(name,sm,tipo)}
 function instLegend(){return `<div class="inst-legend">${Object.entries(SECTOR).map(([k,v])=>`<span><span class="inst ${k}"></span>${v}</span>`).join('')}</div>`}
