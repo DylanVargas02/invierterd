@@ -9,7 +9,7 @@
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_mkt_m"
     android:previewLayout="@layout/widget_mkt_m_preview"
-    android:previewImage="@mipmap/ic_launcher"
+    android:previewImage="@drawable/widget_preview_mkt"
     android:description="@string/w_mkt_desc"
     android:configure="com.caobafinanzas.app.widgets.WidgetConfigActivity"
     android:widgetFeatures="reconfigurable|configuration_optional"
