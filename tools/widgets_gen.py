@@ -35,7 +35,7 @@ def btn(id_, text, desc, bg, ink, icon, w='0dp', weight=True, top=False, ms=0):
     return (f'<TextView android:id="@+id/{id_}" android:layout_width="{w}" android:layout_height="match_parent" android:minHeight="48dp" '
             f'{"android:layout_weight=\"1\" " if weight else ""}{f"android:layout_marginStart=\"{ms}dp\" " if ms else ""}android:background="@drawable/{bg}" android:gravity="center" '
             f'android:textColor="@color/{ink}" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" '
-            f'{pos}="@drawable/{icon}" android:drawablePadding="2dp" android:paddingStart="6dp" android:paddingEnd="6dp" android:text="{text}" android:contentDescription="{desc}" />')
+            + (f'{pos}="@drawable/{icon}" android:drawableTint="@color/{ink}" android:drawablePadding="2dp" ' if icon else '')+f'android:paddingStart="6dp" android:paddingEnd="6dp" android:text="{text}" android:contentDescription="{desc}" />')
 
 def acc_row(i, actions):
     body = ('<LinearLayout android:id="@+id/a_r%do" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:minHeight="48dp" android:gravity="center_vertical">' % i
@@ -67,7 +67,7 @@ LAYOUTS = {
                      btn('q_out', 'Gasto', 'Agregar un gasto', 'w_btn_out', 'w_out_ink', 'w_ic_minus', w='76dp', weight=False, top=True, ms=8)], 'horizontal', 'android:gravity="center_vertical"'),
     'acc_m': root([HEAD_ACC, EMPTY_ACC, acc_row(1, False), acc_row(2, False), SPACER,
                    '<LinearLayout android:id="@+id/a_act" android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal" android:layout_marginTop="8dp">'
-                   + btn('q_in', 'Ingreso', 'Agregar un ingreso', 'w_btn_in', 'w_in_ink', 'w_ic_plus') + btn('q_out', 'Gasto', 'Agregar un gasto', 'w_btn_out', 'w_out_ink', 'w_ic_minus', ms=8) + '</LinearLayout>']),
+                   + btn('q_in', '+ Ingreso', 'Agregar un ingreso', 'w_btn_in', 'w_in_ink', None) + btn('q_out', '− Gasto', 'Agregar un gasto', 'w_btn_out', 'w_out_ink', None, ms=8) + '</LinearLayout>']),
     'acc_l': root([HEAD_ACC, EMPTY_ACC, acc_row(1, True), acc_row(2, True), acc_row(3, True), acc_row(4, True), SPACER]),
 }
 # Tamaños: (clases de tamaño de menor a mayor, celdas por defecto, celdas máximas)
@@ -152,7 +152,7 @@ def main():
     for name, d in [('w_ic_plus', 'M12,5v14M5,12h14'), ('w_ic_minus', 'M5,12h14')]:
         (RES / 'drawable' / f'{name}.xml').write_text(f'''<?xml version="1.0" encoding="utf-8"?>
 <vector {A} android:width="20dp" android:height="20dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:pathData="{d}" android:strokeColor="#FFFFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" />
+    <path android:pathData="{d}" android:strokeColor="#FF000000" android:strokeWidth="2.4" android:strokeLineCap="round" />
 </vector>
 ''', encoding='utf-8')
     print('layouts:', len(LAYOUTS), '· info:', len(INFO))

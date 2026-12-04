@@ -239,9 +239,15 @@ public final class WidgetRender {
         }
         List<JSONObject> L = chosen(rows, d.sel, m ? 3 : 1);
         JSONObject first = L.get(0);
-        v.setTextViewText(R.id.w_label, m ? "Mercado · " + sym(first.optString("cur")) : first.optString("label") + " · " + first.optString("rt"));
+        if (!m) {
+            boolean fx = first.optBoolean("fx");
+            v.setTextViewText(R.id.w_label, first.optString("label") + " " + first.optString("rt") + (fx ? " · RD$" : ""));
+            v.setTextViewText(R.id.w_value, fx ? new DecimalFormat("0.00", DecimalFormatSymbols.getInstance(Locale.US)).format(first.optDouble("rate")) : pct(first.optDouble("rate")));
+            v.setContentDescription(R.id.w_value, first.optString("inst") + ", " + first.optString("label") + " " + first.optString("rt") + ": " + rateTxt(first));
+            return;
+        }
+        v.setTextViewText(R.id.w_label, "Mercado · " + sym(first.optString("cur")));
         v.setTextViewText(R.id.w_value, rateTxt(first));
-        if (!m) return;
         v.setTextViewText(R.id.w_sub, first.optString("inst") + " · " + first.optString("label") + ", " + first.optString("rt"));
         for (int i = 1; i <= 2; i++) {
             if (i < L.size()) { JSONObject r = L.get(i); row(v, i, r.optString("label") + ", " + r.optString("rt"), rateTxt(r)); }
@@ -315,8 +321,8 @@ public final class WidgetRender {
                 v.setOnClickPendingIntent(r[5], link(ctx, "accion=gasto&cuenta=" + aid, code + 6 + i * 3));
             }
         }
-        v.setTextViewText(R.id.a_title, L.size() < acc.length() ? "Cuentas · " + L.size() + " de " + acc.length() : "Cuentas");
-        v.setTextViewText(R.id.a_upd, "Manual" + (newest > 0 ? " · " + day(newest) : ""));
+        v.setTextViewText(R.id.a_title, "Cuentas");
+        v.setTextViewText(R.id.a_upd, (L.size() < acc.length() ? L.size() + " de " + acc.length() : "Manual") + (newest > 0 ? " · " + day(newest) : ""));
     }
 
     private static void empty(Context ctx, RemoteViews v, String title, boolean m) {
