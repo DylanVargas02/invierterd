@@ -3418,6 +3418,20 @@ body.hv-open{overflow:hidden}
 .inst.sm{font-size:12px}
 .mk2 .seg.tiny button,.mk2-bell,.mk2 .link-btn,.mk2-more>summary{min-height:40px}
 .mk2 .link-btn{display:inline-flex;align-items:center}
+
+/* ---------- Próxima subasta de Notas (convocatoria del BCRD) ---------- */
+.nc{margin:12px 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);border-left:4px solid var(--brand)}
+.nc-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.nc-h b{font-size:16px}.nc-h span{font-size:14px;color:var(--ink-2)}
+.nc-s{margin:6px 0 8px;font-size:13px;color:var(--ink-2);line-height:1.45}
+.nc-l{list-style:none;margin:0;padding:0}
+.nc-l li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.nc-i,.nc-v{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nc-i b{font-size:14px}.nc-i small,.nc-v small{font-size:12px;color:var(--ink-2)}
+.nc-v{align-items:flex-end;text-align:right}.nc-v b{font-size:15px}
+.nc-new{font-style:normal;font-weight:700;color:var(--brand)}
+.nc-f{margin:8px 0 0;font-size:12px;color:var(--ink-2);line-height:1.45}
+@media (max-width:360px){.nc-l li{grid-template-columns:minmax(0,1fr) auto}.nc-l li .nc-v:last-child{grid-column:2}}
 /* ===== Estabilidad (etapa 1): reglas que corrigen desajustes en cualquier tamaño ===== */
 
 /* Campos: 16 px o más para que iPhone no haga zoom al tocarlos */
@@ -3997,6 +4011,8 @@ try{Object.assign(mk,JSON.parse(localStorage.getItem(KEY+'.mk2')||'{}'))}catch(e
 const mkKeep=()=>{try{localStorage.setItem(KEY+'.mk2',JSON.stringify(mk))}catch(e){}};
 /* Salud de cada fuente (cuándo llegó el último dato nuevo), publicada por el actualizador en el repositorio */
 const MK_SALUD='https://raw.githubusercontent.com/DylanVargas02/invierterd/main/mercado/datos/estado.json';
+/* Próxima subasta de Notas: convocatoria del BCRD leída por el actualizador (mercado/caoba_mercado/conectores/bcrd_notas_convocatoria.py) */
+const MK_CONV='https://raw.githubusercontent.com/DylanVargas02/invierterd/main/mercado/datos/notas_convocatoria.json';
 let mkt={salud:null,fx:null,fxm:null,notas:null,fondos:null,fobs:null,estado:null,macro:null,tbm:null,ent:null,news:null,frend:null,pen:null,at:0,err:'',loading:false};
 try{const c=JSON.parse(localStorage.getItem(KEY+'.mkt')||'null');if(c&&c.v===6)Object.assign(mkt,c.d,{at:c.at})}catch(e){}
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -4022,7 +4038,7 @@ async function loadMkt(force){
   try{
     const t=new Date(),d5=new Date(t.getFullYear()-5,t.getMonth(),t.getDate()-10),d14=new Date(t.getFullYear(),t.getMonth()-14,1);
     const d3=new Date(t.getFullYear()-3,t.getMonth()-1,1),d10=new Date(t.getFullYear()-10,0,1);
-    const [fx,fxm,notas,fondos,fobs,estado,macro,tbm,ent,news,frend,penO,penS,salud]=await Promise.all([
+    const [fx,fxm,notas,fondos,fobs,estado,macro,tbm,ent,news,frend,penO,penS,salud,conv]=await Promise.all([
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${MKF.c},${MKF.v})&fecha_ref=gte.${iso(d5)}&order=fecha_ref`),
       restAll(`mkt_obs?select=serie,fecha_ref,valor&serie=in.(${MKF.cm},${MKF.vm})&order=fecha_ref`),
       restAll('mkt_notas?select=*&order=vencimiento'),
@@ -4036,12 +4052,13 @@ async function loadMkt(force){
       restAll('mkt_fondos_rend?select=*').catch(()=>[]),
       restAll('mkt_obs?select=serie,fecha_ref,valor&serie=like.sipen.*&order=fecha_ref').catch(()=>[]),
       restAll('mkt_series?select=codigo,nombre,institucion&fuente=eq.sipen').catch(()=>[]),
-      fetch(MK_SALUD,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+      fetch(MK_SALUD,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+      fetch(MK_CONV,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
     const pen={};penO.forEach(o=>{(pen[o.serie]=pen[o.serie]||[]).push({d:o.fecha_ref,v:+o.valor})});const penN={};penS.forEach(x=>penN[x.codigo]={n:x.nombre.split(':')[0],i:x.institucion});
     const M={};Object.entries(MKM).forEach(([k,c])=>M[k]=byDate(macro,c));
     const B={};tbm.forEach(o=>{(B[o.serie]=B[o.serie]||[]).push({d:o.fecha_ref,v:+o.valor})});Object.values(B).forEach(a=>a.sort((x,y)=>x.d<y.d?-1:1));
-    Object.assign(mkt,{fx:{c:byDate(fx,MKF.c),v:byDate(fx,MKF.v)},fxm:{c:byDate(fxm,MKF.cm),v:byDate(fxm,MKF.vm)},notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:{o:pen,n:penN},salud,at:Date.now(),err:''});
-    try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:6,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:mkt.pen,salud}}))}catch(e){}
+    Object.assign(mkt,{fx:{c:byDate(fx,MKF.c),v:byDate(fx,MKF.v)},fxm:{c:byDate(fxm,MKF.cm),v:byDate(fxm,MKF.vm)},notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:{o:pen,n:penN},salud,conv,at:Date.now(),err:''});
+    try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:6,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:mkt.pen,salud,conv}}))}catch(e){}
     widgetSync();
     mkAlertEval(true);
   }catch(e){mkt.err=mkt.fx?'Sin conexión: se muestran los datos guardados el '+dtFmt.format(new Date(mkt.at))+'.':'No se pudieron cargar los datos del mercado. Revisa tu conexión.'}
@@ -4479,6 +4496,12 @@ function historias(){
     H.push({id:'notas',lbl:'Notas',prev:A.length?(+A[0].ultimo_rendimiento*100).toFixed(2)+' %':'Subasta',color:NT_COLOR.notas_bcrd,ico:NT_ICO.notas_bcrd,marcos:[{k:'list',id:'notas:'+ns,tit:'Subasta de Notas del '+fD(ns),
       items:A.map(n=>({l:n.isin,s:'vence el '+fD(n.vencimiento),v:(+n.ultimo_rendimiento*100).toFixed(2)+' %'})),dato:A.length?A.map(n=>(+n.ultimo_rendimiento*100).toFixed(2)+' %').join(' · '):'Sin adjudicación',
       txt:A.length?'Rendimiento promedio ponderado de '+(A.length===1?'la Nota adjudicada':'las '+A.length+' Notas adjudicadas')+'.':'No se adjudicó ninguna Nota.',fuente:'Banco Central',hora:nov('bcrd_notas'),ir:{tz:'notas'}}]})}
+  /* Convocatoria nueva de subasta de Notas */
+  const cv=typeof convVigente==='function'&&convVigente();
+  if(cv&&H24(cv.fecha_captura))H.push({id:'subasta',lbl:'Subasta',prev:fD(cv.fecha_subasta).split(' ').slice(0,2).join(' '),color:NT_COLOR.notas_bcrd,ico:NT_ICO.notas_bcrd,marcos:[{k:'list',id:'conv:'+cv.fecha_subasta,
+    tit:'Próxima subasta de Notas · '+fD(cv.fecha_subasta),items:cv.emisiones.map(e=>({l:'Vence el '+fD(e.vencimiento),s:e.isin+((mkt.notas||[]).some(n=>n.isin===e.isin)?'':' · nueva'),v:e.cupon.toFixed(2)+' % cupón'})),
+    dato:cv.emisiones.length+' Notas','txt':(cv.monto_total_millones?'RD$'+Math.round(cv.monto_total_millones).toLocaleString('en-US')+' millones. ':'')+'Se participa a través de un puesto de bolsa; monto mínimo RD$'+Math.round(cv.monto_minimo||0).toLocaleString('en-US')+'.',
+    fuente:'Banco Central',hora:cv.fecha_captura,ir:{tz:'notas'}}]});
   if(H24(nov('sb_simbad'))){const tot={};(mkt.ent||[]).forEach(r=>{if(r.tasa!=null&&+r.monto>0){const g=r.producto+r.moneda+r.fecha;tot[g]=(tot[g]||0)+(+r.monto)}});
     /* Solo entidades con 1 % o más del volumen del producto: en las pequeñas, un cambio grande puede salir de pocas operaciones */
     const C=(mkt.ent||[]).filter(r=>r.tasa!=null&&r.tasa_anterior!=null&&Math.abs(r.tasa-r.tasa_anterior)>=0.25&&+r.monto>0&&(+r.monto)/tot[r.producto+r.moneda+r.fecha]>=0.01)
@@ -4659,6 +4682,25 @@ function tzCompararHTML(tab,R){
     return `<div class="mkr-cmp-r"><span><b>${esc(s.name)}</b><small>Recibes ${s.rate.toFixed(2)} % ${tt.toLowerCase()}</small></span><span class="num ${s.rate>=best.tasa-0.005?'up':'eq'}">Más que ${n} de ${L.length}<small>La más alta: ${esc(best.ent)}, ${best.tasa.toFixed(2)} % (${esc(best.src==='mkr'?fD(best.fecha):fM(best.fecha))})</small></span></div>`}).join('');
   return `<section class="panel mkr-cmp"><div class="panel-h"><b>Tus inversiones frente al mercado</b><span class="panel-s">${mon==='USD'?'US$':'RD$'} · mismo tipo de tasa</span></div>${out}<p class="hint">Solo se compara el mismo producto, moneda y tipo de tasa. Revisa plazo, monto mínimo y condiciones con la entidad antes de decidir.</p></section>`;
 }
+/* Próxima subasta de Notas (convocatoria del BCRD). Se muestra hasta el día de la subasta; nada se estima. */
+const DIAS_SEM=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function convVigente(){const c=mkt.conv;return c&&c.fecha_subasta&&Array.isArray(c.emisiones)&&c.fecha_subasta>=iso(new Date())?c:null}
+function convHTML(){
+  const c=convVigente();if(!c)return '';
+  const N=mkt.notas||[],mm=v=>'RD$'+Math.round(v).toLocaleString('en-US'),anios=d=>{const a=(d/365).toFixed(1).replace(/\.0$/,'');return a+(a==='1'?' año':' años')};
+  const fs=dIso(c.fecha_subasta),dia=DIAS_SEM[fs.getDay()].replace(/^./,x=>x.toUpperCase())+' '+fD(c.fecha_subasta);
+  const hor=String(c.horario||'').replace(/a\.m\.-\s*/,'a. m. a ').replace(/12:00 m\./,'12:00 m.');
+  const fil=c.emisiones.map(e=>{const n=N.find(x=>x.isin===e.isin),ult=n&&n.ultimo_rendimiento!=null?(+n.ultimo_rendimiento*100).toFixed(2)+' %':null;
+    return `<li><span class="nc-i"><b>Vence el ${esc(fD(e.vencimiento))}</b><small>${esc(e.isin)} · le quedan ${esc(anios(e.dias_al_vencimiento))}${n?'':' · <em class="nc-new">Nueva</em>'}</small></span>
+      <span class="nc-v"><b class="num">${e.cupon.toFixed(2)} %</b><small>cupón</small></span>
+      <span class="nc-v"><b class="num">${ult||'—'}</b><small>${ult?'último adjudicado':'sin subastas'}</small></span></li>`}).join('');
+  return `<section class="nc" aria-label="Próxima subasta de Notas del Banco Central">
+    <div class="nc-h"><b>Próxima subasta</b><span>${esc(dia)}${hor?' · '+esc(hor):''}</span></div>
+    <p class="nc-s">${c.monto_total_millones?esc(mm(c.monto_total_millones))+' millones en ':''}${c.emisiones.length} ${c.emisiones.length===1?'Nota':'Notas'} · ${esc(String(c.metodologia||'').toLowerCase())} · mínimo ${esc(mm(c.monto_minimo||0))} · se participa a través de un puesto de bolsa · liquidación el ${esc(fD(c.fecha_valor))}</p>
+    <ul class="nc-l">${fil}</ul>
+    <p class="nc-f">Cupón: lo que paga la Nota cada año, en dos pagos. Último adjudicado: rendimiento promedio de su última subasta con adjudicación; el de esta puede ser otro. Fuente: <a href="${esc(c.url_origen||MK_SRC.notas)}" target="_blank" rel="noopener">Banco Central, convocatoria</a>.</p>
+  </section>`;
+}
 function tasasHTML(){
   if(!TZ_TABS.some(t=>t[0]===mk.tz))mk.tz='dep';const tab=mk.tz,f=mk.tzf;
   if(tab==='notas'||tab==='pen')f.mon='DOP';
@@ -4677,7 +4719,7 @@ function tasasHTML(){
     :tab==='dolar'?`<button type="button" class="btn ghost tz-go" data-mkgo="moneda">Ver el gráfico del dólar y la inflación</button>`:'';
   mk.tzOpen=0;
   const alq=tab==='dep'||tab==='prest'?`<button type="button" class="link-btn" data-mkalq='${esc(JSON.stringify(tab==='dep'?{tipo:'deposito',moneda:f.mon}:{tipo:'prestamo',prod:mk.tzp,moneda:f.mon}))}'>${tab==='dep'?'Avisarme si alguna entidad paga más':'Avisarme si alguna entidad cobra menos'}</button>`:'';
-  return `${tabs}${sub}<p class="mk2-lead">${esc(TZ_LEAD[tab])}</p>${barra}
+  return `${tabs}${sub}<p class="mk2-lead">${esc(TZ_LEAD[tab])}</p>${tab==='notas'?convHTML():''}${barra}
     ${tzCompararHTML(tab,R)}
     ${vacio||`<p class="tz-cnt" aria-live="polite">${L.length} ${L.length===1?'resultado':'resultados'}${ocultos?` · ${ocultos} sin plazo definido no se muestran con este filtro`:''}</p>
       <div class="tz-list">${Lm.map((r,i)=>tzRowHTML(r,i)).join('')}</div>${Lm.length?tzTablaHTML(Lm):''}
@@ -7976,7 +8018,7 @@ window.addEventListener('online',()=>{if(sbUser&&(S._upd||0)>(S._synced||0))push
 </script>
 
 <script>
-window.CAOBA_BUILD='36358fe2';
+window.CAOBA_BUILD='2ee95c5c';
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&window.__swUpdated)window.__swUpdated()});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>

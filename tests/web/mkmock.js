@@ -21,6 +21,8 @@ const FOTO=require('fs').readFileSync(require('path').join(__dirname,'datos','fo
 // Fotos del BCRD: una imagen local en su lugar. Salud de las fuentes (estado.json): sin datos salvo que la prueba la indique.
 async function extras(ctx,salud){
   await ctx.route(/bcrdgdcprod\.blob\.core\.windows\.net|cdn\.bancentral\.gov\.do/,r=>r.fulfill({contentType:'image/jpeg',body:FOTO}));
+  // Convocatoria de subasta de Notas: sin datos salvo que la prueba la entregue (una ruta registrada después tiene prioridad)
+  await ctx.route(/raw\.githubusercontent\.com\/.*notas_convocatoria\.json/,r=>r.fulfill({status:404,body:'{}'}));
   await ctx.route(/raw\.githubusercontent\.com\/.*estado\.json/,r=>r.fulfill(salud?{contentType:'application/json',body:JSON.stringify(salud)}:{status:404,body:'{}'}));
 }
 async function route(ctx,salud){

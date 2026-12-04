@@ -117,3 +117,19 @@ def test_avisos_abre_y_cierra():
     est = {'a': {'salud': 'error'}, 'b': {'salud': 'al_dia'}, 'c': {'salud': 'atrasada'}, 'd': {'salud': 'al_dia'}}
     abrir, cerrar = avisos.decidir(est, {'c': 7, 'd': 9})
     assert [x[0] for x in abrir] == ['a'] and cerrar == [('d', 9)]
+
+
+def test_convocatoria_de_notas(monkeypatch, tmp_path, muestras):
+    """La convocatoria se publica como JSON para la app; una anterior no reemplaza a una más reciente."""
+    ent, out = tmp_path / 'conv', tmp_path / 'out'
+    ent.mkdir()
+    shutil.copyfile(muestras / 'bcrd_notas_convocatoria.pdf', ent / 'bcrd_notas_convocatoria.pdf')
+    rc, idx, est, c = correr(monkeypatch, ent, out, solo='bcrd_notas_convocatoria')
+    conv = json.loads((out / 'datos' / 'notas_convocatoria.json').read_text())
+    assert rc == 0 and c['publicar'] and conv['fecha_subasta'] == '2026-12-09' and len(conv['emisiones']) == 4
+    assert conv['url_origen'].endswith('/notas_convocatoria.pdf') and conv['sha256'] and conv['fecha_captura']
+    assert est['bcrd_notas_convocatoria']['salud'] == 'al_dia'
+    shutil.copyfile(muestras / 'bcrd_notas_convocatoria_anterior.pdf', ent / 'bcrd_notas_convocatoria.pdf')
+    rc, idx, est, c = correr(monkeypatch, ent, out, solo='bcrd_notas_convocatoria')
+    assert json.loads((out / 'datos' / 'notas_convocatoria.json').read_text())['fecha_subasta'] == '2026-12-09'
+    assert idx['corridas'][-1]['resultados'][0]['estado'] == 'sin_novedad'

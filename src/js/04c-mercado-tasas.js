@@ -106,6 +106,25 @@ function tzCompararHTML(tab,R){
     return `<div class="mkr-cmp-r"><span><b>${esc(s.name)}</b><small>Recibes ${s.rate.toFixed(2)} % ${tt.toLowerCase()}</small></span><span class="num ${s.rate>=best.tasa-0.005?'up':'eq'}">Más que ${n} de ${L.length}<small>La más alta: ${esc(best.ent)}, ${best.tasa.toFixed(2)} % (${esc(best.src==='mkr'?fD(best.fecha):fM(best.fecha))})</small></span></div>`}).join('');
   return `<section class="panel mkr-cmp"><div class="panel-h"><b>Tus inversiones frente al mercado</b><span class="panel-s">${mon==='USD'?'US$':'RD$'} · mismo tipo de tasa</span></div>${out}<p class="hint">Solo se compara el mismo producto, moneda y tipo de tasa. Revisa plazo, monto mínimo y condiciones con la entidad antes de decidir.</p></section>`;
 }
+/* Próxima subasta de Notas (convocatoria del BCRD). Se muestra hasta el día de la subasta; nada se estima. */
+const DIAS_SEM=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function convVigente(){const c=mkt.conv;return c&&c.fecha_subasta&&Array.isArray(c.emisiones)&&c.fecha_subasta>=iso(new Date())?c:null}
+function convHTML(){
+  const c=convVigente();if(!c)return '';
+  const N=mkt.notas||[],mm=v=>'RD$'+Math.round(v).toLocaleString('en-US'),anios=d=>{const a=(d/365).toFixed(1).replace(/\.0$/,'');return a+(a==='1'?' año':' años')};
+  const fs=dIso(c.fecha_subasta),dia=DIAS_SEM[fs.getDay()].replace(/^./,x=>x.toUpperCase())+' '+fD(c.fecha_subasta);
+  const hor=String(c.horario||'').replace(/a\.m\.-\s*/,'a. m. a ').replace(/12:00 m\./,'12:00 m.');
+  const fil=c.emisiones.map(e=>{const n=N.find(x=>x.isin===e.isin),ult=n&&n.ultimo_rendimiento!=null?(+n.ultimo_rendimiento*100).toFixed(2)+' %':null;
+    return `<li><span class="nc-i"><b>Vence el ${esc(fD(e.vencimiento))}</b><small>${esc(e.isin)} · le quedan ${esc(anios(e.dias_al_vencimiento))}${n?'':' · <em class="nc-new">Nueva</em>'}</small></span>
+      <span class="nc-v"><b class="num">${e.cupon.toFixed(2)} %</b><small>cupón</small></span>
+      <span class="nc-v"><b class="num">${ult||'—'}</b><small>${ult?'último adjudicado':'sin subastas'}</small></span></li>`}).join('');
+  return `<section class="nc" aria-label="Próxima subasta de Notas del Banco Central">
+    <div class="nc-h"><b>Próxima subasta</b><span>${esc(dia)}${hor?' · '+esc(hor):''}</span></div>
+    <p class="nc-s">${c.monto_total_millones?esc(mm(c.monto_total_millones))+' millones en ':''}${c.emisiones.length} ${c.emisiones.length===1?'Nota':'Notas'} · ${esc(String(c.metodologia||'').toLowerCase())} · mínimo ${esc(mm(c.monto_minimo||0))} · se participa a través de un puesto de bolsa · liquidación el ${esc(fD(c.fecha_valor))}</p>
+    <ul class="nc-l">${fil}</ul>
+    <p class="nc-f">Cupón: lo que paga la Nota cada año, en dos pagos. Último adjudicado: rendimiento promedio de su última subasta con adjudicación; el de esta puede ser otro. Fuente: <a href="${esc(c.url_origen||MK_SRC.notas)}" target="_blank" rel="noopener">Banco Central, convocatoria</a>.</p>
+  </section>`;
+}
 function tasasHTML(){
   if(!TZ_TABS.some(t=>t[0]===mk.tz))mk.tz='dep';const tab=mk.tz,f=mk.tzf;
   if(tab==='notas'||tab==='pen')f.mon='DOP';
@@ -124,7 +143,7 @@ function tasasHTML(){
     :tab==='dolar'?`<button type="button" class="btn ghost tz-go" data-mkgo="moneda">Ver el gráfico del dólar y la inflación</button>`:'';
   mk.tzOpen=0;
   const alq=tab==='dep'||tab==='prest'?`<button type="button" class="link-btn" data-mkalq='${esc(JSON.stringify(tab==='dep'?{tipo:'deposito',moneda:f.mon}:{tipo:'prestamo',prod:mk.tzp,moneda:f.mon}))}'>${tab==='dep'?'Avisarme si alguna entidad paga más':'Avisarme si alguna entidad cobra menos'}</button>`:'';
-  return `${tabs}${sub}<p class="mk2-lead">${esc(TZ_LEAD[tab])}</p>${barra}
+  return `${tabs}${sub}<p class="mk2-lead">${esc(TZ_LEAD[tab])}</p>${tab==='notas'?convHTML():''}${barra}
     ${tzCompararHTML(tab,R)}
     ${vacio||`<p class="tz-cnt" aria-live="polite">${L.length} ${L.length===1?'resultado':'resultados'}${ocultos?` · ${ocultos} sin plazo definido no se muestran con este filtro`:''}</p>
       <div class="tz-list">${Lm.map((r,i)=>tzRowHTML(r,i)).join('')}</div>${Lm.length?tzTablaHTML(Lm):''}
