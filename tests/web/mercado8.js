@@ -51,7 +51,7 @@ const pos=p=>p.$eval('.hv',e=>e.querySelector('.hv-top b').textContent+' '+e.que
   await p.waitForTimeout(200);ok(!(await p.$('.hv')),tag+'deslizar hacia abajo cierra');
   // Ver detalle
   await p.click('.hist-b:has-text("Tasas")');await p.waitForSelector('.hv');await p.click('.hv-det');await p.waitForTimeout(400);
-  ok(await p.$eval('[data-mkinv="entidades"]',e=>e.getAttribute('aria-pressed')==='true'),tag+'«Ver detalle» de una tasa abre Tasas por entidad');
+  ok(await p.$('[data-tz="prest"][aria-pressed="true"],[data-tz="dep"][aria-pressed="true"],[data-tz="ahorro"][aria-pressed="true"]')&&await p.$('.tz-row'),tag+'«Ver detalle» de una tasa abre el producto en Tasas e inversiones');
   // Lo visto se guarda en el teléfono
   await p.reload();await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());await p.waitForSelector('.hist-row',{timeout:8000});
   ok(await p.$eval('.hist-b:has-text("Noticias")',e=>e.classList.contains('visto')),tag+'al volver a abrir, lo visto sigue marcado');

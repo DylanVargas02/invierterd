@@ -18,7 +18,7 @@
   --b-resumen:#123B5C; --b-ingresos:#17633B; --b-gastos:#8A2B33; --b-ahorros:#0F5248; --b-prestamos:#0E2C44; --b-mercado:#2F3A78; --b-metas:#123B5C;
   --on-deep:#F7F9F8;
   /* Distintivos de institución por sector */
-  --i-banco:#2F4FB0; --i-asoc:#0B8577; --i-afi:#6B45B8; --i-gov:#3E5560; --i-bolsa:#B25A1C; --i-ink:#FFFFFF;
+  --i-banco:#2F4FB0; --i-asoc:#0A7A6D; --i-afi:#6B45B8; --i-gov:#3E5560; --i-bolsa:#A3531A; --i-coop:#2E6B3A; --i-corp:#8A3F5C; --i-afp:#5B4A8A; --i-ink:#FFFFFF;
   --rd-blue:#002D62; --rd-red:#CE1126;
   /* Gráficos: orden fijo de colores por categoría */
   --c1:#1E7F47; --c2:#C0662A; --c3:#2F6FA8; --c4:#B88A12; --c5:#A04A78; --c6:#4F8F8A; --c7:#123B5C; --c8:#6A5AA8; --c-gray:#8795A0;
@@ -40,7 +40,7 @@
   --market:#A9B3F0; --market-soft:#1D2347; --goal:#8EC2EE; --goal-soft:#15293B;
   --promo-deep:#0A2134; --promo-deep2:#16405F; --promo-glow:#9BE3B5;
   --b-resumen:#123B5C; --b-ingresos:#134F30; --b-gastos:#6A2229; --b-ahorros:#0C443C; --b-prestamos:#0E2C44; --b-mercado:#262F63; --b-metas:#123B5C;
-  --i-banco:#5571D6; --i-asoc:#14A08F; --i-afi:#8B67D6; --i-gov:#56717D; --i-bolsa:#C66A2A;
+  --i-banco:#4A64CC; --i-asoc:#0A7A6D; --i-afi:#7651C2; --i-gov:#56717D; --i-bolsa:#A3531A; --i-coop:#2E6B3A; --i-corp:#8A3F5C; --i-afp:#5B4A8A;
   --c1:#5FD08F; --c2:#E08A4E; --c3:#6FA6DA; --c4:#D9B54A; --c5:#D27FAC; --c6:#7FC0BA; --c7:#8EC2EE; --c8:#A99BE6; --c-gray:#8A9CA8;
   --widget:#0A2134; --widget-ink:#E8EEF2; --widget-accent:#3DBE74;
   --trunk:#5B8DB8; --leaf1:#1E7F47; --leaf2:#2BA35E; --leaf3:#3DBE74;
@@ -57,7 +57,7 @@
   --market:#A9B3F0; --market-soft:#1D2347; --goal:#8EC2EE; --goal-soft:#15293B;
   --promo-deep:#0A2134; --promo-deep2:#16405F; --promo-glow:#9BE3B5;
   --b-resumen:#123B5C; --b-ingresos:#134F30; --b-gastos:#6A2229; --b-ahorros:#0C443C; --b-prestamos:#0E2C44; --b-mercado:#262F63; --b-metas:#123B5C;
-  --i-banco:#5571D6; --i-asoc:#14A08F; --i-afi:#8B67D6; --i-gov:#56717D; --i-bolsa:#C66A2A;
+  --i-banco:#4A64CC; --i-asoc:#0A7A6D; --i-afi:#7651C2; --i-gov:#56717D; --i-bolsa:#A3531A; --i-coop:#2E6B3A; --i-corp:#8A3F5C; --i-afp:#5B4A8A;
   --c1:#5FD08F; --c2:#E08A4E; --c3:#6FA6DA; --c4:#D9B54A; --c5:#D27FAC; --c6:#7FC0BA; --c7:#8EC2EE; --c8:#A99BE6; --c-gray:#8A9CA8;
   --widget:#0A2134; --widget-ink:#E8EEF2; --widget-accent:#3DBE74;
   --trunk:#5B8DB8; --leaf1:#1E7F47; --leaf2:#2BA35E; --leaf3:#3DBE74;

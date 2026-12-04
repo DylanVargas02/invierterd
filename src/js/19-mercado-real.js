@@ -18,7 +18,7 @@ async function loadMarket(force){
     try{localStorage.setItem(KEY+'.mkr',JSON.stringify({rows:mkr.rows,at:mkr.at}))}catch(e){}
     widgetSync();
   }catch(e){mkr.err=mkr.rows?'Sin conexión: mostrando los datos guardados el '+dtFmt.format(new Date(mkr.at))+'.':'No se pudieron cargar las tasas. Revisa tu conexión.'}
-  mkr.loading=false;if(view==='mercado'&&mk.seg==='inversion'&&mk.inv==='entidades')render();
+  mkr.loading=false;if(view==='mercado'&&mk.seg==='inversion'){const y=scrollY;render();scrollTo(0,y)}
 }
 const mkrTerm=d=>d==null?'Sin plazo':d===0?'A la vista':d%365===0?d/365+(d/365===1?' año':' años'):d%30===0?d/30+(d/30===1?' mes':' meses'):d+' días';
 const mkrDate=v=>v?dateFmt.format(new Date(String(v).length<=10?v+'T12:00:00':v)):'';

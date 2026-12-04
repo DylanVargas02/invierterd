@@ -14,7 +14,7 @@ await c.route(/rest\/v1\/market_latest/,r=>r.fulfill({contentType:'application/j
 const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
 await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
 // solo mercado sin registro
-await p.click('#wMkt');await p.waitForTimeout(400);ok(/Mercado/.test(await p.textContent('#viewName'))&&/Dólar, tasa de compra|No se pudieron cargar/.test(await p.textContent('#view'))&&!/simulad/i.test(await p.textContent('#view')),'«Solo quiero ver el mercado» abre Mercado con estado vacío honesto');
+await p.click('#wMkt');await p.waitForTimeout(400);ok(/Mercado/.test(await p.textContent('#viewName'))&&/Dólar · referencia BCRD|No se pudieron cargar|Cargando datos del mercado/.test(await p.textContent('#view'))&&!/simulad/i.test(await p.textContent('#view')),'«Solo quiero ver el mercado» abre Mercado con estado vacío honesto');
 // consentimiento
 await p.waitForTimeout(1800);ok(!!(await p.$('#anBar')),'pide permiso para estadísticas');ok(EV.length===0,'nada se envía antes de aceptar');
 await p.click('#anYes');await p.click('[data-tab="cuentas"]');await p.click('[data-tab="mercado"]');await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));

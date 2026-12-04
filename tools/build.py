@@ -91,7 +91,7 @@ self.addEventListener('fetch',e=>{{
 '''
 (ROOT / 'sw.js').write_text(sw, encoding='utf-8')
 
-files = ['index.html', 'manifest.webmanifest', 'sw.js', 'LEEME.md'] + [f'icons/{p.name}' for p in sorted((ROOT / 'icons').glob('*.png'))]
+files = ['index.html', 'manifest.webmanifest', 'sw.js', 'LEEME.md'] + [f'icons/{p.name}' for p in sorted((ROOT / 'icons').glob('*.png'))] + [f'icons/entidades/{p.name}' for p in sorted((ROOT / 'icons' / 'entidades').glob('*')) if p.suffix in ('.svg', '.png')]
 with zipfile.ZipFile(ROOT / 'tools' / 'Caoba-app.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for f in files:
         if (ROOT / f).exists():
@@ -117,6 +117,6 @@ if '--native' in sys.argv:
         '<meta name="apple-mobile-web-app-capable" content="yes">\n<script>window.CAOBA_NATIVE=true</script>\n<script src="vendor/capacitor.js"></script>\n<script src="vendor/cap-app.js"></script>\n<script src="vendor/cap-preferences.js"></script>')
     (WWW / 'index.html').write_text(nhead + nbody + '\n</body>\n</html>\n', encoding='utf-8')
     shutil.copytree(ROOT / 'src' / 'fonts' / 'skins', WWW / 'fonts' / 'skins')
-    for f in ['icons/icon-192.png', 'icons/favicon-32.png']:
-        (WWW / 'icons').mkdir(exist_ok=True); shutil.copy(ROOT / f, WWW / f)
+    for f in ['icons/icon-192.png', 'icons/favicon-32.png'] + [f'icons/entidades/{p.name}' for p in sorted((ROOT / 'icons' / 'entidades').glob('*')) if p.suffix in ('.svg', '.png')]:
+        (WWW / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / f, WWW / f)
     print('www/ lista para Capacitor ·', sum(1 for _ in WWW.rglob('*') if _.is_file()), 'archivos')

@@ -33,7 +33,7 @@ function openNoticia(id){
     <p class="lead-s">${n.categoria==='politica_monetaria'?'Comunicado de política monetaria':'Noticia'} del Banco Central · ${esc(dtFmt.format(new Date(n.fecha)))}</p>
     ${n.resumen?`<p class="nw-res">${esc(n.resumen)}</p><p class="hint">Primer párrafo publicado por el BCRD.</p>`:''}
     <div class="nw-acc"><a class="btn primary" href="${esc(n.url)}" target="_blank" rel="noopener">Leer en el Banco Central</a>${go?`<button type="button" class="btn ghost" id="nwGo">${go[1]}</button>`:''}</div>`,'var(--market)');
-  const g=$('#nwGo');if(g)g.onclick=()=>{close();if(go[0]==='moneda')mk.seg='moneda';else{mk.seg='inversion';mk.inv=go[0]}mkKeep();render();scrollTo(0,0)};
+  const g=$('#nwGo');if(g)g.onclick=()=>{close();if(go[0]==='moneda')mk.seg='moneda';else{mk.seg='inversion';mk.tz=go[0]}mkKeep();render();scrollTo(0,0)};
   track('noticia_abierta');
 }
 /* ---------- Historias: novedades de las últimas 24 horas ---------- */
@@ -52,15 +52,15 @@ function historias(){
     txt:`${S.day.abs>=0?'Subió':'Bajó'} ${Math.abs(S.day.abs).toFixed(4)} (${pct(S.day.rel)}) frente al ${fD(S.prev.d)}.`,fuente:'Banco Central · tasa del '+fD(S.last.d),hora:nov('bcrd_tipo_cambio'),ir:{seg:'moneda'}}]});
   const T=tpmInfo(),pm=(mkt.news||[]).find(n=>n.categoria==='politica_monetaria'&&H24(n.fecha));
   if(T&&(pm||(H24(nov('bcrd_tpm'))&&T.prev&&T.desde===T.d)))H.push({id:'tpm',lbl:'TPM',color:NT_COLOR.tasa_politica,ico:NT_ICO.tasa_politica,marcos:[{id:'tpm:'+(pm?pm.id:T.d),tit:'Tasa de política monetaria',
-    dato:T.v.toFixed(2)+' %',txt:pm?pm.titulo:(T.bp>0?'Subió ':'Bajó ')+Math.abs(T.bp)+' puntos básicos.',fuente:'Banco Central',hora:pm?pm.fecha:nov('bcrd_tpm'),ir:pm?{noticia:pm.id}:{inv:'banca'}}]});
+    dato:T.v.toFixed(2)+' %',txt:pm?pm.titulo:(T.bp>0?'Subió ':'Bajó ')+Math.abs(T.bp)+' puntos básicos.',fuente:'Banco Central',hora:pm?pm.fecha:nov('bcrd_tpm'),ir:pm?{noticia:pm.id}:{tz:'dep'}}]});
   const ns=(mkt.notas||[]).map(n=>n.ultima_subasta).filter(Boolean).sort().at(-1);
   if(ns&&H24(nov('bcrd_notas'))){const A=(mkt.notas||[]).filter(n=>n.ultima_adjudicacion===ns&&n.ultimo_rendimiento!=null);
     H.push({id:'notas',lbl:'Notas',color:NT_COLOR.notas_bcrd,ico:NT_ICO.notas_bcrd,marcos:[{id:'notas:'+ns,tit:'Subasta de Notas del '+fD(ns),dato:A.length?A.map(n=>(+n.ultimo_rendimiento*100).toFixed(2)+' %').join(' · '):'Sin adjudicación',
-      txt:A.length?'Rendimiento promedio ponderado de '+(A.length===1?'la Nota adjudicada':'las '+A.length+' Notas adjudicadas')+'.':'',fuente:'Banco Central',hora:nov('bcrd_notas'),ir:{inv:'notas'}}]})}
+      txt:A.length?'Rendimiento promedio ponderado de '+(A.length===1?'la Nota adjudicada':'las '+A.length+' Notas adjudicadas')+'.':'',fuente:'Banco Central',hora:nov('bcrd_notas'),ir:{tz:'notas'}}]})}
   if(H24(nov('sb_simbad'))){const C=(mkt.ent||[]).filter(r=>r.tasa!=null&&r.tasa_anterior!=null&&Math.abs(r.tasa-r.tasa_anterior)>=0.25&&+r.monto>0)
       .sort((a,b)=>Math.abs(b.tasa-b.tasa_anterior)-Math.abs(a.tasa-a.tasa_anterior)).slice(0,5);
     if(C.length)H.push({id:'entidades',lbl:'Tasas',color:NT_COLOR.sistema_financiero,ico:NT_ICO.sistema_financiero,marcos:C.map(r=>{const p=r.producto.replace(/^sb_(activa|pasiva)_/,'');return {id:'ent:'+r.serie+':'+r.fecha,
-      tit:r.nombre,dato:(+r.tasa).toFixed(2)+' %',corto:r.nombre+': '+(+r.tasa).toFixed(2)+' %',txt:`${(EP_NOM[p]||p).replace(/^./,c=>c.toUpperCase())} en ${r.moneda==='USD'?'US$':'RD$'}: ${pb(r.tasa-r.tasa_anterior)} frente al mes anterior.`,fuente:'Superintendencia de Bancos · '+fM(r.fecha),hora:nov('sb_simbad'),ir:{inv:'entidades',ep:p,em:r.moneda}}})})}
+      tit:r.nombre,dato:(+r.tasa).toFixed(2)+' %',corto:r.nombre+': '+(+r.tasa).toFixed(2)+' %',txt:`${(EP_NOM[p]||p).replace(/^./,c=>c.toUpperCase())} en ${r.moneda==='USD'?'US$':'RD$'}: ${pb(r.tasa-r.tasa_anterior)} frente al mes anterior.`,fuente:'Superintendencia de Bancos · '+fM(r.fecha),hora:nov('sb_simbad'),ir:{tz:r.tipo_tasa==='activa'?'prest':p==='ahorro'?'ahorro':'dep',tzp:p,mon:r.moneda}}})})}
   const A=(S_alertas()).filter(a=>a.evento&&H24(a.evento.fecha));
   if(A.length)H.push({id:'alertas',lbl:'Alertas',color:'#7A2E3A',ico:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',marcos:A.map(a=>({id:'al:'+a.id+':'+a.evento.fecha,tit:'Se cumplió tu alerta',dato:alTexto(a),txt:a.evento.msg,fuente:'Caoba',hora:a.evento.fecha,ir:{alertas:1}}))});
   H.forEach(h=>h.visto=h.marcos.every(m=>histVis[m.id]));
@@ -89,7 +89,7 @@ function openHistoria(i){
       <div class="hv-foot"><button type="button" class="btn primary hv-det">Ver detalle</button><span class="hv-pos">${mi+1} de ${h.marcos.length}</span></div>
       <button type="button" class="hv-prev" aria-label="Anterior"></button><button type="button" class="hv-next" aria-label="Siguiente"></button></div>`;
     el.querySelector('.hv-x').onclick=cerrar;el.querySelector('.hv-pp').onclick=()=>{pausa=!pausa;if(!pausa)t0=performance.now()-acum;pinta()};
-    el.querySelector('.hv-det').onclick=()=>{const ir=m.ir;cerrar();if(ir.noticia){mk.seg='noticias';mkKeep();render();openNoticia(ir.noticia)}else if(ir.alertas)openAlertas();else{if(ir.seg)mk.seg=ir.seg;else{mk.seg='inversion';mk.inv=ir.inv;if(ir.ep)mk.ep=ir.ep;if(ir.em)mk.em=ir.em}mkKeep();render();scrollTo(0,0)}};
+    el.querySelector('.hv-det').onclick=()=>{const ir=m.ir;cerrar();if(ir.noticia){mk.seg='noticias';mkKeep();render();openNoticia(ir.noticia)}else if(ir.alertas)openAlertas();else{if(ir.seg)mk.seg=ir.seg;else{mk.seg='inversion';mk.tz=ir.tz;if(ir.tz==='prest')mk.tzp=ir.tzp;if(ir.mon)mk.tzf.mon=ir.mon}mkKeep();render();scrollTo(0,0)}};
     const zona=(sel,f)=>{const b=el.querySelector(sel);b.onpointerdown=()=>{pressT=performance.now();pausaTmp(true)};b.onpointerup=()=>{const largo=performance.now()-pressT>350;pausaTmp(false);if(!largo)f()}};
     zona('.hv-prev',atras);zona('.hv-next',adelante);
     el.querySelector('.hv-det').focus({preventScroll:true});};

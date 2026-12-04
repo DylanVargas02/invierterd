@@ -25,18 +25,19 @@ ok((await p.$$('.nw-card')).length===Math.min(30,rem)&&/remesas/i.test(t),tag+`f
 await p.click('[data-mknt="tasa_politica"]');await p.waitForTimeout(300);t=await p.textContent('#view');
 ok(/BCRD · comunicado/.test(t),tag+'filtro «Política monetaria» incluye los comunicados');
 if(w===1440)await p.screenshot({path:OUT+'/mk4_noticias_d.png',fullPage:true});else await p.screenshot({path:OUT+'/mk4_noticias_m.png'});
-// Tasas por entidad
-await p.click('[data-mks="inversion"]');await p.waitForTimeout(200);await p.click('[data-mkinv="entidades"]');await p.waitForTimeout(300);t=await p.textContent('#view');
-ok(t.includes(X.prom.toFixed(2)+' %')&&X.prom===18.22,tag+`consumo RD$: promedio del sistema ${X.prom} % (SIMBAD publica 18.22 %)`);
-const rows=await p.$$eval('.mk2-list:not(details .mk2-list) [data-mkent]',e=>e.map(x=>x.textContent.replace(/\s+/g,' ')));
-ok(rows.length===X.main&&rows[0].includes(X.primero)&&rows[0].includes(X.primera_tasa.toFixed(2)+' %')&&rows.at(-1).includes(X.ult),tag+`ranking de la más baja a la más alta: ${X.main} entidades, 1.ª ${X.primero} ${X.primera_tasa} %`);
-ok(/con menos del 1 % del monto/.test(t)&&/no es la tasa que ofrecen hoy|a cada persona le ofrecen/.test(t),tag+'entidades pequeñas aparte y aclaración del promedio');
-await p.click('[data-mkep="plazo"]');await p.waitForTimeout(300);t=await p.textContent('#view');
-const pr=await p.$$eval('.mk2-list:not(details .mk2-list) [data-mkent]',e=>e.map(x=>x.textContent.replace(/\s+/g,' ')));
-ok(pr[0].includes(X.p_primero)&&pr[0].includes(X.p_tasa.toFixed(2)+' %')&&t.includes(X.p_prom.toFixed(2)+' %')&&/no es la tasa que ofrecen hoy/.test(t),tag+`depósitos a plazo RD$: de la más alta a la más baja (1.ª ${X.p_primero} ${X.p_tasa} %, sistema ${X.p_prom} %)`);
-await p.click('[data-mkem="USD"]');await p.waitForTimeout(300);t=await p.textContent('#view');ok(/US\$|dólar/i.test(t)&&(await p.$$('[data-mkent]')).length>0,tag+'depósitos a plazo en US$');
-await p.click('[data-mkem="DOP"]');await p.click('[data-mkep="consumo"]');await p.waitForTimeout(300);
-await p.click('.mk2-list [data-mkent]');await p.waitForTimeout(900);const sh=await p.textContent('.sheet');
+// Tasas por entidad (Préstamos y Certificados y depósitos)
+const filas=()=>p.$$eval('[data-tzo]',e=>e.filter(x=>x.offsetParent&&(x.tagName==='TR'||x.classList.contains('tz-row'))&&!x.closest('details')&&!x.classList.contains('sis')).map(x=>x.textContent.replace(/\s+/g,' ')));
+await p.click('[data-mks="inversion"]');await p.waitForTimeout(200);await p.click('[data-tz="prest"]');await p.click('[data-tzp="consumo"]');await p.waitForTimeout(300);t=await p.textContent('#view');
+ok(t.includes(X.prom.toFixed(2)+' %')&&X.prom===18.22&&/Promedio del sistema/.test(t),tag+`consumo RD$: promedio del sistema ${X.prom} % (SIMBAD publica 18.22 %)`);
+const rows=await filas();
+ok(rows.length===X.main&&rows[0].includes(X.primero)&&rows[0].includes(X.primera_tasa.toFixed(2)+' %')&&rows.at(-1).includes(X.ult),tag+`de la más baja a la más alta: ${X.main} entidades, 1.ª ${X.primero} ${X.primera_tasa} %`);
+ok(/con menos del 1 % del monto/.test(t)&&/[Aa] cada persona le ofrecen/.test(t)&&/Mejor tasa/.test(rows[0]),tag+'entidades pequeñas aparte, aclaración del promedio y «Mejor tasa» en la primera');
+await p.click('[data-tz="dep"]');await p.waitForTimeout(300);t=await p.textContent('#view');
+const pr=await filas();
+ok(pr[0].includes(X.p_primero)&&pr[0].includes(X.p_tasa.toFixed(2)+' %')&&t.includes(X.p_prom.toFixed(2)+' %')&&/no es la que ofrece hoy/.test(t),tag+`depósitos a plazo RD$: de la más alta a la más baja (1.ª ${X.p_primero} ${X.p_tasa} %, sistema ${X.p_prom} %)`);
+await p.locator('[data-tzmon="USD"]:visible').first().click();await p.waitForTimeout(300);t=await p.textContent('#view');ok(/US\$|dólar/i.test(t)&&(await filas()).length>0,tag+'depósitos a plazo en US$');
+await p.locator('[data-tzmon="DOP"]:visible').first().click();await p.click('[data-tz="prest"]');await p.waitForTimeout(300);
+await p.locator('[data-tzo]:visible',{hasText:X.primero}).first().click();await p.waitForTimeout(900);const sh=await p.textContent('.sheet');
 ok(sh.includes(X.primero)&&/puesto 1 de/.test(sh)&&/por debajo del promedio del sistema/.test(sh)&&await p.$('#mkEn path'),tag+'ficha de la entidad: puesto, comparación con el sistema y gráfico');
 if(w===390)await p.screenshot({path:OUT+'/mk4_ficha_m.png'});
 await p.keyboard.press('Escape');await p.waitForTimeout(200);

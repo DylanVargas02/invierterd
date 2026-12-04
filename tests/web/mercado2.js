@@ -16,7 +16,7 @@ ok(t.includes('▲ '+apr.toFixed(1)+' %')&&apr.toFixed(1)==='3.7',tag+`apreciaci
 ok(!/simulad/i.test(t),tag+'ningún dato simulado en Mercado');
 ok(/fuentes con datos/.test(t)&&/Banco Central de la República Dominicana/.test(t),tag+'estado de actualización y fuente visibles');
 ok(await p.$('#mkFx path[d^="M"]'),tag+'gráfico del dólar dibujado');
-const box=await p.$eval('#mkFx svg',e=>{const r=e.getBoundingClientRect();return [r.left+r.width-0.5,r.top+r.height/2]});
+await p.$eval('#mkFx',e=>e.scrollIntoView({block:'center'}));await p.waitForTimeout(100);const box=await p.$eval('#mkFx svg',e=>{const r=e.getBoundingClientRect();return [r.left+r.width-0.5,r.top+r.height/2]});
 await p.mouse.move(box[0],box[1]);await p.mouse.down();await p.waitForTimeout(150);const tip=await p.textContent('#mkFx .lc-tip');await p.mouse.up();
 ok(/27 nov( de)? 2026/.test(tip)&&/60\.65/.test(tip),tag+'al tocar el borde derecho muestra el 27 nov 2026: '+tip.replace(/\s+/g,' ').trim());
 await p.click('[data-mkper="todo"]');await p.waitForTimeout(300);
@@ -25,20 +25,20 @@ await p.click('[data-mkper="1m"]');await p.waitForTimeout(300);
 const xs=await p.textContent('#mkFx .lc-x');ok(/oct( de)? 2026/.test(xs)&&/27 nov( de)? 2026/.test(xs),tag+'1 mes: eje con fechas reales ('+xs.replace(/\s+/g,' ')+')');
 if(w===1440)await p.screenshot({path:OUT+'/mk2_moneda_d.png',fullPage:true});else await p.screenshot({path:OUT+'/mk2_moneda_m.png',fullPage:true});
 // Notas
-await p.click('[data-mks="inversion"]');await p.waitForTimeout(300);if(await p.$('[data-mkinv="notas"]'))await p.click('[data-mkinv="notas"]');await p.waitForTimeout(200);
-const tn=await p.textContent('#view');const hoyL=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),vig=D.mkt_notas.filter(n=>n.estado==='vigente'&&n.vencimiento>=hoyL).length;
-ok((await p.$$('[data-nota]')).length===vig,tag+`Notas vigentes listadas: ${vig}`);
-ok(/no es la tasa cupón/.test(tn)&&/Hasta 1 año/.test(tn)&&/De 3 a 5 años/.test(tn),tag+'aclaración y grupos por plazo restante');
+const fila=txt=>p.locator('[data-tzo]:visible',{hasText:txt}).first();
+await p.click('[data-mks="inversion"]');await p.waitForTimeout(300);await p.click('[data-tz="notas"]');await p.waitForTimeout(300);
+const tn=await p.textContent('#view');const hoyL=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),vig=D.mkt_notas.filter(n=>n.estado==='vigente'&&n.vencimiento>=hoyL&&n.ultimo_rendimiento!=null).length;
+ok((await p.locator('.tz-row:visible, tr[data-tzo]:visible').count())===vig,tag+`Notas vigentes con rendimiento listadas: ${vig}`);
+ok(/[Nn]o es la tasa cupón/.test(tn)&&/plazo es lo que le falta para vencer/.test(tn),tag+'aclaración: rendimiento de subasta y plazo restante');
 ok(/DO1002262322/.test(tn)&&/10\.99 %/.test(tn),tag+'DO1002262322: rendimiento 10.99 % de la última subasta');
 if(w===1440)await p.screenshot({path:OUT+'/mk2_notas_d.png',fullPage:true});
-await p.click('[data-nota="DO1002261621"]');await p.waitForTimeout(800);const sn=await p.textContent('.sheet');
+await fila('DO1002261621').click();await p.waitForTimeout(800);const sn=await p.textContent('.sheet');
 ok(/Sin adjudicación · en revisión/.test(sn)&&/10\.20 %/.test(sn)&&await p.$('#mkNt path'),tag+'ficha de Nota: gráfico, subastas y la del 25 nov sin adjudicación');
 ok(/puntos básicos|punto básico/.test(sn),tag+'ficha de Nota explica el cambio en puntos básicos');
 if(w===390)await p.screenshot({path:OUT+'/mk2_nota_m.png'});
 await p.keyboard.press('Escape');await p.waitForTimeout(200);
-await p.click('[data-nota="DO1002216625"]').catch(()=>{});
-// Fondos
-await p.click('[data-mkinv="fondos"]');await p.waitForTimeout(300);let tf=await p.textContent('#view');
+// Fondos cerrados (SIMV): dentro de Fondos
+await p.click('[data-tz="fondos"]');await p.waitForTimeout(300);await p.click('.tz-ctx summary');await p.waitForTimeout(200);let tf=await p.textContent('#view');
 const n1=(await p.$$('[data-fondo]')).length;ok(n1===55,tag+'fondos con dato del último mes (oct 2026): '+n1);
 ok(/no incluye los beneficios/.test(tf)&&/no están auditados/.test(tf),tag+'advertencias de valor cuota y de auditoría');
 await p.click('[data-mkf="fcur:USD"]');await p.waitForTimeout(200);const nu=(await p.$$('[data-fondo]')).length;
@@ -52,7 +52,7 @@ await p.click(`[data-fondo="${code}"]`);await p.waitForTimeout(800);const sf=awa
 const O=D.mkt_obs.filter(o=>o.serie==='simv.vc.'+code).sort((a,b)=>a.fecha_ref<b.fecha_ref?-1:1),L=O.at(-1);
 ok(sf.includes(L.valor.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))&&await p.$('#mkFd path'),tag+`ficha de fondo: valor cuota ${L.valor} (${L.fecha_ref}) y gráfico`);
 await p.keyboard.press('Escape');
-await p.click('[data-mkinv="entidades"]');await p.waitForTimeout(300);ok(/Superintendencia de Bancos, SIMBAD/.test(await p.textContent('#view'))&&!/simulad/i.test(await p.textContent('#view')),tag+'tasas por entidad: datos de la SB, nada simulado');
+await p.click('[data-tz="dep"]');await p.waitForTimeout(300);ok(/Superintendencia de Bancos, SIMBAD/.test(await p.textContent('#view'))&&!/simulad/i.test(await p.textContent('#view')),tag+'tasas por entidad: datos de la SB, nada simulado');
 ok(E.length===0,tag+'sin errores: '+E.join(' | '));
 await c.close();}
 await b.close()})();

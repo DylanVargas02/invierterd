@@ -64,7 +64,7 @@ await p.click('#setBtn');await p.waitForTimeout(300);ok(!(await p.$('#aHome')),'
 await p.click('[data-tab="mercado"]');await p.waitForTimeout(2000);
 const mt=await p.textContent('#view');ok(/Banco Central/.test(mt)&&/Fuente/.test(mt)&&!/simulad/i.test(mt),'Mercado: datos reales del BCRD con fuente, sin simulados');
 ok(await p.$('#mkFx svg path'),'gráfico del dólar con fechas reales');await p.evaluate(()=>document.querySelector('#mkFx').scrollIntoView({block:'center'}));await p.waitForTimeout(100);const bb=await (await p.$('#mkFx svg')).boundingBox();await p.mouse.click(bb.x+bb.width*.6,bb.y+40);await p.waitForTimeout(150);ok(!(await p.$eval('#mkFx .lc-tip',e=>e.hidden)),'tooltip en la línea');await sh('m1');
-await p.click('[data-mks="inversion"]');await p.waitForTimeout(300);await p.click('[data-mkinv="notas"]');await p.waitForTimeout(200);await p.click('[data-nota]');await p.waitForTimeout(600);ok(await p.$('.sheet'),'ficha de una Nota del BCRD');await sh('m2');await p.keyboard.press('Escape');
-await p.click('[data-mkinv="fondos"]');await p.waitForTimeout(300);ok((await p.$$('[data-fondo]')).length>10,'fondos cerrados con valor cuota');await sh('m3');
+await p.click('[data-mks="inversion"]');await p.waitForTimeout(300);await p.click('[data-tz="notas"]');await p.waitForTimeout(200);await p.locator('[data-tzo]:visible').first().click();await p.waitForTimeout(600);ok(await p.$('.sheet'),'ficha de una Nota del BCRD');await sh('m2');await p.keyboard.press('Escape');
+await p.click('[data-tz="fondos"]');await p.waitForTimeout(300);await p.click('.tz-ctx summary');await p.waitForTimeout(200);ok((await p.$$('[data-fondo]')).length>10,'fondos cerrados con valor cuota');await sh('m3');
 ok(EV.length===0||EV.every(e=>!JSON.stringify(e).match(/Dylan|50000|4521|Pensi/)),'analítica: sin consentimiento no se envía nada sensible ('+EV.length+' eventos)');
 console.log(E.length?'ERRORES:\n'+E.join('\n'):'sin errores de página');await b.close()})();
