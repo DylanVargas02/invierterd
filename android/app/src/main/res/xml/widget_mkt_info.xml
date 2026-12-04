@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por tools/widgets_gen.py. Por defecto 3×2 celdas; se puede llevar de 2×1 a 4×2. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="180dp" android:minHeight="110dp"
-    android:minResizeWidth="110dp" android:minResizeHeight="60dp"
+    android:minWidth="203dp" android:minHeight="220dp"
+    android:minResizeWidth="130dp" android:minResizeHeight="102dp"
+    android:maxResizeWidth="276dp" android:maxResizeHeight="220dp"
     android:targetCellWidth="3" android:targetCellHeight="2"
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="1800000"
-    android:initialLayout="@layout/widget_card"
-    android:previewLayout="@layout/widget_card"
+    android:initialLayout="@layout/widget_mkt_m"
+    android:previewLayout="@layout/widget_mkt_m_preview"
     android:previewImage="@mipmap/ic_launcher"
     android:description="@string/w_mkt_desc"
     android:configure="com.caobafinanzas.app.widgets.WidgetConfigActivity"

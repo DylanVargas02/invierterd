@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por tools/widgets_gen.py: no editar a mano -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/w_card" android:padding="@dimen/w_pad" >
+  <TextView android:id="@+id/w_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/w_mute" android:maxLines="1" android:ellipsize="end" />
+  <TextView android:id="@+id/w_value" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="20sp" android:textColor="@color/w_ink" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:fontFeatureSettings="tnum" />
+  <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+</LinearLayout>

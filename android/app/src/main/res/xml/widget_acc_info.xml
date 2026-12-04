@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por tools/widgets_gen.py. Por defecto 4×2 celdas; se puede llevar de 3×2 a 4×3. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="250dp" android:minHeight="110dp"
-    android:minResizeWidth="110dp" android:minResizeHeight="50dp"
+    android:minWidth="276dp" android:minHeight="220dp"
+    android:minResizeWidth="203dp" android:minResizeHeight="220dp"
+    android:maxResizeWidth="276dp" android:maxResizeHeight="338dp"
     android:targetCellWidth="4" android:targetCellHeight="2"
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="1800000"
-    android:initialLayout="@layout/widget_accounts"
-    android:previewLayout="@layout/widget_accounts"
+    android:initialLayout="@layout/widget_acc_m"
+    android:previewLayout="@layout/widget_acc_m_preview"
     android:previewImage="@mipmap/ic_launcher"
     android:description="@string/w_acc_desc"
-    android:configure="com.caobafinanzas.app.widgets.WidgetConfigActivity" android:widgetFeatures="reconfigurable|configuration_optional"
+    android:configure="com.caobafinanzas.app.widgets.WidgetConfigActivity"
+    android:widgetFeatures="reconfigurable|configuration_optional"
     android:widgetCategory="home_screen" />

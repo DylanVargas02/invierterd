@@ -1,0 +1,121 @@
+# Widgets de Android: lint sin errores, pruebas de tamaños (JUnit) y capturas en el emulador
+# (API 30 y 34; pantalla normal y pequeña de 320 dp; claro y oscuro; letra al 100 % y 130 %; montos normales, ocultos y muy largos).
+# Las capturas, la hoja de contactos y las vistas previas quedan como artefacto y en la rama «capturas-widgets».
+name: Widgets Android
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', 'tools/widgets_gen.py', 'tools/hoja_contactos.py', 'src/js/21-widgets.js', '.github/workflows/android-widgets.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: widgets
+  cancel-in-progress: true
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - name: Layouts generados al día
+        run: |
+          python3 tools/widgets_gen.py
+          git diff --exit-code -- android/app/src/main/res || (echo "Ejecuta python3 tools/widgets_gen.py y sube los cambios" && exit 1)
+      - name: Preparar la app
+        run: |
+          npm ci
+          python3 tools/build.py --native
+          npx cap sync android
+      - name: Pruebas de tamaños, lint y compilación
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest
+      - name: Informe de lint
+        if: always()
+        run: cat android/app/build/reports/lint.txt 2>/dev/null | head -150 || true
+      - name: Resultado de las pruebas de tamaños
+        if: always()
+        run: ls android/app/build/test-results/testDebugUnitTest/ 2>/dev/null && grep -h -o 'tests="[0-9]*" skipped="[0-9]*" failures="[0-9]*"' android/app/build/test-results/testDebugUnitTest/*.xml || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apks
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+
+  capturas:
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34]
+        pantalla: [normal, pequena]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apks, path: apks-raw }
+      - name: Ordenar los APK
+        run: mkdir -p apks && find apks-raw -name '*.apk' -exec cp {} apks/ \; && ls -la apks
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulador y capturas
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash android/scripts/capturas.sh ${{ matrix.pantalla }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-${{ matrix.api }}-${{ matrix.pantalla }}
+          path: capturas
+          if-no-files-found: ignore
+
+  hoja:
+    needs: capturas
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: capturas-*, path: todas }
+      - name: Hoja de contactos
+        run: |
+          pip install -q pillow==12.3.0
+          python3 tools/hoja_contactos.py todas salida
+          mkdir -p salida/previews && find todas -name 'preview_*.png' -exec cp {} salida/previews/ \; || true
+          find todas -name 'resultado_*.txt' -exec cp {} salida/ \; || true
+          ls -la salida salida/previews
+      - uses: actions/upload-artifact@v4
+        with:
+          name: widgets-capturas
+          path: |
+            salida
+            todas
+      - name: Publicar la hoja en la rama capturas-widgets
+        run: |
+          cd salida
+          git init -q -b capturas-widgets
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Capturas de los widgets (${GITHUB_SHA::7})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" capturas-widgets

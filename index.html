@@ -7116,7 +7116,7 @@ let CW=null,wsT=null,wsLast='';
 function cwPlugin(){if(!CW&&isNative())CW=capacitorExports.registerPlugin('CaobaWidgets');return CW}
 const both=v=>({d:+conv(v,S.base,'DOP').toFixed(4),u:+conv(v,S.base,'USD').toFixed(6)});
 function widgetSnapshot(){
-  const t=Date.now(),out={v:2,ts:t,base:S.base==='USD'?'USD':'DOP',hideAll:!!S.wHide,prof:S.profiles&&S.profiles.list.length>1?activeProfile().name:'',fin:null,mkt:null};
+  const t=Date.now(),out={v:2,ts:t,base:S.base==='USD'?'USD':'DOP',skin:SKINS.some(s=>s[0]===S.skin)?S.skin:'azul',hideAll:!!S.wHide,prof:S.profiles&&S.profiles.list.length>1?activeProfile().name:'',fin:null,mkt:null};
   if(!S.example){
     const F=snapshot(t),Ts=totals(t),L=invList(),Ti=totalsOf(L,t),now=new Date();
     const inMonth=x=>{const d=new Date(x.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()};

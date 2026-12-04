@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: el radio de las esquinas lo define el sistema -->
+<resources>
+    <dimen name="w_radius">@android:dimen/system_app_widget_background_radius</dimen>
+</resources>

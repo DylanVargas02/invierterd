@@ -16,6 +16,17 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Lint: los errores detienen la compilación; el informe en texto queda en build/reports/lint.txt
+    lint {
+        abortOnError true
+        checkReleaseBuilds false
+        textReport true
+        textOutput file('build/reports/lint.txt')
+        htmlReport true
+    }
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
     buildTypes {
         release {
             minifyEnabled false
