@@ -40,6 +40,7 @@ ok(A.find(a=>a.id==='cash1').cash===true&&A.every(a=>a.manual===true),'efectivo 
 ok(!JSON.stringify(A).match(/last4|number|password/i),'sin números de cuenta en el resumen');
 ok(A.find(a=>a.id==='acc1').upd>0,'fecha de última actualización por cuenta');
 ok(s.fin.flow.prev&&s.fin.flow.prev.exp.d===10000&&s.fin.flow.prev.inc.d===55000&&/mismo día de/.test(s.fin.flow.prev.label),'comparación con el mismo día del mes anterior');
+ok(!s.mkt||(s.mkt.ind&&(!s.mkt.ind.tpm||typeof s.mkt.ind.tpm.v==='number')&&s.mkt.rows.filter(r=>r.fx&&r.inst==='Banco Central').every(r=>typeof r.prev==='number')),'mercado: TPM e inflación del BCRD y valor anterior del dólar para la variación');
 ok(s.fin.inv.cpn&&s.fin.inv.cpn.name==='Bono Hacienda 2030'&&Math.abs(s.fin.inv.cpn.amt.d-4000)<1,'próximo cupón del bono (4,000)');
 // Enlaces directos de los widgets
 const deep=async u=>{await p.evaluate(()=>{document.querySelector('#layer').innerHTML=''});await p.evaluate(u=>window.__L.appUrlOpen({url:u}),u);await p.waitForTimeout(350)};

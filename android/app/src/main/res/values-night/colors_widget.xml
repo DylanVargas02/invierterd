@@ -14,4 +14,9 @@
     <color name="w_hero_ink">#FFFFFF</color>
     <color name="w_hero_mute">#9FB3CC</color>
     <color name="w_bar_bg">#22344A</color>
+    <color name="w_hero2">#16416B</color>
+    <color name="w_tile">#182A3E</color>
+    <color name="w_tile_hero">#1FFFFFFF</color>
+    <color name="w_dot">#1B3A2E</color>
+    <color name="w_brand">#E6ECF3</color>
 </resources>
