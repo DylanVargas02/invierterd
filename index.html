@@ -5616,7 +5616,7 @@ function openAccount(){
     catch(x){err(/Invalid login credentials/i.test(x&&x.message||'')?'Correo o contraseña incorrectos.':/Email not confirmed/i.test(x&&x.message||'')?'Confirma tu correo primero: escribe el código que te enviamos o toca el enlace del correo.':/already registered|already been registered/i.test(x&&x.message||'')?'Ese correo ya tiene cuenta. Toca «Ya tengo cuenta».':friendlyAuth(x));b.disabled=false;b.textContent=lbl}};
 }
 /* ---------- Código por correo: casillas individuales, pegar completo, reenviar y vencimiento ---------- */
-const OTP_LEN=8, OTP_EXP_MIN=60, OTP_RESEND_S=60;
+const OTP_LEN=6, OTP_EXP_MIN=60, OTP_RESEND_S=60;
 const okMail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 async function sendCode(kind,email){const c=await sbClient();let r;
   if(kind==='signup')r=await c.auth.resend({type:'signup',email,options:{emailRedirectTo:APP_URL}});
