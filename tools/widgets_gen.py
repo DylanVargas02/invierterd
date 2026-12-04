@@ -93,10 +93,10 @@ def acc_row(i, sub, stacked=False):
                 tv(f'a_r{i}v', 15, 'w_ink', bold=True, num=True, w='wrap_content', extra='android:layout_marginStart="8dp"')],
                extra=f'android:gravity="center_vertical" android:minHeight="48dp" android:layout_marginTop="{2 if i > 1 else 8}dp"', id_=f'a_r{i}')
 
-def icon_btn(id_, desc, bg, ink, icon, ms=8):
-    """Botón de solo ícono, 48 × 48 dp (barra de herramientas)."""
+def icon_btn(id_, desc, bg, icon, ms=8):
+    """Botón de solo ícono, 48 × 48 dp (barra de herramientas). El ícono ya trae su color: los widgets no admiten app:tint."""
     return (f'<ImageView android:id="@+id/{id_}" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="{ms}dp" '
-            f'android:background="@drawable/{bg}" android:src="@drawable/{icon}" android:tint="@color/{ink}" android:scaleType="center" android:contentDescription="{desc}" />')
+            f'android:background="@drawable/{bg}" android:src="@drawable/{icon}" android:scaleType="center" android:contentDescription="{desc}" />')
 
 EMPTY = tv('a_empty', 13, 'w_mute', lines=3, extra='android:layout_marginTop="10dp" android:visibility="gone"')
 
@@ -120,8 +120,8 @@ LAYOUTS = {
     'quick_m': root(['<ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/w_logo" android:importantForAccessibility="no" android:layout_marginEnd="10dp" />',
                      lin([tv('q_label', 12, 'w_mute'), tv('q_value', 17, 'w_ink', bold=True, num=True, extra='android:layout_marginTop="2dp"')], 'vertical',
                          'android:layout_weight="1" android:gravity="center_vertical" android:minHeight="48dp"', w='0dp', id_='q_head'),
-                     icon_btn('q_in', 'Agregar un ingreso', 'w_btn_in', 'w_in_ink', 'w_ic_plus'),
-                     icon_btn('q_out', 'Agregar un gasto', 'w_btn_out', 'w_out_ink', 'w_ic_minus')], 'horizontal', 'android:gravity="center_vertical"', pad='12dp'),
+                     icon_btn('q_in', 'Agregar un ingreso', 'w_btn_in', 'w_ic_plus_in'),
+                     icon_btn('q_out', 'Agregar un gasto', 'w_btn_out', 'w_ic_minus_out')], 'horizontal', 'android:gravity="center_vertical"', pad='12dp'),
     # Cuentas: lista con acciones
     'acc_m': root([header(), EMPTY, acc_row(1, False, True), acc_row(2, False, True), SPACER, actions(6, icons=False)]),
     'acc_l': root([header(), EMPTY, acc_row(1, True), acc_row(2, True), acc_row(3, True), acc_row(4, True), SPACER, actions(8)]),
@@ -210,10 +210,11 @@ def main():
     for n, x in DRAWABLES.items(): (RES / 'drawable' / f'{n}.xml').write_text(x, encoding='utf-8')
     (RES / 'drawable' / 'w_logo.xml').write_text(LOGO.format(A=A, c='@color/w_brand'), encoding='utf-8')
     (RES / 'drawable' / 'w_logo_w.xml').write_text(LOGO.format(A=A, c='#FFFFFFFF'), encoding='utf-8')
-    for name, d in [('w_ic_plus', 'M12,5v14M5,12h14'), ('w_ic_minus', 'M5,12h14')]:
+    for name, d, c in [('w_ic_plus', 'M12,5v14M5,12h14', '#FF000000'), ('w_ic_minus', 'M5,12h14', '#FF000000'),
+                       ('w_ic_plus_in', 'M12,5v14M5,12h14', '@color/w_in_ink'), ('w_ic_minus_out', 'M5,12h14', '@color/w_out_ink')]:
         (RES / 'drawable' / f'{name}.xml').write_text(f'''<?xml version="1.0" encoding="utf-8"?>
 <vector {A} android:width="18dp" android:height="18dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:pathData="{d}" android:strokeColor="#FF000000" android:strokeWidth="2.6" android:strokeLineCap="round" />
+    <path android:pathData="{d}" android:strokeColor="{c}" android:strokeWidth="2.6" android:strokeLineCap="round" />
 </vector>
 ''', encoding='utf-8')
     (RES / 'values' / 'dimens_widget.xml').write_text('''<?xml version="1.0" encoding="utf-8"?>
