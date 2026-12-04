@@ -40,7 +40,7 @@ await p.click('#setBtn');await p.evaluate(()=>window.__L.backButton());ok(!(awai
 await p.evaluate(()=>window.__L.backButton());await p.waitForTimeout(200);ok(await p.evaluate(()=>document.querySelector('[data-tab="resumen"]').getAttribute('aria-selected'))==='true','atrás vuelve al Resumen');
 await p.evaluate(()=>window.__L.backButton());ok(await p.evaluate(()=>window.__exit===1),'atrás en el Resumen sale de la app');
 // ocultar montos
-await p.click('#setBtn');ok(!!(await p.$('#aWh')),'Ajustes: ocultar montos en widgets');await p.check('#aWh');await p.waitForTimeout(1300);
+await p.click('#setBtn');ok(!!(await p.$('#aWh')),'Ajustes: ocultar montos en widgets');await p.check('#aWh');await p.waitForFunction(()=>(window.__snaps||[]).length&&window.__snaps[window.__snaps.length-1].hideAll===true,null,{timeout:8000}).catch(()=>{});
 const s2=await p.evaluate(()=>window.__snaps[window.__snaps.length-1]);ok(s2.hideAll===true,'widgets reciben «ocultar montos»');
 // exportar en Android comparte un archivo
 await p.click('#aBkE');await p.waitForTimeout(200);const sh=await p.evaluate(()=>window.__shared);ok(sh&&/^caoba-respaldo-/.test(sh.name)&&JSON.parse(sh.text).app==='caoba','app: respaldo con la hoja de compartir');
