@@ -62,6 +62,12 @@ function historias(){
     H.push({id:'notas',lbl:'Notas',prev:A.length?(+A[0].ultimo_rendimiento*100).toFixed(2)+' %':'Subasta',color:NT_COLOR.notas_bcrd,ico:NT_ICO.notas_bcrd,marcos:[{k:'list',id:'notas:'+ns,tit:'Subasta de Notas del '+fD(ns),
       items:A.map(n=>({l:n.isin,s:'vence el '+fD(n.vencimiento),v:(+n.ultimo_rendimiento*100).toFixed(2)+' %'})),dato:A.length?A.map(n=>(+n.ultimo_rendimiento*100).toFixed(2)+' %').join(' · '):'Sin adjudicación',
       txt:A.length?'Rendimiento promedio ponderado de '+(A.length===1?'la Nota adjudicada':'las '+A.length+' Notas adjudicadas')+'.':'No se adjudicó ninguna Nota.',fuente:'Banco Central',hora:nov('bcrd_notas'),ir:{tz:'notas'}}]})}
+  /* Convocatoria nueva de subasta de Notas */
+  const cv=typeof convVigente==='function'&&convVigente();
+  if(cv&&H24(cv.fecha_captura))H.push({id:'subasta',lbl:'Subasta',prev:fD(cv.fecha_subasta).split(' ').slice(0,2).join(' '),color:NT_COLOR.notas_bcrd,ico:NT_ICO.notas_bcrd,marcos:[{k:'list',id:'conv:'+cv.fecha_subasta,
+    tit:'Próxima subasta de Notas · '+fD(cv.fecha_subasta),items:cv.emisiones.map(e=>({l:'Vence el '+fD(e.vencimiento),s:e.isin+((mkt.notas||[]).some(n=>n.isin===e.isin)?'':' · nueva'),v:e.cupon.toFixed(2)+' % cupón'})),
+    dato:cv.emisiones.length+' Notas','txt':(cv.monto_total_millones?'RD$'+Math.round(cv.monto_total_millones).toLocaleString('en-US')+' millones. ':'')+'Se participa a través de un puesto de bolsa; monto mínimo RD$'+Math.round(cv.monto_minimo||0).toLocaleString('en-US')+'.',
+    fuente:'Banco Central',hora:cv.fecha_captura,ir:{tz:'notas'}}]});
   if(H24(nov('sb_simbad'))){const tot={};(mkt.ent||[]).forEach(r=>{if(r.tasa!=null&&+r.monto>0){const g=r.producto+r.moneda+r.fecha;tot[g]=(tot[g]||0)+(+r.monto)}});
     /* Solo entidades con 1 % o más del volumen del producto: en las pequeñas, un cambio grande puede salir de pocas operaciones */
     const C=(mkt.ent||[]).filter(r=>r.tasa!=null&&r.tasa_anterior!=null&&Math.abs(r.tasa-r.tasa_anterior)>=0.25&&+r.monto>0&&(+r.monto)/tot[r.producto+r.moneda+r.fecha]>=0.01)

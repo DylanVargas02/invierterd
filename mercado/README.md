@@ -45,6 +45,7 @@ y los avisos. La tarea «Pruebas» las corre en cada push junto con las de la ap
 |---|---|---|
 | `bcrd_tipo_cambio` | BCRD | Dólar de referencia, compra y venta (diario, promedios, fin de período) |
 | `bcrd_notas` | BCRD | Subastas de Notas del Banco Central |
+| `bcrd_notas_convocatoria` | BCRD | Convocatoria de la próxima subasta de Notas (PDF). No es un lote: se escribe en `datos/notas_convocatoria.json`, que la app lee directo. Solo la reemplaza una convocatoria igual o más reciente. |
 | `bcrd_tpm` | BCRD | Tasa de política monetaria y facilidades permanentes |
 | `bcrd_ipc_general`, `bcrd_ipc_subyacente` | BCRD | IPC e inflación |
 | `bcrd_tbm_*` | BCRD | Tasas activas y pasivas promedio de los bancos múltiples |

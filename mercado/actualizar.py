@@ -33,8 +33,8 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 
 from caoba_mercado import lotes, validaciones  # noqa: E402
-from caoba_mercado.conectores import (adosafi, bcrd_ipc, bcrd_notas, bcrd_noticias, bcrd_tasas_bm, bcrd_tipo_cambio,  # noqa: E402
-                                      bcrd_tpm, sb_simbad, sipen)
+from caoba_mercado.conectores import (adosafi, bcrd_ipc, bcrd_notas, bcrd_notas_convocatoria, bcrd_noticias, bcrd_tasas_bm,  # noqa: E402
+                                      bcrd_tipo_cambio, bcrd_tpm, sb_simbad, sipen)
 from caoba_mercado.nucleo import ZONA, sha256  # noqa: E402
 
 TZ = ZoneInfo(ZONA)
@@ -155,6 +155,55 @@ def resumen_md(resultados: list, estado: dict, corrida: str) -> str:
                       '### Salud de las fuentes', '', '| Documento | Salud | Último dato | Última novedad | Fallos seguidos |', '|---|---|---|---|---|', *sal, ''])
 
 
+def convocatoria(dir_datos: Path, dir_orig: Path, estado: dict, archivos: str) -> dict:
+    """Convocatoria de la próxima subasta de Notas: no es un lote para Supabase sino un JSON que la app lee directo
+    (datos/notas_convocatoria.json). Solo se reemplaza por una convocatoria igual o más reciente; validada antes de escribir."""
+    C = bcrd_notas_convocatoria
+    e = estado.setdefault(C.FUENTE, {'fuente': C.FUENTE, 'fallos_seguidos': 0})
+    e['frecuencia'] = 'según calendario de subastas'
+    res = {'fuente': C.FUENTE, 'documento': C.FUENTE, 'inicio': ahora()}
+    salida = dir_datos / 'notas_convocatoria.json'
+    try:
+        ruta = dir_orig / f'{C.FUENTE}.pdf'
+        try:
+            if archivos:
+                shutil.copyfile(Path(archivos) / f'{C.FUENTE}.pdf', ruta)
+            else:
+                cache = descargar(C.URL_ARCHIVO, ruta, e.get('cache') or {})
+                e['cache'] = {k: v for k, v in cache.items() if v}
+            huella = sha256(ruta)
+        except SinCambios:
+            huella = e.get('sha256')
+        e['ultima_consulta'] = res['inicio']
+        if huella == e.get('sha256'):
+            res.update(estado='sin_novedad', mensaje='La convocatoria no cambió.')
+        else:
+            c = C.leer_pdf(ruta)
+            actual = json.loads(salida.read_text(encoding='utf-8')) if salida.exists() else {}
+            if actual.get('fecha_subasta', '') > c['fecha_subasta']:
+                res.update(estado='sin_novedad', mensaje=f'El archivo publicado es de una subasta anterior ({c["fecha_subasta"]}); se conserva la del {actual["fecha_subasta"]}.')
+            else:
+                C.guardar(c, C.URL_ARCHIVO, res['inicio'], huella, salida)
+                e['ultima_novedad'] = res['inicio']
+                res.update(estado='exito', nuevos=1, mensaje=f'Subasta del {c["fecha_subasta"]}: {len(c["emisiones"])} Notas.')
+            e['sha256'] = huella
+            e['ultima_observacion'] = c['fecha_subasta']
+        e['fallos_seguidos'], e['estado'] = 0, 'al_dia'
+    except Exception as ex:  # noqa: BLE001
+        e['fallos_seguidos'] = e.get('fallos_seguidos', 0) + 1
+        e['estado'] = 'error'
+        res.update(estado='fallo', mensaje=f'{type(ex).__name__}: {ex}'[:500])
+        traceback.print_exc()
+    e.setdefault('ultima_novedad', e.get('ultima_consulta'))
+    f = e.get('fallos_seguidos', 0)
+    e['salud'] = 'error' if f >= 2 else 'fallo' if f == 1 else 'al_dia'
+    e['dias_sin_novedad_max'] = 21
+    e['mensaje'] = res['mensaje']
+    res['fin'] = ahora()
+    print(f'{C.FUENTE}: {res["estado"]} · {res["mensaje"]}')
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--solo', default='')
@@ -247,6 +296,11 @@ def main():
         res['fin'] = ahora()
         resultados.append(res)
         print(f'{clave}: {res["estado"]} · {res["mensaje"]}')
+    conv_nueva = False
+    if not solo or 'bcrd_notas_convocatoria' in solo:
+        rc = convocatoria(dir_datos, dir_orig, estado, a.archivos)
+        resultados.append(rc)
+        conv_nueva = rc['estado'] == 'exito'
     # Índice: últimos lotes y últimas corridas. Supabase aplica lo que no tenga registrado.
     vigentes = indice['lotes'][-GUARDAR_LOTES:]
     for viejo in indice['lotes'][:-GUARDAR_LOTES]:
@@ -260,7 +314,7 @@ def main():
     ruta_estado.write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding='utf-8')
     cambio_salud = salud_antes != {k: (v.get('salud'), v.get('fallos_seguidos', 0)) for k, v in estado.items()}
     vencido = not previo or (hoy_dt - dt.datetime.fromisoformat(previo)).total_seconds() > PUBLICAR_ESTADO_CADA_H * 3600
-    publicar = hay_lotes or cambio_salud or vencido
+    publicar = hay_lotes or cambio_salud or vencido or conv_nueva
     (base / '_corrida.json').write_text(json.dumps({'corrida': corrida, 'publicar': publicar, 'lotes': hay_lotes, 'cambio_salud': cambio_salud},
                                                   ensure_ascii=False), encoding='utf-8')
     if os.environ.get('GITHUB_STEP_SUMMARY'):
