@@ -512,6 +512,7 @@ obs,bcrd.ipc.indice|2026-07-31,140.2234
 obs,bcrd.ipc.indice|2026-08-31,140.7598
 obs,bcrd.ipc.indice|2026-09-30,141.2217
 obs,bcrd.ipc.indice|2026-10-31,142.0376
+obs,bcrd.ipc.indice|2026-11-30,142.7402
 obs,bcrd.ipc.var_acumulada|1984-01-31,1.7364657814096462
 obs,bcrd.ipc.var_acumulada|1984-02-29,4.596527068437228
 obs,bcrd.ipc.var_acumulada|1984-03-31,5.886108273748758
@@ -1026,6 +1027,7 @@ obs,bcrd.ipc.var_acumulada|2026-07-31,2.2069965851649664
 obs,bcrd.ipc.var_acumulada|2026-08-31,2.597971507811847
 obs,bcrd.ipc.var_acumulada|2026-09-30,2.9346443578688763
 obs,bcrd.ipc.var_acumulada|2026-10-31,3.529343163587728
+obs,bcrd.ipc.var_acumulada|2026-11-30,4.041459085757171
 obs,bcrd.ipc.var_interanual|1984-01-31,7.053607416364405
 obs,bcrd.ipc.var_interanual|1984-02-29,11.183496199782873
 obs,bcrd.ipc.var_interanual|1984-03-31,11.916329284750349
@@ -1540,6 +1542,7 @@ obs,bcrd.ipc.var_interanual|2026-07-31,5.4669707299021875
 obs,bcrd.ipc.var_interanual|2026-08-31,5.125824797511513
 obs,bcrd.ipc.var_interanual|2026-09-30,5.116104930244747
 obs,bcrd.ipc.var_interanual|2026-10-31,5.143097406317865
+obs,bcrd.ipc.var_interanual|2026-11-30,4.913524006082803
 obs,bcrd.ipc.var_mensual|1984-01-31,1.7364657814096462
 obs,bcrd.ipc.var_mensual|1984-02-29,2.8112449799196693
 obs,bcrd.ipc.var_mensual|1984-03-31,1.2329101562499778
@@ -2054,3 +2057,4 @@ obs,bcrd.ipc.var_mensual|2026-07-31,0.187266051401358
 obs,bcrd.ipc.var_mensual|2026-08-31,0.38253244465618064
 obs,bcrd.ipc.var_mensual|2026-09-30,0.3281476671606498
 obs,bcrd.ipc.var_mensual|2026-10-31,0.577744071909625
+obs,bcrd.ipc.var_mensual|2026-11-30,0.4946577525950735
