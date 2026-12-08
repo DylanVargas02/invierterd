@@ -22,6 +22,17 @@ import java.nio.charset.StandardCharsets;
 @CapacitorPlugin(name = "CaobaWidgets")
 public class CaobaWidgetsPlugin extends Plugin {
 
+    /** Al abrir y al volver a la app se borran los respaldos temporales ya entregados (ver Respaldos). */
+    @Override
+    public void load() {
+        Respaldos.limpiar(getContext());
+    }
+
+    @Override
+    protected void handleOnResume() {
+        Respaldos.limpiar(getContext());
+    }
+
     @PluginMethod
     public void update(PluginCall call) {
         String snap = call.getString("snapshot");
@@ -65,7 +76,8 @@ public class CaobaWidgetsPlugin extends Plugin {
             return;
         }
         try {
-            File dir = new File(getContext().getCacheDir(), "respaldos");
+            Respaldos.limpiar(getContext());
+            File dir = Respaldos.carpeta(getContext());
             if (!dir.exists() && !dir.mkdirs()) throw new Exception("sin carpeta");
             File f = new File(dir, name);
             try (FileOutputStream out = new FileOutputStream(f)) {
