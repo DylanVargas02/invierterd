@@ -67,6 +67,13 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
  await sembrar(pe,{[KEY]:ESTADO});await pe.goto(pe.base);await wait(250);await sinSplash(pe);await tema(pe,'dark');await wait(3000);
  ok(VE.migrado&&JSON.parse(VE.datos[KEY]).theme==='dark','cambio hecho durante la migración: queda en la bóveda');
  ok(await ls(pe,KEY)===null,'y el texto plano se borra después');
+ ok(!(KEY in VE.prefs),'y no reaparece la copia en Preferences');
+ // Guardado justo antes de terminar la migración: la copia de Preferences programada no debe recrearse después de borrarla
+ const VE2=nuevaBoveda({demora:500,prefs:{[KEY]:ESTADO}});const pe2=await telefono(b,VE2);
+ await sembrar(pe2,{[KEY]:ESTADO});await pe2.goto(pe2.base);await wait(250);await sinSplash(pe2);
+ await pe2.waitForFunction(()=>window.CAOBA_BOVEDA&&window.CAOBA_BOVEDA()==='migrando',null,{timeout:5000}).catch(()=>{});
+ await wait(320);await tema(pe2,'dark');await wait(2500);
+ ok(VE2.migrado&&!(KEY in VE2.prefs)&&JSON.parse(VE2.datos[KEY]).theme==='dark','guardado al final de la migración: queda cifrado y sin copia en Preferences');
 
  // F · Ambas ranuras dañadas: datos de ejemplo, aviso de recuperación, nada se sube a la nube
  const VF=nuevaBoveda({migrado:true,corrupto:[KEY]});const pf=await telefono(b,VF);let subidas=0;

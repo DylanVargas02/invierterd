@@ -2,7 +2,10 @@
 /* Sin bóveda (o antes de migrar): copia los datos también en Preferences, para no depender solo del navegador interno.
    Con la bóveda activa no se usa: la bóveda cifrada ya es la copia nativa y Preferences guarda en texto plano. */
 let nmT=null;
-function nativeMirror(j){if(bovModo==='boveda'||!isNative()||!window.capacitorPreferences||!j)return;clearTimeout(nmT);nmT=setTimeout(()=>{capacitorPreferences.Preferences.set({key:KEY,value:j}).catch(()=>{})},400)}
+const nmActivo=()=>bovModo==='local'||bovModo==='migrar';
+function nativeMirror(j){if(!nmActivo()||!isNative()||!window.capacitorPreferences||!j)return;clearTimeout(nmT);
+  // Se vuelve a revisar al disparar: si la migración empezó mientras tanto, no se recrea la copia en texto plano
+  nmT=setTimeout(()=>{if(nmActivo())capacitorPreferences.Preferences.set({key:KEY,value:j}).catch(()=>{})},400)}
 /* Enlaces de los widgets: caoba://abrir?seccion=resumen  ·  caoba://abrir?accion=ingreso|gasto|transferencia[&cuenta=ID]
    Una acción abre directo el formulario correspondiente, con la cuenta ya elegida si viene en el enlace. */
 function deepParams(u){const o={};String(u||'').replace(/[?&]([a-z]+)=([^&#]*)/gi,(_,k,v)=>{try{o[k.toLowerCase()]=decodeURIComponent(v)}catch(e){o[k.toLowerCase()]=v}});return o}
@@ -51,7 +54,7 @@ async function bovMigrar(){
   if(bovModo!=='migrar')return 'nada';const P=bovP();if(!P)return 'sin-plugin';
   // El navegador interno perdió el estado pero Preferences lo tiene: primero se recupera (recarga) y luego se migra
   if(lsGet(KEY)==null&&window.capacitorPreferences){const r=await capacitorPreferences.Preferences.get({key:KEY}).catch(()=>null);if(r&&r.value)return 'espera'}
-  bovModo='migrando';bovSucias.clear();
+  bovModo='migrando';bovSucias.clear();clearTimeout(nmT);
   try{
     const ent={};lsKeys().filter(enBoveda).forEach(k=>{const v=lsGet(k);if(v!=null)ent[k]=v});
     if(ent[KEY]!=null){try{JSON.parse(ent[KEY])}catch(e){delete ent[KEY]}}   // un estado ilegible no se toca
