@@ -54,7 +54,7 @@ jobs:
           keytool -genkeypair -keystore "$RUNNER_TEMP/prueba.jks" -alias caoba -keyalg RSA -keysize 2048 -validity 2 \
             -dname "CN=Caoba PRUEBA desechable, O=CI" -storepass "$PASS" -keypass "$PASS" >/dev/null
           for N in 1001 1002; do
-            CAOBA_KEYSTORE="$RUNNER_TEMP/prueba.jks" CAOBA_KEYSTORE_PASS="$PASS" CAOBA_VERSION_CODE=$N ./gradlew --no-daemon assembleRelease
+            CAOBA_KEYSTORE="$RUNNER_TEMP/prueba.jks" CAOBA_KEYSTORE_PASS="$PASS" CAOBA_VERSION_CODE=$N ./gradlew --no-daemon :app:assembleRelease
             cp app/build/outputs/apk/release/app-release.apk ../apks/release-$N.apk
           done
           rm -f "$RUNNER_TEMP/prueba.jks"
@@ -76,7 +76,7 @@ jobs:
         working-directory: android
         env: { CAOBA_VERSION_CODE: '901' }
         run: |
-          ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest -PcaobaMismoPaquete
+          ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest -PcaobaMismoPaquete
           cp app/build/outputs/apk/debug/app-debug.apk ../apks/nuevo.apk
           cp app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk ../apks/prueba.apk
       - name: Versión anterior (bf51336, sin bóveda) con la misma llave de depuración
@@ -84,7 +84,7 @@ jobs:
         run: |
           git worktree add ../viejo bf51336
           cd ../viejo && npm ci && python3 tools/build.py --native && npx cap sync android
-          cd android && chmod +x gradlew && env -u CAOBA_KEYSTORE ./gradlew --no-daemon assembleDebug
+          cd android && chmod +x gradlew && env -u CAOBA_KEYSTORE ./gradlew --no-daemon :app:assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/apks/viejo.apk"
       - uses: actions/upload-artifact@v4
         with: { name: apks-seguridad, path: apks/ }

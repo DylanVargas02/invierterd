@@ -88,7 +88,7 @@ public class CaobaBovedaPlugin extends Plugin {
     /** Arma el script inyectado. Se llama en el hilo principal. */
     private void registrar() {
         WebView wv = getBridge().getWebView();
-        if (wv == null) return;
+        if (wv == null || !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return;
         try {
             JSONObject p = new JSONObject();
             p.put("v", 1);

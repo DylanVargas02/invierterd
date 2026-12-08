@@ -75,7 +75,7 @@ jobs:
           CAOBA_KEY_PASS: ${{ secrets.CAOBA_KEY_PASS }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease
+          ./gradlew --no-daemon :app:assembleRelease
           cp app/build/outputs/apk/release/app-release.apk ../caoba.apk
 
       - name: Borrar la llave temporal
