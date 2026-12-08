@@ -7,8 +7,11 @@
    App Android: el código de la app viene dentro del APK. Compara su código de versión (CAOBA_APK) con el del APK publicado
    en GitHub (cada 6 horas como mucho) y, si hay uno nuevo, ofrece descargarlo. */
 const UPD_EVERY=30*60e3,UPD_APK_EVERY=6*3600e3,UPD_T0=Date.now();
-const UPD_REL='https://api.github.com/repos/DylanVargas02/invierterd/releases/tags/android-prueba';
-const UPD_APK='https://github.com/DylanVargas02/invierterd/releases/download/android-prueba/caoba-prueba.apk';
+/* Desde la versión firmada con la llave estable, los APK se publican en la etiqueta «android». La etiqueta anterior
+   («android-prueba», firma de depuración distinta en cada APK) ya no se actualiza: así las instalaciones viejas no ven un
+   aviso de «instalar encima» que Android rechazaría. Ese paso único se hace con la reinstalación guiada. */
+const UPD_REL='https://api.github.com/repos/DylanVargas02/invierterd/releases/tags/android';
+const UPD_APK='https://github.com/DylanVargas02/invierterd/releases/download/android/caoba.apk';
 let updPend=null;
 const updBuild=()=>String(window.CAOBA_BUILD||'');
 /* Se puede recargar sin molestar: la app está oculta, o no hay nada abierto ni se está escribiendo */
@@ -52,7 +55,7 @@ async function updApk(force){
 function updApkAviso(code){
   if($('.upd-bar'))return;
   const el=document.createElement('div');el.className='upd-bar';el.setAttribute('role','status');
-  el.innerHTML=`<span><b>Hay una versión nueva de la app</b><small>Descárgala e instálala encima de la que tienes: tus datos se quedan.</small></span>
+  el.innerHTML=`<span><b>Hay una versión nueva de la app</b><small>Descárgala e instálala encima de la que tienes: tus datos se quedan. Si Android no deja instalarla, no desinstales la app: primero exporta tu respaldo.</small></span>
     <a class="btn" id="updDl" href="${UPD_APK}">Descargar</a><button type="button" class="upd-x" id="updX" aria-label="Recordar mañana">×</button>`;
   document.body.appendChild(el);track('apk_nueva_aviso',{code});
   $('#updDl').onclick=()=>{track('apk_nueva_descarga',{code});setTimeout(()=>el.remove(),500)};

@@ -3486,6 +3486,65 @@ details:not([open])>:not(summary){display:none}
 (function(){
 const DAY=864e5, YEAR=365.25*DAY, MONTH=YEAR/12;
 const KEY='alcancia.v1';
+/* ---------- Bóveda cifrada (solo app Android) ----------
+   La app nativa descifra la bóveda (llave AES-256-GCM en el Android Keystore) y, antes de cualquier script de la página,
+   inyecta los datos solo en documentos del origen de la app: window.__caobaBoveda. Aquí se toman y se borra la variable.
+   store es el único acceso a las claves sensibles (estado financiero, sesión de Supabase, correos recordados):
+   en la web y en teléfonos sin bóveda usa localStorage como siempre; con la bóveda activa lee la copia en memoria y
+   escribe cifrado con el plugin CaobaBoveda, en orden y verificando el hash de cada escritura. */
+const BOV=(()=>{let b=null;try{b=window.__caobaBoveda||null;delete window.__caobaBoveda}catch(e){}return b&&b.v===1&&window.CAOBA_NATIVE?b:null})();
+const BOV_RX=/^alcancia\.v1(\.auth(-[a-z-]{1,40})?|\.correos)?$/, BOV_PEND=KEY+'.bovPendiente';
+const enBoveda=k=>BOV_RX.test(k);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const lsKeys=()=>{const r=[];try{for(let i=0;i<localStorage.length;i++)r.push(localStorage.key(i))}catch(e){}return r};
+const bovMem=BOV?Object.assign({},BOV.datos||{}):{};
+let bovModo=BOV?(BOV.migrado?'boveda':'migrar'):'local';   // local · migrar · migrando · boveda
+const bovSucias=new Set(), bovCola={}, bovRestos=[];
+let bovPlug=null, bovAvisado=false;
+const bovP=()=>bovPlug||(bovPlug=window.capacitorExports&&capacitorExports.registerPlugin?capacitorExports.registerPlugin('CaobaBoveda'):null);
+async function sha256(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(h),b=>b.toString(16).padStart(2,'0')).join('')}
+const bovPendiente=()=>{try{return JSON.parse(lsGet(BOV_PEND)||'{}')||{}}catch(e){return {}}};
+const bovPendienteSet=o=>{if(Object.keys(o).length)lsSet(BOV_PEND,JSON.stringify(o));else lsDel(BOV_PEND)};
+/* Una escritura en curso por clave; si llegan más mientras tanto, se manda solo la última (en orden) */
+function bovEscribir(k){const c=bovCola[k]||(bovCola[k]={p:null,otra:false});if(c.p){c.otra=true;return c.p}
+  c.p=(async()=>{try{do{c.otra=false;await bovEnviar(k)}while(c.otra)}finally{c.p=null}})();return c.p}
+async function bovEnviar(k){
+  for(let i=0;i<3;i++){const v=bovMem[k];
+    try{const P=bovP();if(!P)throw new Error('sin plugin');
+      if(v==null)await P.borrar({clave:k});else{const h=await sha256(v),r=await P.guardar({clave:k,valor:v,hash:h});if(!r||r.hash!==h)throw new Error('hash')}
+      // Ya está cifrado: cualquier copia en texto plano que quedara (emergencia o migración interrumpida) se borra
+      if(lsGet(k)!=null)lsDel(k);const pe=bovPendiente();if(k in pe){delete pe[k];bovPendienteSet(pe)}
+      return true}
+    catch(e){await new Promise(r=>setTimeout(r,250*(i+1)))}}
+  // Emergencia: el dato no se pierde. Queda en texto plano y el próximo arranque lo vuelve a cifrar.
+  const v=bovMem[k],pe=bovPendiente();if(v==null){lsDel(k);pe[k]='x'}else{lsSet(k,v);pe[k]='v'}bovPendienteSet(pe);
+  try{const P=bovP();if(P)P.purgaHecha().catch(()=>{})}catch(e){}   // se cancela una purga programada: no debe borrar esta copia
+  if(!bovAvisado){bovAvisado=true;setTimeout(()=>{try{toast('No se pudo guardar cifrado; tus datos están a salvo y se cifrarán al volver a abrir la app')}catch(e){}},0)}
+  try{track('boveda_escritura_fallida')}catch(e){}
+  return false}
+const bovIdle=()=>Promise.all(Object.values(bovCola).map(c=>c.p).filter(Boolean));
+const store={
+  get:k=>bovModo==='boveda'&&enBoveda(k)?(k in bovMem?bovMem[k]:null):lsGet(k),
+  set(k,v){v=String(v);if(bovModo==='boveda'&&enBoveda(k)){bovMem[k]=v;bovEscribir(k);return}lsSet(k,v);if(bovModo==='migrando'&&enBoveda(k))bovSucias.add(k)},
+  remove(k){if(bovModo==='boveda'&&enBoveda(k)){delete bovMem[k];bovEscribir(k);return}lsDel(k);if(bovModo==='migrando'&&enBoveda(k))bovSucias.add(k)}
+};
+/* Solo el modo (sin datos), para diagnóstico y para las pruebas del emulador */
+try{Object.defineProperty(window,'CAOBA_BOVEDA',{value:()=>bovModo})}catch(e){}
+/* La cédula nunca se guarda (solo vive en memoria mientras se usa): se borra cualquier copia de versiones anteriores */
+lsDel(KEY+'.ced');
+if(BOV){
+  /* Después de la purga física del almacenamiento web se restauran las preferencias no sensibles */
+  if(BOV.conservar)Object.entries(BOV.conservar).forEach(([k,v])=>{if(typeof v==='string'&&!enBoveda(k)&&lsGet(k)==null)lsSet(k,v)});
+  /* Bóveda activa con restos en texto plano (borrado interrumpido o escritura de emergencia): gana lo más nuevo y se recifra */
+  if(bovModo==='boveda'){const pe=bovPendiente(),upd=x=>{try{return JSON.parse(x)._upd||0}catch(e){return -1}};
+    Object.entries(pe).forEach(([k,t])=>{if(t==='x'&&enBoveda(k)&&lsGet(k)==null){delete bovMem[k];bovRestos.push(k)}});
+    lsKeys().filter(enBoveda).forEach(k=>{const l=lsGet(k);
+      if(k===KEY){const u=upd(l);if(u<0)return;if(!(k in bovMem)||u>upd(bovMem[k])||pe[k]==='v')bovMem[k]=l}
+      else if(pe[k]==='v'||!(k in bovMem))bovMem[k]=l;
+      bovRestos.push(k)})}
+}
 const CURS=['DOP','USD','EUR'];
 const CATS={
   comida:{n:'Comida',c:'#F2873A',a:'Co'}, transporte:{n:'Transporte',c:'#3C8DEB',a:'Tr'},
@@ -3571,7 +3630,8 @@ function sample(){
 }
 
 function blank(){return {example:false,ver:4,mail:S.mail,pendingInv:[],onboarded:S.onboarded,name:S.name||'',profile:S.profile||{},profiles:S.profiles,base:S.base,rates:S.rates,theme:S.theme,savings:[],loans:[],cards:[],expenses:[],incomes:[],paydays:[],transfers:[],catBudget:{},recurring:[],goals:[],pending:[],reminders:[],home:{on:false,partner:'',adj:0},customCats:S.customCats,customEnts:S.customEnts,customTypes:S.customTypes,customLoanTypes:S.customLoanTypes,emTarget:S.emTarget||6}}
-let S; try{const raw=localStorage.getItem(KEY); S=raw?JSON.parse(raw):sample()}catch(e){S=sample()}
+let S; try{const raw=store.get(KEY); S=raw?JSON.parse(raw):sample()}catch(e){S=sample()}
+if(S.mail&&S.mail.keepCed)S.mail.keepCed=false;
 if(S.example&&(S.ver||0)<4){const keep={base:S.base,rates:S.rates,theme:S.theme};S=Object.assign(sample(),keep)}
 S.alertasMk=S.alertasMk||[];S.cards=S.cards||[];S.incomes=S.incomes||[];S.recurring=S.recurring||[];S.goals=S.goals||[];S.pending=S.pending||[];
 if(!S.catBudget){S.catBudget={};if(S.budget>0)S.catBudget.otros=S.budget}
@@ -5079,8 +5139,9 @@ function loadPdf(){
   if(!pdfReady)pdfReady=(async()=>{await loadScript(PDFJS+'pdf.worker.min.js');await loadScript(PDFJS+'pdf.min.js');const L=window.pdfjsLib;L.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';return L})().catch(e=>{pdfReady=null;throw e});
   return pdfReady;
 }
-function getCed(){if(cedSession)return cedSession;try{return localStorage.getItem(KEY+'.ced')||''}catch(e){return ''}}
-function setCed(v,keep){cedSession=v;try{if(keep&&v)localStorage.setItem(KEY+'.ced',v);else localStorage.removeItem(KEY+'.ced')}catch(e){}}
+/* La cédula solo vive en memoria mientras la app está abierta: nunca se guarda en el teléfono ni en la nube */
+function getCed(){return cedSession}
+function setCed(v){cedSession=v||''}
 function cedVariants(){const c=getCed(),d=c.replace(/\D/g,'');if(!d)return [];return [...new Set([d,d.replace(/^(\d{3})(\d{7})(\d)$/,'$1-$2-$3'),c.trim()])]}
 /* Abre un PDF; si está protegido prueba la cédula (con y sin guiones). Todo ocurre en el teléfono. */
 async function pdfText(bytes,pwds){
@@ -5176,7 +5237,7 @@ function openMail(){
   <button class="btn" type="button" id="mScan">${G_LOGO}${M.connected?'Revisar correo ahora':'Conectar Gmail y cargar 3 meses'}</button>
   <p class="err" id="mErr" role="alert"></p>
   <div class="field"><label for="mCed">Cédula para abrir PDF protegidos</label><input id="mCed" type="password" inputmode="numeric" autocomplete="off" value="${esc(getCed())}" placeholder="001-0000000-0"></div>
-  <label class="check"><input type="checkbox" id="mKeep" ${M.keepCed?'checked':''}><span>Recordarla en este teléfono. Se usa solo aquí para abrir los PDF; no se envía a ningún lado.</span></label>
+  <p class="hint">Se usa solo mientras la app está abierta para abrir los PDF; no se guarda en el teléfono ni se envía a ningún lado.</p>
   <div class="field"><label for="mMin">Avísame si una colocación paga al menos (%)</label><input id="mMin" inputmode="decimal" value="${esc(M.minRate||'')}" placeholder="10.00"></div>
   <details class="adv"><summary>Probar con un archivo o un texto</summary>
     <div class="adv-in"><div class="field"><label for="mFile">PDF de tu puesto de bolsa o aviso guardado</label><input type="file" id="mFile" accept=".pdf,.txt,.eml,application/pdf,text/plain,message/rfc822"></div>
@@ -5190,7 +5251,7 @@ function openMail(){
   <button class="btn ghost" type="button" id="mSave">Guardar</button></div>`,'var(--brand)');
   const watchSave=()=>{M.watch=all.filter((w,i)=>{const c=document.querySelector(`[data-mw="${i}"]`);return c&&c.checked})};
   $('#mwAdd').onclick=()=>{const n=$('#mwN').value.trim()||'Tarjeta o cuenta',l=$('#mw4').value.replace(/\D/g,'');if(l.length!==4){$('#mw4').focus();return toast('Escribe los 4 últimos dígitos')}watchSave();M.watch.push({name:n,last4:l});save();openMail()};
-  const keep=()=>{watchSave();M.keepCed=$('#mKeep').checked;setCed($('#mCed').value.trim(),M.keepCed);M.minRate=$('#mMin').value.trim()?String(rate($('#mMin').value)):'';
+  const keep=()=>{watchSave();M.keepCed=false;setCed($('#mCed').value.trim());M.minRate=$('#mMin').value.trim()?String(rate($('#mMin').value)):'';
     const cid=$('#mCid').value.trim();if(cid!==M.clientId){M.clientId=cid;gTok=null}M.cardQ=$('#mQ1').value.trim()||MAIL_DEFAULT.cardQ;M.brokerQ=$('#mQ2').value.trim()||MAIL_DEFAULT.brokerQ;save()};
   $('#mSave').onclick=()=>{keep();close();toast('Guardado')};
   $('#mScan').onclick=async()=>{keep();const b=$('#mScan'),er=$('#mErr');er.textContent='';b.disabled=true;
@@ -5629,14 +5690,16 @@ let sb=null,sbUser=null,syncTimer=null,syncState='idle',accStep={email:'',sent:f
 let accCtx='guardar',accOrigen='',accPromptAt=0;
 const canCloud=()=>/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(SUPABASE_URL);
 const isPublished=()=>/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-function persistLocal(){let j='';try{j=JSON.stringify(S);localStorage.setItem(KEY,j)}catch(e){}nativeMirror(j)}
+function persistLocal(){let j='';try{j=JSON.stringify(S);store.set(KEY,j)}catch(e){}nativeMirror(j)}
 async function sbClient(){
   if(sb)return sb;
   if(!canCloud())throw new Error('Las cuentas todavía no están activadas.');
   if(!isPublished())throw new Error('Para iniciar sesión abre la app publicada.');
   if(!window.supabase)await loadScript(SUPA_JS);
   if(!window.supabase)throw new Error('No se pudo cargar el servicio de cuentas. Revisa tu conexión.');
-  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storageKey:KEY+'.auth'}});
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storageKey:KEY+'.auth',
+    // La sesión pasa por store: localStorage en la web; bóveda cifrada en la app Android
+    storage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.remove(k)}}});
   sb.auth.onAuthStateChange((ev,session)=>{const before=sbUser;sbUser=session?session.user:null;paintAcc();if(sbUser&&(!before||before.id!==sbUser.id))setTimeout(afterLogin,0)});
   return sb;
 }
@@ -5681,7 +5744,7 @@ function openConflict(row){
   $('#cfRemote').onclick=()=>{close();applyRemote(row);toast('Listo: estás viendo los datos de tu cuenta')};
   $('#cfLocal').onclick=async()=>{close();S._owner=sbUser.id;S._upd=Date.now();await pushNow();toast('Tus datos de este teléfono quedaron en tu cuenta')};
 }
-function wipeLocal(){try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.ced')}catch(e){}cedSession='';const keep={base:S.base,rates:S.rates,theme:S.theme};S=Object.assign(sample(),keep);S.onbDismissed=true;normalizeS();persistLocal()}
+function wipeLocal(){store.remove(KEY);lsDel(KEY+'.ced');cedSession='';const keep={base:S.base,rates:S.rates,theme:S.theme};S=Object.assign(sample(),keep);S.onbDismissed=true;normalizeS();persistLocal()}
 function paintAcc(){
   const b=$('#accBtn');if(!b)return;
   b.classList.toggle('in',!!sbUser);b.dataset.sync=sbUser?syncState:'';
@@ -7282,9 +7345,10 @@ function widgetSync(){
 }
 function widgetClear(){wsLast='';if(cwPlugin())CW.clear().catch(()=>{})}
 /* ---------- App Android: botón atrás, abrir una sección desde un widget y copia de seguridad local ---------- */
-/* Copia los datos también en el almacenamiento nativo (Preferences), para no depender solo del navegador interno. */
+/* Sin bóveda (o antes de migrar): copia los datos también en Preferences, para no depender solo del navegador interno.
+   Con la bóveda activa no se usa: la bóveda cifrada ya es la copia nativa y Preferences guarda en texto plano. */
 let nmT=null;
-function nativeMirror(j){if(!isNative()||!window.capacitorPreferences||!j)return;clearTimeout(nmT);nmT=setTimeout(()=>{capacitorPreferences.Preferences.set({key:KEY,value:j}).catch(()=>{})},400)}
+function nativeMirror(j){if(bovModo==='boveda'||!isNative()||!window.capacitorPreferences||!j)return;clearTimeout(nmT);nmT=setTimeout(()=>{capacitorPreferences.Preferences.set({key:KEY,value:j}).catch(()=>{})},400)}
 /* Enlaces de los widgets: caoba://abrir?seccion=resumen  ·  caoba://abrir?accion=ingreso|gasto|transferencia[&cuenta=ID]
    Una acción abre directo el formulario correspondiente, con la cuenta ya elegida si viene en el enlace. */
 function deepParams(u){const o={};String(u||'').replace(/[?&]([a-z]+)=([^&#]*)/gi,(_,k,v)=>{try{o[k.toLowerCase()]=decodeURIComponent(v)}catch(e){o[k.toLowerCase()]=v}});return o}
@@ -7321,9 +7385,63 @@ function openDeep(u){
     });
     A.addListener('appStateChange',s=>{if(s&&s.isActive){pullIfNewer();loadMarket()}else{anFlush();widgetSync()}});
   }
-  /* Si el almacenamiento del navegador interno se borró pero la copia nativa existe, se recupera */
-  try{if(!localStorage.getItem(KEY)&&window.capacitorPreferences)capacitorPreferences.Preferences.get({key:KEY}).then(r=>{if(r&&r.value&&!localStorage.getItem(KEY)){localStorage.setItem(KEY,r.value);location.reload()}}).catch(()=>{})}catch(e){}
+  /* Si el almacenamiento del navegador interno se borró pero la copia nativa existe, se recupera (solo sin bóveda) */
+  try{if(bovModo!=='boveda'&&!localStorage.getItem(KEY)&&window.capacitorPreferences)capacitorPreferences.Preferences.get({key:KEY}).then(r=>{if(r&&r.value&&!localStorage.getItem(KEY)){localStorage.setItem(KEY,r.value);bovIdle().then(()=>location.reload())}}).catch(()=>{})}catch(e){}
 })();
+
+/* ---------- Bóveda: migración, recuperación y purga (solo app Android con bóveda) ----------
+   Migración (primer arranque con bóveda): se calcula el SHA-256 de cada dato sensible en texto plano, el lado nativo
+   cifra, relee, descifra y compara, y pone la marca. Solo si todos los hashes coinciden se borra el texto plano.
+   Lo que cambie mientras tanto se reenvía cifrado antes de borrar. Cualquier falla deja todo como estaba. */
+async function bovMigrar(){
+  if(bovModo!=='migrar')return 'nada';const P=bovP();if(!P)return 'sin-plugin';
+  // El navegador interno perdió el estado pero Preferences lo tiene: primero se recupera (recarga) y luego se migra
+  if(lsGet(KEY)==null&&window.capacitorPreferences){const r=await capacitorPreferences.Preferences.get({key:KEY}).catch(()=>null);if(r&&r.value)return 'espera'}
+  bovModo='migrando';bovSucias.clear();
+  try{
+    const ent={};lsKeys().filter(enBoveda).forEach(k=>{const v=lsGet(k);if(v!=null)ent[k]=v});
+    if(ent[KEY]!=null){try{JSON.parse(ent[KEY])}catch(e){delete ent[KEY]}}   // un estado ilegible no se toca
+    const hashes={};for(const k in ent)hashes[k]=await sha256(ent[k]);
+    const r=await P.migrar({entradas:ent,hashes});
+    if(!r||!r.ok)throw new Error('sin confirmación');
+    for(const k in ent)if(!r.hashes||r.hashes[k]!==hashes[k])throw new Error('hash distinto');
+    Object.assign(bovMem,ent);bovModo='boveda';
+    const sucias=[...bovSucias];bovSucias.clear();
+    sucias.forEach(k=>{const v=lsGet(k);if(v==null)delete bovMem[k];else bovMem[k]=v;bovEscribir(k)});
+    await bovIdle();
+    const pe=bovPendiente();Object.keys(ent).forEach(k=>{if(!(k in pe)&&!sucias.includes(k))lsDel(k)});
+    if(window.capacitorPreferences)await capacitorPreferences.Preferences.remove({key:KEY}).catch(()=>{});
+    await bovProgramarPurga();
+    track('boveda_migrada',{n:Object.keys(ent).length});return 'ok';
+  }catch(e){
+    // Nada se borró: se sigue con el texto plano en esta sesión y se reintenta en el próximo arranque
+    if(bovModo==='migrando')bovModo='local';track('boveda_migracion_fallida');return 'falla';
+  }
+}
+/* LevelDB (localStorage) deja los valores borrados en sus archivos: el próximo arranque en frío, antes de que la página
+   abra el almacenamiento, la app nativa borra la carpeta y luego se restauran solo las preferencias no sensibles. */
+async function bovProgramarPurga(){
+  const P=bovP();if(!P||bovModo!=='boveda'||Object.keys(bovPendiente()).length)return;
+  const conservar={};lsKeys().forEach(k=>{if(k.startsWith(KEY+'.')&&!enBoveda(k)&&k!==KEY+'.ced'&&k!==BOV_PEND){const v=lsGet(k);if(v!=null)conservar[k]=v}});
+  await P.programarPurga({conservar}).catch(()=>{});
+}
+function bovRecuperar(){
+  sheet(`<h3>No pudimos leer los datos de este teléfono</h3><div class="form">
+    <p class="lead-s">Los datos guardados en este teléfono no se pudieron abrir. Se guardó una copia aparte y no se borró nada de tu cuenta.</p>
+    <button class="btn" type="button" id="bovCuenta">Entrar a mi cuenta y recuperarlos</button>
+    <button class="btn ghost" type="button" id="bovImp">Importar un respaldo</button>
+    <p class="hint">Mientras tanto verás datos de ejemplo, que no se guardan en tu cuenta.</p></div>`,'var(--brand)');
+  $('#bovCuenta').onclick=()=>{close();accCtx='entrar';accOrigen='recuperacion';accMode='otp';accStep={email:'',sent:false};openAccount()};
+  $('#bovImp').onclick=()=>{close();importBackup()};
+}
+async function bovArranque(){
+  if(!BOV)return;
+  if(BOV.conservar){const P=bovP();if(P)P.purgaHecha().catch(()=>{})}
+  if((BOV.corrupto||[]).includes(KEY)){track('boveda_corrupta');setTimeout(bovRecuperar,600)}
+  else if((BOV.anterior||[]).includes(KEY)){track('boveda_anterior');setTimeout(()=>toast('Se abrió la copia anterior de tus datos. Si tienes cuenta, se traerá lo más reciente.'),900)}
+  if(bovModo==='boveda'&&bovRestos.length){bovRestos.splice(0).forEach(k=>bovEscribir(k));await bovIdle();await bovProgramarPurga()}
+  else if(bovModo==='migrar')await bovMigrar();
+}
 /* ---------- Respaldo: exportar e importar tus datos en un archivo ----------
    Sirve para pasar los datos de la web a la app Android sin crear cuenta, y como copia de seguridad.
    El archivo contiene tus finanzas: guárdalo en un lugar seguro. */
@@ -7686,8 +7804,8 @@ function openCredit(id){
 Object.assign(PROF_KINDS,{persona:'Otra persona',negocio:'Proyecto o negocio'});
 PROF_IC.persona='<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5"/><path d="M17 8h4M19 6v4"/>';
 const MAILS_KEY=KEY+'.correos';
-const knownMails=()=>{try{return JSON.parse(localStorage.getItem(MAILS_KEY)||'[]').filter(e=>okMail(e)).slice(0,5)}catch(e){return []}};
-function rememberMail(e){if(!e)return;try{const L=[e,...knownMails().filter(x=>x!==e)].slice(0,5);localStorage.setItem(MAILS_KEY,JSON.stringify(L))}catch(x){}}
+const knownMails=()=>{try{return JSON.parse(store.get(MAILS_KEY)||'[]').filter(e=>okMail(e)).slice(0,5)}catch(e){return []}};
+function rememberMail(e){if(!e)return;try{const L=[e,...knownMails().filter(x=>x!==e)].slice(0,5);store.set(MAILS_KEY,JSON.stringify(L))}catch(x){}}
 async function signOutHere(msg){
   try{if(sbUser&&!S.example&&(S._upd||0)>(S._synced||0))await pushNow()}catch(e){}
   try{const c=await sbClient();await c.auth.signOut()}catch(e){}
@@ -7828,7 +7946,7 @@ const CHANGELOG=[
 const NOV_KEY=KEY+'.novedad';
 const novSeen=()=>{let v=null;try{v=localStorage.getItem(NOV_KEY)}catch(e){}return v||S.seenVer||null};
 function markNovSeen(){try{localStorage.setItem(NOV_KEY,CHANGELOG[0].v)}catch(e){}if(S.seenVer!==CHANGELOG[0].v&&!S.example){S.seenVer=CHANGELOG[0].v;save()}}
-const NOV_FIRST=(()=>{try{return !localStorage.getItem(KEY)}catch(e){return true}})();
+const NOV_FIRST=!store.get(KEY);
 function changelogHTML(c){const L=(t,a)=>a&&a.length?`<h4 class="menu-g">${t}</h4><ul class="nov-l">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
   return `<p class="nov-v num">Versión ${esc(c.v)} · ${esc(c.fecha)}</p>${L('Nuevo',c.nuevo)}${L('Mejoras',c.mejoras)}${L('Correcciones',c.arreglos)}`}
 function openChangelog(all){
@@ -7957,8 +8075,11 @@ function openExport(pre){
    App Android: el código de la app viene dentro del APK. Compara su código de versión (CAOBA_APK) con el del APK publicado
    en GitHub (cada 6 horas como mucho) y, si hay uno nuevo, ofrece descargarlo. */
 const UPD_EVERY=30*60e3,UPD_APK_EVERY=6*3600e3,UPD_T0=Date.now();
-const UPD_REL='https://api.github.com/repos/DylanVargas02/invierterd/releases/tags/android-prueba';
-const UPD_APK='https://github.com/DylanVargas02/invierterd/releases/download/android-prueba/caoba-prueba.apk';
+/* Desde la versión firmada con la llave estable, los APK se publican en la etiqueta «android». La etiqueta anterior
+   («android-prueba», firma de depuración distinta en cada APK) ya no se actualiza: así las instalaciones viejas no ven un
+   aviso de «instalar encima» que Android rechazaría. Ese paso único se hace con la reinstalación guiada. */
+const UPD_REL='https://api.github.com/repos/DylanVargas02/invierterd/releases/tags/android';
+const UPD_APK='https://github.com/DylanVargas02/invierterd/releases/download/android/caoba.apk';
 let updPend=null;
 const updBuild=()=>String(window.CAOBA_BUILD||'');
 /* Se puede recargar sin molestar: la app está oculta, o no hay nada abierto ni se está escribiendo */
@@ -8002,7 +8123,7 @@ async function updApk(force){
 function updApkAviso(code){
   if($('.upd-bar'))return;
   const el=document.createElement('div');el.className='upd-bar';el.setAttribute('role','status');
-  el.innerHTML=`<span><b>Hay una versión nueva de la app</b><small>Descárgala e instálala encima de la que tienes: tus datos se quedan.</small></span>
+  el.innerHTML=`<span><b>Hay una versión nueva de la app</b><small>Descárgala e instálala encima de la que tienes: tus datos se quedan. Si Android no deja instalarla, no desinstales la app: primero exporta tu respaldo.</small></span>
     <a class="btn" id="updDl" href="${UPD_APK}">Descargar</a><button type="button" class="upd-x" id="updX" aria-label="Recordar mañana">×</button>`;
   document.body.appendChild(el);track('apk_nueva_aviso',{code});
   $('#updDl').onclick=()=>{track('apk_nueva_descarga',{code});setTimeout(()=>el.remove(),500)};
@@ -8027,20 +8148,20 @@ async function updRevisar(){
 })();
 /* ---------- Arranque: siempre al final; cierra el bloque abierto en 00-estado.js ---------- */
 normalizeS();
-try{if(getCed())S.mail.keepCed=true}catch(e){}
 render();
 showSplash();
 track('app_abierta');
+bovArranque().catch(()=>{});
 setTimeout(maybeShowNews,reduce?800:2800);
 if(!S.onboarded&&!S.onbDismissed)openWelcome();
-if(isPublished()&&canCloud()){let has=false;try{has=!!localStorage.getItem(KEY+'.auth')}catch(e){}if(/access_token=|error_description=/.test(location.hash||''))sessionFromUrl();else if(has)sbClient().catch(()=>{})}
+if(isPublished()&&canCloud()){let has=false;try{has=!!store.get(KEY+'.auth')}catch(e){}if(/access_token=|error_description=/.test(location.hash||''))sessionFromUrl();else if(has)sbClient().catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullIfNewer()});
 window.addEventListener('online',()=>{if(sbUser&&(S._upd||0)>(S._synced||0))pushNow()});
 })();
 </script>
 
 <script>
-window.CAOBA_BUILD='22043668';
+window.CAOBA_BUILD='1be4e5ba';
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&window.__swUpdated)window.__swUpdated()});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>

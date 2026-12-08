@@ -1,6 +1,65 @@
 (function(){
 const DAY=864e5, YEAR=365.25*DAY, MONTH=YEAR/12;
 const KEY='alcancia.v1';
+/* ---------- Bóveda cifrada (solo app Android) ----------
+   La app nativa descifra la bóveda (llave AES-256-GCM en el Android Keystore) y, antes de cualquier script de la página,
+   inyecta los datos solo en documentos del origen de la app: window.__caobaBoveda. Aquí se toman y se borra la variable.
+   store es el único acceso a las claves sensibles (estado financiero, sesión de Supabase, correos recordados):
+   en la web y en teléfonos sin bóveda usa localStorage como siempre; con la bóveda activa lee la copia en memoria y
+   escribe cifrado con el plugin CaobaBoveda, en orden y verificando el hash de cada escritura. */
+const BOV=(()=>{let b=null;try{b=window.__caobaBoveda||null;delete window.__caobaBoveda}catch(e){}return b&&b.v===1&&window.CAOBA_NATIVE?b:null})();
+const BOV_RX=/^alcancia\.v1(\.auth(-[a-z-]{1,40})?|\.correos)?$/, BOV_PEND=KEY+'.bovPendiente';
+const enBoveda=k=>BOV_RX.test(k);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const lsKeys=()=>{const r=[];try{for(let i=0;i<localStorage.length;i++)r.push(localStorage.key(i))}catch(e){}return r};
+const bovMem=BOV?Object.assign({},BOV.datos||{}):{};
+let bovModo=BOV?(BOV.migrado?'boveda':'migrar'):'local';   // local · migrar · migrando · boveda
+const bovSucias=new Set(), bovCola={}, bovRestos=[];
+let bovPlug=null, bovAvisado=false;
+const bovP=()=>bovPlug||(bovPlug=window.capacitorExports&&capacitorExports.registerPlugin?capacitorExports.registerPlugin('CaobaBoveda'):null);
+async function sha256(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(h),b=>b.toString(16).padStart(2,'0')).join('')}
+const bovPendiente=()=>{try{return JSON.parse(lsGet(BOV_PEND)||'{}')||{}}catch(e){return {}}};
+const bovPendienteSet=o=>{if(Object.keys(o).length)lsSet(BOV_PEND,JSON.stringify(o));else lsDel(BOV_PEND)};
+/* Una escritura en curso por clave; si llegan más mientras tanto, se manda solo la última (en orden) */
+function bovEscribir(k){const c=bovCola[k]||(bovCola[k]={p:null,otra:false});if(c.p){c.otra=true;return c.p}
+  c.p=(async()=>{try{do{c.otra=false;await bovEnviar(k)}while(c.otra)}finally{c.p=null}})();return c.p}
+async function bovEnviar(k){
+  for(let i=0;i<3;i++){const v=bovMem[k];
+    try{const P=bovP();if(!P)throw new Error('sin plugin');
+      if(v==null)await P.borrar({clave:k});else{const h=await sha256(v),r=await P.guardar({clave:k,valor:v,hash:h});if(!r||r.hash!==h)throw new Error('hash')}
+      // Ya está cifrado: cualquier copia en texto plano que quedara (emergencia o migración interrumpida) se borra
+      if(lsGet(k)!=null)lsDel(k);const pe=bovPendiente();if(k in pe){delete pe[k];bovPendienteSet(pe)}
+      return true}
+    catch(e){await new Promise(r=>setTimeout(r,250*(i+1)))}}
+  // Emergencia: el dato no se pierde. Queda en texto plano y el próximo arranque lo vuelve a cifrar.
+  const v=bovMem[k],pe=bovPendiente();if(v==null){lsDel(k);pe[k]='x'}else{lsSet(k,v);pe[k]='v'}bovPendienteSet(pe);
+  try{const P=bovP();if(P)P.purgaHecha().catch(()=>{})}catch(e){}   // se cancela una purga programada: no debe borrar esta copia
+  if(!bovAvisado){bovAvisado=true;setTimeout(()=>{try{toast('No se pudo guardar cifrado; tus datos están a salvo y se cifrarán al volver a abrir la app')}catch(e){}},0)}
+  try{track('boveda_escritura_fallida')}catch(e){}
+  return false}
+const bovIdle=()=>Promise.all(Object.values(bovCola).map(c=>c.p).filter(Boolean));
+const store={
+  get:k=>bovModo==='boveda'&&enBoveda(k)?(k in bovMem?bovMem[k]:null):lsGet(k),
+  set(k,v){v=String(v);if(bovModo==='boveda'&&enBoveda(k)){bovMem[k]=v;bovEscribir(k);return}lsSet(k,v);if(bovModo==='migrando'&&enBoveda(k))bovSucias.add(k)},
+  remove(k){if(bovModo==='boveda'&&enBoveda(k)){delete bovMem[k];bovEscribir(k);return}lsDel(k);if(bovModo==='migrando'&&enBoveda(k))bovSucias.add(k)}
+};
+/* Solo el modo (sin datos), para diagnóstico y para las pruebas del emulador */
+try{Object.defineProperty(window,'CAOBA_BOVEDA',{value:()=>bovModo})}catch(e){}
+/* La cédula nunca se guarda (solo vive en memoria mientras se usa): se borra cualquier copia de versiones anteriores */
+lsDel(KEY+'.ced');
+if(BOV){
+  /* Después de la purga física del almacenamiento web se restauran las preferencias no sensibles */
+  if(BOV.conservar)Object.entries(BOV.conservar).forEach(([k,v])=>{if(typeof v==='string'&&!enBoveda(k)&&lsGet(k)==null)lsSet(k,v)});
+  /* Bóveda activa con restos en texto plano (borrado interrumpido o escritura de emergencia): gana lo más nuevo y se recifra */
+  if(bovModo==='boveda'){const pe=bovPendiente(),upd=x=>{try{return JSON.parse(x)._upd||0}catch(e){return -1}};
+    Object.entries(pe).forEach(([k,t])=>{if(t==='x'&&enBoveda(k)&&lsGet(k)==null){delete bovMem[k];bovRestos.push(k)}});
+    lsKeys().filter(enBoveda).forEach(k=>{const l=lsGet(k);
+      if(k===KEY){const u=upd(l);if(u<0)return;if(!(k in bovMem)||u>upd(bovMem[k])||pe[k]==='v')bovMem[k]=l}
+      else if(pe[k]==='v'||!(k in bovMem))bovMem[k]=l;
+      bovRestos.push(k)})}
+}
 const CURS=['DOP','USD','EUR'];
 const CATS={
   comida:{n:'Comida',c:'#F2873A',a:'Co'}, transporte:{n:'Transporte',c:'#3C8DEB',a:'Tr'},
@@ -86,7 +145,8 @@ function sample(){
 }
 
 function blank(){return {example:false,ver:4,mail:S.mail,pendingInv:[],onboarded:S.onboarded,name:S.name||'',profile:S.profile||{},profiles:S.profiles,base:S.base,rates:S.rates,theme:S.theme,savings:[],loans:[],cards:[],expenses:[],incomes:[],paydays:[],transfers:[],catBudget:{},recurring:[],goals:[],pending:[],reminders:[],home:{on:false,partner:'',adj:0},customCats:S.customCats,customEnts:S.customEnts,customTypes:S.customTypes,customLoanTypes:S.customLoanTypes,emTarget:S.emTarget||6}}
-let S; try{const raw=localStorage.getItem(KEY); S=raw?JSON.parse(raw):sample()}catch(e){S=sample()}
+let S; try{const raw=store.get(KEY); S=raw?JSON.parse(raw):sample()}catch(e){S=sample()}
+if(S.mail&&S.mail.keepCed)S.mail.keepCed=false;
 if(S.example&&(S.ver||0)<4){const keep={base:S.base,rates:S.rates,theme:S.theme};S=Object.assign(sample(),keep)}
 S.alertasMk=S.alertasMk||[];S.cards=S.cards||[];S.incomes=S.incomes||[];S.recurring=S.recurring||[];S.goals=S.goals||[];S.pending=S.pending||[];
 if(!S.catBudget){S.catBudget={};if(S.budget>0)S.catBudget.otros=S.budget}

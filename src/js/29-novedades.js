@@ -12,7 +12,7 @@ const CHANGELOG=[
 const NOV_KEY=KEY+'.novedad';
 const novSeen=()=>{let v=null;try{v=localStorage.getItem(NOV_KEY)}catch(e){}return v||S.seenVer||null};
 function markNovSeen(){try{localStorage.setItem(NOV_KEY,CHANGELOG[0].v)}catch(e){}if(S.seenVer!==CHANGELOG[0].v&&!S.example){S.seenVer=CHANGELOG[0].v;save()}}
-const NOV_FIRST=(()=>{try{return !localStorage.getItem(KEY)}catch(e){return true}})();
+const NOV_FIRST=!store.get(KEY);
 function changelogHTML(c){const L=(t,a)=>a&&a.length?`<h4 class="menu-g">${t}</h4><ul class="nov-l">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
   return `<p class="nov-v num">Versión ${esc(c.v)} · ${esc(c.fecha)}</p>${L('Nuevo',c.nuevo)}${L('Mejoras',c.mejoras)}${L('Correcciones',c.arreglos)}`}
 function openChangelog(all){

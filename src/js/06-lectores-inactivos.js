@@ -121,8 +121,9 @@ function loadPdf(){
   if(!pdfReady)pdfReady=(async()=>{await loadScript(PDFJS+'pdf.worker.min.js');await loadScript(PDFJS+'pdf.min.js');const L=window.pdfjsLib;L.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';return L})().catch(e=>{pdfReady=null;throw e});
   return pdfReady;
 }
-function getCed(){if(cedSession)return cedSession;try{return localStorage.getItem(KEY+'.ced')||''}catch(e){return ''}}
-function setCed(v,keep){cedSession=v;try{if(keep&&v)localStorage.setItem(KEY+'.ced',v);else localStorage.removeItem(KEY+'.ced')}catch(e){}}
+/* La cédula solo vive en memoria mientras la app está abierta: nunca se guarda en el teléfono ni en la nube */
+function getCed(){return cedSession}
+function setCed(v){cedSession=v||''}
 function cedVariants(){const c=getCed(),d=c.replace(/\D/g,'');if(!d)return [];return [...new Set([d,d.replace(/^(\d{3})(\d{7})(\d)$/,'$1-$2-$3'),c.trim()])]}
 /* Abre un PDF; si está protegido prueba la cédula (con y sin guiones). Todo ocurre en el teléfono. */
 async function pdfText(bytes,pwds){
@@ -218,7 +219,7 @@ function openMail(){
   <button class="btn" type="button" id="mScan">${G_LOGO}${M.connected?'Revisar correo ahora':'Conectar Gmail y cargar 3 meses'}</button>
   <p class="err" id="mErr" role="alert"></p>
   <div class="field"><label for="mCed">Cédula para abrir PDF protegidos</label><input id="mCed" type="password" inputmode="numeric" autocomplete="off" value="${esc(getCed())}" placeholder="001-0000000-0"></div>
-  <label class="check"><input type="checkbox" id="mKeep" ${M.keepCed?'checked':''}><span>Recordarla en este teléfono. Se usa solo aquí para abrir los PDF; no se envía a ningún lado.</span></label>
+  <p class="hint">Se usa solo mientras la app está abierta para abrir los PDF; no se guarda en el teléfono ni se envía a ningún lado.</p>
   <div class="field"><label for="mMin">Avísame si una colocación paga al menos (%)</label><input id="mMin" inputmode="decimal" value="${esc(M.minRate||'')}" placeholder="10.00"></div>
   <details class="adv"><summary>Probar con un archivo o un texto</summary>
     <div class="adv-in"><div class="field"><label for="mFile">PDF de tu puesto de bolsa o aviso guardado</label><input type="file" id="mFile" accept=".pdf,.txt,.eml,application/pdf,text/plain,message/rfc822"></div>
@@ -232,7 +233,7 @@ function openMail(){
   <button class="btn ghost" type="button" id="mSave">Guardar</button></div>`,'var(--brand)');
   const watchSave=()=>{M.watch=all.filter((w,i)=>{const c=document.querySelector(`[data-mw="${i}"]`);return c&&c.checked})};
   $('#mwAdd').onclick=()=>{const n=$('#mwN').value.trim()||'Tarjeta o cuenta',l=$('#mw4').value.replace(/\D/g,'');if(l.length!==4){$('#mw4').focus();return toast('Escribe los 4 últimos dígitos')}watchSave();M.watch.push({name:n,last4:l});save();openMail()};
-  const keep=()=>{watchSave();M.keepCed=$('#mKeep').checked;setCed($('#mCed').value.trim(),M.keepCed);M.minRate=$('#mMin').value.trim()?String(rate($('#mMin').value)):'';
+  const keep=()=>{watchSave();M.keepCed=false;setCed($('#mCed').value.trim());M.minRate=$('#mMin').value.trim()?String(rate($('#mMin').value)):'';
     const cid=$('#mCid').value.trim();if(cid!==M.clientId){M.clientId=cid;gTok=null}M.cardQ=$('#mQ1').value.trim()||MAIL_DEFAULT.cardQ;M.brokerQ=$('#mQ2').value.trim()||MAIL_DEFAULT.brokerQ;save()};
   $('#mSave').onclick=()=>{keep();close();toast('Guardado')};
   $('#mScan').onclick=async()=>{keep();const b=$('#mScan'),er=$('#mErr');er.textContent='';b.disabled=true;

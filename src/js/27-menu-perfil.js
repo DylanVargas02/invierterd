@@ -5,8 +5,8 @@
 Object.assign(PROF_KINDS,{persona:'Otra persona',negocio:'Proyecto o negocio'});
 PROF_IC.persona='<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5"/><path d="M17 8h4M19 6v4"/>';
 const MAILS_KEY=KEY+'.correos';
-const knownMails=()=>{try{return JSON.parse(localStorage.getItem(MAILS_KEY)||'[]').filter(e=>okMail(e)).slice(0,5)}catch(e){return []}};
-function rememberMail(e){if(!e)return;try{const L=[e,...knownMails().filter(x=>x!==e)].slice(0,5);localStorage.setItem(MAILS_KEY,JSON.stringify(L))}catch(x){}}
+const knownMails=()=>{try{return JSON.parse(store.get(MAILS_KEY)||'[]').filter(e=>okMail(e)).slice(0,5)}catch(e){return []}};
+function rememberMail(e){if(!e)return;try{const L=[e,...knownMails().filter(x=>x!==e)].slice(0,5);store.set(MAILS_KEY,JSON.stringify(L))}catch(x){}}
 async function signOutHere(msg){
   try{if(sbUser&&!S.example&&(S._upd||0)>(S._synced||0))await pushNow()}catch(e){}
   try{const c=await sbClient();await c.auth.signOut()}catch(e){}

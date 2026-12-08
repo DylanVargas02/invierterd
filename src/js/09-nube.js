@@ -7,14 +7,16 @@ let sb=null,sbUser=null,syncTimer=null,syncState='idle',accStep={email:'',sent:f
 let accCtx='guardar',accOrigen='',accPromptAt=0;
 const canCloud=()=>/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(SUPABASE_URL);
 const isPublished=()=>/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-function persistLocal(){let j='';try{j=JSON.stringify(S);localStorage.setItem(KEY,j)}catch(e){}nativeMirror(j)}
+function persistLocal(){let j='';try{j=JSON.stringify(S);store.set(KEY,j)}catch(e){}nativeMirror(j)}
 async function sbClient(){
   if(sb)return sb;
   if(!canCloud())throw new Error('Las cuentas todavía no están activadas.');
   if(!isPublished())throw new Error('Para iniciar sesión abre la app publicada.');
   if(!window.supabase)await loadScript(SUPA_JS);
   if(!window.supabase)throw new Error('No se pudo cargar el servicio de cuentas. Revisa tu conexión.');
-  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storageKey:KEY+'.auth'}});
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storageKey:KEY+'.auth',
+    // La sesión pasa por store: localStorage en la web; bóveda cifrada en la app Android
+    storage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.remove(k)}}});
   sb.auth.onAuthStateChange((ev,session)=>{const before=sbUser;sbUser=session?session.user:null;paintAcc();if(sbUser&&(!before||before.id!==sbUser.id))setTimeout(afterLogin,0)});
   return sb;
 }
@@ -59,7 +61,7 @@ function openConflict(row){
   $('#cfRemote').onclick=()=>{close();applyRemote(row);toast('Listo: estás viendo los datos de tu cuenta')};
   $('#cfLocal').onclick=async()=>{close();S._owner=sbUser.id;S._upd=Date.now();await pushNow();toast('Tus datos de este teléfono quedaron en tu cuenta')};
 }
-function wipeLocal(){try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.ced')}catch(e){}cedSession='';const keep={base:S.base,rates:S.rates,theme:S.theme};S=Object.assign(sample(),keep);S.onbDismissed=true;normalizeS();persistLocal()}
+function wipeLocal(){store.remove(KEY);lsDel(KEY+'.ced');cedSession='';const keep={base:S.base,rates:S.rates,theme:S.theme};S=Object.assign(sample(),keep);S.onbDismissed=true;normalizeS();persistLocal()}
 function paintAcc(){
   const b=$('#accBtn');if(!b)return;
   b.classList.toggle('in',!!sbUser);b.dataset.sync=sbUser?syncState:'';
