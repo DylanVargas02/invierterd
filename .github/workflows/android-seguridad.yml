@@ -1,0 +1,124 @@
+# Etapa 2 · Fase 1 (seguridad): pruebas de la firma de producción, la bóveda cifrada y la migración en el emulador.
+# Solo corre en la rama «seguridad» o a mano. NO publica nada: la firma usa una llave DE PRUEBA desechable generada en
+# el propio job (no es la de producción y se borra al terminar).
+name: Android · seguridad
+
+on:
+  push:
+    branches: [seguridad]
+    paths: ['src/**', 'android/**', 'tools/**', 'package.json', 'package-lock.json', 'capacitor.config.json', '.github/workflows/android-seguridad.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-seguridad-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - name: Preparar la app
+        run: |
+          npm ci
+          python3 tools/build.py --native
+          npx cap sync android
+          chmod +x android/gradlew
+      - name: Lint, pruebas de tamaños y compilación de desarrollo (paquete .dev)
+        working-directory: android
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+      - name: Informe de lint
+        if: always()
+        run: cat android/app/build/reports/lint.txt 2>/dev/null | head -150 || true
+      - name: Revisar la compilación de desarrollo
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          mkdir -p apks && cp android/app/build/outputs/apk/debug/app-debug.apk apks/dev.apk
+          "$BT/aapt2" dump badging apks/dev.apk | grep -E "^package:|application-label:|application-debuggable" | tee dev.txt
+          grep -q "name='com.caobafinanzas.app.dev'" dev.txt && grep -q "application-label:'Caoba dev'" dev.txt
+          echo "- Desarrollo: paquete com.caobafinanzas.app.dev, nombre «Caoba dev», firma de depuración" >> "$GITHUB_STEP_SUMMARY"
+      - name: Llave de PRUEBA (desechable) y APK release N y N+1
+        working-directory: android
+        run: |
+          umask 077
+          PASS=$(openssl rand -hex 24)
+          keytool -genkeypair -keystore "$RUNNER_TEMP/prueba.jks" -alias caoba -keyalg RSA -keysize 2048 -validity 2 \
+            -dname "CN=Caoba PRUEBA desechable, O=CI" -storepass "$PASS" -keypass "$PASS" >/dev/null
+          for N in 1001 1002; do
+            CAOBA_KEYSTORE="$RUNNER_TEMP/prueba.jks" CAOBA_KEYSTORE_PASS="$PASS" CAOBA_VERSION_CODE=$N ./gradlew --no-daemon assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk ../apks/release-$N.apk
+          done
+          rm -f "$RUNNER_TEMP/prueba.jks"
+      - name: Verificar el APK release
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          for N in 1001 1002; do
+            "$BT/apksigner" verify --verbose --print-certs apks/release-$N.apk | tee firma-$N.txt
+            "$BT/aapt2" dump badging apks/release-$N.apk | grep -E "^package:" | tee -a firma-$N.txt
+            if "$BT/aapt2" dump badging apks/release-$N.apk | grep -q application-debuggable; then echo "::error::release-$N es depurable"; exit 1; fi
+            grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" firma-$N.txt
+            grep -q "name='com.caobafinanzas.app'" firma-$N.txt
+          done
+          H1=$(grep -m1 'certificate SHA-256 digest' firma-1001.txt | awk '{print $NF}'); H2=$(grep -m1 'certificate SHA-256 digest' firma-1002.txt | awk '{print $NF}')
+          [ "$H1" = "$H2" ] || { echo "::error::Las dos versiones tienen firmas distintas"; exit 1; }
+          echo "::notice title=Release firmado::v2 verificado, no depurable, misma huella en N y N+1 ($H1, llave de prueba)"
+          { echo "- Release N y N+1: firma v2 verificada, **no depurable**, misma huella \`$H1\` (llave de PRUEBA desechable)"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Versión nueva para la migración (paquete de siempre) y pruebas instrumentadas
+        working-directory: android
+        env: { CAOBA_VERSION_CODE: '901' }
+        run: |
+          ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest -PcaobaMismoPaquete
+          cp app/build/outputs/apk/debug/app-debug.apk ../apks/nuevo.apk
+          cp app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk ../apks/prueba.apk
+      - name: Versión anterior (bf51336, sin bóveda) con la misma llave de depuración
+        env: { CAOBA_VERSION_CODE: '900' }
+        run: |
+          git worktree add ../viejo bf51336
+          cd ../viejo && npm ci && python3 tools/build.py --native && npx cap sync android
+          cd android && chmod +x gradlew && env -u CAOBA_KEYSTORE ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/apks/viejo.apk"
+      - uses: actions/upload-artifact@v4
+        with: { name: apks-seguridad, path: apks/ }
+
+  emulador:
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apks-seguridad, path: apks }
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Pruebas en el emulador
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash android/scripts/seguridad.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-${{ matrix.api }}
+          path: resultados
+          if-no-files-found: ignore

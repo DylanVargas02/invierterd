@@ -9,7 +9,7 @@ python3 -m http.server 8766 --directory www >/dev/null 2>&1 & S2=$!
 trap 'kill $S1 $S2 2>/dev/null' EXIT
 sleep 1
 TOTAL=0; FALLAS=0; ROTOS=""
-SUITES=${*:-$(ls tests/web/*.js | xargs -n1 basename | sed 's/\.js$//' | grep -v -E '^(lib|mkmock)$')}
+SUITES=${*:-$(ls tests/web/*.js | xargs -n1 basename | sed 's/\.js$//' | grep -v -E '^(lib|mkmock|bovmock)$')}
 for t in $SUITES; do
   OUTP=$(timeout 600 node "tests/web/$t.js" 2>&1); RC=$?
   P=$(echo "$OUTP" | grep -c -E '^(PASS|✔)'); F=$(echo "$OUTP" | grep -c -E '^(FAIL|✘)')
