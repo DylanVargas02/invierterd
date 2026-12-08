@@ -1,5 +1,5 @@
 name: Pruebas
-# Corre todas las pruebas en cada push y pull request: las de la app web (Playwright) y las de Mercado (pytest).
+# Corre todas las pruebas en cada push y pull request: app web (Playwright), Mercado (pytest) y migraciones de Supabase (Postgres local).
 # Los commits automáticos de las corridas de Mercado (lotes y estado) no las disparan.
 on:
   push:
@@ -30,6 +30,14 @@ jobs:
       - name: pytest
         working-directory: mercado
         run: python -m pytest -q pruebas
+  migraciones:
+    name: Migraciones de Supabase (Postgres local)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: app_state y delete_my_account (crear, idempotencia, RLS y no tocar lo existente)
+        run: PG_BIN=/usr/lib/postgresql/16/bin bash supabase/pruebas/probar_migraciones.sh
   web:
     name: App web (Playwright)
     runs-on: ubuntu-latest

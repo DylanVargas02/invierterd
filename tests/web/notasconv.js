@@ -3,7 +3,9 @@ const {BASE}=require('./lib.js');
 const {chromium}=require('playwright');const {route}=require('./mkmock.js');
 const fs=require('fs'),path=require('path');
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
-const CONV=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','mercado','datos','notas_convocatoria.json'),'utf8'));
+// Copia fija de la convocatoria del 9 dic 2026 (el archivo publicado lo reescribe el actualizador con cada subasta)
+const CONV=JSON.parse(fs.readFileSync(path.join(__dirname,'datos','notas_convocatoria_9dic.json'),'utf8'));
+if(CONV.fecha_subasta!=='2026-12-09')throw new Error('Esta prueba usa la convocatoria del 9 dic 2026');
 const init=()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0');localStorage.removeItem('alcancia.v1.mkt')}catch(e){}};
 async function abrir(b,w,ahora,conv){
   const c=await b.newContext({viewport:{width:w,height:844},serviceWorkers:'block'});await c.addInitScript(init);await route(c,{});

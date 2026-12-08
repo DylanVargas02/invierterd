@@ -127,9 +127,22 @@ function mkIndHTML(){
     ${Ip?ch(Math.round((I.v-Ip.v)*100),Math.abs(I.v-Ip.v).toFixed(2)+' pp','frente a '+fM(Ip.d)):''}${spark(ip,'Últimos 24 meses: de '+ip[0].v.toFixed(2)+' % a '+I.v.toFixed(2)+' %')}<small class="mk2-src">${esc(fM(I.d))} · BCRD</small></button>`:'';
   return `<div class="mk2-inds">${fx}${tpm}${inf}</div>`;
 }
+/* Carga atrasada: la última revisión de las fuentes es más vieja de lo que permite el horario del actualizador
+   (cada hora de 7 a. m. a 7 p. m. en días laborables; dos veces los fines de semana). Así un dato viejo no se presenta como el del día. */
+function mkUltimaRevision(){
+  const t=[...(mkt.estado||[]).map(e=>e.ultima_consulta),...Object.values(mkt.salud||{}).map(e=>e&&e.ultima_consulta)].filter(Boolean).map(x=>Date.parse(x)).filter(x=>x>0);
+  return t.length?Math.max(...t):0;
+}
+function mkAtraso(ahora){
+  const u=mkUltimaRevision();if(!u)return 0;
+  const n=ahora||Date.now(),rd=new Date(n-4*3600e3),dia=rd.getUTCDay(),h=rd.getUTCHours();   // hora de Santo Domingo (UTC-4, sin horario de verano)
+  const lim=(dia>=1&&dia<=5&&h>=10&&h<19)?4:26;   // desde las 10 a. m. ya debió correr varias veces ese día
+  return n-u>lim*3600e3?u:0;
+}
 function mkStatusHTML(){
   const E=(mkt.estado||[]).filter(e=>e.ultima_observacion);if(!E.length)return '';
-  const last=E.map(e=>e.ultima_consulta).filter(Boolean).sort().at(-1),bad=E.filter(e=>e.estado&&e.estado!=='al_dia').length;
+  const last=mkUltimaRevision(),bad=E.filter(e=>e.estado&&e.estado!=='al_dia').length,atr=mkAtraso();
+  if(atr)return `<p class="mk2-status atrasada" role="status"><span class="mk2-dot warn" aria-hidden="true"></span>Datos posiblemente atrasados: la carga automática no revisa las fuentes desde el ${esc(dtFmt.format(new Date(atr)))} (cada dato muestra su fecha)</p>`;
   return `<p class="mk2-status"><span class="mk2-dot${bad?' warn':''}" aria-hidden="true"></span>${bad?`${bad} ${bad===1?'fuente pendiente':'fuentes pendientes'} de actualizar · `:''}${E.length} fuentes con datos · última carga ${esc(last?dtFmt.format(new Date(last)):'')}</p>`;
 }
 /* ---------- Moneda ---------- */

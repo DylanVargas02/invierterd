@@ -2,9 +2,19 @@ const {OUT,BASE,BASE_WWW}=require('./lib.js');
 const {chromium}=require('playwright');const {route,D}=require('./mkmock.js');
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();
+// Carga atrasada: si la última revisión de las fuentes es más vieja de lo que permite el horario, se avisa en vez de mostrar «al día»
+for(const [cuando,atrasada,txt] of [['2026-12-08T14:30:00Z',true,'martes 10:30 a. m., última revisión del 28 nov'],['2026-11-28T12:00:00Z',false,'sábado 8 a. m., última revisión 9 horas antes']]){
+  const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'America/Santo_Domingo'});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0')}catch(e){}});
+  await route(c);const p=await c.newPage();await p.clock.setFixedTime(new Date(cuando));
+  await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());await p.click('#wMkt');await p.waitForSelector('.mk2-status');
+  const st=await p.textContent('.mk2-status'),w=await p.$('.mk2-status .mk2-dot.warn');
+  ok(atrasada?/Datos posiblemente atrasados: la carga automática no revisa las fuentes desde el 28 nov/.test(st)&&!!w&&!/fuentes con datos/.test(st):/fuentes con datos/.test(st)&&!/no revisa/.test(st),`[390] ${txt}: ${atrasada?'avisa que la carga está atrasada':'sin aviso de atraso'}`);
+  await c.close()}
 for(const [w,h] of [[390,844],[1440,900]]){
 const c=await b.newContext({viewport:{width:w,height:h}});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0')}catch(e){}});
 await route(c);const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
+// Hora fija poco después de la captura de los datos de prueba (28 nov 2026, 2:41 UTC): la carga está al día
+await p.clock.setFixedTime(new Date('2026-11-28T04:00:00Z'));
 await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
 await p.click('#wMkt');await p.waitForTimeout(1500);
 const t=await p.textContent('#view');const tag=`[${w}] `;

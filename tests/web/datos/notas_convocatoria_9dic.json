@@ -1,0 +1,57 @@
+{
+ "fuente": "bcrd_notas_convocatoria",
+ "fecha_subasta": "2026-12-09",
+ "fecha_valor": "2026-12-11",
+ "horario": "9:00 a.m.- 12:00 m.",
+ "metodologia": "Precios múltiples",
+ "monto_total_millones": 10000.0,
+ "denominacion": 10000.0,
+ "monto_minimo": 1000000.0,
+ "pago_capital": "A vencimiento",
+ "periodicidad_cupon": "semestral",
+ "emisiones": [
+  {
+   "isin": "DO1002230824",
+   "fecha_emision": "2025-03-31",
+   "vencimiento": "2028-03-31",
+   "dias_al_vencimiento": 476,
+   "monto_emision_millones": 50000.0,
+   "monto_subastar_millones": 2500.0,
+   "saldo_disponible_millones": 34957.5,
+   "cupon": 10.0
+  },
+  {
+   "isin": "DO1002261324",
+   "fecha_emision": "2025-11-24",
+   "vencimiento": "2028-11-24",
+   "dias_al_vencimiento": 714,
+   "monto_emision_millones": 60000.0,
+   "monto_subastar_millones": 2500.0,
+   "saldo_disponible_millones": 29281.1,
+   "cupon": 9.25
+  },
+  {
+   "isin": "DO1002261621",
+   "fecha_emision": "2026-02-01",
+   "vencimiento": "2030-02-01",
+   "dias_al_vencimiento": 1148,
+   "monto_emision_millones": 40000.0,
+   "monto_subastar_millones": 2500.0,
+   "saldo_disponible_millones": 26810.3,
+   "cupon": 9.5
+  },
+  {
+   "isin": "DO1002262520",
+   "fecha_emision": "2026-12-05",
+   "vencimiento": "2031-12-05",
+   "dias_al_vencimiento": 1820,
+   "monto_emision_millones": 60000.0,
+   "monto_subastar_millones": 2500.0,
+   "saldo_disponible_millones": 60000.0,
+   "cupon": 10.5
+  }
+ ],
+ "url_origen": "https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/notas_convocatoria.pdf",
+ "fecha_captura": "2026-12-04T15:50:00-04:00",
+ "sha256": "2e8ee7ec06a344d57b2b9de8fe1c62bfcd01d49de25f01a31d874761cb156a51"
+}
