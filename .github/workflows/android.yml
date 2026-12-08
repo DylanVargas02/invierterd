@@ -1,5 +1,14 @@
-# Compila la app Android de Caoba (Capacitor) y publica un APK de prueba.
-# Descarga: https://github.com/DylanVargas02/invierterd/releases/tag/android-prueba
+# Compila la app Android de Caoba (Capacitor): APK de producción (release) firmado con la llave estable de Caoba.
+# Descarga: https://github.com/DylanVargas02/invierterd/releases/tag/android
+#
+# La llave NUNCA está en el repositorio. Vive en los secretos del repositorio (Settings → Secrets and variables → Actions):
+#   CAOBA_KEYSTORE_B64   base64 del archivo .jks
+#   CAOBA_KEYSTORE_PASS  contraseña del almacén (y de la llave, salvo que se defina CAOBA_KEY_PASS)
+#   CAOBA_KEY_ALIAS      opcional (por defecto «caoba»)   ·   CAOBA_KEY_PASS  opcional
+# Y la huella pública del certificado en una variable (no es secreta): CAOBA_CERT_SHA256 (64 caracteres hexadecimales).
+# Sin la llave el flujo se detiene antes de publicar: nunca se publica un APK con firma distinta (Android no lo instalaría
+# encima y la persona perdería sus datos al reinstalar).
+# La etiqueta anterior «android-prueba» (APK de depuración con firma distinta en cada corrida) ya no se actualiza.
 name: App Android
 
 on:
@@ -44,30 +53,48 @@ jobs:
           python3 tools/build.py --native
           npx cap sync android
 
-      # Firma estable (secretos del repositorio). Sin ellos, cada APK sale con otra firma y Android no deja instalarlo encima.
-      # Crear una vez: keytool -genkeypair -v -keystore caoba.jks -alias caoba -keyalg RSA -keysize 2048 -validity 10000
-      # y guardar en Settings → Secrets → Actions: CAOBA_KEYSTORE_B64 (base64 de caoba.jks) y CAOBA_KEYSTORE_PASS.
-      - name: Preparar la firma
+      - name: Preparar la firma de producción
         env:
           KS_B64: ${{ secrets.CAOBA_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.CAOBA_KEYSTORE_PASS }}
         run: |
-          if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/caoba.jks"
-            echo "CAOBA_KEYSTORE=$RUNNER_TEMP/caoba.jks" >> "$GITHUB_ENV"
-            echo "Firma estable: sí" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "::warning::Sin la llave de firma en los secretos: este APK no se podrá instalar encima del anterior."
-            echo "Firma estable: no (faltan los secretos CAOBA_KEYSTORE_B64 y CAOBA_KEYSTORE_PASS)" >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ]; then
+            echo "::error::Faltan los secretos CAOBA_KEYSTORE_B64 y CAOBA_KEYSTORE_PASS: no se compila ni se publica un APK sin la firma estable."
+            echo "Firma estable: no (faltan los secretos). No se publicó nada." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
+          umask 077
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/caoba.jks"
+          echo "CAOBA_KEYSTORE=$RUNNER_TEMP/caoba.jks" >> "$GITHUB_ENV"
 
-      - name: Compilar el APK de prueba
+      - name: Compilar el APK de producción
         working-directory: android
         env:
           CAOBA_KEYSTORE_PASS: ${{ secrets.CAOBA_KEYSTORE_PASS }}
+          CAOBA_KEY_ALIAS: ${{ secrets.CAOBA_KEY_ALIAS }}
+          CAOBA_KEY_PASS: ${{ secrets.CAOBA_KEY_PASS }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk ../caoba-prueba.apk
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../caoba.apk
+
+      - name: Borrar la llave temporal
+        if: always()
+        run: rm -f "$RUNNER_TEMP/caoba.jks"
+
+      - name: Verificar firma y que no sea depurable
+        env:
+          HUELLA_ESPERADA: ${{ vars.CAOBA_CERT_SHA256 }}
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --verbose --print-certs caoba.apk | tee firma.txt
+          HUELLA=$(grep -m1 'certificate SHA-256 digest' firma.txt | awk '{print $NF}')
+          if "$BT/aapt2" dump badging caoba.apk | grep -q application-debuggable; then echo "::error::El APK es depurable"; exit 1; fi
+          if grep -q 'CN=Android Debug' firma.txt; then echo "::error::El APK está firmado con una llave de depuración"; exit 1; fi
+          if [ -n "$HUELLA_ESPERADA" ] && [ "$(echo "$HUELLA_ESPERADA" | tr 'A-F' 'a-f' | tr -d ': ')" != "$HUELLA" ]; then
+            echo "::error::La huella del certificado ($HUELLA) no es la registrada en CAOBA_CERT_SHA256"; exit 1; fi
+          { echo "Firma estable: sí"; echo "Huella SHA-256 del certificado: \`$HUELLA\`"; echo "Depurable: no"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "HUELLA=$HUELLA" >> "$GITHUB_ENV"
 
       - name: Revisar el código Android (lint)
         working-directory: android
@@ -84,14 +111,14 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: caoba-prueba-apk
-          path: caoba-prueba.apk
+          name: caoba-apk
+          path: caoba.apk
 
-      - name: Publicar el APK de prueba
+      - name: Publicar el APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete android-prueba --yes --cleanup-tag || true
-          gh release create android-prueba caoba-prueba.apk --prerelease \
-            --title "Caoba para Android · versión de prueba" \
-            --notes "APK de prueba compilado desde ${GITHUB_SHA::7}. Código de versión: ${CAOBA_VERSION_CODE}. Para instalarlo, permite «instalar apps desconocidas» en tu navegador. No es la versión de Play Store."
+          gh release delete android --yes --cleanup-tag || true
+          gh release create android caoba.apk --prerelease \
+            --title "Caoba para Android" \
+            --notes "APK compilado desde ${GITHUB_SHA::7}. Código de versión: ${CAOBA_VERSION_CODE}. Huella SHA-256 del certificado: ${HUELLA}. Se instala encima de la versión anterior firmada sin perder los datos. Para instalarlo, permite «instalar apps desconocidas» en tu navegador. No es la versión de Play Store."

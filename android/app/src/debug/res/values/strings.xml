@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Compilación de desarrollo: otro nombre para no confundirla con la app real (otro paquete: com.caobafinanzas.app.dev) -->
+<resources>
+    <string name="app_name">Caoba dev</string>
+    <string name="title_activity_main">Caoba dev</string>
+</resources>

@@ -28,10 +28,13 @@ android {
     testOptions {
         unitTests.returnDefaultValues = true
     }
-    // Firma estable: con la misma llave en cada APK, Android deja instalar la versión nueva encima sin borrar los datos.
-    // La llave vive en los secretos del repositorio (ver .github/workflows/android.yml); sin ellos, firma de depuración de cada máquina.
+    // Producción (release): firma estable con la llave de Caoba. La llave NO está en el repositorio: el flujo «App Android»
+    // la decodifica de los secretos CAOBA_KEYSTORE_B64 / CAOBA_KEYSTORE_PASS a un archivo temporal y pasa su ruta en
+    // CAOBA_KEYSTORE. Sin esas variables el APK release sale sin firmar (y el flujo se detiene antes de publicar).
+    // Desarrollo (debug): paquete com.caobafinanzas.app.dev, nombre «Caoba dev» y firma de depuración de la máquina;
+    // nunca se firma con la llave de producción. Convive instalada junto a la app real.
     signingConfigs {
-        debug {
+        release {
             def ks = System.getenv("CAOBA_KEYSTORE")
             if (ks && file(ks).exists()) {
                 storeFile file(ks)
@@ -42,9 +45,19 @@ android {
         }
     }
     buildTypes {
+        debug {
+            // Solo para la prueba de migración en el emulador: -PcaobaMismoPaquete compila debug con el paquete de
+            // siempre, para instalarlo encima de una versión anterior de depuración.
+            if (!project.hasProperty('caobaMismoPaquete')) {
+                applicationIdSuffix ".dev"
+                versionNameSuffix "-dev"
+            }
+        }
         release {
+            debuggable false
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (signingConfigs.release.storeFile != null) signingConfig signingConfigs.release
         }
     }
 }
@@ -68,6 +81,7 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
+    implementation "androidx.webkit:webkit:$androidxWebkitVersion"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

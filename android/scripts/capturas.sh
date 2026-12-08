@@ -2,7 +2,8 @@
 # Corre en el emulador (flujo «Widgets Android»): instala la app y la prueba, dibuja los widgets y saca las capturas.
 # Uso: bash android/scripts/capturas.sh normal|pequena
 set -u
-P=com.caobafinanzas.app
+# Paquete de la compilación de desarrollo (debug): com.caobafinanzas.app.dev
+P=${CAOBA_PAQUETE:-com.caobafinanzas.app.dev}
 if [ "${1:-normal}" = "pequena" ]; then
   adb shell wm size 720x1280
   adb shell wm density 360   # 720 px / 2.25 = 320 dp de ancho
