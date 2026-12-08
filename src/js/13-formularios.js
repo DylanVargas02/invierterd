@@ -100,7 +100,7 @@ function openExpense(kind='gasto',keep={},editId){
   $('#eAmt').oninput=upd;
   document.querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>{$('#eDate').value=b.dataset.dq;document.querySelectorAll('[data-dq]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   $('#eDate').onchange=()=>document.querySelectorAll('[data-dq]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.dq===$('#eDate').value));
-  upd();setTimeout(()=>{const a=$('#eAmt');if(a&&!ed)a.focus()},60);
+  upd();setTimeout(()=>{const a=$('#eAmt');if(a&&!ed)focoInicial(a)},60);
   if(ed)$('#eDel').onclick=()=>confirmDel(ed.desc,delDetail(inc?'incomes':'expenses',ed),()=>removeItem(inc?'incomes':'expenses',ed.id));
   document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{if(b.dataset.kind!==kind)openExpense(b.dataset.kind,{desc:$('#eDesc').value,amt:$('#eAmt').value,cur:manualCur?cur:undefined,date:$('#eDate').value})});
   $('#f').onsubmit=e=>{e.preventDefault();

@@ -46,6 +46,10 @@ function instInfo(name){
 /* Logos de las entidades: icons/entidades/<id>.svg|png|webp (los arma tools/logos_entidades.py y los incrusta tools/assemble.py).
    Sin logo, un monograma con las iniciales sobre el color del tipo de entidad. */
 const LOGOS_OF=/*@LOGOS*/{},LOGO_DATA=/*@LOGODATA*/{};
+/* Foco inicial de un formulario, con retardo para que la animación termine. No lo roba si la persona ya está escribiendo en otro campo:
+   antes, si tocaba el monto antes de 60 ms, lo que escribía terminaba en el campo enfocado por el retardo. */
+const escribiendo=()=>{const a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
+const focoInicial=el=>{if(el&&el.isConnected&&!escribiendo())el.focus()};
 const entId=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' y ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function instMono(name,sm,tipo){const [ab,t0]=instInfo(name),t=tipo||t0;return `<span class="inst ${t}${sm?' sm':''}" title="${esc(name)} · ${SECTOR[t]||''}" aria-hidden="true">${esc(ab)}</span>`}
 function inst(name,sm,tipo){const f=LOGOS_OF[entId(name)];if(f&&LOGO_DATA[f[0]])return `<span class="inst logo${sm?' sm':''}${f[1]?' tile':''}" title="${esc(name)}" aria-hidden="true"><img src="${LOGO_DATA[f[0]]}" alt="" decoding="async"></span>`;return instMono(name,sm,tipo)}
@@ -153,7 +157,7 @@ function openLoanPay(id,kind){
     const ns=loanState(l,Date.now()+DAY,{id:'_',date:r.date,amt:r.amt,k:kind,ab:r.ab});
     if(ab)pv.innerHTML=ns.left<=0.005?`<p><b>Con este abono saldas el préstamo.</b></p>`:`<div><span>Debes después</span><b>${esc(fmt(ns.left,l.cur,2))}</b></div>${r.ab==='cuota'?`<div><span>Nueva cuota</span><b>${esc(fmt(ns.cuota,l.cur,2))}</b></div><div><span>Antes</span><b>${esc(fmt(st.cuota,l.cur,2))}</b></div>`:`<div><span>Cuotas que faltan</span><b>${ns.rem}</b></div><div><span>Antes</span><b>${st.rem}</b></div>`}<div class="tot"><span>Ahorras en intereses</span><b>${esc(fmt(Math.max(0,st.futInt-ns.futInt),l.cur,0))}</b></div>`;
     else{const it=st.left*l.rate/1200;pv.innerHTML=`<div><span>Va a intereses</span><b>${esc(fmt(Math.min(it,r.amt),l.cur,2))}</b></div><div><span>Va a capital</span><b>${esc(fmt(Math.max(0,r.amt-it),l.cur,2))}</b></div><div class="tot"><span>Debes después</span><b>${esc(fmt(ns.left,l.cur,2))}</b></div>${r.amt<it?'<p class="bad">El pago no cubre los intereses del mes.</p>':''}`}};
-  $('#lpAmt').oninput=upd;document.querySelectorAll('[name=lpAb]').forEach(r=>r.onchange=upd);$('#lpDate').onchange=upd;upd();setTimeout(()=>$('#lpAmt').focus(),60);
+  $('#lpAmt').oninput=upd;document.querySelectorAll('[name=lpAb]').forEach(r=>r.onchange=upd);$('#lpDate').onchange=upd;upd();setTimeout(()=>focoInicial($('#lpAmt')),60);
   $('#f').onsubmit=e=>{e.preventDefault();const r=read(),v=$('#lpVia').value;
     if(!(r.amt>0)){$('#lpAmt').focus();return $('#err').textContent='Escribe el monto en números.'}
     if(ab&&r.amt>st.left+0.005||!ab&&r.amt>st.left*(1+l.rate/1200)+0.01)return $('#err').textContent='Es más de lo que debes.';

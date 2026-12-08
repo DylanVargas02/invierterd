@@ -29,10 +29,24 @@ publican lotes que Supabase aplica solo. Informes por fase en el proyecto: `clau
   cuando se recupera.
 
 ## Respaldo del horario (requiere a Dylan)
-`supabase/migrations/20261204_mercado_imagenes_respaldo.sql` crea `mercado.disparar_corrida()` y la programa de lunes a viernes
-cada dos horas. Si el índice lleva más de 3 horas sin actualizarse, dispara la tarea por la API de GitHub. **No hace nada
-hasta que exista el token**: crear en GitHub un token *fine-grained* solo para este repositorio con permiso «Actions: read and
-write», y guardarlo en Supabase → Project Settings → Vault con el nombre `github_token_mercado`.
+GitHub no garantiza las corridas programadas: con carga las retrasa o las salta (en dic 2026 corría una al día). Por eso
+`supabase/migrations/20261204_mercado_imagenes_respaldo.sql` crea `mercado.disparar_corrida()` y la programa con pg_cron de
+lunes a viernes cada dos horas (8:50 a. m. a 6:50 p. m.). Si `lotes/indice.json` lleva más de 3 horas sin actualizarse,
+dispara esta tarea por la API de GitHub y deja constancia en `mercado.ejecuciones`. **No hace nada hasta que exista el token.**
+
+Activarlo (una vez; el token nunca se comparte por chat ni se guarda en el repositorio):
+1. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
+   Nombre `caoba-mercado-respaldo`; vencimiento 1 año (anotar la fecha para renovarlo); Repository access: *Only select
+   repositories* → `invierterd`; Permissions → Repository → **Actions: Read and write** (nada más). Copiar el token.
+2. Supabase → Integrations (o Database) → Vault → Add new secret: nombre `github_token_mercado`, valor: el token. Guardar.
+3. Comprobar con `supabase/verificacion/20261208_respaldo_mercado.sql` (SQL Editor): `token_en_vault` = guardado, las tareas
+   `caoba-mercado-respaldo` y `caoba-mercado-sincronizar` activas y las extensiones instaladas.
+4. Prueba real: en el SQL Editor, `select mercado.disparar_corrida();`. Debe responder `disparada (HTTP 204)` (y aparecer una
+   corrida «workflow_dispatch» en Actions) o `índice reciente…` si hubo corrida en las últimas 3 horas. `HTTP 401/403` = token
+   vencido o sin el permiso de Actions.
+
+La app avisa «Datos posiblemente atrasados» si la última revisión de las fuentes supera 4 horas en horario laboral
+(10 a. m. a 7 p. m., lunes a viernes) o 26 horas fuera de él, en vez de presentar los datos como del día.
 
 ## Pruebas
 `python -m pytest -q mercado/pruebas` (dependencias: `pip install -r mercado/requirements-pruebas.txt`). Cada conector se prueba

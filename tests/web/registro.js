@@ -16,7 +16,11 @@ for(const [w,h] of [[390,844],[1440,900]]){const tag=`[${w}] `;
   ok(btns.length===1&&btns[0]==='Empezar'&&/Ya tengo cuenta/.test(await p.textContent('#wLogin'))&&await p.$('.wel-sec #wDemo')&&await p.$('.wel-sec #wMkt'),tag+'bienvenida: un solo botón «Empezar», «Ya tengo cuenta» y dos enlaces secundarios');
   if(w===390)await p.screenshot({path:OUT+'/reg_bienvenida_m.png'});
   // Inicio en una pantalla
-  await p.click('#wStart');await p.waitForSelector('#qsF');
+  // El foco inicial (con retardo) no le roba el campo a quien ya empezó a escribir: antes lo escrito en el monto caía en el nombre
+  await p.evaluate(()=>{document.getElementById('wStart').click();document.getElementById('qsAmt').focus()});
+  await p.waitForTimeout(150);await p.keyboard.type('7');await p.waitForTimeout(100);
+  ok((await p.inputValue('#oName'))===''&&(await p.inputValue('#qsAmt'))==='7',tag+'escribir en el monto enseguida no termina en el nombre');
+  await p.fill('#qsAmt','');
   ok((await p.$$('#qsF input:not([type=hidden])')).length===2&&!(await p.$('#oAge'))&&!(await p.$('#oProv')),tag+'inicio: solo nombre y saldo opcional; sin edad, provincia ni ocupación');
   await p.click('#oNext');ok(/nombre/.test(await p.textContent('#oErr')),tag+'el nombre es lo único obligatorio');
   if(w===390)await p.screenshot({path:OUT+'/reg_inicio_m.png'});

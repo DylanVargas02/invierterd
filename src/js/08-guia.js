@@ -244,7 +244,7 @@ function openQuickStart(){
     </form>
     <p class="o-note">${oic('lock')}<span>Se guarda en este teléfono. Después puedes crear tu cuenta con tu correo para verlo en otro.</span></p>
   </div></div>`;
-  const L=$('#onbLayer');wireMoney(L);wireCurTog(L);setTimeout(()=>{const n=$('#qsF #oName');if(n)n.focus()},60);
+  const L=$('#onbLayer');wireMoney(L);wireCurTog(L);setTimeout(()=>focoInicial($('#qsF #oName')),60);
   $('#qsBack').onclick=()=>{$('#onbLayer').innerHTML='';document.documentElement.classList.remove('onb-open');if(!S.onboarded&&!hasRealData())openWelcome();else render()};
   $('#qsF').onsubmit=e=>{e.preventDefault();const nm=$('#oName').value.trim();if(!nm){$('#oErr').textContent='Escribe tu nombre para saludarte.';$('#oName').focus();return}
     const amt=num($('#qsAmt').value),cur=$('#qsCur').value||'DOP',t0=Date.now();

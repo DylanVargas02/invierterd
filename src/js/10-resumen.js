@@ -269,7 +269,7 @@ function openTransfer(id,pre={}){
       const x={id:ed?ed.id:uid(),from:$('#trFrom').value,to,amt,cur,date:parseDate(dv),desc:kind==='cash'?'Retiro de efectivo':'Transferencia'};
       S.transfers=S.transfers||[];if(ed)Object.assign(ed,x);else S.transfers.push(x);applyTr(x,1);
       save();close();render();toast(kind==='cash'?'Retiro guardado':'Transferencia guardada')};
-    if(!ed)setTimeout(()=>{const a=$('#trAmt');if(a&&!a.value)a.focus()},60);
+    if(!ed)setTimeout(()=>{const a=$('#trAmt');if(a&&!a.value)focoInicial(a)},60);
   };draw();
 }
 
@@ -361,7 +361,7 @@ function openReminder(id,iso){
     <button class="btn" type="submit">${ed?'Guardar cambios':'Guardar recordatorio'}</button>
     ${ed?'<button type="button" class="link-btn danger del-link" id="rDel">Eliminar recordatorio</button>':''}</form>`,'var(--brand)');
   document.querySelectorAll('[name=rK]').forEach(x=>x.onchange=()=>{$('#rAF').hidden=x.value==='rem'&&x.checked});
-  setTimeout(()=>{if(!ed)$('#rT').focus()},60);
+  setTimeout(()=>{if(!ed)focoInicial($('#rT'))},60);
   if(ed)$('#rDel').onclick=()=>confirmDel(ed.title,'Se quita del calendario.',()=>{S.reminders=S.reminders.filter(x=>x.id!==ed.id);save();render();toast('Recordatorio eliminado')});
   $('#f').onsubmit=e=>{e.preventDefault();const t=$('#rT').value.trim(),d=$('#rD').value,k=(document.querySelector('[name=rK]:checked')||{}).value||'rem';
     if(!t){$('#rT').focus();return $('#err').textContent='Escribe qué quieres recordar.'}if(!d)return $('#err').textContent='Elige la fecha.';
