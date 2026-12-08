@@ -2,6 +2,19 @@ const {OUT,BASE,BASE_WWW}=require('./lib.js');
 const {chromium}=require('playwright');const {route,D}=require('./mkmock.js');
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();
+// Copia local del Mercado: vale 5 minutos; con 10 minutos se vuelve a pedir a Supabase (antes duraba 30 y la web mostraba el dólar viejo)
+for(const [min,pide] of [[10,true],[2,false]]){
+  const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'America/Santo_Domingo'});
+  const ahora=Date.parse('2026-11-28T04:00:00Z');
+  await c.addInitScript(([at])=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0');
+    localStorage.setItem('alcancia.v1.mkt',JSON.stringify({v:6,at,d:{fx:{c:[{d:'2026-11-20',v:60.1},{d:'2026-11-21',v:60.2}],v:[{d:'2026-11-20',v:60.5},{d:'2026-11-21',v:60.6}]},fxm:{c:[],v:[]},
+      estado:[{codigo:'bcrd_tipo_cambio',ultima_consulta:'2026-11-28T03:30:00Z',ultima_observacion:'2026-11-21',estado:'al_dia'}],macro:{},news:[]}}))}catch(e){}},[ahora-min*60e3]);
+  let pidio=0;await route(c);c.on('request',r=>{if(/rest\/v1\/mkt_obs/.test(r.url()))pidio++});
+  const p=await c.newPage();await p.clock.setFixedTime(new Date(ahora));
+  await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());await p.click('#wMkt');await p.waitForTimeout(1500);
+  const t=await p.textContent('#view');
+  ok(pide?pidio>0&&/RD\$61\.1019/.test(t):pidio===0&&/RD\$60\.6000/.test(t),`[390] copia del Mercado de hace ${min} min: ${pide?'se vuelve a pedir y muestra el dato nuevo':'se usa sin volver a pedir'}`);
+  await c.close()}
 // Carga atrasada: si la última revisión de las fuentes es más vieja de lo que permite el horario, se avisa en vez de mostrar «al día»
 for(const [cuando,atrasada,txt] of [['2026-12-08T14:30:00Z',true,'martes 10:30 a. m., última revisión del 28 nov'],['2026-11-28T12:00:00Z',false,'sábado 8 a. m., última revisión 9 horas antes']]){
   const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'America/Santo_Domingo'});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0')}catch(e){}});

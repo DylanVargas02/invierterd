@@ -33,7 +33,10 @@ async function restAll(path){
 }
 const byDate=(rows,serie)=>rows.filter(o=>o.serie===serie).map(o=>({d:o.fecha_ref,v:+o.valor})).sort((a,b)=>a.d<b.d?-1:1);
 async function loadMkt(force){
-  if(mkt.loading||(!force&&mkt.fx&&Date.now()-mkt.at<30*60e3))return;
+  /* Copia local válida 5 minutos (antes 30): así un dato nuevo del BCRD aparece en la web poco después de cargarse en Supabase.
+     Si la copia está atrasada (mkAtraso), se vuelve a pedir cada minuto que la persona mire el Mercado. */
+  const vida=mkt.fx&&typeof mkAtraso==='function'&&mkAtraso()?60e3:5*60e3;
+  if(mkt.loading||(!force&&mkt.fx&&Date.now()-mkt.at<vida))return;
   if(!canCloud())return;mkt.loading=true;
   try{
     const t=new Date(),d5=new Date(t.getFullYear()-5,t.getMonth(),t.getDate()-10),d14=new Date(t.getFullYear(),t.getMonth()-14,1);
@@ -445,3 +448,5 @@ function vMercado(){
   document.querySelectorAll('[data-mkr]').forEach(b=>b.onclick=()=>{mkr.prod=b.dataset.mkr;render()});
   bindT('mkFx');bindT('mkIpc');bindT('mkTb');bindT('mkPen');if(mk.seg==='inversion'&&mkt.fx)tzBind();
 }
+/* Al volver a la pestaña o a la app con el Mercado abierto, se revisa si hay datos nuevos (respeta la vida de la copia local) */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&view==='mercado')loadMkt()});
