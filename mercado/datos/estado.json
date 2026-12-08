@@ -2,18 +2,18 @@
  "bcrd_tipo_cambio": {
   "fuente": "bcrd_tipo_cambio",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-07T20:27:09-04:00",
-  "sha256": "9410c27c64a65299cc8d8b9626a261e7b632168515dd33add5bfbee413394712",
-  "bytes": 359143,
-  "ultima_observacion": "2026-12-04",
+  "ultima_consulta": "2026-12-08T12:33:57-04:00",
+  "sha256": "58c4efaaa98ff251021b7cf0f5f8f566d6653c06246baf42bf58d534abd86a50",
+  "bytes": 359186,
+  "ultima_observacion": "2026-12-07",
   "estado": "al_dia",
-  "mensaje": "El archivo no cambió desde la última consulta.",
+  "mensaje": "2 nuevos, 0 cambiados, 0 no publicados por validación, 3 pendientes.",
   "frecuencia": "diaria (días laborables)",
   "cache": {
-   "etag": "0x8DF524BA998CA29",
-   "last_modified": "Fri, 04 Dec 2026 21:15:03 GMT"
+   "etag": "0x8DF54A8D87F1C4B",
+   "last_modified": "Mon, 07 Dec 2026 21:27:07 GMT"
   },
-  "ultima_novedad": "2026-12-05T17:15:35-04:00",
+  "ultima_novedad": "2026-12-08T12:33:57-04:00",
   "salud": "al_dia",
   "dias_sin_novedad_max": 5
  },
