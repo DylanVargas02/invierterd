@@ -2,7 +2,12 @@ package com.caobafinanzas.app.boveda;
 
 import android.webkit.WebView;
 
+import android.content.pm.PackageInfo;
+import android.util.Log;
+
 import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
 
 import org.json.JSONArray;
 
@@ -13,6 +18,15 @@ import java.util.concurrent.atomic.AtomicReference;
 /** Ejecuta JavaScript en la WebView de la app (hilo principal) y devuelve el resultado ya decodificado. */
 final class Web {
     private Web() {}
+
+    /** La bóveda solo se activa si la WebView del teléfono puede limitar por origen la lectura y el puente. */
+    static boolean bovedaSoportada() {
+        boolean ok = WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)
+                && WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER);
+        PackageInfo pi = WebViewCompat.getCurrentWebViewPackage(InstrumentationRegistry.getInstrumentation().getTargetContext());
+        Log.i("CaobaPrueba", "WebView " + (pi == null ? "?" : pi.packageName + " " + pi.versionName) + " · bóveda soportada: " + ok);
+        return ok;
+    }
 
     static String js(WebView wv, String code) throws Exception {
         CountDownLatch l = new CountDownLatch(1);

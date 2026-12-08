@@ -69,10 +69,29 @@ public class MigracionTest {
         return new File(ctx().getNoBackupFilesDir(), "boveda/" + n);
     }
 
+    /** WebView sin las funciones necesarias: la bóveda no se activa y todo queda como antes (sin pérdida de datos). */
+    private static void verificarSinBoveda(WebView wv) throws Exception {
+        assertEquals("local", Web.js(wv, "window.CAOBA_BOVEDA()"));
+        assertFalse("no debe haber marca de migración", CaobaVault.defecto(ctx()).migrado());
+        String raw = Web.js(wv, "localStorage.getItem('alcancia.v1')");
+        assertNotNull("se perdió el estado", raw);
+        assertTrue("se perdieron los datos", raw.contains(MARCA));
+        try (FileOutputStream o = new FileOutputStream(new File(ctx().getFilesDir(), "prueba-soporte.txt"))) {
+            o.write("no".getBytes(StandardCharsets.UTF_8));
+        }
+    }
+
     @Test
     public void fase1Migracion() throws Exception {
         try (ActivityScenario<MainActivity> s = ActivityScenario.launch(MainActivity.class)) {
             WebView wv = abrir(s);
+            if (!Web.bovedaSoportada()) {
+                verificarSinBoveda(wv);
+                return;
+            }
+            try (FileOutputStream o = new FileOutputStream(new File(ctx().getFilesDir(), "prueba-soporte.txt"))) {
+                o.write("si".getBytes(StandardCharsets.UTF_8));
+            }
             assertTrue("no migró", Web.esperar(wv, "window.CAOBA_BOVEDA()==='boveda'&&localStorage.getItem('alcancia.v1')===null", 30000));
             long fin = System.currentTimeMillis() + 15000;
             while (!archivo("purgar").exists() && System.currentTimeMillis() < fin) Thread.sleep(300);
@@ -101,6 +120,10 @@ public class MigracionTest {
     public void fase2Purga() throws Exception {
         try (ActivityScenario<MainActivity> s = ActivityScenario.launch(MainActivity.class)) {
             WebView wv = abrir(s);
+            if (!Web.bovedaSoportada()) {
+                verificarSinBoveda(wv);
+                return;
+            }
             assertEquals("boveda", Web.js(wv, "window.CAOBA_BOVEDA()"));
             long fin = System.currentTimeMillis() + 15000;
             while (archivo("purgar").exists() && System.currentTimeMillis() < fin) Thread.sleep(300);
@@ -133,6 +156,10 @@ public class MigracionTest {
     public void fase3Actualizacion() throws Exception {
         try (ActivityScenario<MainActivity> s = ActivityScenario.launch(MainActivity.class)) {
             WebView wv = abrir(s);
+            if (!Web.bovedaSoportada()) {
+                verificarSinBoveda(wv);
+                return;
+            }
             assertEquals("boveda", Web.js(wv, "window.CAOBA_BOVEDA()"));
             verificarEstado();
             assertTrue(Web.esperar(wv, "document.body.innerText.length>0", 10000));

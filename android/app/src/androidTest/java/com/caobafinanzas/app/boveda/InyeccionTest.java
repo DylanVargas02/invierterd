@@ -39,15 +39,28 @@ public class InyeccionTest {
             assertTrue(Web.url(wv).startsWith("https://localhost"));
             String modo = Web.js(wv, "window.CAOBA_BOVEDA()");
             Log.i("CaobaPrueba", "modo de la bóveda: " + modo);
+            if (!Web.bovedaSoportada()) {
+                // WebView antigua: no se inyecta nada y la app sigue como antes
+                assertEquals("local", modo);
+                assertEquals("undefined", Web.js(wv, "typeof window.__caobaBoveda"));
+                return;
+            }
             assertTrue("la página principal no recibió la bóveda (modo " + modo + ")", "boveda".equals(modo) || "migrar".equals(modo) || "migrando".equals(modo));
             assertEquals("la variable global debe borrarse al arrancar", "undefined", Web.js(wv, "typeof window.__caobaBoveda"));
-            // Iframes: data: (origen opaco) no debe recibirla; srcdoc (mismo origen) se registra como referencia
-            Web.js(wv, "window.__r={};addEventListener('message',e=>{if(e.data&&e.data.k)window.__r[e.data.k]=e.data.t});"
-                    + "var f1=document.createElement('iframe');f1.src='data:text/html,<script>parent.postMessage({k:\"data\",t:typeof window.__caobaBoveda},\"*\")<\\/script>';document.body.appendChild(f1);"
-                    + "var f2=document.createElement('iframe');f2.srcdoc='<script>parent.postMessage({k:\"srcdoc\",t:typeof window.__caobaBoveda},\"*\")<\\/script>';document.body.appendChild(f2);'ok'");
-            assertTrue("los iframes no respondieron", Web.esperar(wv, "window.__r&&window.__r.data&&window.__r.srcdoc", 15000));
-            String data = Web.js(wv, "window.__r.data"), srcdoc = Web.js(wv, "window.__r.srcdoc");
-            Log.i("CaobaPrueba", "iframe data: " + data + " · iframe srcdoc: " + srcdoc);
+        }
+    }
+
+    @Test
+    public void iframeDeOtroOrigenNoRecibeLosDatos() throws Exception {
+        try (ActivityScenario<MainActivity> s = ActivityScenario.launch(MainActivity.class)) {
+            WebView wv = abrir(s);
+            if (!Web.bovedaSoportada()) return;
+            // data: tiene origen opaco: la WebView no debe ejecutar ahí el script de datos
+            Web.js(wv, "window.__r=null;addEventListener('message',e=>{if(e.data&&e.data.k==='data')window.__r=e.data.t});"
+                    + "var f1=document.createElement('iframe');f1.src='data:text/html,<script>parent.postMessage({k:\"data\",t:typeof window.__caobaBoveda},\"*\")<\\/script>';document.body.appendChild(f1);'ok'");
+            assertTrue("el iframe no respondió", Web.esperar(wv, "window.__r!==null", 15000));
+            String data = Web.js(wv, "window.__r");
+            Log.i("CaobaPrueba", "iframe data: " + data);
             assertEquals("un iframe de otro origen no debe recibir los datos", "undefined", data);
         }
     }

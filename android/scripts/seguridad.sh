@@ -12,11 +12,16 @@ FALLAS=0
 API=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
 SUM=${GITHUB_STEP_SUMMARY:-/dev/null}
 echo "## Emulador API $API" >> "$SUM"
+WV=$(adb shell dumpsys webviewupdate | grep -m1 -i "Current WebView package" | tr -d '\r' | sed 's/^ *//')
+echo "WebView del emulador: $WV"; echo "- WebView del emulador: $WV" >> "$SUM"
 bien(){ echo "::notice title=API $API · $1::$2"; echo "- ✅ $1: $2" >> "$SUM"; echo "BIEN $1: $2" >> resultados/resumen.txt; }
 mal(){ echo "::error title=API $API · $1::$2"; echo "- ❌ $1: $2" >> "$SUM"; echo "MAL $1: $2" >> resultados/resumen.txt; FALLAS=$((FALLAS+1)); }
 instalar(){ local out; out=$(adb install "$@" 2>&1); echo "$out" | tail -2; echo "$out" | grep -q Success; }
 dato(){ adb shell dumpsys package $P | grep -m1 "$1" | tr -d '\r' | sed 's/^ *//'; }
-instrumentar(){ local n=$1; adb shell am instrument -w -e class "$2" $R | tee "resultados/$n.txt"; grep -q "^OK (" "resultados/$n.txt"; }
+instrumentar(){ local n=$1; adb logcat -c; adb shell am instrument -w -e class "$2" $R | tee "resultados/$n.txt"
+  adb logcat -d -s CaobaPrueba:I | grep CaobaPrueba | tee "resultados/$n-log.txt"
+  if grep -q "Process crashed" "resultados/$n.txt"; then echo "--- cierre inesperado ($n) ---"; adb logcat -d -b crash | tail -60; adb logcat -d '*:E' | tail -80; fi
+  grep -q "^OK (" "resultados/$n.txt"; }
 adb shell settings put global window_animation_scale 0 || true
 
 # ---------- 1 · Release firmado ----------
@@ -65,23 +70,34 @@ if instalar apks/viejo.apk; then
   if [ "${N0:-0}" -ge 2 ]; then bien "Versión anterior con texto plano" "$N0 archivos con los datos ficticios (localStorage y Preferences)"; else mal "Versión anterior con texto plano" "solo $N0 archivos: la siembra no funcionó"; cat resultados/antes.txt; fi
 else mal "Versión anterior" "no se instaló"; fi
 if instalar -r apks/nuevo.apk && instalar -r -t apks/prueba.apk; then bien "Versión nueva encima de la anterior" "misma firma, sin reinstalar"; else mal "Versión nueva encima" "Android la rechazó"; fi
-if instrumentar fase1 com.caobafinanzas.app.boveda.MigracionTest#fase1Migracion; then bien "Migración" "cifrada, hash verificado, texto plano borrado de localStorage y Preferences, purga programada"; else mal "Migración" "ver resultados/fase1.txt"; fi
-adb shell am force-stop $P; sleep 2
-if instrumentar fase2 com.caobafinanzas.app.boveda.MigracionTest#fase2Purga; then bien "Purga física" "0 archivos con los datos ficticios en texto plano; preferencias restauradas"; else mal "Purga física" "ver resultados/fase2.txt"; fi
-adb shell am force-stop $P
-adb exec-out run-as $P tar c . > resultados/despues.tar 2>/dev/null
-N1=$(python3 resultados/buscar.py resultados/despues.tar | tee resultados/despues.txt | tail -1)
-if [ "${N1:-1}" = "0" ]; then bien "Revisión externa de todos los archivos de la app" "0 coincidencias (UTF-8 y UTF-16)"; else mal "Revisión externa" "$N1 archivos con texto plano"; cat resultados/despues.txt; fi
-if instalar -r apks/nuevo.apk; then
-  if instrumentar fase3 com.caobafinanzas.app.boveda.MigracionTest#fase3Actualizacion; then bien "Actualización con bóveda" "los datos cifrados siguen después de instalar encima"; else mal "Actualización con bóveda" "ver resultados/fase3.txt"; fi
-else mal "Actualización con bóveda" "Android rechazó la instalación encima"; fi
+instrumentar fase1 com.caobafinanzas.app.boveda.MigracionTest#fase1Migracion; R1=$?
+SOP=$(adb shell run-as $P cat files/prueba-soporte.txt 2>/dev/null | tr -d '\r')
+if [ "$SOP" = "no" ]; then
+  # WebView sin DOCUMENT_START_SCRIPT / WEB_MESSAGE_LISTENER: la bóveda no se activa; lo correcto es que nada se pierda
+  [ $R1 -eq 0 ] && bien "WebView sin soporte: bóveda inactiva" "comportamiento previsto; datos intactos en texto plano, como antes" || mal "WebView sin soporte" "ver resultados/fase1.txt"
+  adb shell am force-stop $P
+  instrumentar fase2 com.caobafinanzas.app.boveda.MigracionTest#fase2Purga && bien "WebView sin soporte: segundo arranque" "datos intactos" || mal "WebView sin soporte: segundo arranque" "ver resultados/fase2.txt"
+  instalar -r apks/nuevo.apk && instrumentar fase3 com.caobafinanzas.app.boveda.MigracionTest#fase3Actualizacion && bien "WebView sin soporte: actualización" "datos intactos" || mal "WebView sin soporte: actualización" "ver resultados/fase3.txt"
+else
+  [ $R1 -eq 0 ] && bien "Migración" "cifrada, hash verificado, texto plano borrado de localStorage y Preferences, purga programada" || mal "Migración" "ver resultados/fase1.txt"
+  adb shell am force-stop $P; sleep 2
+  if instrumentar fase2 com.caobafinanzas.app.boveda.MigracionTest#fase2Purga; then bien "Purga física" "0 archivos con los datos ficticios en texto plano; preferencias restauradas"; else mal "Purga física" "ver resultados/fase2.txt"; fi
+  adb shell am force-stop $P
+  adb exec-out run-as $P tar c . > resultados/despues.tar 2>/dev/null
+  N1=$(python3 resultados/buscar.py resultados/despues.tar | tee resultados/despues.txt | tail -1)
+  if [ "${N1:-1}" = "0" ]; then bien "Revisión externa de todos los archivos de la app" "0 coincidencias (UTF-8 y UTF-16)"; else mal "Revisión externa" "$N1 archivos con texto plano"; cat resultados/despues.txt; fi
+  if instalar -r apks/nuevo.apk; then
+    if instrumentar fase3 com.caobafinanzas.app.boveda.MigracionTest#fase3Actualizacion; then bien "Actualización con bóveda" "los datos cifrados siguen después de instalar encima"; else mal "Actualización con bóveda" "ver resultados/fase3.txt"; fi
+  else mal "Actualización con bóveda" "Android rechazó la instalación encima"; fi
+fi
 
 # ---------- 3 · Pruebas instrumentadas ----------
 if instrumentar boveda com.caobafinanzas.app.boveda.BovedaTest; then bien "Bóveda (Keystore real)" "$(grep '^OK (' resultados/boveda.txt)"; else mal "Bóveda" "ver resultados/boveda.txt"; fi
 if instrumentar respaldos com.caobafinanzas.app.widgets.RespaldosTest; then bien "Respaldos temporales" "se borran los de más de 10 minutos"; else mal "Respaldos temporales" "ver resultados/respaldos.txt"; fi
-adb logcat -c
-if instrumentar inyeccion com.caobafinanzas.app.boveda.InyeccionTest; then bien "Inyección limitada al origen de la app" "iframe data: sin datos; navegar afuera no sale de https://localhost"; else mal "Inyección por origen" "ver resultados/inyeccion.txt"; fi
-adb logcat -d -s CaobaPrueba:I | tee resultados/inyeccion-log.txt | tail -5
+for M in soloElOrigenDeLaAppRecibeLosDatos iframeDeOtroOrigenNoRecibeLosDatos navegarAfueraNoSaleDeLaApp; do
+  adb shell am force-stop $P
+  if instrumentar "iny-$M" "com.caobafinanzas.app.boveda.InyeccionTest#$M"; then bien "Inyección · $M" "$(tr '\n' ' ' < resultados/iny-$M-log.txt | cut -c1-220)"; else mal "Inyección · $M" "ver resultados/iny-$M.txt"; fi
+done
 adb shell am force-stop $P
 if instrumentar widgets com.caobafinanzas.app.widgets.WidgetCapturaTest; then bien "Widgets" "las capturas de todos los tamaños pasan"; else mal "Widgets" "ver resultados/widgets.txt"; fi
 
