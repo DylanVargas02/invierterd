@@ -59,6 +59,7 @@ y los avisos. La tarea «Pruebas» las corre en cada push junto con las de la ap
 |---|---|---|
 | `bcrd_tipo_cambio` | BCRD | Dólar de referencia, compra y venta (diario, promedios, fin de período) |
 | `bcrd_notas` | BCRD | Subastas de Notas del Banco Central |
+| `bcrd_notas_resultados` | BCRD | Resultados de la última subasta de Notas el mismo día (PDF `notas_resultados.pdf`). Se publica como fuente `bcrd_notas`, con la misma clave que el Excel histórico, que la trae una semana después. Ver «Resultados de Notas el mismo día». |
 | `bcrd_notas_convocatoria` | BCRD | Convocatoria de la próxima subasta de Notas (PDF). No es un lote: se escribe en `datos/notas_convocatoria.json`, que la app lee directo. Solo la reemplaza una convocatoria igual o más reciente. |
 | `bcrd_tpm` | BCRD | Tasa de política monetaria y facilidades permanentes |
 | `bcrd_ipc_general`, `bcrd_ipc_subyacente` | BCRD | IPC e inflación |
@@ -68,6 +69,19 @@ y los avisos. La tarea «Pruebas» las corre en cada push junto con las de la ap
 | `sipen` | SIPEN | Rentabilidad, patrimonio y afiliados de los fondos de pensiones |
 | `adosafi` | ADOSAFI (privada) | Rendimientos y patrimonio de fondos de inversión |
 | `simv_fondos_cerrados` | SIMV | Valor cuota de fondos cerrados (carga manual: la SIMV bloquea descargas automáticas) |
+
+## Resultados de Notas el mismo día
+- El BCRD publica `notas_resultados.pdf` la tarde de cada subasta; el Excel histórico la incluye alrededor de una semana
+  después. `bcrd_notas_resultados.py` lee el PDF y publica las filas en la misma tabla (`subastas_notas`).
+- El PDF no trae cupón, liquidación ni plazo en años: salen de la convocatoria de esa subasta (`datos/notas_convocatoria.json`)
+  y del plazo que el Excel dio a ese ISIN en su subasta anterior (para un ISIN nuevo, el plazo de la emisión). Si la
+  convocatoria guardada no es la de esa subasta, falla y no publica.
+- Se descarga con `?v=` (anti-caché): el 9 dic 2026 el CDN devolvía sin parámetro la subasta del 2 dic.
+- Su instantánea (`datos/bcrd_notas_resultados.csv`) acumula las subastas: el PDF solo trae la última.
+- Cuando llega el Excel, `conciliar` quita del lote las subastas ya publicadas desde el PDF que coinciden salvo redondeo
+  (valor nominal ±0.05 millones, rendimiento ±0.0000005 %, precio de corte ±0.000000005 %; «Desierta» = sin adjudicación),
+  para no abrir cada semana un pendiente «subasta cambiada en la fuente». Lo que difiere de verdad sigue entrando y queda
+  como pendiente. Comprobado con la subasta del 2 dic 2026: PDF y Excel dan la misma clave y los mismos valores.
 
 ## Estructura
 - `caoba_mercado/nucleo.py`: modelo común (series, observaciones, pendientes) y validaciones.
