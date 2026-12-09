@@ -2,15 +2,6 @@
  "formato": 1,
  "lotes": [
   {
-   "id": "20261127T224416_bcrd_ipc_subyacente_c5b5f1f4",
-   "archivo": "20261127T224416_bcrd_ipc_subyacente_c5b5f1f4.json",
-   "sha256": "cfd7382ec27d7a4c2be58e95bffc87067d8e3ad444abbe3cedf6e7002072e9aa",
-   "fuente": "bcrd_ipc",
-   "documento": "bcrd_ipc_subyacente",
-   "nuevas": 1288,
-   "cambiadas": 0
-  },
-  {
    "id": "20261127T224416_bcrd_tbm_pasiva_dop_0a39c87f",
    "archivo": "20261127T224416_bcrd_tbm_pasiva_dop_0a39c87f.json",
    "sha256": "70a90e2dea74aac483189b7f428f29dcba2cb0df15016dfbda681d02b20ce257",
@@ -540,6 +531,15 @@
    "documento": "bcrd_tbm_pasiva_usd",
    "nuevas": 9,
    "cambiadas": 0
+  },
+  {
+   "id": "20261209T190014_bcrd_tipo_cambio_3170fa71",
+   "archivo": "20261209T190014_bcrd_tipo_cambio_3170fa71.json",
+   "sha256": "7a65cf6c605d39db4251473c8cabfaa7d4438434862b81e0e02136e368f85d12",
+   "fuente": "bcrd_tipo_cambio",
+   "documento": "bcrd_tipo_cambio",
+   "nuevas": 0,
+   "cambiadas": 3
   }
  ],
  "corridas": [
@@ -2574,24 +2574,43 @@
      "fin": "2026-12-09T18:50:16-04:00"
     }
    ]
+  },
+  {
+   "id": "20261209T190014",
+   "inicio": "2026-12-09T19:00:14-04:00",
+   "fin": "2026-12-09T19:00:14-04:00",
+   "resultados": [
+    {
+     "fuente": "bcrd_tipo_cambio",
+     "documento": "bcrd_tipo_cambio",
+     "inicio": "2026-12-09T19:00:14-04:00",
+     "rechazados": 0,
+     "estado": "exito",
+     "lote": "20261209T190014_bcrd_tipo_cambio_3170fa71",
+     "nuevos": 0,
+     "modificados": 3,
+     "mensaje": "0 nuevos, 3 cambiados, 0 no publicados por validación, 3 pendientes.",
+     "fin": "2026-12-09T19:00:14-04:00"
+    }
+   ]
   }
  ],
  "estado": {
   "bcrd_tipo_cambio": {
    "fuente": "bcrd_tipo_cambio",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-12-09T18:50:14-04:00",
-   "sha256": "9391873c53685c1ed062ba38c2180d66c415513040a565d033d55232f86f2aa9",
-   "bytes": 359402,
+   "ultima_consulta": "2026-12-09T19:00:14-04:00",
+   "sha256": "3170fa71529ce012771fc69249b406bc1e304bcfe942b2121c63a1694f9e5734",
+   "bytes": 359381,
    "ultima_observacion": "2026-12-08",
    "estado": "al_dia",
-   "mensaje": "2 nuevos, 3 cambiados, 0 no publicados por validación, 3 pendientes.",
+   "mensaje": "0 nuevos, 3 cambiados, 0 no publicados por validación, 3 pendientes.",
    "frecuencia": "diaria (días laborables)",
    "cache": {
-    "etag": "0x8DF55718DB84E94",
-    "last_modified": "Tue, 08 Dec 2026 21:23:50 GMT"
+    "etag": "0x8DF55738FCFB06D",
+    "last_modified": "Tue, 08 Dec 2026 21:38:13 GMT"
    },
-   "ultima_novedad": "2026-12-09T18:50:14-04:00",
+   "ultima_novedad": "2026-12-09T19:00:14-04:00",
    "salud": "al_dia",
    "dias_sin_novedad_max": 5
   },
@@ -2795,5 +2814,5 @@
    "mensaje": "La convocatoria no cambió."
   }
  },
- "actualizado": "2026-12-09T18:50:16-04:00"
+ "actualizado": "2026-12-09T19:00:14-04:00"
 }
