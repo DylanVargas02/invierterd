@@ -1,7 +1,7 @@
 /* ---------- Respaldo: exportar e importar tus datos en un archivo ----------
    Sirve para pasar los datos de la web a la app Android sin crear cuenta, y como copia de seguridad.
    El archivo contiene tus finanzas: guárdalo en un lugar seguro. */
-function backupJSON(){const d=JSON.parse(JSON.stringify(S));delete d.onbDraft;delete d._owner;delete d._synced;return JSON.stringify({app:'caoba',formato:1,exportado:new Date().toISOString(),datos:d},null,1)}
+function backupJSON(){const d=JSON.parse(JSON.stringify(S));delete d.onbDraft;delete d._owner;delete d._synced;delete d._rev;return JSON.stringify({app:'caoba',formato:1,exportado:new Date().toISOString(),datos:d},null,1)}
 async function exportBackup(){
   if(S.example){toast('Estás viendo datos de ejemplo: no hay nada que respaldar');return}
   const name='caoba-respaldo-'+isoLocal(new Date())+'.json',txt=backupJSON();
@@ -20,7 +20,7 @@ function importBackup(){
         <p class="lead-s">Reemplaza los datos de este teléfono. ${S.example?'':'Podrás deshacerlo justo después.'}</p>
         <div class="form"><button class="btn" type="button" id="bkYes">Sí, restaurar</button><button class="btn ghost" type="button" id="bkNo">Cancelar</button></div></div>`,'var(--brand)');
       $('#bkNo').onclick=close;
-      $('#bkYes').onclick=()=>{const prev=S.example?null:JSON.stringify(S),keep={theme:S.theme};S=Object.assign({},d,{example:false,theme:d.theme!==undefined?d.theme:keep.theme,onbDismissed:true});
+      $('#bkYes').onclick=()=>{const prev=S.example?null:JSON.stringify(S),keep={theme:S.theme};S=Object.assign({},d,{_owner:S._owner,_synced:S._synced,_rev:S._rev,example:false,theme:d.theme!==undefined?d.theme:keep.theme,onbDismissed:true});
         normalizeS();S._upd=Date.now();save();close();closeOnbLayer();setView('resumen');render();track('respaldo_importado');
         if(prev){const t=document.createElement('div');t.className='toast';t.innerHTML='Respaldo restaurado <button type="button" class="link-btn" id="bkUndo">Deshacer</button>';document.body.appendChild(t);
           $('#bkUndo').onclick=()=>{S=JSON.parse(prev);normalizeS();save();render();t.remove();toast('Se recuperaron tus datos anteriores')};setTimeout(()=>t.remove(),9000)}

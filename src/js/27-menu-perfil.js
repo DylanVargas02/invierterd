@@ -7,10 +7,25 @@ PROF_IC.persona='<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.6 3.6-5.5 6
 const MAILS_KEY=KEY+'.correos';
 const knownMails=()=>{try{return JSON.parse(localStorage.getItem(MAILS_KEY)||'[]').filter(e=>okMail(e)).slice(0,5)}catch(e){return []}};
 function rememberMail(e){if(!e)return;try{const L=[e,...knownMails().filter(x=>x!==e)].slice(0,5);localStorage.setItem(MAILS_KEY,JSON.stringify(L))}catch(x){}}
-async function signOutHere(msg){
-  try{if(sbUser&&!S.example&&(S._upd||0)>(S._synced||0))await pushNow()}catch(e){}
+/* Si quedan cambios sin guardar en la cuenta (sin conexión o con cambios de otro dispositivo), no se borra nada:
+   se avisa y la persona decide. Devuelve true solo si la sesión se cerró. */
+async function signOutHere(msg,force){
+  if(!force&&sbUser&&!S.example&&isDirty()){try{await pushNow()}catch(e){}if(isDirty()){openUnsaved(msg);return false}}
   try{const c=await sbClient();await c.auth.signOut()}catch(e){}
-  sbUser=null;loginFor='';isAdm=false;wipeLocal();widgetClear();close();render();if(msg)toast(msg);
+  sbUser=null;loginFor='';isAdm=false;clearTimeout(retryT);conflictRow=null;pendingRemote=null;wipeLocal();widgetClear();close();render();if(msg)toast(msg);
+  return true;
+}
+function openUnsaved(msg){
+  const conf=syncState==='conflict';
+  sheet(`<h3>Tienes cambios sin guardar en tu cuenta</h3><div class="form"><p class="lead-s">${conf?'Tu cuenta tiene cambios de otro dispositivo y este dispositivo tiene cambios propios.':'No se pudieron subir porque no hay conexión con tu cuenta.'} Si cierras sesión ahora, esos cambios se borran de este dispositivo.</p>
+    <button class="btn" type="button" id="usRetry">${conf?'Elegir qué datos usar':'Intentar guardar de nuevo'}</button>
+    <button class="btn ghost" type="button" id="usCopy">Descargar una copia de este dispositivo</button>
+    <button class="btn ghost" type="button" id="usNo">No cerrar sesión</button>
+    <button class="link-btn danger" type="button" id="usOut">Cerrar sesión y borrar estos cambios</button></div>`,'var(--brand)');
+  $('#usRetry').onclick=async()=>{if(conf&&conflictRow){close();conflictShown=false;openConflict(conflictRow);return}close();retryN=0;if(await pushNow())signOutHere(msg);else if(syncState!=='conflict')toast('Todavía no hay conexión. Tus cambios siguen en este dispositivo.')};
+  $('#usCopy').onclick=()=>exportBackup();
+  $('#usNo').onclick=close;
+  $('#usOut').onclick=()=>signOutHere(msg,true);
 }
 function openMeMenu(){
   ensureProfiles();const P=S.profiles,act=activeProfile(),who=sbUser&&sbUser.email,nm=(S.name||'').trim();
@@ -38,6 +53,6 @@ function openOtherMail(){
     ${L.length?`<h4 class="menu-g">Usados en este teléfono</h4><div class="menu">${L.map(e=>`<button type="button" class="menu-r" data-mail="${esc(e)}"><span class="menu-ic" style="--mc:var(--brand)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><b>${esc(e)}</b><small>Te pediremos la contraseña o un código</small></span>${chev}</button>`).join('')}</div>`:''}
     <button class="btn" type="button" id="omNew">${L.length?'Usar otro correo':'Continuar'}</button><button class="btn ghost" type="button" id="omNo">Cancelar</button>
     <p class="hint">Caoba recuerda solo los correos, nunca las contraseñas.</p></div>`,'var(--brand)');
-  const go=async e=>{await signOutHere();accCtx='entrar';accOrigen='otro_correo';accMode='otp';accStep={email:e||'',sent:false};openAccount()};
+  const go=async e=>{if(!(await signOutHere()))return;accCtx='entrar';accOrigen='otro_correo';accMode='otp';accStep={email:e||'',sent:false};openAccount()};
   document.querySelectorAll('[data-mail]').forEach(b=>b.onclick=()=>go(b.dataset.mail));$('#omNew').onclick=()=>go('');$('#omNo').onclick=openMeMenu;
 }

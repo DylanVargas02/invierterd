@@ -19,7 +19,7 @@ function sheet(html,accent){
   wireMoney($('#layer'));wireEnt($('#layer'));
   const f=$('#layer input,#layer select');if(f)f.focus();else{sh.tabIndex=-1;sh.focus({preventScroll:true})}
 }
-function close(){if(!$('#layer').firstChild)return;$('#layer').innerHTML='';const o=sheetOpener;sheetOpener=null;if(o&&o.isConnected&&o.focus)try{o.focus({preventScroll:true})}catch(e){}}
+function close(){if(!$('#layer').firstChild)return;$('#layer').innerHTML='';syncOnClose();const o=sheetOpener;sheetOpener=null;if(o&&o.isConnected&&o.focus)try{o.focus({preventScroll:true})}catch(e){}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const isoLocal=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>isoLocal(new Date());
