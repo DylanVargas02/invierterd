@@ -81,7 +81,7 @@ function perRange(k){
     case 'm3':return [new Date(y,m-2,1).getTime(),end];
     case 'm6':return [new Date(y,m-5,1).getTime(),end];
     case 'y1':return [new Date(y,m-11,1).getTime(),end];
-    case 'todo':{const all=[...S.expenses,...S.incomes].map(x=>x.date);const a=all.length?Math.min(...all):sod;return [new Date(new Date(a).getFullYear(),new Date(a).getMonth(),1).getTime(),Math.max(end,...all)]}
+    case 'todo':{/* Un recorrido, sin Math.min(...lista): con listas enormes el «...» rompe la pila */let lo=Infinity,hi=end;for(const L of [S.expenses,S.incomes])for(const x of L){if(x.date<lo)lo=x.date;if(x.date>hi)hi=x.date}const a=lo===Infinity?sod:lo;return [new Date(new Date(a).getFullYear(),new Date(a).getMonth(),1).getTime(),hi]}
     case 'fechas':{const f=perC.from?parseDate(perC.from)-DAY/2:sod-29*DAY,t=perC.to?parseDate(perC.to)+DAY/2-1:end;return [Math.min(f,t),Math.max(f,t)]}
     default:return [sod-29*DAY,end];
   }

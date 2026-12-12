@@ -307,3 +307,61 @@ Medidos con `tools/perf/medir.js --cpu 4 --runs 5` (mediana), salvo donde se ind
 - **Etapa 3 (PR 6, sin fusionar)** toca `00-estado.js`, `09-nube.js`, `22-nativo.js`, `27-menu-perfil.js` y `99-arranque.js`. Las mejoras de guardado y sincronización (P4, P5, P6, P10) esperan a que se fusione.
 - **Seguridad (rama `seguridad`, aplazada)** toca los mismos archivos: no se tocan aquí.
 - **PR 5 (subasta BCRD)** puede tocar Mercado: revisar antes de la fase 4.
+
+---
+
+# Fase 1 · Volumen — resultados (12 de diciembre de 2026)
+
+Aprobada por Dylan el 11/12. Sin merge.
+
+## Cambios
+| Archivo | Cambio |
+|---|---|
+| `src/js/11-graficos-flujo.js` | Gastos/Ingresos («Mes», «Año», «Período», por categoría o por cuenta): las filas de cada grupo se crean **al abrirlo**. Los grupos que la persona dejó abiertos (`openCat`) se dibujan con sus filas como antes. Al abrir uno, se enlazan sus filas para editar (`bindEdit`). |
+| `src/js/10-resumen.js` | `snapshot()` se separa en `totals(t)` (lo que crece en vivo) + `snapFixed()` (préstamos, tarjetas, gastos del mes). Mismas fórmulas, mismo resultado. |
+| `src/js/14-ajustes-bucles.js` | El bucle en vivo del Resumen reutiliza `snapFixed()` y solo recalcula lo que crece. Se recalcula con cada `render()`, al cambiar el día y con cualquier `save()` (`S._upd`), moneda base o tasa. |
+| `src/js/03-credito.js` | `render()` invalida esa parte fija (`liveFix=null`). |
+| `src/js/02-navegacion-graficos.js` | Rango «todo»: mínimo y máximo con un recorrido en vez de `Math.min(...lista)`; mismo resultado en 2.000 casos aleatorios y ya no falla con 200.000 movimientos. |
+| `tests/web/rendimiento.js` | Prueba nueva (7 comprobaciones) con 20.000 movimientos. |
+| `tools/perf/cifras.js` | Guardia de precisión: texto visible de 68 pantallas con la hora fija. |
+| `tools/perf/medir.js` | Fecha fija opcional en `estado()` y aviso si la página se recarga sola durante una corrida. |
+| `index.html`, `sw.js`, `version.json` | Compilados con `tools/build.py`, como en cada cambio de `src/`. |
+
+No se tocó ningún archivo de la etapa 3 ni de la rama `seguridad` (`00-estado`, `09-nube`, `22-nativo`, `27-menu-perfil`, `99-arranque`).
+
+## Precisión
+`tools/perf/cifras.js` antes y después: **68 de 68 pantallas idénticas, carácter por carácter** (ejemplo, 1.000, 5.000 y 20.000 movimientos; Resumen, «Ver más», «1 año», Gastos mes/año/año anterior con todos los grupos abiertos, por cuenta, gráfico anual, Ingresos con intereses en vivo, Cuentas, Inversión, y las vistas en vivo 1 s después).
+
+## Pruebas
+- `tests/web/run.sh`: **512 de 515**. Las 3 fallas (`mercado2`: «Notas vigentes con rendimiento listadas», en 390 y 1440 px; `v3`: «intereses estimados») **también fallan en `main` sin estos cambios**: empezaron al pasar la fecha al 12/12 (las pruebas calculan lo esperado con la fecha del día y la copia de datos de prueba es fija). No se corrigen aquí; quedan anotadas como pruebas que dependen de la fecha.
+- `tests/web/rendimiento.js`: 7 de 7.
+
+## Medición (CPU ×4, `main` y fase 1 alternados en la misma sesión, 6 corridas cada uno, mediana)
+| Métrica | ejemplo: main → fase 1 | 1000: main → fase 1 | 5000: main → fase 1 | 20000: main → fase 1 |
+|---|---|---|---|---|
+| Gastos «Año» | 30.0 → 25.8 | 43.6 → 33.0 | 83.5 → 36.4 | 251.5 → 59.4 |
+| Reposo Resumen ms/s | 14.6 → 13.8 | 20.0 → 15.3 | 29.9 → 16.2 | 73.5 → 17.3 |
+| Pestaña Resumen | 39.8 → 37.2 | 45.9 → 44.8 | 48.2 → 52.4 | 76.2 → 73.8 |
+| Pestaña Movimientos | 40.0 → 42.7 | 44.8 → 42.2 | 55.1 → 59.0 | 82.3 → 75.8 |
+| Resumen «Ver más» | 43.6 → 34.2 | 45.0 → 46.8 | 58.2 → 60.1 | 69.8 → 72.7 |
+| Resumen «1 año» | 29.7 → 30.6 | 41.1 → 41.8 | 48.9 → 50.0 | 77.2 → 76.9 |
+| Gráfico «Anual» | 22.5 → 22.2 | 30.2 → 28.9 | 41.5 → 39.4 | 71.1 → 68.4 |
+| Gastos→Ingresos | 28.4 → 29.8 | 35.6 → 33.9 | 36.0 → 36.5 | 44.5 → 43.9 |
+| TBT 5 s | 236.0 → 245.0 | 238.5 → 237.0 | 255.0 → 248.0 | 313.5 → 320.0 |
+| DCL | 556.2 → 561.3 | 572.7 → 592.1 | 617.9 → 605.9 | 770.7 → 795.7 |
+| Memoria JS MB | 5.4 → 5.7 | 6.7 → 6.6 | 7.4 → 8.2 | 13.6 → 10.9 |
+corridas {'main': 24, 'fase1': 24}
+
+(Tiempos en ms salvo donde se indica. Datos crudos en `tools/perf/resultados/fase1/`.)
+
+## Contra los criterios de la sección 10
+| Criterio | Meta | Resultado |
+|---|---|---|
+| Gastos «Año», 20k | ≤ 80 ms · ≤ 3.000 nodos | **59 ms · 409 nodos** ✅ |
+| Resumen en reposo, 20k | ≤ 20 ms/s | **17,3 ms/s** ✅ |
+| Resumen en reposo, ejemplo | ≤ 8 ms/s | 13,8 ms/s ❌ — con pocos datos el costo restante es actualizar el texto en pantalla 10 veces por segundo, no el cálculo. Se revisa en la fase 2 junto con el render |
+| Toques ≤ 50 ms a 20k | ≤ 50 ms | Sin cambio (68–77 ms): es la fase 2 (render completo en cada toque) |
+| Arranque, memoria | sin empeorar | Igual dentro del ruido; memoria JS a 20k baja de 13,6 a 10,9 MB |
+
+## Nota de método
+Una primera comparación daba el arranque de `main` mucho más rápido. Era un error del banco de pruebas: la copia de `main` servía un `version.json` de otra compilación, la app detectaba «versión nueva» y se recargaba sola, y se medía la segunda carga. Ahora `medir.js` avisa si la página se recarga durante una corrida, y la tabla de arriba se tomó con cada copia y su propio `version.json`. Además, la máquina estaba más lenta el 12/12 que el 11/12 (p. ej. pestaña Movimientos a 20k: 55 ms ayer y 82 ms hoy en el mismo `main`), por eso la comparación válida es la alternada del mismo día y no contra la línea base del día anterior.

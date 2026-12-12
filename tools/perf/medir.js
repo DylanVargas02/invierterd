@@ -18,8 +18,8 @@ const OUT=arg('out',path.join(__dirname,'resultados'));fs.mkdirSync(OUT,{recursi
 
 // ---------- Estado de volumen (semilla fija) ----------
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
-function estado(n){
-  const R=rng(42+n),DAY=864e5,now=Date.now(),id=()=>Math.floor(R()*36**8).toString(36);
+function estado(n,now=Date.now()){
+  const R=rng(42+n),DAY=864e5,id=()=>Math.floor(R()*36**8).toString(36);
   const ents=['Banco Popular','Banco BHD','Banreservas','Scotiabank','APAP','Banco Santa Cruz'];
   const acc=[];for(let i=0;i<8;i++)acc.push({id:id(),name:'Cuenta '+(i+1),entity:ents[i%6],type:i%3===2?'Cuenta corriente':'Cuenta de ahorro',cur:i%4===3?'USD':'DOP',principal:50000+i*10000,rate:i%2?0.5:0,start:now-1200*DAY,months:1,open:true,isr:true,liquid:true});
   const inv=[];const IT=['Certificado','Fondo de inversión','Bono','Sell Buy Back (SBB)','Mutuo'];for(let i=0;i<10;i++)inv.push({id:id(),name:IT[i%5]+' '+(i+1),entity:ents[(i+2)%6],type:IT[i%5],cur:i%3?'DOP':'USD',principal:100000+i*25000,rate:6+i*0.4,start:now-(30+i*20)*DAY,months:6,due:now+(60+i*15)*DAY,isr:true,liquid:false});
@@ -44,6 +44,7 @@ async function corrida(b,n,run){
   await mock.route(ctx);
   const st=n>0?JSON.stringify(estado(n)):null;
   await ctx.addInitScript(([st])=>{
+    sessionStorage.setItem('perf.cargas',String(+(sessionStorage.getItem('perf.cargas')||0)+1));   // >1 = la página se recargó sola (p. ej. version.json distinto): corrida no válida
     if(!sessionStorage.getItem('perf.init')){sessionStorage.setItem('perf.init','1');
       try{localStorage.clear();const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
         localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0');localStorage.setItem('alcancia.v1.avisoCuenta',t);
@@ -58,7 +59,7 @@ async function corrida(b,n,run){
   await page.waitForTimeout(3500);
   const ini=await page.evaluate(()=>{const nv=performance.getEntriesByType('navigation')[0],p=Object.fromEntries(performance.getEntriesByType('paint').map(e=>[e.name,e.startTime]));
     const lt=window.__lt,tbt=lt.filter(([s])=>s<5000).reduce((a,[,d])=>a+Math.max(0,d-50),0);
-    return {splash:window.__splash,dcl:nv.domContentLoadedEventEnd,load:nv.loadEventEnd,fcp:p['first-contentful-paint'],nLong:lt.length,maxLong:Math.max(0,...lt.map(x=>x[1])),tbt,
+    return {cargas:+sessionStorage.getItem('perf.cargas'),splash:window.__splash,dcl:nv.domContentLoadedEventEnd,load:nv.loadEventEnd,fcp:p['first-contentful-paint'],nLong:lt.length,maxLong:Math.max(0,...lt.map(x=>x[1])),tbt,
       ls:Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k).length])),heap:performance.memory?performance.memory.usedJSHeapSize:null,nodes:document.getElementsByTagName('*').length}});
   // Coste en reposo en Resumen (bucle tickLive cada 100 ms)
   const m=async()=>Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]));
@@ -86,9 +87,10 @@ async function corrida(b,n,run){
   const mreq=reqs.slice(nAntes).filter(r=>/rest\/v1|raw\.githubusercontent/.test(r.u));
   const merc={ms:mreq.length?Math.max(...mreq.map(r=>r.t))-tm:null,solicitudes:mreq.length,kb:mreq.reduce((s,r)=>s+(r.b||0),0)/1024,
     ls:await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k).length])))};
+  const recargas=await page.evaluate(()=>+sessionStorage.getItem('perf.cargas'));if(recargas>1)process.stderr.write(`AVISO: la página se recargó sola (${recargas} cargas); esta corrida no es válida. Revisa que version.json coincida con index.html\n`);
   const fin=await m();
   await ctx.close();
-  return {n,run,ini,idle,tabs,mas,anio,acc,guardar,merc,heapFinal:fin.JSHeapUsedSize,nodosFinal:fin.Nodes,totalMs:Date.now()-t0};
+  return {n,run,recargas,ini,idle,tabs,mas,anio,acc,guardar,merc,heapFinal:fin.JSHeapUsedSize,nodosFinal:fin.Nodes,totalMs:Date.now()-t0};
 }
 module.exports={estado};
 if(require.main===module)(async()=>{
