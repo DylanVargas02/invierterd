@@ -1,13 +1,14 @@
 /* ---------- Foto financiera ---------- */
-function snapshot(t){
-  const T=totals(t);
+function snapshot(t){const T=totals(t);return Object.assign({assets:T.v,ps:T.ps},snapFixed())}
+/* Lo que no crece segundo a segundo (préstamos, tarjetas y gastos del mes). El bucle en vivo lo reutiliza hasta el próximo render() o el cambio de día. */
+function snapFixed(){
   let loans=0,cuotas=0;
   S.loans.forEach(l=>{const st=loanState(l);loans+=conv(st.left,l.cur,S.base);if(st.left)cuotas+=conv(st.cuota,l.cur,S.base)});
   let cards=0,lim=0,mins=0;
   S.cards.forEach(c=>{cards+=conv(c.balance,c.cur,S.base);lim+=conv(c.limit,c.cur,S.base);mins+=conv(minPay(c),c.cur,S.base)});
   const n=new Date();
   const spent=S.expenses.filter(x=>{const d=new Date(x.date);return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()}).reduce((a,x)=>a+conv(x.amt,x.cur,S.base),0);
-  return {assets:T.v,ps:T.ps,loans,cards,debt:loans+cards,cuotas,mins,lim,spent};
+  return {loans,cards,debt:loans+cards,cuotas,mins,lim,spent};
 }
 let netMode='con';
 function netValue(F){return netMode==='con'?F.assets-F.debt:F.assets}

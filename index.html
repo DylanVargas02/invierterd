@@ -3874,7 +3874,7 @@ function perRange(k){
     case 'm3':return [new Date(y,m-2,1).getTime(),end];
     case 'm6':return [new Date(y,m-5,1).getTime(),end];
     case 'y1':return [new Date(y,m-11,1).getTime(),end];
-    case 'todo':{const all=[...S.expenses,...S.incomes].map(x=>x.date);const a=all.length?Math.min(...all):sod;return [new Date(new Date(a).getFullYear(),new Date(a).getMonth(),1).getTime(),Math.max(end,...all)]}
+    case 'todo':{/* Un recorrido, sin Math.min(...lista): con listas enormes el «...» rompe la pila */let lo=Infinity,hi=end;for(const L of [S.expenses,S.incomes])for(const x of L){if(x.date<lo)lo=x.date;if(x.date>hi)hi=x.date}const a=lo===Infinity?sod:lo;return [new Date(new Date(a).getFullYear(),new Date(a).getMonth(),1).getTime(),hi]}
     case 'fechas':{const f=perC.from?parseDate(perC.from)-DAY/2:sod-29*DAY,t=perC.to?parseDate(perC.to)+DAY/2-1:end;return [Math.min(f,t),Math.max(f,t)]}
     default:return [sod-29*DAY,end];
   }
@@ -3947,6 +3947,7 @@ function bindGo(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()
 
 /* ---------- Vistas ---------- */
 function render(){
+  liveFix=null;
   if(S.theme)document.documentElement.setAttribute('data-theme',S.theme);applySkin();
   const TB=TABS.find(t=>t.id===view);if(!['DOP','USD'].includes(S.base))S.base='DOP';document.querySelectorAll('[data-base]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.base===S.base)); $('#viewName').textContent=matchMedia('(min-width:1000px)').matches?(TB.t||TB.n):TB.n;$('#viewName').classList.toggle('long',!!TB.t);
   $('#view').className='v-'+view;renderTabs(); renderNotice(); paintAcc();
@@ -5857,15 +5858,16 @@ function accAviso(origen){
   accCtx='guardar';accOrigen=origen;accMode='otp';accStep={email:'',sent:false};accPromptAt=Date.now();track('aviso_cuenta',{origen});openAccount();
 }
 /* ---------- Foto financiera ---------- */
-function snapshot(t){
-  const T=totals(t);
+function snapshot(t){const T=totals(t);return Object.assign({assets:T.v,ps:T.ps},snapFixed())}
+/* Lo que no crece segundo a segundo (préstamos, tarjetas y gastos del mes). El bucle en vivo lo reutiliza hasta el próximo render() o el cambio de día. */
+function snapFixed(){
   let loans=0,cuotas=0;
   S.loans.forEach(l=>{const st=loanState(l);loans+=conv(st.left,l.cur,S.base);if(st.left)cuotas+=conv(st.cuota,l.cur,S.base)});
   let cards=0,lim=0,mins=0;
   S.cards.forEach(c=>{cards+=conv(c.balance,c.cur,S.base);lim+=conv(c.limit,c.cur,S.base);mins+=conv(minPay(c),c.cur,S.base)});
   const n=new Date();
   const spent=S.expenses.filter(x=>{const d=new Date(x.date);return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()}).reduce((a,x)=>a+conv(x.amt,x.cur,S.base),0);
-  return {assets:T.v,ps:T.ps,loans,cards,debt:loans+cards,cuotas,mins,lim,spent};
+  return {loans,cards,debt:loans+cards,cuotas,mins,lim,spent};
 }
 let netMode='con';
 function netValue(F){return netMode==='con'?F.assets-F.debt:F.assets}
@@ -6234,7 +6236,7 @@ const intYM=(y,ms)=>ms.reduce((x,m)=>x+intIn(+new Date(y,m,1),+new Date(y,m+1,1)
 let intR=null;
 /* ---------- Ingresos y Gastos: Día · Semana · Mes · Año · Período ---------- */
 const FLT_U=[['dia','Día'],['sem','Semana'],['mes','Mes'],['ano','Año'],['per','Período']];
-let flt={gastos:{u:'mes',off:0},ingresos:{u:'mes',off:0}},openCat={};
+let flt={gastos:{u:'mes',off:0},ingresos:{u:'mes',off:0}},openCat={},catRows={};
 try{Object.assign(flt,JSON.parse(localStorage.getItem(KEY+'.flt')||'{}'))}catch(e){}
 function fltRange(f){
   const n=new Date(),y=n.getFullYear(),m=n.getMonth(),sod=new Date(y,m,n.getDate()),o=f.off||0;
@@ -6403,8 +6405,10 @@ function flowView(kind,extra){
   const intGroup=p=>`<details class="cat2 intc" data-oc="${kind}:interes" ${openCat[kind+':interes']?'open':''}><summary><span class="tx-ic ic2 int-ic" style="--ic:var(--grow)">${incSvg('interes')}</span><span class="cat2-n"><b>Intereses ganados</b><small>${IT.length} ${IT.length===1?'inversión':'inversiones'} · en vivo</small></span><span class="cat2-p num">${tot?Math.round(p.v/tot*100):0} %</span><b class="cat2-v num" id="intTot">${esc(fmt(p.v,S.base,2))}</b><span class="chev rot" aria-hidden="true">›</span></summary>
       <div class="cat2-in">${IT.map(({s,v})=>`<button type="button" class="cat-it" data-edit-s="${s.id}"><span class="cat-it-t"><b>${esc(s.name)}</b><small>${esc(s.entity)} · ${s.rate?esc(rateTxt(s)):''}</small></span><span class="cat-it-v num">+<span data-int="${s.id}">${esc(fmt(v,s.cur,4))}</span>${s.cur!==S.base?`<small>≈ ${esc(fmt(conv(v,s.cur,S.base),S.base,0))}</small>`:''}</span></button>`).join('')}
       <p class="hint int-note">Lo que generan tus ahorros e inversiones en este período, ya con ISR si aplica. Se suma solo; no tienes que registrarlo.</p></div></details>`;
-  const grp=(p,ic,key)=>`<details class="cat2" data-oc="${kind}:${by}:${esc(key)}" ${openCat[kind+':'+by+':'+key]?'open':''}><summary>${ic}<span class="cat2-n"><b>${esc(p.n)}</b><small>${p.L.length} ${p.L.length===1?'movimiento':'movimientos'}</small></span><span class="cat2-p num">${tot?Math.round(p.v/tot*100):0} %</span><b class="cat2-v num">${esc(fmt(p.v,S.base,0))}</b><span class="chev rot" aria-hidden="true">›</span></summary>
-      <div class="cat2-in">${p.L.map(row).join('')}</div></details>`;
+  /* Filas de cada grupo bajo demanda: solo se crean al abrir el grupo (con 20.000 movimientos, «Año» pasaba de 25.000 elementos en la página) */
+  const rowsOf=catRows[kind]={};
+  const grp=(p,ic,key)=>{const oc=kind+':'+by+':'+key,on=!!openCat[oc];rowsOf[oc]=()=>p.L.map(row).join('');return `<details class="cat2" data-oc="${kind}:${by}:${esc(key)}" ${on?'open':'data-lazy="1"'}><summary>${ic}<span class="cat2-n"><b>${esc(p.n)}</b><small>${p.L.length} ${p.L.length===1?'movimiento':'movimientos'}</small></span><span class="cat2-p num">${tot?Math.round(p.v/tot*100):0} %</span><b class="cat2-v num">${esc(fmt(p.v,S.base,0))}</b><span class="chev rot" aria-hidden="true">›</span></summary>
+      <div class="cat2-in">${on?p.L.map(row).join(''):''}</div></details>`};
   const list=by==='cuenta'?acc.map(p=>p.int?intGroup(p):grp(p,viaIcon(p.k),p.k||'cash')).join(''):parts.map(p=>p.int?intGroup(p):grp(p,inc?incIc(p.k):catIc(p.k),p.k)).join('');
   return `<div class="flowg"><div class="fg-a"><section class="panel flt">
       <div class="flt-tabs" role="tablist" aria-label="Período">${FLT_U.map(([k,l])=>`<button type="button" role="tab" data-fu="${k}" aria-selected="${f.u===k}">${l}</button>`).join('')}</div>
@@ -6424,7 +6428,8 @@ function bindFlow(kind,rerender){
   document.querySelectorAll('[data-fo]').forEach(b=>b.onclick=()=>{f.off=Math.max(0,(f.off||0)+(+b.dataset.fo));keep()});
   document.querySelectorAll('[data-pf]').forEach(i=>i.onchange=()=>{perC[i.dataset.pf]=i.value;rerender()});
   document.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>{flowBy[kind]=b.dataset.by;try{localStorage.setItem(KEY+'.by',JSON.stringify(flowBy))}catch(e){}rerender()});
-  document.querySelectorAll('details.cat2').forEach(d=>d.ontoggle=()=>{openCat[d.dataset.oc]=d.open});
+  document.querySelectorAll('details.cat2').forEach(d=>d.ontoggle=()=>{openCat[d.dataset.oc]=d.open;
+    if(d.open&&d.dataset.lazy){const k=d.dataset.oc,f=(catRows[k.split(':')[0]]||{})[k];if(f){d.querySelector('.cat2-in').innerHTML=f();delete d.dataset.lazy;bindEdit()}}});
   bindDonut();bindStack(kind,rerender);bindEdit();
 }
 function paydaysHTML(){
@@ -6866,9 +6871,11 @@ function toast(m){clearTimeout(tt);let el=$('.toast');if(!el){el=document.create
 let last=0;
 function fitBig(){document.querySelectorAll('.deep .big').forEach(el=>{el.style.setProperty('--bs','clamp(34px,10.5vw,46px)');const w=el.clientWidth,sw=el.scrollWidth;if(w&&sw>w){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.setProperty('--bs',Math.max(20,Math.floor(fs*w/sw*0.97))+'px')}})}
 let lastLen=0;
+/* Parte fija del Resumen para el bucle en vivo: se recalcula en cada render(), al cambiar el día y con cualquier save() (S._upd), moneda base o tasa */
+let liveFix=null;
 function tickLive(){
   const t=Date.now();
-  if(view==='resumen'){const F=snapshot(t),nb=$('#netBig');if(nb){nb.innerHTML=split(netValue(F),S.base,2);if(nb.textContent.length!==lastLen){lastLen=nb.textContent.length;fitBig()}$('#netA').textContent=fmt(F.assets,S.base,0);const nd=$('#netD');if(nd)nd.textContent=fmt(accts().reduce((a,s)=>a+conv(savValue(s,t),s.cur,S.base),0),S.base,0);S.savings.forEach(s=>{const a=document.querySelector(`[data-sv="${s.id}"]`);if(a)a.textContent=fmt(savValue(s,t),s.cur,2)})}return}
+  if(view==='resumen'){const R=S.rates||{},d=new Date(t).toDateString()+'|'+(S._upd||0)+'|'+S.base+'|'+R.USD+'|'+R.EUR;if(!liveFix||liveFix.d!==d)liveFix={d,s:snapFixed()};const T=totals(t),F=Object.assign({assets:T.v,ps:T.ps},liveFix.s),nb=$('#netBig');if(nb){nb.innerHTML=split(netValue(F),S.base,2);if(nb.textContent.length!==lastLen){lastLen=nb.textContent.length;fitBig()}$('#netA').textContent=fmt(F.assets,S.base,0);const nd=$('#netD');if(nd)nd.textContent=fmt(accts().reduce((a,s)=>a+conv(savValue(s,t),s.cur,S.base),0),S.base,0);S.savings.forEach(s=>{const a=document.querySelector(`[data-sv="${s.id}"]`);if(a)a.textContent=fmt(savValue(s,t),s.cur,2)})}return}
   if(view==='movimientos'&&movSeg==='ingresos'&&intR){const it=$('#intTot');if(it){let sum=0;S.savings.forEach(s=>{const v=intOf(s,intR[0],intR[1]);sum+=conv(v,s.cur,S.base);const e=document.querySelector(`[data-int="${s.id}"]`);if(e)e.textContent=fmt(v,s.cur,4)});
     it.textContent=fmt(sum,S.base,2);const bt=$('#bdnTot');if(bt){if(bt.dataset.b===undefined)bt.dataset.b=String(S.incomes.filter(x=>inR(x,intR)).reduce(sumB,0));bt.textContent=fmt(+bt.dataset.b+sum,S.base,0)}}return}
   if(view!=='inversion')return;
@@ -8040,7 +8047,7 @@ window.addEventListener('online',()=>{if(sbUser&&(S._upd||0)>(S._synced||0))push
 </script>
 
 <script>
-window.CAOBA_BUILD='22043668';
+window.CAOBA_BUILD='2998c4d8';
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&window.__swUpdated)window.__swUpdated()});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>
