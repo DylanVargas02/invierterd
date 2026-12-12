@@ -544,35 +544,6 @@
  ],
  "corridas": [
   {
-   "id": "20261128T135739",
-   "inicio": "2026-11-28T13:57:39-04:00",
-   "fin": "2026-11-28T13:58:43-04:00",
-   "resultados": [
-    {
-     "fuente": "sipen",
-     "documento": "sipen",
-     "inicio": "2026-11-28T13:57:39-04:00",
-     "estado": "exito",
-     "lote": "20261128T135739_sipen_7822e284",
-     "nuevos": 935,
-     "modificados": 0,
-     "mensaje": "935 nuevos, 0 cambiados, 1 pendientes.",
-     "fin": "2026-11-28T13:58:09-04:00"
-    },
-    {
-     "fuente": "adosafi",
-     "documento": "adosafi",
-     "inicio": "2026-11-28T13:58:09-04:00",
-     "estado": "exito",
-     "lote": "20261128T135739_adosafi_59511029",
-     "nuevos": 2475,
-     "modificados": 0,
-     "mensaje": "2475 nuevos, 0 cambiados, 62 pendientes.",
-     "fin": "2026-11-28T13:58:43-04:00"
-    }
-   ]
-  },
-  {
    "id": "20261128T140134",
    "inicio": "2026-11-28T14:01:34-04:00",
    "fin": "2026-11-28T14:02:22-04:00",
@@ -3196,18 +3167,33 @@
      "fin": "2026-12-12T00:07:05-04:00"
     }
    ]
+  },
+  {
+   "id": "20261212T190014",
+   "inicio": "2026-12-12T19:00:14-04:00",
+   "fin": "2026-12-12T19:00:14-04:00",
+   "resultados": [
+    {
+     "fuente": "bcrd_tipo_cambio",
+     "documento": "bcrd_tipo_cambio",
+     "inicio": "2026-12-12T19:00:14-04:00",
+     "estado": "sin_novedad",
+     "mensaje": "El archivo no cambió desde la última consulta.",
+     "fin": "2026-12-12T19:00:14-04:00"
+    }
+   ]
   }
  ],
  "estado": {
   "bcrd_tipo_cambio": {
    "fuente": "bcrd_tipo_cambio",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-12-12T00:06:59-04:00",
+   "ultima_consulta": "2026-12-12T19:00:14-04:00",
    "sha256": "6b79e72bab4b7d2c7c2f9fc26ec08c7c87a9b8c48f5588574d1f608fcecaf291",
    "bytes": 359393,
    "ultima_observacion": "2026-12-11",
    "estado": "al_dia",
-   "mensaje": "4 nuevos, 0 cambiados, 0 no publicados por validación, 3 pendientes.",
+   "mensaje": "El archivo no cambió desde la última consulta.",
    "frecuencia": "diaria (días laborables)",
    "cache": {
     "etag": "0x8DF57CDD9BE211A",
@@ -3428,5 +3414,5 @@
    "mensaje": "ValueError: No hay convocatoria guardada de la subasta del 2026-12-09 (la guardada es del 2026-12-16); sin ella no se conocen el cupón ni la fecha de liquidación"
   }
  },
- "actualizado": "2026-12-12T00:07:05-04:00"
+ "actualizado": "2026-12-12T19:00:14-04:00"
 }

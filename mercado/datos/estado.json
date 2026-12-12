@@ -2,12 +2,12 @@
  "bcrd_tipo_cambio": {
   "fuente": "bcrd_tipo_cambio",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-12T00:06:59-04:00",
+  "ultima_consulta": "2026-12-12T19:00:14-04:00",
   "sha256": "6b79e72bab4b7d2c7c2f9fc26ec08c7c87a9b8c48f5588574d1f608fcecaf291",
   "bytes": 359393,
   "ultima_observacion": "2026-12-11",
   "estado": "al_dia",
-  "mensaje": "4 nuevos, 0 cambiados, 0 no publicados por validación, 3 pendientes.",
+  "mensaje": "El archivo no cambió desde la última consulta.",
   "frecuencia": "diaria (días laborables)",
   "cache": {
    "etag": "0x8DF57CDD9BE211A",
