@@ -33,8 +33,8 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 
 from caoba_mercado import lotes, validaciones  # noqa: E402
-from caoba_mercado.conectores import (adosafi, bcrd_ipc, bcrd_notas, bcrd_notas_convocatoria, bcrd_noticias, bcrd_tasas_bm,  # noqa: E402
-                                      bcrd_tipo_cambio, bcrd_tpm, sb_simbad, sipen)
+from caoba_mercado.conectores import (adosafi, bcrd_ipc, bcrd_notas, bcrd_notas_convocatoria, bcrd_notas_resultados, bcrd_noticias,  # noqa: E402
+                                      bcrd_tasas_bm, bcrd_tipo_cambio, bcrd_tpm, sb_simbad, sipen)
 from caoba_mercado.nucleo import ZONA, sha256  # noqa: E402
 
 TZ = ZoneInfo(ZONA)
@@ -42,6 +42,7 @@ UA = 'Mozilla/5.0 (compatible; CaobaMercado/1.0)'
 GUARDAR_LOTES = 60          # cuántos lotes recientes lista el índice
 PUBLICAR_ESTADO_CADA_H = 6  # aunque no haya novedades, se publica la salud al menos cada tantas horas
 ESPERAS = (5, 15, 45)       # segundos entre reintentos (espera creciente)
+DIR_DATOS = AQUI / 'datos'  # main() la cambia si se usa --salida; la leen los conectores que dependen de otros datos
 
 
 class SinCambios(Exception):
@@ -49,8 +50,10 @@ class SinCambios(Exception):
 
 
 class Fuente:
-    def __init__(self, fuente, url, ext, leer, propia=None, frecuencia='diaria', dias_sin_novedad=5, tiempo_max=300, cada_h=0):
+    def __init__(self, fuente, url, ext, leer, propia=None, frecuencia='diaria', dias_sin_novedad=5, tiempo_max=300, cada_h=0, acumula=False):
         self.fuente, self.url, self.ext, self.leer, self.propia = fuente, url, ext, leer, propia
+        # acumula: la instantánea conserva lo de corridas anteriores (el archivo solo trae lo último, p. ej. una subasta)
+        self.acumula = acumula
         self.frecuencia, self.dias_sin_novedad, self.tiempo_max = frecuencia, dias_sin_novedad, tiempo_max
         self.cada_h = cada_h  # horas mínimas entre consultas (las fuentes mensuales no se consultan cada hora)
 
@@ -61,6 +64,11 @@ FUENTES = {
                                '.xlsx', lambda r, c, u: bcrd_tipo_cambio.leer(r, c, u), frecuencia='diaria (días laborables)', dias_sin_novedad=5),
     'bcrd_notas': Fuente('bcrd_notas', bcrd_notas.URL_ARCHIVO, '.xlsx', lambda r, c, u: bcrd_notas.leer(r, c, dt.datetime.now(TZ).date()),
                          frecuencia='según calendario de subastas', dias_sin_novedad=35, cada_h=3),
+    # Resultados de la última subasta de Notas, el mismo día (el Excel de arriba la trae una semana después).
+    'bcrd_notas_resultados': Fuente('bcrd_notas', bcrd_notas_resultados.URL_ARCHIVO, '.pdf',
+                                    lambda r, c, u: bcrd_notas_resultados.leer(r, c, u, DIR_DATOS, dt.datetime.now(TZ).date()),
+                                    lambda ruta, _hoy: _descargar_sin_cache(bcrd_notas_resultados.url_descarga(dt.datetime.now(TZ)), ruta),
+                                    frecuencia='según calendario de subastas (semanal)', dias_sin_novedad=21, acumula=True),
     'bcrd_tpm': Fuente('bcrd_tpm', bcrd_tpm.URL_ARCHIVO, '.xlsx', lambda r, c, u: bcrd_tpm.leer(r, c, u), frecuencia='mensual', dias_sin_novedad=40, cada_h=6),
     'bcrd_ipc_general': Fuente('bcrd_ipc', bcrd_ipc.URL_GENERAL, '.xls', lambda r, c, u: bcrd_ipc.leer(r, c, 'general', u), frecuencia='mensual', dias_sin_novedad=40, cada_h=6),
     'bcrd_ipc_subyacente': Fuente('bcrd_ipc', bcrd_ipc.URL_SUBYACENTE, '.xlsx', lambda r, c, u: bcrd_ipc.leer(r, c, 'subyacente', u), frecuencia='mensual',
@@ -117,6 +125,11 @@ def descargar(url: str, destino: Path, previo: dict) -> dict:
         except Exception as e:  # noqa: BLE001
             ultimo = e
     raise RuntimeError(f'no se pudo descargar tras {len(ESPERAS) + 1} intentos: {ultimo}')
+
+
+def _descargar_sin_cache(url: str, destino: Path) -> None:
+    """Descarga sin ETag: la URL lleva un parámetro anti-caché distinto cada vez. La huella decide si hay novedad."""
+    descargar(url, destino, {})
 
 
 def con_reintentos(f, *args):
@@ -213,6 +226,8 @@ def main():
     a = ap.parse_args()
     base = Path(a.salida)
     dir_lotes, dir_datos, dir_orig = base / 'lotes', base / 'datos', base / '_originales'
+    global DIR_DATOS
+    DIR_DATOS = dir_datos
     for d in (dir_lotes, dir_datos, dir_orig):
         d.mkdir(parents=True, exist_ok=True)
     ruta_estado = dir_datos / 'estado.json'
@@ -255,6 +270,9 @@ def main():
             else:
                 lote = F.leer(ruta, res['inicio'], F.url)
                 inst = dir_datos / f'{clave}.csv'
+                conciliadas = 0
+                if clave == 'bcrd_notas':  # lo ya publicado desde el PDF del día no se reenvía si solo difiere por redondeo
+                    conciliadas = bcrd_notas_resultados.conciliar(lote, lotes.leer_instantanea(dir_datos / 'bcrd_notas_resultados.csv'))
                 anterior = lotes.leer_instantanea(inst)
                 rechazadas = validaciones.validar(lote, anterior, hoy_dt.date())
                 lj, filas = lotes.armar(lote, anterior, corrida)
@@ -275,9 +293,12 @@ def main():
                     nuevos = r['nuevas'] + r['cambiadas']
                     res.update(estado='exito', lote=nombre, nuevos=r['nuevas'], modificados=r['cambiadas'],
                                mensaje=f'{r["nuevas"]} nuevos, {r["cambiadas"]} cambiados, {len(rechazadas)} no publicados por validación, '
-                                       f'{len(lj["pendientes"])} pendientes.')
+                                       f'{len(lj["pendientes"])} pendientes'
+                                       + (f', {conciliadas} subastas ya publicadas desde el PDF del día.' if conciliadas else '.'))
                     if nuevos:
                         e['ultima_novedad'] = res['inicio']
+                if F.acumula:
+                    filas = {**anterior, **filas}
                 lotes.escribir_instantanea(inst, filas)
                 e.update(sha256=huella, bytes=ruta.stat().st_size, ultima_observacion=r['ultima_observacion'] or e.get('ultima_observacion'))
             e['fallos_seguidos'] = 0
