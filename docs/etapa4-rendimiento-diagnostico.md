@@ -450,3 +450,25 @@ Cumple el criterio de la sección 10 (≤ 50 KB si no hay datos nuevos). Con dat
 
 ## Pruebas
 `tests/web/run.sh` sobre el código unido con la fase 2 y la fase 2 de sincronización: **583 de 585**. Las 2 fallas son las de `mercado2` «Notas vigentes con rendimiento listadas», que dependen de la fecha y también fallan en `main`. `mercadoligero`: 7 de 7.
+
+# Fase 3 · Guardado — resultados (14 de diciembre de 2026)
+
+Aprobada por Dylan el 14/12 («todo aprobado»). Se hizo después de fusionar la fase 2 de sincronización (etapa 3, PR 9) y se coordinó con ese hilo, que revisó los dos cambios en `09-nube.js`.
+
+## Cambios
+| Archivo | Cambio |
+|---|---|
+| `src/js/09-nube.js` (`persistLocal`, `guardarLocal`, `esCupo`) | Antes, si `localStorage` estaba lleno, el guardado fallaba **sin aviso** (con la caché de Mercado pasaba desde ~38.000 movimientos). Ahora los datos de la persona tienen prioridad: se borra la caché de Mercado, que se vuelve a descargar sola, y se reintenta. Si aun así no cabe, aparece un aviso (como mucho uno por minuto, después del aviso de la acción para que no lo tape): «No queda espacio para guardar en este dispositivo…». La copia nativa de Android (`nativeMirror`), `tabSync`, `KEY+'.v'` y `tabRaw` funcionan igual que antes. |
+| `src/js/09-nube.js` (`baseSet`, `pushOnce`) | Después de cada subida a la nube, la base de la fusión guardaba otra copia completa de los datos que se acababan de subir. Esa copia ya era nueva (sale de `cloudData()`) y nadie la modifica, así que ahora se guarda sin copiarla otra vez (`baseSet(rev,data,true)`). En `applyRemote`, `mergeWith` y `pullIfNewer` se sigue copiando, porque ahí los datos pasan a ser el estado de la app. |
+| `tests/web/cupolleno.js` | Prueba nueva (9 comprobaciones). Con el almacenamiento lleno y caché de Mercado, el cambio se guarda y se libera la caché, sin aviso. Sin nada que liberar, aparece el aviso y la app sigue funcionando. Sin errores de JavaScript. |
+
+## Efecto
+- **Pérdida silenciosa de datos:** ya no ocurre. Antes, al llenarse el almacenamiento, los cambios quedaban solo en memoria y se perdían al cerrar, sin aviso. Ahora se libera espacio o la persona recibe el aviso.
+- **Subida a la nube:** cada subida exitosa hace una copia completa menos. Esa copia es la misma operación que `cloudData()` sobre los mismos datos, que en el diagnóstico costó **~50 ms con 20.000 movimientos y CPU ×4**. El camino completo de subida no se pudo medir aquí porque Supabase no es alcanzable desde este entorno.
+
+## No se hizo (y por qué)
+- **Reutilizar el texto de `persistLocal` en `cloudData()`.** Ahorraría otra conversión a texto por subida. Pero si algo cambia el estado entre el guardado y la subida (1,2 s) sin pasar por `save()`, se subiría una versión vieja. No hay forma barata de garantizar que no pase, y es la sincronización de datos financieros, así que no se arriesga.
+- **`nativeMirror`** ya recibía el mismo texto de `persistLocal`. No hacía una conversión extra.
+
+## Pruebas
+`tests/web/run.sh`: **587 de 589**. Las 2 fallas son las de `mercado2` «Notas vigentes con rendimiento listadas», que dependen de la fecha y también fallan en `main`. `sincronizacion` 37/37, `fusion` 21/21, `acct` 49/49, `cupolleno` 9/9.
