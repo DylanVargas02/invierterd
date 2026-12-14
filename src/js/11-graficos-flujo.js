@@ -5,7 +5,7 @@ const intYM=(y,ms)=>ms.reduce((x,m)=>x+intIn(+new Date(y,m,1),+new Date(y,m+1,1)
 let intR=null;
 /* ---------- Ingresos y Gastos: Día · Semana · Mes · Año · Período ---------- */
 const FLT_U=[['dia','Día'],['sem','Semana'],['mes','Mes'],['ano','Año'],['per','Período']];
-let flt={gastos:{u:'mes',off:0},ingresos:{u:'mes',off:0}},openCat={};
+let flt={gastos:{u:'mes',off:0},ingresos:{u:'mes',off:0}},openCat={},catRows={};
 try{Object.assign(flt,JSON.parse(localStorage.getItem(KEY+'.flt')||'{}'))}catch(e){}
 function fltRange(f){
   const n=new Date(),y=n.getFullYear(),m=n.getMonth(),sod=new Date(y,m,n.getDate()),o=f.off||0;
@@ -174,8 +174,10 @@ function flowView(kind,extra){
   const intGroup=p=>`<details class="cat2 intc" data-oc="${kind}:interes" ${openCat[kind+':interes']?'open':''}><summary><span class="tx-ic ic2 int-ic" style="--ic:var(--grow)">${incSvg('interes')}</span><span class="cat2-n"><b>Intereses ganados</b><small>${IT.length} ${IT.length===1?'inversión':'inversiones'} · en vivo</small></span><span class="cat2-p num">${tot?Math.round(p.v/tot*100):0} %</span><b class="cat2-v num" id="intTot">${esc(fmt(p.v,S.base,2))}</b><span class="chev rot" aria-hidden="true">›</span></summary>
       <div class="cat2-in">${IT.map(({s,v})=>`<button type="button" class="cat-it" data-edit-s="${s.id}"><span class="cat-it-t"><b>${esc(s.name)}</b><small>${esc(s.entity)} · ${s.rate?esc(rateTxt(s)):''}</small></span><span class="cat-it-v num">+<span data-int="${s.id}">${esc(fmt(v,s.cur,4))}</span>${s.cur!==S.base?`<small>≈ ${esc(fmt(conv(v,s.cur,S.base),S.base,0))}</small>`:''}</span></button>`).join('')}
       <p class="hint int-note">Lo que generan tus ahorros e inversiones en este período, ya con ISR si aplica. Se suma solo; no tienes que registrarlo.</p></div></details>`;
-  const grp=(p,ic,key)=>`<details class="cat2" data-oc="${kind}:${by}:${esc(key)}" ${openCat[kind+':'+by+':'+key]?'open':''}><summary>${ic}<span class="cat2-n"><b>${esc(p.n)}</b><small>${p.L.length} ${p.L.length===1?'movimiento':'movimientos'}</small></span><span class="cat2-p num">${tot?Math.round(p.v/tot*100):0} %</span><b class="cat2-v num">${esc(fmt(p.v,S.base,0))}</b><span class="chev rot" aria-hidden="true">›</span></summary>
-      <div class="cat2-in">${p.L.map(row).join('')}</div></details>`;
+  /* Filas de cada grupo bajo demanda: solo se crean al abrir el grupo (con 20.000 movimientos, «Año» pasaba de 25.000 elementos en la página) */
+  const rowsOf=catRows[kind]={};
+  const grp=(p,ic,key)=>{const oc=kind+':'+by+':'+key,on=!!openCat[oc];rowsOf[oc]=()=>p.L.map(row).join('');return `<details class="cat2" data-oc="${kind}:${by}:${esc(key)}" ${on?'open':'data-lazy="1"'}><summary>${ic}<span class="cat2-n"><b>${esc(p.n)}</b><small>${p.L.length} ${p.L.length===1?'movimiento':'movimientos'}</small></span><span class="cat2-p num">${tot?Math.round(p.v/tot*100):0} %</span><b class="cat2-v num">${esc(fmt(p.v,S.base,0))}</b><span class="chev rot" aria-hidden="true">›</span></summary>
+      <div class="cat2-in">${on?p.L.map(row).join(''):''}</div></details>`};
   const list=by==='cuenta'?acc.map(p=>p.int?intGroup(p):grp(p,viaIcon(p.k),p.k||'cash')).join(''):parts.map(p=>p.int?intGroup(p):grp(p,inc?incIc(p.k):catIc(p.k),p.k)).join('');
   return `<div class="flowg"><div class="fg-a"><section class="panel flt">
       <div class="flt-tabs" role="tablist" aria-label="Período">${FLT_U.map(([k,l])=>`<button type="button" role="tab" data-fu="${k}" aria-selected="${f.u===k}">${l}</button>`).join('')}</div>
@@ -195,7 +197,8 @@ function bindFlow(kind,rerender){
   document.querySelectorAll('[data-fo]').forEach(b=>b.onclick=()=>{f.off=Math.max(0,(f.off||0)+(+b.dataset.fo));keep()});
   document.querySelectorAll('[data-pf]').forEach(i=>i.onchange=()=>{perC[i.dataset.pf]=i.value;rerender()});
   document.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>{flowBy[kind]=b.dataset.by;try{localStorage.setItem(KEY+'.by',JSON.stringify(flowBy))}catch(e){}rerender()});
-  document.querySelectorAll('details.cat2').forEach(d=>d.ontoggle=()=>{openCat[d.dataset.oc]=d.open});
+  document.querySelectorAll('details.cat2').forEach(d=>d.ontoggle=()=>{openCat[d.dataset.oc]=d.open;
+    if(d.open&&d.dataset.lazy){const k=d.dataset.oc,f=(catRows[k.split(':')[0]]||{})[k];if(f){d.querySelector('.cat2-in').innerHTML=f();delete d.dataset.lazy;bindEdit()}}});
   bindDonut();bindStack(kind,rerender);bindEdit();
 }
 function paydaysHTML(){
