@@ -4042,6 +4042,10 @@ async function restAll(path){
   return out;
 }
 const byDate=(rows,serie)=>rows.filter(o=>o.serie===serie).map(o=>({d:o.fecha_ref,v:+o.valor})).sort((a,b)=>a.d<b.d?-1:1);
+/* Copia local de Mercado (la misma forma de siempre: v6) */
+function mkGuardar(){try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:6,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas:mkt.notas,fondos:mkt.fondos,fobs:mkt.fobs,estado:mkt.estado,macro:mkt.macro,tbm:mkt.tbm,ent:mkt.ent,news:mkt.news,frend:mkt.frend,pen:mkt.pen,salud:mkt.salud,conv:mkt.conv}}))}catch(e){}}
+/* Huella del estado de las fuentes, sin depender del orden en que lleguen las filas */
+const mkEstadoClave=a=>JSON.stringify([...(a||[])].sort((x,y)=>String(x.codigo)<String(y.codigo)?-1:1));
 async function loadMkt(force){
   /* Copia local válida 5 minutos (antes 30): así un dato nuevo del BCRD aparece en la web poco después de cargarse en Supabase.
      Si la copia está atrasada (mkAtraso), se vuelve a pedir cada minuto que la persona mire el Mercado. */
@@ -4049,6 +4053,18 @@ async function loadMkt(force){
   if(mkt.loading||(!force&&mkt.fx&&Date.now()-mkt.at<vida))return;
   if(!canCloud())return;mkt.loading=true;
   try{
+    /* Etapa 4 · fase 4: si la copia es de hoy, primero se pide solo el estado de las fuentes (unos 4 KB). Cada carga de datos
+       nuevos en Supabase actualiza ese estado; si no cambió, no hay nada nuevo y no se vuelve a bajar todo (unos 0,9 MB).
+       Al cambiar el día se baja todo, porque las consultas van por fechas y el estado de las Notas depende del día. */
+    if(!force&&mkt.fx&&Array.isArray(mkt.estado)&&new Date(mkt.at).toDateString()===new Date().toDateString()){
+      const [estado,salud,conv]=await Promise.all([restAll('mkt_estado?select=*'),
+        fetch(MK_SALUD,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+        fetch(MK_CONV,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+      if(mkEstadoClave(estado)===mkEstadoClave(mkt.estado)){
+        Object.assign(mkt,{salud,conv,at:Date.now(),err:''});mkGuardar();widgetSync();mkAlertEval(true);
+        mkt.loading=false;if(view==='mercado')render();return;
+      }
+    }
     const t=new Date(),d5=new Date(t.getFullYear()-5,t.getMonth(),t.getDate()-10),d14=new Date(t.getFullYear(),t.getMonth()-14,1);
     const d3=new Date(t.getFullYear()-3,t.getMonth()-1,1),d10=new Date(t.getFullYear()-10,0,1);
     const [fx,fxm,notas,fondos,fobs,estado,macro,tbm,ent,news,frend,penO,penS,salud,conv]=await Promise.all([
@@ -4071,7 +4087,7 @@ async function loadMkt(force){
     const M={};Object.entries(MKM).forEach(([k,c])=>M[k]=byDate(macro,c));
     const B={};tbm.forEach(o=>{(B[o.serie]=B[o.serie]||[]).push({d:o.fecha_ref,v:+o.valor})});Object.values(B).forEach(a=>a.sort((x,y)=>x.d<y.d?-1:1));
     Object.assign(mkt,{fx:{c:byDate(fx,MKF.c),v:byDate(fx,MKF.v)},fxm:{c:byDate(fxm,MKF.cm),v:byDate(fxm,MKF.vm)},notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:{o:pen,n:penN},salud,conv,at:Date.now(),err:''});
-    try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:6,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas,fondos,fobs,estado,macro:M,tbm:B,ent,news,frend,pen:mkt.pen,salud,conv}}))}catch(e){}
+    mkGuardar();
     widgetSync();
     mkAlertEval(true);
   }catch(e){mkt.err=mkt.fx?'Sin conexión: se muestran los datos guardados el '+dtFmt.format(new Date(mkt.at))+'.':'No se pudieron cargar los datos del mercado. Revisa tu conexión.'}
@@ -8291,7 +8307,7 @@ setInterval(()=>{if(sbUser&&document.visibilityState==='visible')pullIfNewer()},
 </script>
 
 <script>
-window.CAOBA_BUILD='e773ad75';
+window.CAOBA_BUILD='1e36c890';
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&window.__swUpdated)window.__swUpdated()});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>

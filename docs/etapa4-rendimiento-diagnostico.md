@@ -423,3 +423,30 @@ La memoria de la última fila no es comparable: depende de cuándo corrió el re
 | Reposo, ejemplo | ≤ 8 ms/s | 13,3 ms/s ❌ (antes 18,9 en la misma sesión) |
 
 La máquina de medición estuvo más lenta el 14/12 que el 11/12: el mismo `main` da cifras más altas. Solo vale la comparación alternada del mismo día.
+
+# Fase 4 · Mercado sin descargas repetidas — resultados (14 de diciembre de 2026)
+
+Aprobada por Dylan el 14/12 («todo aprobado»).
+
+## Cambios
+| Archivo | Cambio |
+|---|---|
+| `src/js/04-mercado.js` (`loadMkt`) | Antes, cada visita a Mercado pasados 5 minutos volvía a bajar todo (15 consultas, 19 solicitudes). Ahora, si hay una copia de **hoy**, primero se pide solo `mkt_estado` (la fecha de la última consulta, publicación y observación de cada fuente) junto con `estado.json` y la convocatoria, que ya se pedían. Si el estado de **todas** las fuentes es idéntico al de la copia, se usa la copia y se renueva su hora. Si cambió cualquier campo de cualquier fuente, la copia es de otro día, no hay copia o la persona pide actualizar, se descarga todo como antes. |
+| `src/js/04-mercado.js` (`mkGuardar`, `mkEstadoClave`) | La escritura de la copia local queda en una sola función. La comparación ordena las fuentes por código para no depender del orden de la respuesta. |
+| `tests/web/mercadoligero.js` | Prueba nueva (7 comprobaciones): primera visita completa; sin cambios solo se pide `mkt_estado` y la pantalla muestra exactamente el mismo texto que con la descarga completa; con el estado cambiado o con una copia de ayer se descarga todo; sin errores. |
+
+No hay migraciones ni cambios en Supabase.
+
+## Por qué es seguro para la precisión
+El proceso que actualiza Mercado (`mercado/actualizar.py`, cada hora de 7:00 a. m. a 7:00 p. m. hora de RD los días de semana y dos veces los sábados y domingos) escribe `ultima_consulta` cada vez que consulta una fuente, haya novedad o no. Por eso cualquier dato nuevo cambia `mkt_estado`, y la app lo detecta. No se excluyó ningún campo de la comparación. Excluir `ultima_consulta` daría más ahorro, pero dejaría pasar una corrección del mismo día con la misma fecha de observación (por ejemplo, la tasa de cambio del día ajustada). La consecuencia es que, en días hábiles, la descarga completa ocurre como mucho una vez por hora, después de cada corrida, en vez de en cada visita pasados 5 minutos.
+
+## Medición (datos de prueba reales de `tests/web/datos`; Supabase no es alcanzable desde este entorno)
+| | Antes | Fase 4, sin datos nuevos |
+|---|---|---|
+| Solicitudes al volver a Mercado | 19 | **3** (`mkt_estado`, `estado.json`, convocatoria) |
+| Datos | ~0,9 MB (estimado en el diagnóstico) | **~13 KB** (`mkt_estado` 3,6 KB con 12 fuentes; `estado.json` 7,7 KB; convocatoria 1,7 KB) |
+
+Cumple el criterio de la sección 10 (≤ 50 KB si no hay datos nuevos). Con datos nuevos la descarga es la misma de antes: la carga **incremental** por fecha (pedir solo filas nuevas) no se hizo. Exige comprobar tabla por tabla que nunca se corrigen filas antiguas, y el ahorro de esta fase ya cubre las visitas repetidas, que eran el caso frecuente.
+
+## Pruebas
+`tests/web/run.sh` sobre el código unido con la fase 2 y la fase 2 de sincronización: **583 de 585**. Las 2 fallas son las de `mercado2` «Notas vigentes con rendimiento listadas», que dependen de la fecha y también fallan en `main`. `mercadoligero`: 7 de 7.
