@@ -24,7 +24,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const isoLocal=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>isoLocal(new Date());
 const curSel=(id,v)=>`<select id="${id}">${CURS.map(c=>`<option ${c===v?'selected':''}>${c}</option>`).join('')}</select>`;
-const uid=()=>Math.random().toString(36).slice(2,9);
+/* 12 caracteres: 9 aleatorios (crypto) + 3 de la hora. Los ids existentes se conservan. */
+const uid=()=>{try{return Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>(b%36).toString(36)).join('')+Date.now().toString(36).slice(-3)}catch(e){return Math.random().toString(36).slice(2,11)+Date.now().toString(36).slice(-3)}};
 function parseDate(v){const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d,12).getTime()}
 
 /* ---------- Registrar un gasto o un ingreso ---------- */

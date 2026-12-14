@@ -198,7 +198,7 @@ function payBannerHTML(){
 }
 function bindPay(){
   const y=$('#payYes');if(!y)return;const P=id=>(S.paydays||[]).find(p=>p.id===id);
-  y.onclick=()=>{const p=P(y.dataset.pd),k=y.dataset.dt;if(!p)return;const x={id:uid(),desc:p.name,src:p.src||'salario',amt:p.amt,cur:p.cur,date:parseDate(k),via:p.via};
+  y.onclick=()=>{const p=P(y.dataset.pd),k=y.dataset.dt;if(!p)return;const x={id:uid(),desc:p.name,src:p.src||'salario',amt:p.amt,cur:p.cur,date:parseDate(k),via:p.via,orig:'pd:'+p.id+':'+k};
     if(!viaObj(x.via))x.via='';applyVia(x,1,'i');S.incomes.push(x);p.done[k]='y';save();render();
     undoToast(x.via?`Sumamos ${fmt(x.amt,x.cur)} a ${viaName(x.via)}`:'Cobro registrado',()=>{applyVia(x,-1,'i');S.incomes=S.incomes.filter(i=>i.id!==x.id);delete p.done[k];save();render()})};
   $('#payNo').onclick=()=>{const p=P($('#payNo').dataset.pd);if(!p)return;p.snooze=isoLocal(new Date(Date.now()+DAY));save();render();toast('Te preguntamos de nuevo mañana')};
