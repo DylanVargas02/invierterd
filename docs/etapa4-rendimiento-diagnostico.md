@@ -365,3 +365,61 @@ corridas {'main': 24, 'fase1': 24}
 
 ## Nota de método
 Una primera comparación daba el arranque de `main` mucho más rápido. Era un error del banco de pruebas: la copia de `main` servía un `version.json` de otra compilación, la app detectaba «versión nueva» y se recargaba sola, y se medía la segunda carga. Ahora `medir.js` avisa si la página se recarga durante una corrida, y la tabla de arriba se tomó con cada copia y su propio `version.json`. Además, la máquina estaba más lenta el 12/12 que el 11/12 (p. ej. pestaña Movimientos a 20k: 55 ms ayer y 82 ms hoy en el mismo `main`), por eso la comparación válida es la alternada del mismo día y no contra la línea base del día anterior.
+
+---
+
+# Fase 2 · Inicio y toques — resultados (14 de diciembre de 2026)
+
+Aprobada por Dylan el 14/12 («todo aprobado»). Decidió que la bienvenida dure 1 segundo.
+
+## Cambios
+| Archivo | Cambio |
+|---|---|
+| `src/js/07-bienvenida.js` | La bienvenida se aparta a los **1.000 ms** (antes 2.200; 700 con movimiento reducido). La app ya está dibujada debajo. |
+| `src/js/03-credito.js` (`render`) | La identidad visual (`applySkin`, que fuerza un cálculo de estilos) solo se vuelve a aplicar si cambió el tema, la identidad o el modo oscuro del sistema. Hay un solo temporizador pendiente para el aviso de estadísticas, en vez de uno nuevo por cada render. `fitBig` corre una sola vez por render (antes podía correr dos). |
+| `src/js/14-ajustes-bucles.js` | `fitBig` restablece todas las cifras, mide una sola vez y corrige solo las que no caben. El bucle en vivo solo escribe en pantalla si el texto cambió. Cuando termina de cargar la fuente de la app, se vuelven a ajustar los tamaños. |
+| `src/js/11-graficos-flujo.js` (`fitText`) | Mide todo de una vez; el bucle que achica la letra solo corre en los textos que no caben. |
+| `src/js/10-resumen.js` (`bindMov`) | «Ver más» y los filtros de «Últimos» solo vuelven a dibujar esa sección, no todo el Resumen. |
+| `tests/web/rendimiento.js` | 4 comprobaciones nuevas: la bienvenida, «Ver más» parcial, el filtro y la edición tras filtrar. |
+| `tools/perf/` | `cifras.js` también compara el tamaño de letra calculado de las cifras que se ajustan; `medir.js` mide cuándo se puede usar la app y fuerza la recolección de basura antes de medir la memoria; `comparar.py` arma las tablas. |
+
+No toca ningún archivo de la etapa 3 (`00-estado`, `09-nube`, `13-formularios`, `05-categorias`, `23-respaldo`).
+
+## Precisión
+`cifras.js` (68 pantallas, ahora con tamaños de letra): **65 idénticas**. Las 3 distintas son la primera pantalla del Resumen con 1.000, 5.000 y 20.000 movimientos: el patrimonio sale a **40,95 px** en vez de 38 px. Es una corrección. El primer ajuste se hacía antes de cargar la fuente de la app, y en `main` la cifra pasaba a 40,95 px con el siguiente toque. Ahora queda bien desde el inicio. El texto y las cifras son idénticos en las 68.
+
+## Pruebas
+`tests/web/run.sh`: **550 de 552**. Las 2 fallas son `mercado2` «Notas vigentes con rendimiento listadas», que depende de la fecha y también falla en `main`. `rendimiento`: 11 de 11.
+
+## Medición (CPU ×4, `main` y fase 2 alternados, 6 corridas cada uno, mediana)
+| Métrica | ejemplo: main → fase 2 | 1000: main → fase 2 | 5000: main → fase 2 | 20000: main → fase 2 |
+|---|---|---|---|---|
+| App usable (bienvenida apartada), ms | 2773.6 → 1556.0 | 2815.2 → 1578.6 | 2808.8 → 1616.2 | 3100.2 → 1789.5 |
+| Primer pintado (FCP), ms | 296.0 → 276.0 | 304.0 → 274.0 | 298.0 → 304.0 | 426.0 → 414.0 |
+| TBT 5 s, ms | 269.0 → 274.5 | 276.5 → 256.0 | 272.5 → 270.5 | 399.0 → 341.5 |
+| Gastos «Año», ms | 30.9 → 35.0 | 35.5 → 38.2 | 46.6 → 44.1 | 66.4 → 67.4 |
+| Reposo Resumen, ms/s | 18.9 → 13.3 | 20.0 → 17.7 | 20.8 → 18.9 | 21.4 → 20.0 |
+| Pestaña Resumen, ms | 43.6 → 41.6 | 52.1 → 58.5 | 61.4 → 57.0 | 91.8 → 83.0 |
+| Pestaña Movimientos, ms | 47.8 → 46.0 | 52.8 → 50.7 | 65.7 → 60.8 | 91.4 → 83.2 |
+| Pestaña Cuentas, ms | 24.2 → 20.5 | 23.6 → 23.0 | 26.9 → 26.1 | 37.4 → 39.0 |
+| Pestaña Inversión, ms | 40.6 → 34.6 | 40.1 → 37.6 | 41.0 → 36.1 | 46.2 → 40.3 |
+| Resumen «Ver más», ms | 42.3 → 16.4 | 55.0 → 18.9 | 65.3 → 32.0 | 84.2 → 28.6 |
+| Resumen «1 año», ms | 38.4 → 15.3 | 49.6 → 16.8 | 63.0 → 19.4 | 88.7 → 40.8 |
+| Gráfico «Anual», ms | 33.9 → 27.8 | 38.9 → 37.3 | 45.3 → 47.2 | 69.7 → 73.1 |
+| Gastos → Ingresos, ms | 37.2 → 35.1 | 41.8 → 39.9 | 40.3 → 43.4 | 46.1 → 46.9 |
+| Memoria JS, MB | 5.7 → 5.3 | 6.7 → 6.6 | 8.2 → 8.2 | 10.9 → 22.6 |
+
+Corridas: main 24, fase 2 24 (CPU ×4)
+
+La memoria de la última fila no es comparable: depende de cuándo corrió el recolector de basura. Medida otra vez forzando la recolección, con el mismo recorrido y 20.000 movimientos, la memoria retenida es igual: 4,7 MB en `main` y 4,6 MB en la fase 2, con 834 nodos en ambas. Desde ahora `medir.js` fuerza la recolección antes de medir.
+
+## Contra los criterios de la sección 10
+| Criterio | Meta | Resultado |
+|---|---|---|
+| App usable tras abrir | ≤ 1,2 s | **1,56–1,79 s** (antes 2,77–3,10 s). No llega a la meta: con la bienvenida de 1 s que decidió Dylan, el mínimo es el arranque del script (~0,55–0,8 s con CPU ×4) más 1 s |
+| «Ver más» y «1 año», 20k | ≤ 50 ms | **29 y 41 ms** ✅ (antes 84 y 89) |
+| Pestañas, 20k | ≤ 50 ms | Resumen 83 y Movimientos 83 ms ❌ (antes 92 y 91). La mayor parte es construir y medir la vista nueva. Bajarla más exige no reconstruir la pestaña completa, que es un cambio de arquitectura y no se hace en esta etapa |
+| TBT de 5 s, ejemplo | ≤ 150 ms | 275 ms ❌, sin cambio. Es la ejecución del script principal: corresponde a la fase 5 |
+| Reposo, ejemplo | ≤ 8 ms/s | 13,3 ms/s ❌ (antes 18,9 en la misma sesión) |
+
+La máquina de medición estuvo más lenta el 14/12 que el 11/12: el mismo `main` da cifras más altas. Solo vale la comparación alternada del mismo día.

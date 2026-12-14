@@ -49,7 +49,7 @@ async function corrida(b,n,run){
       try{localStorage.clear();const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
         localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0');localStorage.setItem('alcancia.v1.avisoCuenta',t);
         if(st)localStorage.setItem('alcancia.v1',st)}catch(e){}}
-    window.__lt=[];window.__splash=null;new MutationObserver((ms,o)=>{for(const m of ms)for(const n of m.removedNodes)if(n.id==='splash'){window.__splash=performance.now();o.disconnect()}}).observe(document,{childList:true,subtree:true});try{new PerformanceObserver(l=>l.getEntries().forEach(e=>window.__lt.push([e.startTime,e.duration]))).observe({type:'longtask',buffered:true})}catch(e){}
+    window.__lt=[];window.__splash=null;new MutationObserver((ms,o)=>{for(const m of ms)for(const n of m.removedNodes)if(n.id==='splash'){window.__splash=performance.now();o.disconnect()}}).observe(document,{childList:true,subtree:true});window.__splashOut=null;new MutationObserver((ms,o)=>{for(const m of ms)if(m.target.id==='splash'&&m.target.classList.contains('out')){window.__splashOut=performance.now();o.disconnect()}}).observe(document,{subtree:true,attributes:true,attributeFilter:['class']});try{new PerformanceObserver(l=>l.getEntries().forEach(e=>window.__lt.push([e.startTime,e.duration]))).observe({type:'longtask',buffered:true})}catch(e){}
   },[st]);
   const page=await ctx.newPage();const cdp=await ctx.newCDPSession(page);
   await cdp.send('Performance.enable');if(CPU>1)await cdp.send('Emulation.setCPUThrottlingRate',{rate:CPU});
@@ -59,7 +59,7 @@ async function corrida(b,n,run){
   await page.waitForTimeout(3500);
   const ini=await page.evaluate(()=>{const nv=performance.getEntriesByType('navigation')[0],p=Object.fromEntries(performance.getEntriesByType('paint').map(e=>[e.name,e.startTime]));
     const lt=window.__lt,tbt=lt.filter(([s])=>s<5000).reduce((a,[,d])=>a+Math.max(0,d-50),0);
-    return {cargas:+sessionStorage.getItem('perf.cargas'),splash:window.__splash,dcl:nv.domContentLoadedEventEnd,load:nv.loadEventEnd,fcp:p['first-contentful-paint'],nLong:lt.length,maxLong:Math.max(0,...lt.map(x=>x[1])),tbt,
+    return {cargas:+sessionStorage.getItem('perf.cargas'),splash:window.__splash,splashOut:window.__splashOut,dcl:nv.domContentLoadedEventEnd,load:nv.loadEventEnd,fcp:p['first-contentful-paint'],nLong:lt.length,maxLong:Math.max(0,...lt.map(x=>x[1])),tbt,
       ls:Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k).length])),heap:performance.memory?performance.memory.usedJSHeapSize:null,nodes:document.getElementsByTagName('*').length}});
   // Coste en reposo en Resumen (bucle tickLive cada 100 ms)
   const m=async()=>Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]));
@@ -88,6 +88,8 @@ async function corrida(b,n,run){
   const merc={ms:mreq.length?Math.max(...mreq.map(r=>r.t))-tm:null,solicitudes:mreq.length,kb:mreq.reduce((s,r)=>s+(r.b||0),0)/1024,
     ls:await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k).length])))};
   const recargas=await page.evaluate(()=>+sessionStorage.getItem('perf.cargas'));if(recargas>1)process.stderr.write(`AVISO: la página se recargó sola (${recargas} cargas); esta corrida no es válida. Revisa que version.json coincida con index.html\n`);
+  // Memoria retenida: se fuerza la recolección de basura antes de leerla (si no, depende de cuándo corrió el recolector)
+  try{await cdp.send('HeapProfiler.enable');await cdp.send('HeapProfiler.collectGarbage');await cdp.send('HeapProfiler.collectGarbage')}catch(e){}
   const fin=await m();
   await ctx.close();
   return {n,run,recargas,ini,idle,tabs,mas,anio,acc,guardar,merc,heapFinal:fin.JSHeapUsedSize,nodosFinal:fin.Nodes,totalMs:Date.now()-t0};
@@ -101,7 +103,7 @@ if(require.main===module)(async()=>{
   // Resumen por tamaño (medianas)
   const filas=[];for(const n of SIZES){const R=res.filter(x=>x.n===n),g=f=>r1(med(R.map(f).filter(v=>v!=null)));
     const S_=f=>g(x=>{const v=f(x);return v==null?null:v.s}),Sm=f=>g(x=>{const a=f(x);return a&&a.length?med(a.map(v=>v.s)):null});
-    filas.push({movimientos:n||'ejemplo',FCP:g(x=>x.ini.fcp),DCL:g(x=>x.ini.dcl),finSplash:g(x=>x.ini.splash),TBT5s:g(x=>x.ini.tbt),tareaMax:g(x=>x.ini.maxLong),
+    filas.push({movimientos:n||'ejemplo',FCP:g(x=>x.ini.fcp),DCL:g(x=>x.ini.dcl),finSplash:g(x=>x.ini.splash),usable:g(x=>x.ini.splashOut),TBT5s:g(x=>x.ini.tbt),tareaMax:g(x=>x.ini.maxLong),
       reposo_msS:g(x=>x.idle.scriptMsPorSeg),layoutsReposo5s:g(x=>x.idle.layouts),
       tabMov:Sm(x=>x.tabs.movimientos),tabCuentas:Sm(x=>x.tabs.cuentas),tabInv:Sm(x=>x.tabs.inversion),tabRes:Sm(x=>x.tabs.resumen),
       verMas:Sm(x=>x.mas),filtro1a:S_(x=>x.anio),gastosAno:S_(x=>x.acc.gAno),graficoAnual:S_(x=>x.acc.chAnual),segIngresos:S_(x=>x.acc.ingresos),
