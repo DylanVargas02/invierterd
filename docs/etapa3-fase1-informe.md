@@ -40,9 +40,14 @@ Límite conocido (se resuelve en la fase 2): ante un conflicto real, la persona 
 
 - `tests/web/sincronizacion.js`: celular → computadora abierta; varios gastos sin conexión + cambio en el otro + reconexión; cerrar sesión con pendientes; reintento automático; formulario abierto; reloj atrasado; datos de la versión anterior; dispositivo nuevo; cerrar sesión normal; nunca `upsert`.
 - Suite completa `tests/web/run.sh` (11 dic 2026): 20 suites, 541 comprobaciones, 0 fallas.
+- 14 dic 2026: rama actualizada con `main` (incluye el PR 5 de Notas BCRD), sin conflictos; suite completa repetida: 539 de 541. Las 2 fallas son de `mercado2.js` («Notas vigentes con rendimiento listadas»), fallan igual en `main` al 14 dic (la prueba depende de la fecha de hoy frente a datos fijos) y no tocan la sincronización; quedan para el hilo de Datos/Mercado.
+
+## Validación manual
+
+- 14 dic 2026: Dylan probó la sincronización entre dispositivos y la dio por buena («ya probé la sincronización»).
 
 ## Pendiente y dependencias
 
-- Validación manual con una cuenta de ensayo en dos dispositivos reales (celular y computadora, modo avión).
+- Fusionar el PR 6 publica la web (GitHub Pages) y la base de la app Android: solo con la aprobación de Dylan.
 - Fase 2 (fusión por registros) cuando apruebes; fase 3 (migración opcional) requiere autorización.
 - Rama `seguridad` (aplazada): toca `00-estado.js`, `09-nube.js`, `22-nativo.js`, `27-menu-perfil.js`, `99-arranque.js`; habrá que integrar al retomarla.
