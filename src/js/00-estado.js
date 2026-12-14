@@ -86,7 +86,8 @@ function sample(){
 }
 
 function blank(){return {_owner:S._owner,_synced:S._synced,_rev:S._rev,example:false,ver:4,mail:S.mail,pendingInv:[],onboarded:S.onboarded,name:S.name||'',profile:S.profile||{},profiles:S.profiles,base:S.base,rates:S.rates,theme:S.theme,savings:[],loans:[],cards:[],expenses:[],incomes:[],paydays:[],transfers:[],catBudget:{},recurring:[],goals:[],pending:[],reminders:[],home:{on:false,partner:'',adj:0},customCats:S.customCats,customEnts:S.customEnts,customTypes:S.customTypes,customLoanTypes:S.customLoanTypes,emTarget:S.emTarget||6}}
-let S; try{const raw=localStorage.getItem(KEY); S=raw?JSON.parse(raw):sample()}catch(e){S=sample()}
+/* tabRaw/tabV: lo último que esta pestaña leyó o escribió, para combinar si otra pestaña escribe (09-nube.js) */
+let S,tabRaw=null,tabV=null; try{const raw=localStorage.getItem(KEY); S=raw?JSON.parse(raw):sample();tabRaw=raw;try{tabV=localStorage.getItem(KEY+'.v')}catch(e){}}catch(e){S=sample()}
 if(S.example&&(S.ver||0)<4){const keep={base:S.base,rates:S.rates,theme:S.theme};S=Object.assign(sample(),keep)}
 S.alertasMk=S.alertasMk||[];S.cards=S.cards||[];S.incomes=S.incomes||[];S.recurring=S.recurring||[];S.goals=S.goals||[];S.pending=S.pending||[];
 if(!S.catBudget){S.catBudget={};if(S.budget>0)S.catBudget.otros=S.budget}

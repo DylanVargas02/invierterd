@@ -86,10 +86,10 @@ function bindPending(){
   document.querySelectorAll('[data-pcat]').forEach(s=>s.onchange=()=>{const p=S.pending.find(x=>x.id===s.dataset.pcat);if(p){if(p.k==='in')p.src=s.value;else p.cat=s.value;save()}});
   document.querySelectorAll('[data-pok]').forEach(b=>b.onclick=()=>{
     const i=S.pending.findIndex(x=>x.id===b.dataset.pok);if(i<0)return;const p=S.pending.splice(i,1)[0];
-    if(p.k==='in'){const a=p.acctId?S.savings.find(x=>x.id===p.acctId):null,x={id:uid(),desc:p.desc,amt:p.amt,cur:p.cur,src:p.src||'otros',date:p.date,via:a?'a:'+a.id:''};if(a)applyVia(x,1,'i');
+    if(p.k==='in'){const a=p.acctId?S.savings.find(x=>x.id===p.acctId):null,x={id:uid(),desc:p.desc,amt:p.amt,cur:p.cur,src:p.src||'otros',date:p.date,via:a?'a:'+a.id:'',orig:'pend:'+p.id};if(a)applyVia(x,1,'i');
       S.incomes.push(x);save();render();toast(a?'Depósito sumado a '+a.name:'Ingreso registrado');return}
     const c=S.cards.find(x=>x.id===p.cardId),a=!c&&p.acctId?S.savings.find(x=>x.id===p.acctId):null;if(c&&c.cur===p.cur)c.balance+=p.amt;
-    const x={id:uid(),desc:p.desc,amt:p.amt,cur:p.cur,cat:p.cat,date:p.date,via:c&&c.cur===p.cur?'c:'+c.id:a?'a:'+a.id:''};if(a)applyVia(x,1,'e');
+    const x={id:uid(),desc:p.desc,amt:p.amt,cur:p.cur,cat:p.cat,date:p.date,via:c&&c.cur===p.cur?'c:'+c.id:a?'a:'+a.id:'',orig:'pend:'+p.id};if(a)applyVia(x,1,'e');
     S.expenses.push(x);save();render();toast(c?'Consumo registrado en la tarjeta':a?'Consumo descontado de '+a.name:'Consumo registrado')});
   bindDel('[data-pno]','pending');
 }
@@ -142,7 +142,7 @@ function bindFijos(){
   const e=$('#emptyR');if(e)e.onclick=openRecurring;const ar=$('#addR');if(ar)ar.onclick=openRecurring;
   document.querySelectorAll('[data-rpay]').forEach(b=>b.onclick=()=>{
     const r=S.recurring.find(x=>x.id===b.dataset.rpay);if(!r)return;const prev=r.lastPaid,eid=uid();
-    r.lastPaid=ym();S.expenses.push({id:eid,desc:r.name,amt:r.amt,cur:r.cur,cat:r.cat,date:Date.now()});save();render();
+    r.lastPaid=ym();S.expenses.push({id:eid,desc:r.name,amt:r.amt,cur:r.cur,cat:r.cat,date:Date.now(),orig:'rec:'+r.id+':'+r.lastPaid});save();render();
     undoToast(r.name+' pagado',()=>{r.lastPaid=prev;S.expenses=S.expenses.filter(x=>x.id!==eid);save();render()});
   });
   bindDel('[data-del-r]','recurring');
