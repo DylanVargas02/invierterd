@@ -323,7 +323,7 @@ function mkAlertEval(avisar){
     if(r.cumple&&r.ref!==a.ref){a.ref=r.ref;a.evento={msg:r.msg,fecha:new Date().toISOString(),visto:false,url:r.url||null};if(r.rebase!=null)a.base=r.rebase;if(r.desde)a.desde=r.desde;nuevas.push(a);cambio=true}
     else if(!r.cumple&&a.ref&&a.tipo!=='noticia'&&a.tipo!=='tpm'){a.ref=null;cambio=true} /* se rearma cuando la condición deja de cumplirse */
     if(a.base!=null&&a._b!==a.base||a.desde&&a._d!==a.desde){a._b=a.base;a._d=a.desde;cambio=true}});
-  if(cambio)save();
+  if(cambio)persistLocal(); /* automático: no marca cambios pendientes; viaja con la próxima subida */
   if(avisar&&nuevas.length){toast(nuevas.length===1?'Se cumplió tu alerta: '+alTexto(nuevas[0]):'Se cumplieron '+nuevas.length+' alertas de mercado');if(typeof renderTabs==='function')renderTabs()}
 }
 function mkAlertNuevas(){return (S.alertasMk||[]).filter(a=>a.evento&&!a.evento.visto).length}

@@ -19,12 +19,18 @@ const MOCK=`window.supabase={createClient(url,key,opts){
     const em=a.email&&!a.token_hash?a.email:(a.token_hash==='hashOK'?'amigo@x.com':null);if(!em)return{data:{},error:{message:'invalid'}};const s=mk(em);return{data:{user:s.user,session:s},error:null}},
   async signOut(){localStorage.removeItem(sk);emit('SIGNED_OUT',null);return{error:null}}},
  from(){return{upsert:async r=>{const e=await window.cloudPut(r.user_id,JSON.stringify(r));window.__pushes=(window.__pushes||0)+1;return{error:e?{message:e}:null}},
+   insert(r){return{select:async()=>{window.__pushes=(window.__pushes||0)+1;const x=await window.cloudCas(r.user_id,null,JSON.stringify(r));return x.e?{data:null,error:{message:x.e,code:x.code}}:{data:x.rows,error:null}}}},
+   update(body){const f={};const o={eq(k,v){f[k]=v;return o},select:async()=>{window.__pushes=(window.__pushes||0)+1;const x=await window.cloudCas(f.user_id,f.updated_at,JSON.stringify(Object.assign({user_id:f.user_id},body)));return x.e?{data:null,error:{message:x.e}}:{data:x.rows,error:null}}};return o},
    select(){return{eq(_,id){return{maybeSingle:async()=>{const r=await window.cloudGet(id);return{data:r?JSON.parse(r):null,error:null}}}}}}}},
  rpc:async(n)=>{if(n!=='delete_my_account')return{data:false,error:null};await window.cloudDel(get().user.id);return{error:null}}}}};`;
 async function device(b,name){const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
  await ctx.exposeFunction('cloudGet',id=>cloud.has(id)?cloud.get(id):null);
  await ctx.exposeFunction('cloudPut',(id,r)=>{if(offline)return 'offline';cloud.set(id,r);return null});
  await ctx.exposeFunction('cloudDel',id=>{cloud.delete(id)});
+ /* Igual que PostgREST: insert falla si la fila existe; update con filtro de updated_at solo cambia la fila si coincide */
+ await ctx.exposeFunction('cloudCas',(id,prev,r)=>{if(offline)return{e:'offline'};const cur=cloud.has(id)?JSON.parse(cloud.get(id)):null;
+   if(prev===null){if(cur)return{e:'duplicate key value violates unique constraint',code:'23505'};cloud.set(id,r);return{rows:[{updated_at:JSON.parse(r).updated_at}]}}
+   if(!cur||Date.parse(cur.updated_at)!==Date.parse(prev))return{rows:[]};cloud.set(id,r);return{rows:[{updated_at:JSON.parse(r).updated_at}]}});
  await ctx.route(/auth\/v1\/settings/,r=>r.fulfill({contentType:'application/json',body:JSON.stringify({external:{google:!globalThis.__gOff,azure:!globalThis.__gOff,email:true}})}));await ctx.addInitScript(MOCK);await ctx.route(/fonts\.|cdnjs|jsdelivr/,r=>r.abort());
  const p=await ctx.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(name+': '+e.message));p.name=name;return p}
 const nosplash=p=>p.evaluate(()=>{const s=document.getElementById('splash');if(s)s.remove()});

@@ -18,19 +18,58 @@ async function sbClient(){
   sb.auth.onAuthStateChange((ev,session)=>{const before=sbUser;sbUser=session?session.user:null;paintAcc();if(sbUser&&(!before||before.id!==sbUser.id))setTimeout(afterLogin,0)});
   return sb;
 }
-function cloudData(){const d=JSON.parse(JSON.stringify(S));delete d.onbDraft;return d}
+/* ---------- Sincronización (etapa 3 · fase 1: no sobrescribir lo de otro dispositivo) ----------
+   Cada escritura en app_state lleva la versión que este dispositivo vio por última vez (S._rev = updated_at exacto
+   que devolvió la nube). Si otro dispositivo escribió después, la nube no cambia: se avisa y la persona elige
+   (fase 2: combinar registro por registro). Nunca se sube a ciegas ni se borran cambios sin subir. */
+let retryN=0,retryT=null,pushing=null,pendingRemote=null,conflictRow=null,conflictShown=false;
+const RETRY_S=[5,15,60,300];
+const isDirty=()=>(S._upd||0)>(S._synced||0);
+const sameRev=(a,b)=>!!a&&!!b&&Date.parse(a)===Date.parse(b);
+const sheetOpen=()=>!!($('#layer')&&$('#layer').firstChild)||document.documentElement.classList.contains('onb-open');
+function cloudData(){const d=JSON.parse(JSON.stringify(S));delete d.onbDraft;delete d._rev;return d}
+/* Una sola subida a la vez: dos subidas con la misma versión darían un conflicto falso */
 async function pushNow(){
-  if(!sbUser||S.example)return;
-  syncState='sync';paintAcc();
-  try{const c=await sbClient();const t=S._upd||Date.now();S._owner=sbUser.id;
-    const {error}=await c.from('app_state').upsert({user_id:sbUser.id,data:cloudData(),updated_at:new Date(t).toISOString()});
-    if(error)throw error;S._synced=t;persistLocal();syncState='ok';}
-  catch(e){syncState='error'}
-  paintAcc();
+  if(!sbUser||S.example)return false;
+  while(pushing)await pushing.catch(()=>{});
+  if(!sbUser||S.example)return false;
+  pushing=pushOnce();try{return await pushing}finally{pushing=null}
 }
-function schedulePush(){if(!sbUser||S.example)return;clearTimeout(syncTimer);syncState='pend';paintAcc();syncTimer=setTimeout(pushNow,1200)}
+async function pushOnce(){
+  syncState='sync';paintAcc();
+  try{const c=await sbClient(),uid=sbUser.id,t=S._upd||Date.now();
+    if(!S._rev||S._owner!==uid){
+      /* Sin versión conocida (datos de antes de esta versión de la app, o de otro usuario): mirar la nube primero */
+      const row=await fetchRemote();
+      if(row){if(S._owner===uid&&Date.parse(row.updated_at)===(S._synced||0))S._rev=row.updated_at;else return onConflict(row)}
+      else S._rev=null;
+    }
+    const prev=S._rev,at=new Date(Math.max(t,prev?Date.parse(prev)+1:0)).toISOString();
+    S._owner=uid;const body={data:cloudData(),updated_at:at};
+    const r=prev?await c.from('app_state').update(body).eq('user_id',uid).eq('updated_at',prev).select('updated_at')
+                :await c.from('app_state').insert(Object.assign({user_id:uid},body)).select('updated_at');
+    if(r.error){if(!prev&&(r.error.code==='23505'||/duplicate/i.test(r.error.message||''))){const row=await fetchRemote();if(row)return onConflict(row)}throw r.error}
+    if(!r.data||!r.data.length){const row=await fetchRemote();if(row)return onConflict(row);S._rev=null;throw new Error('sin fila')}
+    S._rev=r.data[0].updated_at;S._synced=t;persistLocal();syncState='ok';retryN=0;clearTimeout(retryT);paintAcc();
+    if(isDirty())schedulePush();
+    return true}
+  catch(e){syncState='error';paintAcc();scheduleRetry();return false}
+}
+function scheduleRetry(){
+  if(!sbUser||S.example||!isDirty())return;
+  const d=RETRY_S[Math.min(retryN,RETRY_S.length-1)]*1e3;retryN++;clearTimeout(retryT);
+  retryT=setTimeout(()=>{if(navigator.onLine===false)scheduleRetry();else pushNow()},d);
+}
+function onConflict(row){
+  if(!conflictRow||!sameRev(conflictRow.updated_at,row.updated_at))conflictShown=false;
+  conflictRow=row;syncState='conflict';paintAcc();clearTimeout(retryT);
+  if(!conflictShown&&!sheetOpen())openConflict(row);
+  return false;
+}
+function schedulePush(){if(!sbUser||S.example)return;clearTimeout(syncTimer);if(syncState!=='conflict')syncState='pend';paintAcc();syncTimer=setTimeout(pushNow,1200)}
 function applyRemote(row){
-  const keepTheme=S.theme;S=row.data||{};S._synced=S._upd=Date.parse(row.updated_at)||Date.now();S._owner=sbUser.id;
+  const keepTheme=S.theme;S=row.data||{};S._synced=S._upd=Date.parse(row.updated_at)||Date.now();S._owner=sbUser.id;S._rev=row.updated_at;
+  pendingRemote=null;conflictRow=null;conflictShown=false;retryN=0;
   if(S.theme===undefined)S.theme=keepTheme;normalizeS();persistLocal();syncState='ok';
   $('#onbLayer').innerHTML='';document.documentElement.classList.remove('onb-open');render();
 }
@@ -39,35 +78,53 @@ async function afterLogin(){
   if(!sbUser||loginFor===sbUser.id)return;loginFor=sbUser.id;checkAdmin();rememberMail(sbUser.email);
   try{
     const row=await fetchRemote();
-    if(!row){if(!S.example){S._owner=sbUser.id;await pushNow();toast('Tus datos quedaron guardados en tu cuenta')}else{toast('Sesión iniciada. Empecemos.');S.onbDismissed=true;save();openQuickStart()}return}
-    const remoteT=Date.parse(row.updated_at)||0, mine=S._owner===sbUser.id, dirty=(S._upd||0)>(S._synced||0);
-    if(S.example||(S._owner&&!mine)||(mine&&!dirty)){if(remoteT!==(S._synced||0)||!mine)applyRemote(row);syncState='ok';paintAcc();return}
-    if(mine&&dirty&&remoteT<=(S._synced||0)){await pushNow();return}
-    openConflict(row);
+    if(!row){if(!S.example){S._owner=sbUser.id;S._rev=null;await pushNow();toast('Tus datos quedaron guardados en tu cuenta')}else{toast('Sesión iniciada. Empecemos.');S.onbDismissed=true;save();openQuickStart()}return}
+    const remoteT=Date.parse(row.updated_at)||0,mine=S._owner===sbUser.id,dirty=isDirty();
+    const inSync=mine&&(S._rev?sameRev(row.updated_at,S._rev):remoteT===(S._synced||0));
+    if(S.example||(S._owner&&!mine)||(mine&&!dirty)){if(!inSync)applyRemote(row);else{S._rev=row.updated_at;persistLocal()}syncState='ok';paintAcc();return}
+    if(inSync){S._rev=row.updated_at;await pushNow();return}
+    onConflict(row);
   }catch(e){loginFor='';syncState='error';paintAcc()}
 }
+/* Al volver a la app, cada 2 minutos con la app a la vista y al tocar «Sincronizar ahora».
+   Con cambios pendientes no se descarga: se intenta subir, y la subida detecta si otro dispositivo cambió algo. */
 async function pullIfNewer(){
-  if(!sbUser||(S._upd||0)>(S._synced||0))return;
-  try{const row=await fetchRemote();if(row&&Date.parse(row.updated_at)>(S._synced||0)){applyRemote(row);toast('Datos actualizados desde tu cuenta')}}catch(e){}
+  if(!sbUser)return;
+  if(isDirty()){if(!S.example&&syncState!=='sync')pushNow();return}
+  try{const row=await fetchRemote();if(!row||isDirty())return;
+    const changed=S._rev?!sameRev(row.updated_at,S._rev):Date.parse(row.updated_at)!==(S._synced||0);
+    if(!changed)return;
+    if(S._owner===sbUser.id&&!S._rev&&Date.parse(row.updated_at)===(S._synced||0)){S._rev=row.updated_at;persistLocal();return}
+    if(sheetOpen()){pendingRemote=row;return}
+    applyRemote(row);toast('Datos actualizados desde tu cuenta')}catch(e){}
 }
+/* Al cerrar una ventana: aplica lo que llegó mientras estaba abierta, o muestra el conflicto pendiente */
+function syncOnClose(){setTimeout(()=>{if(!sbUser||sheetOpen())return;
+  if(syncState==='conflict'&&conflictRow&&!conflictShown){openConflict(conflictRow);return}
+  if(pendingRemote&&!isDirty()){const r=pendingRemote;pendingRemote=null;if(!S._rev||!sameRev(r.updated_at,S._rev)){applyRemote(r);toast('Datos actualizados desde tu cuenta')}}
+  else if(pendingRemote)pendingRemote=null},250)}
 function openConflict(row){
+  conflictShown=true;
   const when=dtFmt.format(new Date(Date.parse(row.updated_at)));
-  sheet(`<h3>¿Qué datos quieres usar?</h3><div class="form"><p class="lead-s">Este teléfono tiene datos que no están en tu cuenta, y tu cuenta tiene datos guardados el ${esc(when)}.</p>
+  sheet(`<h3>¿Qué datos quieres usar?</h3><div class="form"><p class="lead-s">Este dispositivo tiene cambios que no están en tu cuenta, y tu cuenta tiene cambios guardados el ${esc(when)} desde otro dispositivo.</p>
   <button class="btn" type="button" id="cfRemote">Usar los de mi cuenta</button>
-  <button class="btn ghost" type="button" id="cfLocal">Usar los de este teléfono y guardarlos en mi cuenta</button>
-  <p class="hint">La opción que no elijas se reemplaza.</p></div>`,'var(--brand)');
-  $('#cfRemote').onclick=()=>{close();applyRemote(row);toast('Listo: estás viendo los datos de tu cuenta')};
-  $('#cfLocal').onclick=async()=>{close();S._owner=sbUser.id;S._upd=Date.now();await pushNow();toast('Tus datos de este teléfono quedaron en tu cuenta')};
+  <button class="btn ghost" type="button" id="cfLocal">Usar los de este dispositivo y guardarlos en mi cuenta</button>
+  <p class="hint">La opción que no elijas se reemplaza. Si quieres conservar una copia de lo que tiene este dispositivo, descárgala antes.</p>
+  <button class="link-btn" type="button" id="cfCopy">Descargar una copia de este dispositivo</button></div>`,'var(--brand)');
+  $('#cfCopy').onclick=()=>exportBackup();
+  $('#cfRemote').onclick=()=>{conflictRow=null;close();applyRemote(row);toast('Listo: estás viendo los datos de tu cuenta')};
+  $('#cfLocal').onclick=async()=>{conflictRow=null;close();S._owner=sbUser.id;S._rev=row.updated_at;S._upd=Date.now();syncState='pend';
+    if(await pushNow())toast('Tus datos de este dispositivo quedaron en tu cuenta')};
 }
 function wipeLocal(){try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.ced')}catch(e){}cedSession='';const keep={base:S.base,rates:S.rates,theme:S.theme};S=Object.assign(sample(),keep);S.onbDismissed=true;normalizeS();persistLocal()}
 function paintAcc(){
   const b=$('#accBtn');if(!b)return;
-  b.classList.toggle('in',!!sbUser);b.dataset.sync=sbUser?syncState:'';
+  b.classList.toggle('in',!!sbUser);b.dataset.sync=sbUser?(syncState==='conflict'?'error':syncState):'';
   b.innerHTML=sbUser?`<span class="acc-ini">${esc((sbUser.email||'?').charAt(0).toUpperCase())}</span>`:`<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`;
   b.setAttribute('aria-label',sbUser?'Tu cuenta: '+sbUser.email:'Iniciar sesión');
   const st=$('#accSync');if(st)st.textContent=syncLabel();
 }
-const syncLabel=()=>S.example?'Con datos de ejemplo no se sincroniza. Completa la guía o empieza en blanco.':{sync:'Guardando en tu cuenta…',pend:'Cambios por guardar…',error:'No se pudo guardar. Lo intentaremos de nuevo cuando tengas conexión.',ok:'Todo guardado en tu cuenta',idle:'Todo guardado en tu cuenta'}[syncState]||'';
+const syncLabel=()=>S.example?'Con datos de ejemplo no se sincroniza. Completa la guía o empieza en blanco.':{sync:'Guardando en tu cuenta…',pend:'Cambios por guardar…',error:'No se pudo guardar. Lo intentaremos de nuevo cuando tengas conexión.',conflict:'Tu cuenta tiene cambios de otro dispositivo. Toca «Sincronizar ahora» para elegir qué datos usar.',ok:'Todo guardado en tu cuenta',idle:'Todo guardado en tu cuenta'}[syncState]||'';
 function openAccount(){
   if(!canCloud()){sheet(`<h3>Tu cuenta</h3><div class="form"><p class="lead-s">Las cuentas se están activando. Pronto podrás guardar tus datos en la nube.</p></div>`,'var(--brand)');return}
   if(!isPublished()){sheet(`<h3>Tu cuenta</h3><div class="form"><p class="lead-s">Para iniciar sesión y guardar tus datos en la nube, abre la app publicada:</p><a class="btn" href="${APP_URL}" target="_blank" rel="noopener">Abrir Caoba</a><p class="hint num">${APP_URL}</p></div>`,'var(--brand)');return}
@@ -81,8 +138,8 @@ function openAccount(){
       <div id="aDelBox" hidden class="del-box"><p><b>Esto no se puede deshacer.</b> Se borran tu cuenta y todos tus datos de la nube y de este teléfono.</p><button class="btn" type="button" id="aDelYes" style="--accent:var(--spend)">Sí, eliminar mi cuenta</button></div>
       <button class="link-btn" type="button" id="aPriv">Privacidad</button>
       <p class="err" id="aErr" role="alert"></p></div>`,'var(--brand)');
-    $('#aSync').onclick=async()=>{await pushNow();await pullIfNewer();paintAcc()};
-    $('#aOut').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}sbUser=null;loginFor='';wipeLocal();close();render();toast('Sesión cerrada. Tus datos siguen en tu cuenta.')};
+    $('#aSync').onclick=async()=>{retryN=0;conflictShown=false;if(syncState==='conflict'&&conflictRow){close();openConflict(conflictRow);return}if(isDirty())await pushNow();else await pullIfNewer();paintAcc()};
+    $('#aOut').onclick=()=>signOutHere('Sesión cerrada. Tus datos siguen en tu cuenta.');
     $('#aDel').onclick=()=>{$('#aDelBox').hidden=false};
     $('#aDelYes').onclick=async()=>{const b=$('#aDelYes');b.disabled=true;b.textContent='Eliminando…';
       try{const {error}=await sb.rpc('delete_my_account');if(error)throw error;try{await sb.auth.signOut()}catch(e){}sbUser=null;loginFor='';wipeLocal();close();render();toast('Tu cuenta y tus datos fueron eliminados')}
