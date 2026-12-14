@@ -90,18 +90,27 @@ function toast(m){clearTimeout(tt);let el=$('.toast');if(!el){el=document.create
 
 /* ---------- Bucles en vivo ---------- */
 let last=0;
-function fitBig(){document.querySelectorAll('.deep .big').forEach(el=>{el.style.setProperty('--bs','clamp(34px,10.5vw,46px)');const w=el.clientWidth,sw=el.scrollWidth;if(w&&sw>w){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.setProperty('--bs',Math.max(20,Math.floor(fs*w/sw*0.97))+'px')}})}
+/* Ajusta el tamaño de las cifras grandes: primero se restablecen todas, luego se mide una sola vez y solo se corrigen las que no caben */
+function fitBig(){const L=[...document.querySelectorAll('.deep .big')];if(!L.length)return;L.forEach(el=>el.style.setProperty('--bs','clamp(34px,10.5vw,46px)'));
+  L.map(el=>[el,el.clientWidth,el.scrollWidth]).filter(([,w,sw])=>w&&sw>w).map(([el,w,sw])=>[el,w,sw,parseFloat(getComputedStyle(el).fontSize)])
+    .forEach(([el,w,sw,fs])=>el.style.setProperty('--bs',Math.max(20,Math.floor(fs*w/sw*0.97))+'px'))}
+/* El primer ajuste ocurre antes de que cargue la fuente de la app: se repite cuando ya cargó (antes solo se corregía en el siguiente render) */
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitBig();fitText()}).catch(()=>{});
+let inRender=false;   // render() ya llama a fitBig() una vez al final
+/* Escribe solo si el texto cambió: menos recálculos de diseño en el bucle en vivo */
+const setTxt=(el,v)=>{if(el&&el.textContent!==v)el.textContent=v};
+const setHTML=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h;return true}return false};
 let lastLen=0;
 /* Parte fija del Resumen para el bucle en vivo: se recalcula en cada render(), al cambiar el día y con cualquier save() (S._upd), moneda base o tasa */
 let liveFix=null;
 function tickLive(){
   const t=Date.now();
-  if(view==='resumen'){const R=S.rates||{},d=new Date(t).toDateString()+'|'+(S._upd||0)+'|'+S.base+'|'+R.USD+'|'+R.EUR;if(!liveFix||liveFix.d!==d)liveFix={d,s:snapFixed()};const T=totals(t),F=Object.assign({assets:T.v,ps:T.ps},liveFix.s),nb=$('#netBig');if(nb){nb.innerHTML=split(netValue(F),S.base,2);if(nb.textContent.length!==lastLen){lastLen=nb.textContent.length;fitBig()}$('#netA').textContent=fmt(F.assets,S.base,0);const nd=$('#netD');if(nd)nd.textContent=fmt(accts().reduce((a,s)=>a+conv(savValue(s,t),s.cur,S.base),0),S.base,0);S.savings.forEach(s=>{const a=document.querySelector(`[data-sv="${s.id}"]`);if(a)a.textContent=fmt(savValue(s,t),s.cur,2)})}return}
+  if(view==='resumen'){const R=S.rates||{},d=new Date(t).toDateString()+'|'+(S._upd||0)+'|'+S.base+'|'+R.USD+'|'+R.EUR;if(!liveFix||liveFix.d!==d)liveFix={d,s:snapFixed()};const T=totals(t),F=Object.assign({assets:T.v,ps:T.ps},liveFix.s),nb=$('#netBig');if(nb){if(setHTML(nb,split(netValue(F),S.base,2))&&nb.textContent.length!==lastLen){lastLen=nb.textContent.length;if(!inRender)fitBig()}setTxt($('#netA'),fmt(F.assets,S.base,0));const nd=$('#netD');if(nd)setTxt(nd,fmt(accts().reduce((a,s)=>a+conv(savValue(s,t),s.cur,S.base),0),S.base,0));S.savings.forEach(s=>{const a=document.querySelector(`[data-sv="${s.id}"]`);if(a)setTxt(a,fmt(savValue(s,t),s.cur,2))})}return}
   if(view==='movimientos'&&movSeg==='ingresos'&&intR){const it=$('#intTot');if(it){let sum=0;S.savings.forEach(s=>{const v=intOf(s,intR[0],intR[1]);sum+=conv(v,s.cur,S.base);const e=document.querySelector(`[data-int="${s.id}"]`);if(e)e.textContent=fmt(v,s.cur,4)});
     it.textContent=fmt(sum,S.base,2);const bt=$('#bdnTot');if(bt){if(bt.dataset.b===undefined)bt.dataset.b=String(S.incomes.filter(x=>inR(x,intR)).reduce(sumB,0));bt.textContent=fmt(+bt.dataset.b+sum,S.base,0)}}return}
   if(view!=='inversion')return;
   const T=totalsOf(invList(),t), lt=$('#liveTotal'); if(!lt)return;
-  lt.innerHTML=split(T.v,S.base,4);if(lt.textContent.length!==lastLen){lastLen=lt.textContent.length;fitBig()}
+  if(setHTML(lt,split(T.v,S.base,4))&&lt.textContent.length!==lastLen){lastLen=lt.textContent.length;if(!inRender)fitBig()}
   $('#liveGain').textContent=fmt(T.v-T.p,S.base,0);
   const wS=$('#wgS'),wM=$('#wgM');if(wS)wS.firstChild.nodeValue=fmt(T.v,S.base,0);if(wM)wM.firstChild.nodeValue=fmt(T.v,S.base,4);
   invList().forEach(s=>{const v=savValue(s,t),a=document.querySelector(`[data-sv="${s.id}"]`),b=document.querySelector(`[data-si="${s.id}"]`);if(a)a.textContent=fmt(v,s.cur,2);if(b)b.textContent='+'+fmt(v-s.principal,s.cur,2)});

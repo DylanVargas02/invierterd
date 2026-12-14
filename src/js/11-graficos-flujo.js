@@ -149,9 +149,10 @@ function bindDonut(){
   w.addEventListener('click',()=>pick(null));
 }
 /* Ajusta el tamaño del texto para que nunca se corte */
-function fitText(){document.querySelectorAll('.fit').forEach(el=>{el.style.fontSize='';const max=parseFloat(getComputedStyle(el).fontSize);let f=max;
-  const box=el.parentElement,w=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)-parseFloat(getComputedStyle(box).paddingRight);
-  while(f>11&&el.scrollWidth>w+0.5){f-=1;el.style.fontSize=f+'px'}})}
+function fitText(){const L=[...document.querySelectorAll('.fit')];if(!L.length)return;L.forEach(el=>el.style.fontSize='');
+  /* Se mide todo de una vez; el bucle de achicar solo corre en las que no caben */
+  L.map(el=>{const box=el.parentElement,cb=getComputedStyle(box);return [el,parseFloat(getComputedStyle(el).fontSize),box.clientWidth-parseFloat(cb.paddingLeft)-parseFloat(cb.paddingRight),el.scrollWidth]})
+    .forEach(([el,max,w,sw])=>{if(!(sw>w+0.5))return;let f=max;while(f>11&&el.scrollWidth>w+0.5){f-=1;el.style.fontSize=f+'px'}})}
 let flowBy={ingresos:'tipo',gastos:'tipo'};try{Object.assign(flowBy,JSON.parse(localStorage.getItem(KEY+'.by')||'{}'))}catch(e){}
 function viaIcon(v){const o=viaObj(v);if(!o)return `<span class="tx-ic ic2" style="--ic:var(--ink-2)">${svgIc('<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/>')}</span>`;return o.o.type==='Efectivo'?`<span class="tx-ic ic2" style="--ic:var(--ink-2)">${svgIc('<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/>')}</span>`:inst(o.o.entity)}
 function flowView(kind,extra){

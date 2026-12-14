@@ -3948,14 +3948,18 @@ function bindGo(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()
 /* ---------- Vistas ---------- */
 function render(){
   liveFix=null;
-  if(S.theme)document.documentElement.setAttribute('data-theme',S.theme);applySkin();
+  if(S.theme)document.documentElement.setAttribute('data-theme',S.theme);
+  /* La identidad visual solo se vuelve a aplicar si cambió (applySkin fuerza un cálculo de estilos) */
+  const sk=(S.theme||'')+'|'+(S.skin||'')+'|'+darkMQ.matches;if(sk!==lastSkin){lastSkin=sk;applySkin()}
   const TB=TABS.find(t=>t.id===view);if(!['DOP','USD'].includes(S.base))S.base='DOP';document.querySelectorAll('[data-base]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.base===S.base)); $('#viewName').textContent=matchMedia('(min-width:1000px)').matches?(TB.t||TB.n):TB.n;$('#viewName').classList.toggle('long',!!TB.t);
   $('#view').className='v-'+view;renderTabs(); renderNotice(); paintAcc();
   const pf=S.profiles&&S.profiles.list.length>1?activeProfile():null;$('#brandSmall').innerHTML=(S.name&&view==='resumen'?'Hola, '+esc(S.name):'Caoba')+(pf?' · '+esc(pf.name):'');
   ({resumen:vResumen,movimientos:vMovimientos,cuentas:vCuentas,inversion:vInversion,mercado:vMercado})[view]();
-  bindPromos(); tickLive(); fitBig(); fitText(); trackView(); widgetSync();
-  if(!document.documentElement.classList.contains('onb-open')&&!document.documentElement.classList.contains('tour-open'))setTimeout(askConsent,1500);
+  bindPromos(); inRender=true;tickLive();inRender=false; fitBig(); fitText(); trackView(); widgetSync();
+  /* Un solo aviso de estadísticas pendiente, en vez de un temporizador nuevo por cada render */
+  if(!askT&&!document.documentElement.classList.contains('onb-open')&&!document.documentElement.classList.contains('tour-open'))askT=setTimeout(()=>{askT=0;askConsent()},1500);
 }
+let lastSkin='',askT=0;const darkMQ=matchMedia('(prefers-color-scheme: dark)');
 const X=(attr,id)=>`<button class="x" ${attr}="${id}" aria-label="Quitar"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`;
 const empty=(txt,id,acc)=>`<div class="empty">${txt}<button class="btn" id="${id}" style="--accent:${acc}">Agregar</button></div>`;
 
@@ -5237,7 +5241,7 @@ function showSplash(){
   d.innerHTML=`<div class="sp-in">${logoSym('sp-logo')}<div class="sp-word"><span class="sp-name">Caoba</span><span class="sp-slogan">Decide con información completa</span></div></div>`;
   document.body.appendChild(d);
   const end=()=>{if(!d.isConnected)return;d.classList.add('out');setTimeout(()=>d.remove(),450)};
-  d.addEventListener('click',end);setTimeout(end,reduce?700:2200);
+  d.addEventListener('click',end);setTimeout(end,1000);   /* 1 s (decisión de Dylan, etapa 4): la app ya está dibujada debajo */
 }
 /* ---------- Pantalla de bienvenida ---------- */
 const G_LOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.7A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.2-13.4-9.8l-8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
@@ -5993,13 +5997,14 @@ function movListHTML(){
   </section>`;
 }
 function bindMov(){
-  const r=()=>render();
+  /* Los filtros y «Ver más» de «Últimos» solo cambian esta sección: se vuelve a dibujar solo ella */
+  const r=()=>{const sec=document.querySelector('#view section.mvp');if(!sec)return render();sec.outerHTML=movListHTML();bindMov();bindEdit()};
   document.querySelectorAll('[data-mvp]').forEach(b=>b.onclick=()=>{movF.per=b.dataset.mvp;movF.lim=6;if(movF.per==='rango'&&!movF.from){movF.from=isoLocal(new Date(Date.now()-29*DAY));movF.to=today()}r()});
   document.querySelectorAll('[data-mvd]').forEach(i=>i.onchange=()=>{movF[i.dataset.mvd]=i.value;r()});
   document.querySelectorAll('[data-mvt]').forEach(b=>b.onclick=()=>{movF.type=b.dataset.mvt;movF.lim=6;r()});
   const s=$('#mvEnt');if(s)s.onchange=()=>{movF.ent=s.value;movF.lim=6;r()};
   const sc=$('#mvCat');if(sc)sc.onchange=()=>{movF.cat=sc.value;movF.lim=6;r()};const su=$('#mvCur');if(su)su.onchange=()=>{movF.cur=su.value;movF.lim=6;r()};
-  const m=$('#mvMore');if(m)m.onclick=()=>{movF.lim+=15;const y=scrollY;r();scrollTo(0,y)};
+  const m=$('#mvMore');if(m)m.onclick=()=>{movF.lim+=15;r()};
 }
 
 /* Acceso al calendario: muestra lo próximo y abre el calendario completo */
@@ -6437,9 +6442,10 @@ function bindDonut(){
   w.addEventListener('click',()=>pick(null));
 }
 /* Ajusta el tamaño del texto para que nunca se corte */
-function fitText(){document.querySelectorAll('.fit').forEach(el=>{el.style.fontSize='';const max=parseFloat(getComputedStyle(el).fontSize);let f=max;
-  const box=el.parentElement,w=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)-parseFloat(getComputedStyle(box).paddingRight);
-  while(f>11&&el.scrollWidth>w+0.5){f-=1;el.style.fontSize=f+'px'}})}
+function fitText(){const L=[...document.querySelectorAll('.fit')];if(!L.length)return;L.forEach(el=>el.style.fontSize='');
+  /* Se mide todo de una vez; el bucle de achicar solo corre en las que no caben */
+  L.map(el=>{const box=el.parentElement,cb=getComputedStyle(box);return [el,parseFloat(getComputedStyle(el).fontSize),box.clientWidth-parseFloat(cb.paddingLeft)-parseFloat(cb.paddingRight),el.scrollWidth]})
+    .forEach(([el,max,w,sw])=>{if(!(sw>w+0.5))return;let f=max;while(f>11&&el.scrollWidth>w+0.5){f-=1;el.style.fontSize=f+'px'}})}
 let flowBy={ingresos:'tipo',gastos:'tipo'};try{Object.assign(flowBy,JSON.parse(localStorage.getItem(KEY+'.by')||'{}'))}catch(e){}
 function viaIcon(v){const o=viaObj(v);if(!o)return `<span class="tx-ic ic2" style="--ic:var(--ink-2)">${svgIc('<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/>')}</span>`;return o.o.type==='Efectivo'?`<span class="tx-ic ic2" style="--ic:var(--ink-2)">${svgIc('<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/>')}</span>`:inst(o.o.entity)}
 function flowView(kind,extra){
@@ -6926,18 +6932,27 @@ function toast(m){clearTimeout(tt);let el=$('.toast');if(!el){el=document.create
 
 /* ---------- Bucles en vivo ---------- */
 let last=0;
-function fitBig(){document.querySelectorAll('.deep .big').forEach(el=>{el.style.setProperty('--bs','clamp(34px,10.5vw,46px)');const w=el.clientWidth,sw=el.scrollWidth;if(w&&sw>w){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.setProperty('--bs',Math.max(20,Math.floor(fs*w/sw*0.97))+'px')}})}
+/* Ajusta el tamaño de las cifras grandes: primero se restablecen todas, luego se mide una sola vez y solo se corrigen las que no caben */
+function fitBig(){const L=[...document.querySelectorAll('.deep .big')];if(!L.length)return;L.forEach(el=>el.style.setProperty('--bs','clamp(34px,10.5vw,46px)'));
+  L.map(el=>[el,el.clientWidth,el.scrollWidth]).filter(([,w,sw])=>w&&sw>w).map(([el,w,sw])=>[el,w,sw,parseFloat(getComputedStyle(el).fontSize)])
+    .forEach(([el,w,sw,fs])=>el.style.setProperty('--bs',Math.max(20,Math.floor(fs*w/sw*0.97))+'px'))}
+/* El primer ajuste ocurre antes de que cargue la fuente de la app: se repite cuando ya cargó (antes solo se corregía en el siguiente render) */
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitBig();fitText()}).catch(()=>{});
+let inRender=false;   // render() ya llama a fitBig() una vez al final
+/* Escribe solo si el texto cambió: menos recálculos de diseño en el bucle en vivo */
+const setTxt=(el,v)=>{if(el&&el.textContent!==v)el.textContent=v};
+const setHTML=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h;return true}return false};
 let lastLen=0;
 /* Parte fija del Resumen para el bucle en vivo: se recalcula en cada render(), al cambiar el día y con cualquier save() (S._upd), moneda base o tasa */
 let liveFix=null;
 function tickLive(){
   const t=Date.now();
-  if(view==='resumen'){const R=S.rates||{},d=new Date(t).toDateString()+'|'+(S._upd||0)+'|'+S.base+'|'+R.USD+'|'+R.EUR;if(!liveFix||liveFix.d!==d)liveFix={d,s:snapFixed()};const T=totals(t),F=Object.assign({assets:T.v,ps:T.ps},liveFix.s),nb=$('#netBig');if(nb){nb.innerHTML=split(netValue(F),S.base,2);if(nb.textContent.length!==lastLen){lastLen=nb.textContent.length;fitBig()}$('#netA').textContent=fmt(F.assets,S.base,0);const nd=$('#netD');if(nd)nd.textContent=fmt(accts().reduce((a,s)=>a+conv(savValue(s,t),s.cur,S.base),0),S.base,0);S.savings.forEach(s=>{const a=document.querySelector(`[data-sv="${s.id}"]`);if(a)a.textContent=fmt(savValue(s,t),s.cur,2)})}return}
+  if(view==='resumen'){const R=S.rates||{},d=new Date(t).toDateString()+'|'+(S._upd||0)+'|'+S.base+'|'+R.USD+'|'+R.EUR;if(!liveFix||liveFix.d!==d)liveFix={d,s:snapFixed()};const T=totals(t),F=Object.assign({assets:T.v,ps:T.ps},liveFix.s),nb=$('#netBig');if(nb){if(setHTML(nb,split(netValue(F),S.base,2))&&nb.textContent.length!==lastLen){lastLen=nb.textContent.length;if(!inRender)fitBig()}setTxt($('#netA'),fmt(F.assets,S.base,0));const nd=$('#netD');if(nd)setTxt(nd,fmt(accts().reduce((a,s)=>a+conv(savValue(s,t),s.cur,S.base),0),S.base,0));S.savings.forEach(s=>{const a=document.querySelector(`[data-sv="${s.id}"]`);if(a)setTxt(a,fmt(savValue(s,t),s.cur,2))})}return}
   if(view==='movimientos'&&movSeg==='ingresos'&&intR){const it=$('#intTot');if(it){let sum=0;S.savings.forEach(s=>{const v=intOf(s,intR[0],intR[1]);sum+=conv(v,s.cur,S.base);const e=document.querySelector(`[data-int="${s.id}"]`);if(e)e.textContent=fmt(v,s.cur,4)});
     it.textContent=fmt(sum,S.base,2);const bt=$('#bdnTot');if(bt){if(bt.dataset.b===undefined)bt.dataset.b=String(S.incomes.filter(x=>inR(x,intR)).reduce(sumB,0));bt.textContent=fmt(+bt.dataset.b+sum,S.base,0)}}return}
   if(view!=='inversion')return;
   const T=totalsOf(invList(),t), lt=$('#liveTotal'); if(!lt)return;
-  lt.innerHTML=split(T.v,S.base,4);if(lt.textContent.length!==lastLen){lastLen=lt.textContent.length;fitBig()}
+  if(setHTML(lt,split(T.v,S.base,4))&&lt.textContent.length!==lastLen){lastLen=lt.textContent.length;if(!inRender)fitBig()}
   $('#liveGain').textContent=fmt(T.v-T.p,S.base,0);
   const wS=$('#wgS'),wM=$('#wgM');if(wS)wS.firstChild.nodeValue=fmt(T.v,S.base,0);if(wM)wM.firstChild.nodeValue=fmt(T.v,S.base,4);
   invList().forEach(s=>{const v=savValue(s,t),a=document.querySelector(`[data-sv="${s.id}"]`),b=document.querySelector(`[data-si="${s.id}"]`);if(a)a.textContent=fmt(v,s.cur,2);if(b)b.textContent='+'+fmt(v-s.principal,s.cur,2)});
@@ -8120,7 +8135,7 @@ setInterval(()=>{if(sbUser&&document.visibilityState==='visible')pullIfNewer()},
 </script>
 
 <script>
-window.CAOBA_BUILD='74b375fe';
+window.CAOBA_BUILD='c89d96f1';
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&window.__swUpdated)window.__swUpdated()});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>

@@ -1,14 +1,18 @@
 /* ---------- Vistas ---------- */
 function render(){
   liveFix=null;
-  if(S.theme)document.documentElement.setAttribute('data-theme',S.theme);applySkin();
+  if(S.theme)document.documentElement.setAttribute('data-theme',S.theme);
+  /* La identidad visual solo se vuelve a aplicar si cambió (applySkin fuerza un cálculo de estilos) */
+  const sk=(S.theme||'')+'|'+(S.skin||'')+'|'+darkMQ.matches;if(sk!==lastSkin){lastSkin=sk;applySkin()}
   const TB=TABS.find(t=>t.id===view);if(!['DOP','USD'].includes(S.base))S.base='DOP';document.querySelectorAll('[data-base]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.base===S.base)); $('#viewName').textContent=matchMedia('(min-width:1000px)').matches?(TB.t||TB.n):TB.n;$('#viewName').classList.toggle('long',!!TB.t);
   $('#view').className='v-'+view;renderTabs(); renderNotice(); paintAcc();
   const pf=S.profiles&&S.profiles.list.length>1?activeProfile():null;$('#brandSmall').innerHTML=(S.name&&view==='resumen'?'Hola, '+esc(S.name):'Caoba')+(pf?' · '+esc(pf.name):'');
   ({resumen:vResumen,movimientos:vMovimientos,cuentas:vCuentas,inversion:vInversion,mercado:vMercado})[view]();
-  bindPromos(); tickLive(); fitBig(); fitText(); trackView(); widgetSync();
-  if(!document.documentElement.classList.contains('onb-open')&&!document.documentElement.classList.contains('tour-open'))setTimeout(askConsent,1500);
+  bindPromos(); inRender=true;tickLive();inRender=false; fitBig(); fitText(); trackView(); widgetSync();
+  /* Un solo aviso de estadísticas pendiente, en vez de un temporizador nuevo por cada render */
+  if(!askT&&!document.documentElement.classList.contains('onb-open')&&!document.documentElement.classList.contains('tour-open'))askT=setTimeout(()=>{askT=0;askConsent()},1500);
 }
+let lastSkin='',askT=0;const darkMQ=matchMedia('(prefers-color-scheme: dark)');
 const X=(attr,id)=>`<button class="x" ${attr}="${id}" aria-label="Quitar"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`;
 const empty=(txt,id,acc)=>`<div class="empty">${txt}<button class="btn" id="${id}" style="--accent:${acc}">Agregar</button></div>`;
 

@@ -77,13 +77,14 @@ function movListHTML(){
   </section>`;
 }
 function bindMov(){
-  const r=()=>render();
+  /* Los filtros y «Ver más» de «Últimos» solo cambian esta sección: se vuelve a dibujar solo ella */
+  const r=()=>{const sec=document.querySelector('#view section.mvp');if(!sec)return render();sec.outerHTML=movListHTML();bindMov();bindEdit()};
   document.querySelectorAll('[data-mvp]').forEach(b=>b.onclick=()=>{movF.per=b.dataset.mvp;movF.lim=6;if(movF.per==='rango'&&!movF.from){movF.from=isoLocal(new Date(Date.now()-29*DAY));movF.to=today()}r()});
   document.querySelectorAll('[data-mvd]').forEach(i=>i.onchange=()=>{movF[i.dataset.mvd]=i.value;r()});
   document.querySelectorAll('[data-mvt]').forEach(b=>b.onclick=()=>{movF.type=b.dataset.mvt;movF.lim=6;r()});
   const s=$('#mvEnt');if(s)s.onchange=()=>{movF.ent=s.value;movF.lim=6;r()};
   const sc=$('#mvCat');if(sc)sc.onchange=()=>{movF.cat=sc.value;movF.lim=6;r()};const su=$('#mvCur');if(su)su.onchange=()=>{movF.cur=su.value;movF.lim=6;r()};
-  const m=$('#mvMore');if(m)m.onclick=()=>{movF.lim+=15;const y=scrollY;r();scrollTo(0,y)};
+  const m=$('#mvMore');if(m)m.onclick=()=>{movF.lim+=15;r()};
 }
 
 /* Acceso al calendario: muestra lo próximo y abre el calendario completo */

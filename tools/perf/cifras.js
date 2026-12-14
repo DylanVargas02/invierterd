@@ -23,7 +23,8 @@ const AHORA=new Date('2026-12-11T15:00:00-04:00').getTime();
       localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0');localStorage.setItem('alcancia.v1.avisoCuenta','2026-12-11');if(st)localStorage.setItem('alcancia.v1',st)},[st]);
     const p=await ctx.newPage();await p.clock.setFixedTime(AHORA);   // Date.now() fijo: las cifras en vivo son deterministas
     await p.goto(BASE+'index.html');await p.waitForTimeout(3000);
-    const txt=()=>p.evaluate(()=>document.getElementById('view').innerText);
+    // texto visible + tamaño de letra calculado de las cifras que se ajustan (.big y .fit)
+    const txt=()=>p.evaluate(()=>document.getElementById('view').innerText+'\n[tamaños] '+[...document.querySelectorAll('#view .deep .big, #view .fit')].map(e=>getComputedStyle(e).fontSize).join(' '));
     const clic=async sel=>{await p.evaluate(sel=>{const e=document.querySelector(sel);if(e)e.click()},sel);await p.waitForTimeout(300)};
     const abrir=async()=>{await p.evaluate(()=>document.querySelectorAll('#view details:not([open])').forEach(d=>d.querySelector('summary').click()));await p.waitForTimeout(300)};
     const k=x=>`${n||'ejemplo'}·${x}`;
