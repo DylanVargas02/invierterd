@@ -70,8 +70,9 @@ async function onboard(p,nm){await p.click('#wStart');await p.fill('#oName',nm);
  offline=true;await p1.evaluate(()=>{});await p1.click('#setBtn');await p1.click('[name=aTheme][value=light]',{force:true});await p1.evaluate(()=>document.querySelector('#layer').innerHTML='');await wait(1800);
  ok(await p1.$eval('#accBtn',e=>e.dataset.sync)==='error','sin conexión: el indicador muestra que falta guardar');
  offline=false;await p2.click('#setBtn');await p2.click('[name=aTheme][value=""]',{force:true});await p2.evaluate(()=>document.querySelector('#layer').innerHTML='');await wait(1800);
- await p1.reload();await wait(1500);ok(!!(await p1.$('#cfRemote')),'al reabrir, teléfono 1 pregunta qué datos usar');
- await p1.click('#cfLocal');await wait(800);ok(JSON.parse(cloud.get('u_dylan@x.com')).data.theme==='light','elegir «este teléfono» sube su versión');
+ await p1.reload();await wait(2000);ok(!(await p1.$('#cfRemote')),'al reabrir, teléfono 1 combina los cambios sin preguntar (fase 2)');
+ const t2b=(await st(p2)).theme;ok(JSON.parse(cloud.get('u_dylan@x.com')).data.theme===t2b&&(await st(p1)).theme===t2b,'mismo dato cambiado en los dos: gana el cambio más reciente (teléfono 2)');
+ ok(await p1.evaluate(k=>JSON.parse(localStorage.getItem(k+'.diferencias')||'[]').length===1,KEY),'…y la diferencia queda anotada para revisar');
  // E · amigo pega el enlace del correo
  const p3=await device(b,'tel3');await go(p3,BASE);await login(p3,'amigo@x.com','onb');
  await p3.click('#aLinkT');await p3.fill('#aLink','https://evil.com/auth/v1/verify?token=hashOK&type=magiclink');await p3.click('#f [type=submit]');await wait(200);
