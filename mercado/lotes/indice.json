@@ -544,124 +544,6 @@
  ],
  "corridas": [
   {
-   "id": "20261202T074616",
-   "inicio": "2026-12-02T07:46:16-04:00",
-   "fin": "2026-12-02T07:47:09-04:00",
-   "resultados": [
-    {
-     "fuente": "bcrd_tipo_cambio",
-     "documento": "bcrd_tipo_cambio",
-     "inicio": "2026-12-02T07:46:16-04:00",
-     "estado": "exito",
-     "lote": "20261202T074616_bcrd_tipo_cambio_1a4632b6",
-     "nuevos": 2,
-     "modificados": 0,
-     "mensaje": "2 nuevos, 0 cambiados, 3 pendientes.",
-     "fin": "2026-12-02T07:46:16-04:00"
-    },
-    {
-     "fuente": "bcrd_notas",
-     "documento": "bcrd_notas",
-     "inicio": "2026-12-02T07:46:16-04:00",
-     "estado": "sin_novedad",
-     "mensaje": "El archivo no cambió desde la última consulta.",
-     "fin": "2026-12-02T07:46:17-04:00"
-    },
-    {
-     "fuente": "bcrd_tpm",
-     "documento": "bcrd_tpm",
-     "inicio": "2026-12-02T07:46:17-04:00",
-     "estado": "exito",
-     "lote": "20261202T074616_bcrd_tpm_b9ea6227",
-     "nuevos": 3,
-     "modificados": 0,
-     "mensaje": "3 nuevos, 0 cambiados, 0 pendientes.",
-     "fin": "2026-12-02T07:46:17-04:00"
-    },
-    {
-     "fuente": "bcrd_ipc",
-     "documento": "bcrd_ipc_general",
-     "inicio": "2026-12-02T07:46:17-04:00",
-     "estado": "sin_novedad",
-     "mensaje": "El archivo no cambió desde la última consulta.",
-     "fin": "2026-12-02T07:46:17-04:00"
-    },
-    {
-     "fuente": "bcrd_ipc",
-     "documento": "bcrd_ipc_subyacente",
-     "inicio": "2026-12-02T07:46:17-04:00",
-     "estado": "sin_novedad",
-     "mensaje": "El archivo no cambió desde la última consulta.",
-     "fin": "2026-12-02T07:46:17-04:00"
-    },
-    {
-     "fuente": "bcrd_tasas_bm",
-     "documento": "bcrd_tbm_pasiva_dop",
-     "inicio": "2026-12-02T07:46:17-04:00",
-     "estado": "exito",
-     "lote": "20261202T074616_bcrd_tbm_pasiva_dop_4c56cd07",
-     "nuevos": 11,
-     "modificados": 0,
-     "mensaje": "11 nuevos, 0 cambiados, 0 pendientes.",
-     "fin": "2026-12-02T07:46:18-04:00"
-    },
-    {
-     "fuente": "bcrd_tasas_bm",
-     "documento": "bcrd_tbm_pasiva_usd",
-     "inicio": "2026-12-02T07:46:18-04:00",
-     "estado": "exito",
-     "lote": "20261202T074616_bcrd_tbm_pasiva_usd_277da1b0",
-     "nuevos": 9,
-     "modificados": 0,
-     "mensaje": "9 nuevos, 0 cambiados, 0 pendientes.",
-     "fin": "2026-12-02T07:46:18-04:00"
-    },
-    {
-     "fuente": "bcrd_tasas_bm",
-     "documento": "bcrd_tbm_activa_dop",
-     "inicio": "2026-12-02T07:46:18-04:00",
-     "estado": "exito",
-     "lote": "20261202T074616_bcrd_tbm_activa_dop_c97bc358",
-     "nuevos": 10,
-     "modificados": 0,
-     "mensaje": "10 nuevos, 0 cambiados, 0 pendientes.",
-     "fin": "2026-12-02T07:46:18-04:00"
-    },
-    {
-     "fuente": "bcrd_noticias",
-     "documento": "bcrd_noticias",
-     "inicio": "2026-12-02T07:46:18-04:00",
-     "estado": "sin_novedad",
-     "mensaje": "El archivo no cambió desde la última consulta.",
-     "fin": "2026-12-02T07:46:19-04:00"
-    },
-    {
-     "fuente": "sb_simbad",
-     "documento": "sb_simbad",
-     "inicio": "2026-12-02T07:46:19-04:00",
-     "estado": "sin_novedad",
-     "mensaje": "El archivo cambió pero sin datos nuevos (762 filas ya no aparecen).",
-     "fin": "2026-12-02T07:46:27-04:00"
-    },
-    {
-     "fuente": "sipen",
-     "documento": "sipen",
-     "inicio": "2026-12-02T07:46:27-04:00",
-     "estado": "sin_novedad",
-     "mensaje": "El archivo no cambió desde la última consulta.",
-     "fin": "2026-12-02T07:46:57-04:00"
-    },
-    {
-     "fuente": "adosafi",
-     "documento": "adosafi",
-     "inicio": "2026-12-02T07:46:57-04:00",
-     "estado": "sin_novedad",
-     "mensaje": "El archivo no cambió desde la última consulta.",
-     "fin": "2026-12-02T07:47:09-04:00"
-    }
-   ]
-  },
-  {
    "id": "20261203T115050",
    "inicio": "2026-12-03T11:50:50-04:00",
    "fin": "2026-12-03T11:51:32-04:00",
@@ -3188,13 +3070,101 @@
      "fin": "2026-12-14T08:50:27-04:00"
     }
    ]
+  },
+  {
+   "id": "20261214T125013",
+   "inicio": "2026-12-14T12:50:13-04:00",
+   "fin": "2026-12-14T12:50:47-04:00",
+   "resultados": [
+    {
+     "fuente": "bcrd_tipo_cambio",
+     "documento": "bcrd_tipo_cambio",
+     "inicio": "2026-12-14T12:50:13-04:00",
+     "estado": "sin_novedad",
+     "mensaje": "El archivo no cambió desde la última consulta.",
+     "fin": "2026-12-14T12:50:13-04:00"
+    },
+    {
+     "fuente": "bcrd_notas",
+     "documento": "bcrd_notas",
+     "inicio": "2026-12-14T12:50:13-04:00",
+     "estado": "sin_novedad",
+     "mensaje": "El archivo no cambió desde la última consulta.",
+     "fin": "2026-12-14T12:50:13-04:00"
+    },
+    {
+     "fuente": "bcrd_notas",
+     "documento": "bcrd_notas_resultados",
+     "inicio": "2026-12-14T12:50:13-04:00",
+     "estado": "fallo",
+     "mensaje": "ValueError: No hay convocatoria guardada de la subasta del 2026-12-09 (la guardada es del 2026-12-16); sin ella no se conocen el cupón ni la fecha de liquidación",
+     "fin": "2026-12-14T12:50:14-04:00"
+    },
+    {
+     "fuente": "bcrd_tasas_bm",
+     "documento": "bcrd_tbm_pasiva_dop",
+     "inicio": "2026-12-14T12:50:14-04:00",
+     "estado": "sin_novedad",
+     "mensaje": "El archivo no cambió desde la última consulta.",
+     "fin": "2026-12-14T12:50:14-04:00"
+    },
+    {
+     "fuente": "bcrd_tasas_bm",
+     "documento": "bcrd_tbm_pasiva_usd",
+     "inicio": "2026-12-14T12:50:14-04:00",
+     "estado": "sin_novedad",
+     "mensaje": "El archivo no cambió desde la última consulta.",
+     "fin": "2026-12-14T12:50:14-04:00"
+    },
+    {
+     "fuente": "bcrd_tasas_bm",
+     "documento": "bcrd_tbm_activa_dop",
+     "inicio": "2026-12-14T12:50:14-04:00",
+     "estado": "sin_novedad",
+     "mensaje": "El archivo no cambió desde la última consulta.",
+     "fin": "2026-12-14T12:50:14-04:00"
+    },
+    {
+     "fuente": "bcrd_noticias",
+     "documento": "bcrd_noticias",
+     "inicio": "2026-12-14T12:50:14-04:00",
+     "estado": "sin_novedad",
+     "mensaje": "El archivo no cambió desde la última consulta.",
+     "fin": "2026-12-14T12:50:15-04:00"
+    },
+    {
+     "fuente": "sb_simbad",
+     "documento": "sb_simbad",
+     "inicio": "2026-12-14T12:50:15-04:00",
+     "rechazados": 0,
+     "estado": "sin_novedad",
+     "mensaje": "El archivo cambió pero sin datos nuevos (0 filas ya no aparecen).",
+     "fin": "2026-12-14T12:50:22-04:00"
+    },
+    {
+     "fuente": "sipen",
+     "documento": "sipen",
+     "inicio": "2026-12-14T12:50:22-04:00",
+     "estado": "sin_novedad",
+     "mensaje": "El archivo no cambió desde la última consulta.",
+     "fin": "2026-12-14T12:50:47-04:00"
+    },
+    {
+     "fuente": "bcrd_notas_convocatoria",
+     "documento": "bcrd_notas_convocatoria",
+     "inicio": "2026-12-14T12:50:47-04:00",
+     "estado": "sin_novedad",
+     "mensaje": "La convocatoria no cambió.",
+     "fin": "2026-12-14T12:50:47-04:00"
+    }
+   ]
   }
  ],
  "estado": {
   "bcrd_tipo_cambio": {
    "fuente": "bcrd_tipo_cambio",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-12-14T08:50:13-04:00",
+   "ultima_consulta": "2026-12-14T12:50:13-04:00",
    "sha256": "6b79e72bab4b7d2c7c2f9fc26ec08c7c87a9b8c48f5588574d1f608fcecaf291",
    "bytes": 359393,
    "ultima_observacion": "2026-12-11",
@@ -3212,7 +3182,7 @@
   "bcrd_notas": {
    "fuente": "bcrd_notas",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-12-14T08:50:13-04:00",
+   "ultima_consulta": "2026-12-14T12:50:13-04:00",
    "sha256": "7de53bef283dccf71204cfd80cd86be94f41411815b478b64ac45c723b05e9a0",
    "bytes": 54851,
    "ultima_observacion": "2026-12-09",
@@ -3284,7 +3254,7 @@
   "bcrd_tbm_pasiva_dop": {
    "fuente": "bcrd_tasas_bm",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-12-14T08:50:13-04:00",
+   "ultima_consulta": "2026-12-14T12:50:14-04:00",
    "sha256": "3276eb14d95e467cadd6c3326b57508225d741aff251f148b3a0c782dfa858de",
    "bytes": 143130,
    "ultima_observacion": "2026-12-10",
@@ -3302,7 +3272,7 @@
   "bcrd_tbm_pasiva_usd": {
    "fuente": "bcrd_tasas_bm",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-12-14T08:50:14-04:00",
+   "ultima_consulta": "2026-12-14T12:50:14-04:00",
    "sha256": "845e317cd89846e31e586fc2567c9c60bc5cb384a08b81d1fd1149da1a116406",
    "bytes": 140180,
    "ultima_observacion": "2026-12-10",
@@ -3320,7 +3290,7 @@
   "bcrd_tbm_activa_dop": {
    "fuente": "bcrd_tasas_bm",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-12-14T08:50:14-04:00",
+   "ultima_consulta": "2026-12-14T12:50:14-04:00",
    "sha256": "541d8cbdb159ecc9b2c40a2dc0643aa8318e21ae46e374fd78ef004526836be9",
    "bytes": 39484,
    "ultima_observacion": "2026-12-10",
@@ -3338,7 +3308,7 @@
   "bcrd_noticias": {
    "fuente": "bcrd_noticias",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-12-14T08:50:14-04:00",
+   "ultima_consulta": "2026-12-14T12:50:14-04:00",
    "bytes": 204448,
    "ultima_observacion": "2026-12-13",
    "estado": "al_dia",
@@ -3352,12 +3322,12 @@
   "sb_simbad": {
    "fuente": "sb_simbad",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-12-14T00:21:42-04:00",
+   "ultima_consulta": "2026-12-14T12:50:15-04:00",
    "bytes": 2715308,
    "ultima_observacion": "2026-10-31",
    "estado": "al_dia",
-   "mensaje": "El archivo no cambió desde la última consulta.",
-   "sha256": "0de3bff56608585fff3a0842ae83aaa4d2356bf10ee77d90a59ac27e2dd3f097",
+   "mensaje": "El archivo cambió pero sin datos nuevos (0 filas ya no aparecen).",
+   "sha256": "45e3388c1f2b553464156bf82e2592b95a3b18b51ce6570293919d94cd4d966b",
    "frecuencia": "mensual",
    "ultima_novedad": "2026-12-13T01:11:20-04:00",
    "salud": "al_dia",
@@ -3366,7 +3336,7 @@
   "sipen": {
    "fuente": "sipen",
    "fallos_seguidos": 0,
-   "ultima_consulta": "2026-12-14T00:21:46-04:00",
+   "ultima_consulta": "2026-12-14T12:50:22-04:00",
    "sha256": "7822e28448a5cfd743efbfb29a5804828030958c1aa380ee983a27dff900f8c3",
    "bytes": 1853415,
    "ultima_observacion": "2026-10-31",
@@ -3399,7 +3369,7 @@
     "etag": "0x8DF56EDEB585065",
     "last_modified": "Thu, 10 Dec 2026 18:46:36 GMT"
    },
-   "ultima_consulta": "2026-12-14T08:50:27-04:00",
+   "ultima_consulta": "2026-12-14T12:50:47-04:00",
    "ultima_novedad": "2026-12-11T00:20:09-04:00",
    "sha256": "ff2975c9003428efbba272da090c3a56f1b6b7a427c367df532241bca6a33a2d",
    "ultima_observacion": "2026-12-16",
@@ -3410,9 +3380,9 @@
   },
   "bcrd_notas_resultados": {
    "fuente": "bcrd_notas",
-   "fallos_seguidos": 4,
+   "fallos_seguidos": 5,
    "frecuencia": "según calendario de subastas (semanal)",
-   "ultima_consulta": "2026-12-14T08:50:13-04:00",
+   "ultima_consulta": "2026-12-14T12:50:13-04:00",
    "estado": "error",
    "ultima_novedad": "2026-12-12T00:07:01-04:00",
    "salud": "error",
@@ -3420,5 +3390,5 @@
    "mensaje": "ValueError: No hay convocatoria guardada de la subasta del 2026-12-09 (la guardada es del 2026-12-16); sin ella no se conocen el cupón ni la fecha de liquidación"
   }
  },
- "actualizado": "2026-12-14T08:50:27-04:00"
+ "actualizado": "2026-12-14T12:50:47-04:00"
 }
