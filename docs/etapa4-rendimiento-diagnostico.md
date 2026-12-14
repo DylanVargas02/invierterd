@@ -450,3 +450,85 @@ Cumple el criterio de la sección 10 (≤ 50 KB si no hay datos nuevos). Con dat
 
 ## Pruebas
 `tests/web/run.sh` sobre el código unido con la fase 2 y la fase 2 de sincronización: **583 de 585**. Las 2 fallas son las de `mercado2` «Notas vigentes con rendimiento listadas», que dependen de la fecha y también fallan en `main`. `mercadoligero`: 7 de 7.
+
+# Fase 3 · Guardado — resultados (14 de diciembre de 2026)
+
+Aprobada por Dylan el 14/12 («todo aprobado»). Se hizo después de fusionar la fase 2 de sincronización (etapa 3, PR 9) y se coordinó con ese hilo, que revisó los dos cambios en `09-nube.js`.
+
+## Cambios
+| Archivo | Cambio |
+|---|---|
+| `src/js/09-nube.js` (`persistLocal`, `guardarLocal`, `esCupo`) | Antes, si `localStorage` estaba lleno, el guardado fallaba **sin aviso** (con la caché de Mercado pasaba desde ~38.000 movimientos). Ahora los datos de la persona tienen prioridad: se borra la caché de Mercado, que se vuelve a descargar sola, y se reintenta. Si aun así no cabe, aparece un aviso (como mucho uno por minuto, después del aviso de la acción para que no lo tape): «No queda espacio para guardar en este dispositivo…». La copia nativa de Android (`nativeMirror`), `tabSync`, `KEY+'.v'` y `tabRaw` funcionan igual que antes. |
+| `src/js/09-nube.js` (`baseSet`, `pushOnce`) | Después de cada subida a la nube, la base de la fusión guardaba otra copia completa de los datos que se acababan de subir. Esa copia ya era nueva (sale de `cloudData()`) y nadie la modifica, así que ahora se guarda sin copiarla otra vez (`baseSet(rev,data,true)`). En `applyRemote`, `mergeWith` y `pullIfNewer` se sigue copiando, porque ahí los datos pasan a ser el estado de la app. |
+| `tests/web/cupolleno.js` | Prueba nueva (9 comprobaciones). Con el almacenamiento lleno y caché de Mercado, el cambio se guarda y se libera la caché, sin aviso. Sin nada que liberar, aparece el aviso y la app sigue funcionando. Sin errores de JavaScript. |
+
+## Efecto
+- **Pérdida silenciosa de datos:** ya no ocurre. Antes, al llenarse el almacenamiento, los cambios quedaban solo en memoria y se perdían al cerrar, sin aviso. Ahora se libera espacio o la persona recibe el aviso.
+- **Subida a la nube:** cada subida exitosa hace una copia completa menos. Esa copia es la misma operación que `cloudData()` sobre los mismos datos, que en el diagnóstico costó **~50 ms con 20.000 movimientos y CPU ×4**. El camino completo de subida no se pudo medir aquí porque Supabase no es alcanzable desde este entorno.
+
+## No se hizo (y por qué)
+- **Reutilizar el texto de `persistLocal` en `cloudData()`.** Ahorraría otra conversión a texto por subida. Pero si algo cambia el estado entre el guardado y la subida (1,2 s) sin pasar por `save()`, se subiría una versión vieja. No hay forma barata de garantizar que no pase, y es la sincronización de datos financieros, así que no se arriesga.
+- **`nativeMirror`** ya recibía el mismo texto de `persistLocal`. No hacía una conversión extra.
+
+## Pruebas
+`tests/web/run.sh`: **587 de 589**. Las 2 fallas son las de `mercado2` «Notas vigentes con rendimiento listadas», que dependen de la fecha y también fallan en `main`. `sincronizacion` 37/37, `fusion` 21/21, `acct` 49/49, `cupolleno` 9/9.
+
+# Fase 5 · Arranque y Android — evaluación (14 de diciembre de 2026)
+
+**No se cambió código.** El plan decía: «solo si las metas no se alcanzan y con los datos del teléfono». Las mediciones del teléfono (sección 5.2) aún no existen, y las mediciones web no muestran un cambio seguro que valga la pena.
+
+## Qué ocupa el arranque (ejemplo, CPU ×4, traza de Chromium)
+| Parte | Tiempo |
+|---|---|
+| Lectura del HTML (incluye ejecutar el script) | ~410–440 ms |
+| Ejecución del script principal (primer dibujo, bienvenida, ajuste de cifras) | ~345 ms |
+| Compilación de JavaScript | **~56 ms** |
+| Maquetación (4 maquetaciones de más de 3 ms: 50, 84, 25 y 26 ms) | ~200 ms |
+| Pintado | ~100 ms |
+
+- **Minificar** (probado con esbuild, sin renombrar variables) reduce el JavaScript solo de 713 KB a 670 KB (−6 %), porque la mayor parte son plantillas de texto. Ataca la compilación, que pesa ~56 ms, así que no movería el TBT de forma apreciable. Agregaría una herramienta nueva al build. **No se hace.**
+- **Cargar módulos bajo demanda** o **quitar CSS sin usar** (91 % sin usar al abrir) cambiaría la arquitectura o arriesgaría estilos que se usan en otras pantallas. Esta etapa lo prohíbe. **No se hace.**
+- Las dos maquetaciones de ~25 ms son el reajuste de cifras cuando carga la fuente (fase 2), que corrige el tamaño. Quitarlas devolvería el error de tamaño.
+- Con la bienvenida de 1 s que decidió Dylan, el tiempo hasta poder usar la app (1,56–1,79 s) lo marca la bienvenida.
+
+## Pendiente para Dylan (configuración externa)
+1. **Medir en un teléfono Android real** con los comandos de la sección 5.2: apertura en frío, memoria y cuadros perdidos, antes y después de las fases 1–4. Con esos datos se decide si vale la pena tocar `backdrop-filter` (efecto de vidrio, costoso en GPU de gama baja) o la WebView.
+2. **APK release firmada.** El APK publicado es `assembleDebug`. La compilación release necesita la llave de firma de Dylan, que no debe estar en el repositorio.
+3. **PageSpeed Insights** sobre la app publicada (sección 5.3). No lo corrí para no enviar la dirección del proyecto a un servicio externo sin su permiso.
+
+---
+
+# Informe final de la etapa 4
+
+## PRs
+| Fase | PR | Estado |
+|---|---|---|
+| Diagnóstico + fase 1 (volumen) | #7 | fusionado (`ccb1b04`) |
+| Fase 2 (inicio y toques) | #10 | fusionado (`a08f515`) |
+| Fase 4 (Mercado) | #11 | fusionado (`4d4c3cb`) |
+| Fase 3 (guardado) + fase 5 (evaluación) + este informe | este PR | — |
+
+## Contra los criterios de la sección 10
+| Métrica | Antes | Después | Meta |
+|---|---|---|---|
+| Gastos «Año», 20k | 251 ms · 25.493 nodos | **59 ms · 409 nodos** | ✅ ≤ 80 ms · ≤ 3.000 |
+| Resumen en reposo, 20k | 73,5 ms/s | **17,3 ms/s** | ✅ ≤ 20 |
+| Resumen en reposo, ejemplo | 18,9 ms/s | 13,3 ms/s | ❌ ≤ 8 |
+| «Ver más» / «1 año», 20k | 84 / 89 ms | **29 / 41 ms** | ✅ ≤ 50 |
+| Pestañas Resumen / Movimientos, 20k | 92 / 91 ms | 83 / 83 ms | ❌ ≤ 50 (exigiría no reconstruir la vista completa) |
+| App usable tras abrir | 2,77–3,10 s | **1,56–1,79 s** | ❌ ≤ 1,2 s; el piso es la bienvenida de 1 s |
+| TBT 5 s, ejemplo | ~275 ms | ~275 ms | ❌ ≤ 150 (ver fase 5) |
+| Guardado local, 20k | 64 ms + 50 ms de copia por subida | 64 ms + una copia menos por subida | ❌ ≤ 35 ms; convertir todo el estado a texto es inherente a guardar en `localStorage` |
+| Guardado con almacenamiento lleno | falla sin aviso | **libera la caché de Mercado o avisa** | ✅ |
+| Regreso a la app con sesión | descarga todo | **solo la versión** (hecho en la etapa 3, `fetchRev`) | ✅ |
+| Mercado, segunda visita | 19 solicitudes · ~0,9 MB | **3 · ~13 KB** sin datos nuevos | ✅ ≤ 50 KB |
+| Android | por medir | por medir | pendiente de Dylan |
+| Precisión | — | **texto idéntico en 68 pantallas** (`cifras.js`); solo cambió el tamaño de letra inicial del patrimonio, que ahora sale bien desde el inicio | ✅ |
+| Pruebas | 508/508 | 594/596 con todas las fases juntas (las 2 fallas dependen de la fecha y fallan igual en `main`) | ✅ sin regresiones |
+
+## Pruebas que fallan en `main` por la fecha (no son de esta etapa)
+- `tests/web/mercado2.js` «Notas vigentes con rendimiento listadas» (390 y 1440 px).
+- `mercado/pruebas/test_bcrd_notas_resultados.py`: 2 pruebas. Corresponden al hilo de Datos/Mercado.
+
+## Archivos modificados en toda la etapa
+`src/js/02-navegacion-graficos.js`, `03-credito.js`, `04-mercado.js`, `07-bienvenida.js`, `09-nube.js`, `10-resumen.js`, `11-graficos-flujo.js`, `14-ajustes-bucles.js`. Pruebas nuevas: `tests/web/rendimiento.js`, `mercadoligero.js` y `cupolleno.js`. Herramientas: `tools/perf/` (`medir.js`, `cupo.js`, `cobertura.js`, `cifras.js`, `comparar.py`, `resultados/`). Más los archivos compilados (`index.html`, `sw.js`, `version.json`). Sin migraciones ni cambios en Supabase.

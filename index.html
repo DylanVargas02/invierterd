@@ -5651,7 +5651,14 @@ let sb=null,sbUser=null,syncTimer=null,syncState='idle',accStep={email:'',sent:f
 let accCtx='guardar',accOrigen='',accPromptAt=0;
 const canCloud=()=>/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(SUPABASE_URL);
 const isPublished=()=>/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-function persistLocal(){let j='';try{tabSync();j=JSON.stringify(S);localStorage.setItem(KEY,j);tabV=Date.now().toString(36)+Math.random().toString(36).slice(2,6);localStorage.setItem(KEY+'.v',tabV);tabRaw=j}catch(e){}nativeMirror(j)}
+/* Etapa 4 · fase 3: si el almacenamiento del navegador está lleno, los datos de la persona tienen prioridad: se borra la
+   caché de Mercado (se vuelve a descargar sola) y se reintenta. Si aun así no cabe, se avisa en vez de fallar en silencio. */
+const esCupo=e=>!!e&&(e.name==='QuotaExceededError'||e.name==='NS_ERROR_DOM_QUOTA_REACHED'||e.code===22||e.code===1014);
+let cupoAvisoAt=0;
+function guardarLocal(j){try{localStorage.setItem(KEY,j)}catch(e){if(!esCupo(e))throw e;try{localStorage.removeItem(KEY+'.mkt')}catch(_){}localStorage.setItem(KEY,j);track('cupo_lleno',{liberado:'mercado'})}}
+function persistLocal(){let j='';try{tabSync();j=JSON.stringify(S);guardarLocal(j);tabV=Date.now().toString(36)+Math.random().toString(36).slice(2,6);localStorage.setItem(KEY+'.v',tabV);tabRaw=j}
+  catch(e){if(esCupo(e)&&Date.now()-cupoAvisoAt>60000){cupoAvisoAt=Date.now();/* después del aviso de la acción (dura 2,2 s), para que no lo tape */setTimeout(()=>toast('No queda espacio para guardar en este dispositivo. Los últimos cambios podrían perderse al cerrar la app: exporta un respaldo o sincroniza con tu cuenta.'),2300);track('cupo_lleno',{liberado:'no'})}}
+  nativeMirror(j)}
 async function sbClient(){
   if(sb)return sb;
   if(!canCloud())throw new Error('Las cuentas todavía no están activadas.');
@@ -5679,7 +5686,8 @@ let baseMem=null;
 function idb(){return new Promise((res,rej)=>{try{if(!window.indexedDB)return rej(new Error('sin IndexedDB'));const q=indexedDB.open('caoba',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}})}
 async function baseGet(){if(baseMem)return baseMem;try{const db=await idb();return await new Promise(res=>{const t=db.transaction('kv'),r=t.objectStore('kv').get('base');r.onsuccess=()=>{baseMem=baseMem||r.result||null;res(baseMem)};r.onerror=()=>res(null);t.oncomplete=t.onerror=()=>db.close()})}catch(e){return null}}
 function baseKv(f){idb().then(db=>{const t=db.transaction('kv','readwrite');f(t.objectStore('kv'));t.oncomplete=t.onerror=t.onabort=()=>db.close()}).catch(()=>{})}
-function baseSet(rev,data){if(!sbUser||!rev||!data)return;baseMem={uid:sbUser.id,rev,data:JSON.parse(JSON.stringify(data))};const v=baseMem;baseKv(s=>s.put(v,'base'))}
+/* propia=true: data ya es una copia que nadie más modifica (la que se acaba de subir), no hace falta copiarla otra vez */
+function baseSet(rev,data,propia){if(!sbUser||!rev||!data)return;baseMem={uid:sbUser.id,rev,data:propia?data:JSON.parse(JSON.stringify(data))};const v=baseMem;baseKv(s=>s.put(v,'base'))}
 function baseClear(){baseMem=null;baseKv(s=>s.delete('base'))}
 /* Diferencias que la fusión resolvió eligiendo un lado: quedan en este dispositivo para revisarlas */
 const DIF_KEY=KEY+'.diferencias';
@@ -5729,7 +5737,7 @@ async function pushOnce(){
       if(r.error){if(!prev&&(r.error.code==='23505'||/duplicate/i.test(r.error.message||'')))row=await fetchRemote();if(!row)throw r.error}
       else if(!r.data||!r.data.length){row=await fetchRemote();if(!row){S._rev=null;throw new Error('sin fila')}}
       if(row){if(intento===3)return onConflict(row);const x=await resolver(row);if(x==='otra')continue;return x}
-      S._rev=r.data[0].updated_at;S._synced=t;baseSet(S._rev,body.data);persistLocal();syncState='ok';retryN=0;clearTimeout(retryT);paintAcc();
+      S._rev=r.data[0].updated_at;S._synced=t;baseSet(S._rev,body.data,true);persistLocal();syncState='ok';retryN=0;clearTimeout(retryT);paintAcc();
       if(isDirty())schedulePush();
       return true;
     }
@@ -8307,7 +8315,7 @@ setInterval(()=>{if(sbUser&&document.visibilityState==='visible')pullIfNewer()},
 </script>
 
 <script>
-window.CAOBA_BUILD='1e36c890';
+window.CAOBA_BUILD='1a4a221c';
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&window.__swUpdated)window.__swUpdated()});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>
