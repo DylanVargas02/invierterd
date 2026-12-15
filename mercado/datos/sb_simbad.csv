@@ -12907,6 +12907,7 @@ obs,sb.pas.ahorro.dop.ademi.monto|2026-07-31,3415551376.26
 obs,sb.pas.ahorro.dop.ademi.monto|2026-08-31,3384720991.66
 obs,sb.pas.ahorro.dop.ademi.monto|2026-09-30,3101635130.83
 obs,sb.pas.ahorro.dop.ademi.monto|2026-10-31,3100381331.64
+obs,sb.pas.ahorro.dop.ademi.monto|2026-11-30,3034164507.65
 obs,sb.pas.ahorro.dop.ademi.tasa|2024-12-31,1.0335
 obs,sb.pas.ahorro.dop.ademi.tasa|2025-01-31,1.0439
 obs,sb.pas.ahorro.dop.ademi.tasa|2025-02-28,1.0423
@@ -12930,6 +12931,7 @@ obs,sb.pas.ahorro.dop.ademi.tasa|2026-07-31,1.2011
 obs,sb.pas.ahorro.dop.ademi.tasa|2026-08-31,1.1587
 obs,sb.pas.ahorro.dop.ademi.tasa|2026-09-30,1.0177
 obs,sb.pas.ahorro.dop.ademi.tasa|2026-10-31,1.0231
+obs,sb.pas.ahorro.dop.ademi.tasa|2026-11-30,1.0219
 obs,sb.pas.ahorro.dop.adopem.monto|2024-12-31,3003159497
 obs,sb.pas.ahorro.dop.adopem.monto|2025-01-31,3057565595
 obs,sb.pas.ahorro.dop.adopem.monto|2025-02-28,3056096361
@@ -12953,6 +12955,7 @@ obs,sb.pas.ahorro.dop.adopem.monto|2026-07-31,3615719442.27
 obs,sb.pas.ahorro.dop.adopem.monto|2026-08-31,3581691965.44
 obs,sb.pas.ahorro.dop.adopem.monto|2026-09-30,3577722105
 obs,sb.pas.ahorro.dop.adopem.monto|2026-10-31,3597721275.24
+obs,sb.pas.ahorro.dop.adopem.monto|2026-11-30,3540140056
 obs,sb.pas.ahorro.dop.adopem.tasa|2024-12-31,2.0799
 obs,sb.pas.ahorro.dop.adopem.tasa|2025-01-31,2.0793
 obs,sb.pas.ahorro.dop.adopem.tasa|2025-02-28,2.0772
@@ -12976,6 +12979,7 @@ obs,sb.pas.ahorro.dop.adopem.tasa|2026-07-31,2.0839
 obs,sb.pas.ahorro.dop.adopem.tasa|2026-08-31,2.0833
 obs,sb.pas.ahorro.dop.adopem.tasa|2026-09-30,2.0855
 obs,sb.pas.ahorro.dop.adopem.tasa|2026-10-31,2.0834
+obs,sb.pas.ahorro.dop.adopem.tasa|2026-11-30,2.0845
 obs,sb.pas.ahorro.dop.alaver.monto|2024-12-31,4990134357
 obs,sb.pas.ahorro.dop.alaver.monto|2025-01-31,4758132257.52
 obs,sb.pas.ahorro.dop.alaver.monto|2025-02-28,4813306251.36
@@ -12999,6 +13003,7 @@ obs,sb.pas.ahorro.dop.alaver.monto|2026-07-31,5089335287.38
 obs,sb.pas.ahorro.dop.alaver.monto|2026-08-31,5285121567.59
 obs,sb.pas.ahorro.dop.alaver.monto|2026-09-30,5462920534.51
 obs,sb.pas.ahorro.dop.alaver.monto|2026-10-31,5248863806.22
+obs,sb.pas.ahorro.dop.alaver.monto|2026-11-30,5288669309.44
 obs,sb.pas.ahorro.dop.alaver.tasa|2024-12-31,0.5167
 obs,sb.pas.ahorro.dop.alaver.tasa|2025-01-31,0.4374
 obs,sb.pas.ahorro.dop.alaver.tasa|2025-02-28,0.4504
@@ -13022,6 +13027,7 @@ obs,sb.pas.ahorro.dop.alaver.tasa|2026-07-31,0.3498
 obs,sb.pas.ahorro.dop.alaver.tasa|2026-08-31,0.3634
 obs,sb.pas.ahorro.dop.alaver.tasa|2026-09-30,0.3618
 obs,sb.pas.ahorro.dop.alaver.tasa|2026-10-31,0.3509
+obs,sb.pas.ahorro.dop.alaver.tasa|2026-11-30,0.3674
 obs,sb.pas.ahorro.dop.apap.monto|2024-12-31,29613501487.34
 obs,sb.pas.ahorro.dop.apap.monto|2025-01-31,29472972909.35
 obs,sb.pas.ahorro.dop.apap.monto|2025-02-28,29558408073.93
@@ -13045,6 +13051,7 @@ obs,sb.pas.ahorro.dop.apap.monto|2026-07-31,36032776941.16
 obs,sb.pas.ahorro.dop.apap.monto|2026-08-31,37248103451.08
 obs,sb.pas.ahorro.dop.apap.monto|2026-09-30,38703402724.99
 obs,sb.pas.ahorro.dop.apap.monto|2026-10-31,35115624623.8
+obs,sb.pas.ahorro.dop.apap.monto|2026-11-30,38041230086.49
 obs,sb.pas.ahorro.dop.apap.tasa|2024-12-31,0.781
 obs,sb.pas.ahorro.dop.apap.tasa|2025-01-31,0.7783
 obs,sb.pas.ahorro.dop.apap.tasa|2025-02-28,0.6994
@@ -13068,6 +13075,7 @@ obs,sb.pas.ahorro.dop.apap.tasa|2026-07-31,0.9135
 obs,sb.pas.ahorro.dop.apap.tasa|2026-08-31,1.1861
 obs,sb.pas.ahorro.dop.apap.tasa|2026-09-30,1.3316
 obs,sb.pas.ahorro.dop.apap.tasa|2026-10-31,0.8114
+obs,sb.pas.ahorro.dop.apap.tasa|2026-11-30,1.307
 obs,sb.pas.ahorro.dop.atlantico.monto|2024-12-31,672935792
 obs,sb.pas.ahorro.dop.atlantico.monto|2025-01-31,792109284
 obs,sb.pas.ahorro.dop.atlantico.monto|2025-02-28,579103714
@@ -13091,6 +13099,7 @@ obs,sb.pas.ahorro.dop.atlantico.monto|2026-07-31,830111855
 obs,sb.pas.ahorro.dop.atlantico.monto|2026-08-31,868296637
 obs,sb.pas.ahorro.dop.atlantico.monto|2026-09-30,1005053720
 obs,sb.pas.ahorro.dop.atlantico.monto|2026-10-31,977026451
+obs,sb.pas.ahorro.dop.atlantico.monto|2026-11-30,1044442600
 obs,sb.pas.ahorro.dop.atlantico.tasa|2024-12-31,8.7359
 obs,sb.pas.ahorro.dop.atlantico.tasa|2025-01-31,9.0015
 obs,sb.pas.ahorro.dop.atlantico.tasa|2025-02-28,7.2033
@@ -13114,6 +13123,7 @@ obs,sb.pas.ahorro.dop.atlantico.tasa|2026-07-31,7.7015
 obs,sb.pas.ahorro.dop.atlantico.tasa|2026-08-31,7.6906
 obs,sb.pas.ahorro.dop.atlantico.tasa|2026-09-30,7.7938
 obs,sb.pas.ahorro.dop.atlantico.tasa|2026-10-31,7.8645
+obs,sb.pas.ahorro.dop.atlantico.tasa|2026-11-30,7.8373
 obs,sb.pas.ahorro.dop.bancotui.monto|2024-12-31,400273765
 obs,sb.pas.ahorro.dop.bancotui.monto|2025-01-31,397103200
 obs,sb.pas.ahorro.dop.bancotui.monto|2025-02-28,422538937
@@ -13137,6 +13147,7 @@ obs,sb.pas.ahorro.dop.bancotui.monto|2026-07-31,531929286
 obs,sb.pas.ahorro.dop.bancotui.monto|2026-08-31,538920430
 obs,sb.pas.ahorro.dop.bancotui.monto|2026-09-30,548853742.99
 obs,sb.pas.ahorro.dop.bancotui.monto|2026-10-31,525565678
+obs,sb.pas.ahorro.dop.bancotui.monto|2026-11-30,515082204
 obs,sb.pas.ahorro.dop.bancotui.tasa|2024-12-31,1
 obs,sb.pas.ahorro.dop.bancotui.tasa|2025-01-31,1
 obs,sb.pas.ahorro.dop.bancotui.tasa|2025-02-28,1
@@ -13160,6 +13171,7 @@ obs,sb.pas.ahorro.dop.bancotui.tasa|2026-07-31,1
 obs,sb.pas.ahorro.dop.bancotui.tasa|2026-08-31,1
 obs,sb.pas.ahorro.dop.bancotui.tasa|2026-09-30,1
 obs,sb.pas.ahorro.dop.bancotui.tasa|2026-10-31,1
+obs,sb.pas.ahorro.dop.bancotui.tasa|2026-11-30,1
 obs,sb.pas.ahorro.dop.banesco.monto|2024-12-31,1162315577.73
 obs,sb.pas.ahorro.dop.banesco.monto|2025-01-31,1148149108.84
 obs,sb.pas.ahorro.dop.banesco.monto|2025-02-28,1178316615.13
@@ -13183,6 +13195,7 @@ obs,sb.pas.ahorro.dop.banesco.monto|2026-07-31,1257534262.74
 obs,sb.pas.ahorro.dop.banesco.monto|2026-08-31,1303015585.05
 obs,sb.pas.ahorro.dop.banesco.monto|2026-09-30,1515545300.05
 obs,sb.pas.ahorro.dop.banesco.monto|2026-10-31,1644996781.02
+obs,sb.pas.ahorro.dop.banesco.monto|2026-11-30,1538809908.24
 obs,sb.pas.ahorro.dop.banesco.tasa|2024-12-31,3.0001
 obs,sb.pas.ahorro.dop.banesco.tasa|2025-01-31,1.4014
 obs,sb.pas.ahorro.dop.banesco.tasa|2025-02-28,1.1048
@@ -13206,6 +13219,7 @@ obs,sb.pas.ahorro.dop.banesco.tasa|2026-07-31,1.6598
 obs,sb.pas.ahorro.dop.banesco.tasa|2026-08-31,1.6746
 obs,sb.pas.ahorro.dop.banesco.tasa|2026-09-30,1.6158
 obs,sb.pas.ahorro.dop.banesco.tasa|2026-10-31,1.7171
+obs,sb.pas.ahorro.dop.banesco.tasa|2026-11-30,1.6458
 obs,sb.pas.ahorro.dop.banfondesa.monto|2024-12-31,2721883181.11
 obs,sb.pas.ahorro.dop.banfondesa.monto|2025-01-31,2761139034.91
 obs,sb.pas.ahorro.dop.banfondesa.monto|2025-02-28,2793098276.96
@@ -13229,6 +13243,7 @@ obs,sb.pas.ahorro.dop.banfondesa.monto|2026-07-31,3848526525.6
 obs,sb.pas.ahorro.dop.banfondesa.monto|2026-08-31,3934503012.31
 obs,sb.pas.ahorro.dop.banfondesa.monto|2026-09-30,3936417499.31
 obs,sb.pas.ahorro.dop.banfondesa.monto|2026-10-31,3955172051.04
+obs,sb.pas.ahorro.dop.banfondesa.monto|2026-11-30,3872555910.23
 obs,sb.pas.ahorro.dop.banfondesa.tasa|2024-12-31,3.8007
 obs,sb.pas.ahorro.dop.banfondesa.tasa|2025-01-31,3.7971
 obs,sb.pas.ahorro.dop.banfondesa.tasa|2025-02-28,3.8723
@@ -13252,6 +13267,7 @@ obs,sb.pas.ahorro.dop.banfondesa.tasa|2026-07-31,4.7059
 obs,sb.pas.ahorro.dop.banfondesa.tasa|2026-08-31,4.7196
 obs,sb.pas.ahorro.dop.banfondesa.tasa|2026-09-30,4.7128
 obs,sb.pas.ahorro.dop.banfondesa.tasa|2026-10-31,4.7124
+obs,sb.pas.ahorro.dop.banfondesa.tasa|2026-11-30,4.71
 obs,sb.pas.ahorro.dop.banreservas.monto|2024-12-31,222587624430.06
 obs,sb.pas.ahorro.dop.banreservas.monto|2025-01-31,222495299871.87
 obs,sb.pas.ahorro.dop.banreservas.monto|2025-02-28,219905922028.42
@@ -13275,6 +13291,7 @@ obs,sb.pas.ahorro.dop.banreservas.monto|2026-07-31,237903708799.16
 obs,sb.pas.ahorro.dop.banreservas.monto|2026-08-31,238133425113.02
 obs,sb.pas.ahorro.dop.banreservas.monto|2026-09-30,239062754221.22
 obs,sb.pas.ahorro.dop.banreservas.monto|2026-10-31,240430864766.77
+obs,sb.pas.ahorro.dop.banreservas.monto|2026-11-30,237887077281.63
 obs,sb.pas.ahorro.dop.banreservas.tasa|2024-12-31,0.0329
 obs,sb.pas.ahorro.dop.banreservas.tasa|2025-01-31,0
 obs,sb.pas.ahorro.dop.banreservas.tasa|2025-02-28,0
@@ -13298,6 +13315,7 @@ obs,sb.pas.ahorro.dop.banreservas.tasa|2026-07-31,0.1127
 obs,sb.pas.ahorro.dop.banreservas.tasa|2026-08-31,0.3137
 obs,sb.pas.ahorro.dop.banreservas.tasa|2026-09-30,0.3192
 obs,sb.pas.ahorro.dop.banreservas.tasa|2026-10-31,0.3185
+obs,sb.pas.ahorro.dop.banreservas.tasa|2026-11-30,0.32
 obs,sb.pas.ahorro.dop.bdi.monto|2024-12-31,1503935500.89
 obs,sb.pas.ahorro.dop.bdi.monto|2025-01-31,1570775613.34
 obs,sb.pas.ahorro.dop.bdi.monto|2025-02-28,1557428278.57
@@ -13321,6 +13339,7 @@ obs,sb.pas.ahorro.dop.bdi.monto|2026-07-31,2777616991.46
 obs,sb.pas.ahorro.dop.bdi.monto|2026-08-31,2817523628.38
 obs,sb.pas.ahorro.dop.bdi.monto|2026-09-30,2964717369
 obs,sb.pas.ahorro.dop.bdi.monto|2026-10-31,3165586493.29
+obs,sb.pas.ahorro.dop.bdi.monto|2026-11-30,3340385263.96
 obs,sb.pas.ahorro.dop.bdi.tasa|2024-12-31,1.3318
 obs,sb.pas.ahorro.dop.bdi.tasa|2025-01-31,1.6705
 obs,sb.pas.ahorro.dop.bdi.tasa|2025-02-28,1.1572
@@ -13344,6 +13363,7 @@ obs,sb.pas.ahorro.dop.bdi.tasa|2026-07-31,1.1082
 obs,sb.pas.ahorro.dop.bdi.tasa|2026-08-31,1.0984
 obs,sb.pas.ahorro.dop.bdi.tasa|2026-09-30,1.0465
 obs,sb.pas.ahorro.dop.bdi.tasa|2026-10-31,1.0572
+obs,sb.pas.ahorro.dop.bdi.tasa|2026-11-30,0.8415
 obs,sb.pas.ahorro.dop.bhd.monto|2024-12-31,74900867826.58
 obs,sb.pas.ahorro.dop.bhd.monto|2025-01-31,73850541109.41
 obs,sb.pas.ahorro.dop.bhd.monto|2025-02-28,75766427236.8
@@ -13367,6 +13387,7 @@ obs,sb.pas.ahorro.dop.bhd.monto|2026-07-31,87878624067.66
 obs,sb.pas.ahorro.dop.bhd.monto|2026-08-31,87525558227.98
 obs,sb.pas.ahorro.dop.bhd.monto|2026-09-30,90250858865.25
 obs,sb.pas.ahorro.dop.bhd.monto|2026-10-31,90307999293.67
+obs,sb.pas.ahorro.dop.bhd.monto|2026-11-30,90287835740.02
 obs,sb.pas.ahorro.dop.bhd.tasa|2024-12-31,0.1805
 obs,sb.pas.ahorro.dop.bhd.tasa|2025-01-31,0.1806
 obs,sb.pas.ahorro.dop.bhd.tasa|2025-02-28,0.1791
@@ -13390,6 +13411,7 @@ obs,sb.pas.ahorro.dop.bhd.tasa|2026-07-31,0.0778
 obs,sb.pas.ahorro.dop.bhd.tasa|2026-08-31,0.0806
 obs,sb.pas.ahorro.dop.bhd.tasa|2026-09-30,0.0823
 obs,sb.pas.ahorro.dop.bhd.tasa|2026-10-31,0.0785
+obs,sb.pas.ahorro.dop.bhd.tasa|2026-11-30,0.081
 obs,sb.pas.ahorro.dop.blh.monto|2024-12-31,1075410751.62
 obs,sb.pas.ahorro.dop.blh.monto|2025-01-31,994094279.91
 obs,sb.pas.ahorro.dop.blh.monto|2025-02-28,1009591574.31
@@ -13413,6 +13435,7 @@ obs,sb.pas.ahorro.dop.blh.monto|2026-07-31,1266058169.84
 obs,sb.pas.ahorro.dop.blh.monto|2026-08-31,1448184969.33
 obs,sb.pas.ahorro.dop.blh.monto|2026-09-30,1313129502.72
 obs,sb.pas.ahorro.dop.blh.monto|2026-10-31,1342236187.63
+obs,sb.pas.ahorro.dop.blh.monto|2026-11-30,1443340538.15
 obs,sb.pas.ahorro.dop.blh.tasa|2024-12-31,1.1837
 obs,sb.pas.ahorro.dop.blh.tasa|2025-01-31,1.003
 obs,sb.pas.ahorro.dop.blh.tasa|2025-02-28,0.8563
@@ -13436,6 +13459,7 @@ obs,sb.pas.ahorro.dop.blh.tasa|2026-07-31,1.2993
 obs,sb.pas.ahorro.dop.blh.tasa|2026-08-31,1.2624
 obs,sb.pas.ahorro.dop.blh.tasa|2026-09-30,1.4274
 obs,sb.pas.ahorro.dop.blh.tasa|2026-10-31,1.5
+obs,sb.pas.ahorro.dop.blh.tasa|2026-11-30,1.4595
 obs,sb.pas.ahorro.dop.bonanza.monto|2024-12-31,20437710.79
 obs,sb.pas.ahorro.dop.bonanza.monto|2025-01-31,20677796.7
 obs,sb.pas.ahorro.dop.bonanza.monto|2025-02-28,21693375.89
@@ -13459,6 +13483,7 @@ obs,sb.pas.ahorro.dop.bonanza.monto|2026-07-31,49932548.02
 obs,sb.pas.ahorro.dop.bonanza.monto|2026-08-31,52355275.78
 obs,sb.pas.ahorro.dop.bonanza.monto|2026-09-30,54930778.81
 obs,sb.pas.ahorro.dop.bonanza.monto|2026-10-31,53562865.88
+obs,sb.pas.ahorro.dop.bonanza.monto|2026-11-30,55155287.33
 obs,sb.pas.ahorro.dop.bonanza.tasa|2024-12-31,3.9965
 obs,sb.pas.ahorro.dop.bonanza.tasa|2025-01-31,3.9963
 obs,sb.pas.ahorro.dop.bonanza.tasa|2025-02-28,4
@@ -13482,6 +13507,7 @@ obs,sb.pas.ahorro.dop.bonanza.tasa|2026-07-31,3.989
 obs,sb.pas.ahorro.dop.bonanza.tasa|2026-08-31,4
 obs,sb.pas.ahorro.dop.bonanza.tasa|2026-09-30,4
 obs,sb.pas.ahorro.dop.bonanza.tasa|2026-10-31,4
+obs,sb.pas.ahorro.dop.bonanza.tasa|2026-11-30,4
 obs,sb.pas.ahorro.dop.bonao.monto|2024-12-31,3118911718
 obs,sb.pas.ahorro.dop.bonao.monto|2025-01-31,3108814169
 obs,sb.pas.ahorro.dop.bonao.monto|2025-02-28,3112356868
@@ -13505,6 +13531,7 @@ obs,sb.pas.ahorro.dop.bonao.monto|2026-07-31,3348316353
 obs,sb.pas.ahorro.dop.bonao.monto|2026-08-31,3447288398
 obs,sb.pas.ahorro.dop.bonao.monto|2026-09-30,3531309053
 obs,sb.pas.ahorro.dop.bonao.monto|2026-10-31,3308814982
+obs,sb.pas.ahorro.dop.bonao.monto|2026-11-30,3254123580
 obs,sb.pas.ahorro.dop.bonao.tasa|2024-12-31,0.4769
 obs,sb.pas.ahorro.dop.bonao.tasa|2025-01-31,0.479
 obs,sb.pas.ahorro.dop.bonao.tasa|2025-02-28,0.4788
@@ -13528,6 +13555,7 @@ obs,sb.pas.ahorro.dop.bonao.tasa|2026-07-31,0.4653
 obs,sb.pas.ahorro.dop.bonao.tasa|2026-08-31,0.4606
 obs,sb.pas.ahorro.dop.bonao.tasa|2026-09-30,0.4481
 obs,sb.pas.ahorro.dop.bonao.tasa|2026-10-31,0.4551
+obs,sb.pas.ahorro.dop.bonao.tasa|2026-11-30,0.4539
 obs,sb.pas.ahorro.dop.caribe.monto|2024-12-31,2629887429.33
 obs,sb.pas.ahorro.dop.caribe.monto|2025-01-31,3372846011.03
 obs,sb.pas.ahorro.dop.caribe.monto|2025-02-28,4202122485.33
@@ -13551,6 +13579,7 @@ obs,sb.pas.ahorro.dop.caribe.monto|2026-07-31,6402000792.47
 obs,sb.pas.ahorro.dop.caribe.monto|2026-08-31,4559563368.54
 obs,sb.pas.ahorro.dop.caribe.monto|2026-09-30,6327164270.19
 obs,sb.pas.ahorro.dop.caribe.monto|2026-10-31,6090682070.57
+obs,sb.pas.ahorro.dop.caribe.monto|2026-11-30,5302366819.6
 obs,sb.pas.ahorro.dop.caribe.tasa|2024-12-31,2.7145
 obs,sb.pas.ahorro.dop.caribe.tasa|2025-01-31,2.2735
 obs,sb.pas.ahorro.dop.caribe.tasa|2025-02-28,3.4397
@@ -13574,6 +13603,7 @@ obs,sb.pas.ahorro.dop.caribe.tasa|2026-07-31,5.0516
 obs,sb.pas.ahorro.dop.caribe.tasa|2026-08-31,3.2236
 obs,sb.pas.ahorro.dop.caribe.tasa|2026-09-30,4.3118
 obs,sb.pas.ahorro.dop.caribe.tasa|2026-10-31,4.5067
+obs,sb.pas.ahorro.dop.caribe.tasa|2026-11-30,3.8143
 obs,sb.pas.ahorro.dop.cibao.monto|2024-12-31,26797042778.69
 obs,sb.pas.ahorro.dop.cibao.monto|2025-01-31,27496704447.32
 obs,sb.pas.ahorro.dop.cibao.monto|2025-02-28,27030239131.84
@@ -13597,6 +13627,7 @@ obs,sb.pas.ahorro.dop.cibao.monto|2026-07-31,32131939044.97
 obs,sb.pas.ahorro.dop.cibao.monto|2026-08-31,31981748803.78
 obs,sb.pas.ahorro.dop.cibao.monto|2026-09-30,32372826025.79
 obs,sb.pas.ahorro.dop.cibao.monto|2026-10-31,31457069106.19
+obs,sb.pas.ahorro.dop.cibao.monto|2026-11-30,31507648559.58
 obs,sb.pas.ahorro.dop.cibao.tasa|2024-12-31,0.6139
 obs,sb.pas.ahorro.dop.cibao.tasa|2025-01-31,0.6036
 obs,sb.pas.ahorro.dop.cibao.tasa|2025-02-28,0.5216
@@ -13620,6 +13651,7 @@ obs,sb.pas.ahorro.dop.cibao.tasa|2026-07-31,1.09
 obs,sb.pas.ahorro.dop.cibao.tasa|2026-08-31,1.212
 obs,sb.pas.ahorro.dop.cibao.tasa|2026-09-30,1.2193
 obs,sb.pas.ahorro.dop.cibao.tasa|2026-10-31,0.9988
+obs,sb.pas.ahorro.dop.cibao.tasa|2026-11-30,0.8837
 obs,sb.pas.ahorro.dop.citibank.monto|2024-12-31,2100678.18
 obs,sb.pas.ahorro.dop.citibank.monto|2025-01-31,2101095.25
 obs,sb.pas.ahorro.dop.citibank.monto|2025-02-28,2089163.08
@@ -13643,6 +13675,7 @@ obs,sb.pas.ahorro.dop.citibank.monto|2026-07-31,2004918.87
 obs,sb.pas.ahorro.dop.citibank.monto|2026-08-31,2000137.76
 obs,sb.pas.ahorro.dop.citibank.monto|2026-09-30,2005555.97
 obs,sb.pas.ahorro.dop.citibank.monto|2026-10-31,2005881.29
+obs,sb.pas.ahorro.dop.citibank.monto|2026-11-30,2006197.12
 obs,sb.pas.ahorro.dop.citibank.tasa|2024-12-31,0.3527
 obs,sb.pas.ahorro.dop.citibank.tasa|2025-01-31,0.3715
 obs,sb.pas.ahorro.dop.citibank.tasa|2025-02-28,0.3265
@@ -13666,6 +13699,7 @@ obs,sb.pas.ahorro.dop.citibank.tasa|2026-07-31,0.2539
 obs,sb.pas.ahorro.dop.citibank.tasa|2026-08-31,0.2801
 obs,sb.pas.ahorro.dop.citibank.tasa|2026-09-30,0.2711
 obs,sb.pas.ahorro.dop.citibank.tasa|2026-10-31,0.268
+obs,sb.pas.ahorro.dop.citibank.tasa|2026-11-30,0.2949
 obs,sb.pas.ahorro.dop.cofaci.monto|2024-12-31,1742409.45
 obs,sb.pas.ahorro.dop.cofaci.monto|2025-01-31,1522348.98
 obs,sb.pas.ahorro.dop.cofaci.monto|2025-02-28,1678466.65
@@ -13689,6 +13723,7 @@ obs,sb.pas.ahorro.dop.cofaci.monto|2026-07-31,5143406.16
 obs,sb.pas.ahorro.dop.cofaci.monto|2026-08-31,5371851.46
 obs,sb.pas.ahorro.dop.cofaci.monto|2026-09-30,5283133.51
 obs,sb.pas.ahorro.dop.cofaci.monto|2026-10-31,17497369.42
+obs,sb.pas.ahorro.dop.cofaci.monto|2026-11-30,17494610.38
 obs,sb.pas.ahorro.dop.cofaci.tasa|2024-12-31,2.5533
 obs,sb.pas.ahorro.dop.cofaci.tasa|2025-01-31,2.4056
 obs,sb.pas.ahorro.dop.cofaci.tasa|2025-02-28,2.3899
@@ -13712,6 +13747,7 @@ obs,sb.pas.ahorro.dop.cofaci.tasa|2026-07-31,2.8467
 obs,sb.pas.ahorro.dop.cofaci.tasa|2026-08-31,2.8437
 obs,sb.pas.ahorro.dop.cofaci.tasa|2026-09-30,2.8315
 obs,sb.pas.ahorro.dop.cofaci.tasa|2026-10-31,2.9426
+obs,sb.pas.ahorro.dop.cofaci.tasa|2026-11-30,2.9419
 obs,sb.pas.ahorro.dop.duarte.monto|2024-12-31,3973144724
 obs,sb.pas.ahorro.dop.duarte.monto|2025-01-31,3986709649
 obs,sb.pas.ahorro.dop.duarte.monto|2025-02-28,3958717791
@@ -13735,6 +13771,7 @@ obs,sb.pas.ahorro.dop.duarte.monto|2026-07-31,4696310884
 obs,sb.pas.ahorro.dop.duarte.monto|2026-08-31,4687402824
 obs,sb.pas.ahorro.dop.duarte.monto|2026-09-30,4792755513
 obs,sb.pas.ahorro.dop.duarte.monto|2026-10-31,4720437199
+obs,sb.pas.ahorro.dop.duarte.monto|2026-11-30,4606723613
 obs,sb.pas.ahorro.dop.duarte.tasa|2024-12-31,0.25
 obs,sb.pas.ahorro.dop.duarte.tasa|2025-01-31,0.25
 obs,sb.pas.ahorro.dop.duarte.tasa|2025-02-28,0.25
@@ -13758,6 +13795,7 @@ obs,sb.pas.ahorro.dop.duarte.tasa|2026-07-31,0.25
 obs,sb.pas.ahorro.dop.duarte.tasa|2026-08-31,0.25
 obs,sb.pas.ahorro.dop.duarte.tasa|2026-09-30,0.25
 obs,sb.pas.ahorro.dop.duarte.tasa|2026-10-31,0.25
+obs,sb.pas.ahorro.dop.duarte.tasa|2026-11-30,0.25
 obs,sb.pas.ahorro.dop.fihogar.monto|2024-12-31,488642743
 obs,sb.pas.ahorro.dop.fihogar.monto|2025-01-31,472893465
 obs,sb.pas.ahorro.dop.fihogar.monto|2025-02-28,435742142
@@ -13781,6 +13819,7 @@ obs,sb.pas.ahorro.dop.fihogar.monto|2026-07-31,499786352
 obs,sb.pas.ahorro.dop.fihogar.monto|2026-08-31,573231775
 obs,sb.pas.ahorro.dop.fihogar.monto|2026-09-30,510425063
 obs,sb.pas.ahorro.dop.fihogar.monto|2026-10-31,592732946
+obs,sb.pas.ahorro.dop.fihogar.monto|2026-11-30,556195606
 obs,sb.pas.ahorro.dop.fihogar.tasa|2024-12-31,4.0736
 obs,sb.pas.ahorro.dop.fihogar.tasa|2025-01-31,3.8813
 obs,sb.pas.ahorro.dop.fihogar.tasa|2025-02-28,4.0474
@@ -13804,6 +13843,7 @@ obs,sb.pas.ahorro.dop.fihogar.tasa|2026-07-31,4.0164
 obs,sb.pas.ahorro.dop.fihogar.tasa|2026-08-31,3.9319
 obs,sb.pas.ahorro.dop.fihogar.tasa|2026-09-30,4.1525
 obs,sb.pas.ahorro.dop.fihogar.tasa|2026-10-31,3.9272
+obs,sb.pas.ahorro.dop.fihogar.tasa|2026-11-30,4.0799
 obs,sb.pas.ahorro.dop.jmmb.monto|2024-12-31,327102400.88
 obs,sb.pas.ahorro.dop.jmmb.monto|2025-01-31,347086175.17
 obs,sb.pas.ahorro.dop.jmmb.monto|2025-02-28,677742098.71
@@ -13827,6 +13867,7 @@ obs,sb.pas.ahorro.dop.jmmb.monto|2026-07-31,1056817626.77
 obs,sb.pas.ahorro.dop.jmmb.monto|2026-08-31,1098056374.25
 obs,sb.pas.ahorro.dop.jmmb.monto|2026-09-30,958629759.53
 obs,sb.pas.ahorro.dop.jmmb.monto|2026-10-31,759618365.97
+obs,sb.pas.ahorro.dop.jmmb.monto|2026-11-30,864320419.82
 obs,sb.pas.ahorro.dop.jmmb.tasa|2024-12-31,5.5987
 obs,sb.pas.ahorro.dop.jmmb.tasa|2025-01-31,5.7088
 obs,sb.pas.ahorro.dop.jmmb.tasa|2025-02-28,3.3605
@@ -13850,6 +13891,7 @@ obs,sb.pas.ahorro.dop.jmmb.tasa|2026-07-31,6.3773
 obs,sb.pas.ahorro.dop.jmmb.tasa|2026-08-31,6.5866
 obs,sb.pas.ahorro.dop.jmmb.tasa|2026-09-30,5.9667
 obs,sb.pas.ahorro.dop.jmmb.tasa|2026-10-31,5.3932
+obs,sb.pas.ahorro.dop.jmmb.tasa|2026-11-30,5.355
 obs,sb.pas.ahorro.dop.la_nacional.monto|2024-12-31,12133033153.38
 obs,sb.pas.ahorro.dop.la_nacional.monto|2025-01-31,12219274901.53
 obs,sb.pas.ahorro.dop.la_nacional.monto|2025-02-28,12457723052.17
@@ -13873,6 +13915,7 @@ obs,sb.pas.ahorro.dop.la_nacional.monto|2026-07-31,13287163305.8
 obs,sb.pas.ahorro.dop.la_nacional.monto|2026-08-31,13406147748.89
 obs,sb.pas.ahorro.dop.la_nacional.monto|2026-09-30,13482558023.7
 obs,sb.pas.ahorro.dop.la_nacional.monto|2026-10-31,13557258157
+obs,sb.pas.ahorro.dop.la_nacional.monto|2026-11-30,13634680338.72
 obs,sb.pas.ahorro.dop.la_nacional.tasa|2024-12-31,0.5173
 obs,sb.pas.ahorro.dop.la_nacional.tasa|2025-01-31,0.5277
 obs,sb.pas.ahorro.dop.la_nacional.tasa|2025-02-28,0.5266
@@ -13896,6 +13939,7 @@ obs,sb.pas.ahorro.dop.la_nacional.tasa|2026-07-31,0.5086
 obs,sb.pas.ahorro.dop.la_nacional.tasa|2026-08-31,0.5129
 obs,sb.pas.ahorro.dop.la_nacional.tasa|2026-09-30,0.3217
 obs,sb.pas.ahorro.dop.la_nacional.tasa|2026-10-31,0.3099
+obs,sb.pas.ahorro.dop.la_nacional.tasa|2026-11-30,0.3132
 obs,sb.pas.ahorro.dop.lafise.monto|2024-12-31,330564872.44
 obs,sb.pas.ahorro.dop.lafise.monto|2025-01-31,324184599.68
 obs,sb.pas.ahorro.dop.lafise.monto|2025-02-28,326025895.81
@@ -13919,6 +13963,7 @@ obs,sb.pas.ahorro.dop.lafise.monto|2026-07-31,567482790.8
 obs,sb.pas.ahorro.dop.lafise.monto|2026-08-31,744944044.32
 obs,sb.pas.ahorro.dop.lafise.monto|2026-09-30,691699517.9
 obs,sb.pas.ahorro.dop.lafise.monto|2026-10-31,729814493.8
+obs,sb.pas.ahorro.dop.lafise.monto|2026-11-30,1188300279.59
 obs,sb.pas.ahorro.dop.lafise.tasa|2024-12-31,2.9222
 obs,sb.pas.ahorro.dop.lafise.tasa|2025-01-31,2.761
 obs,sb.pas.ahorro.dop.lafise.tasa|2025-02-28,3.6581
@@ -13965,6 +14010,7 @@ obs,sb.pas.ahorro.dop.maguana.monto|2026-07-31,945490628.99
 obs,sb.pas.ahorro.dop.maguana.monto|2026-08-31,954078341.95
 obs,sb.pas.ahorro.dop.maguana.monto|2026-09-30,982836064.53
 obs,sb.pas.ahorro.dop.maguana.monto|2026-10-31,1007945860.45
+obs,sb.pas.ahorro.dop.maguana.monto|2026-11-30,994647994.22
 obs,sb.pas.ahorro.dop.maguana.tasa|2024-12-31,1.0001
 obs,sb.pas.ahorro.dop.maguana.tasa|2025-01-31,1.0002
 obs,sb.pas.ahorro.dop.maguana.tasa|2025-02-28,1.0002
@@ -13988,6 +14034,7 @@ obs,sb.pas.ahorro.dop.maguana.tasa|2026-07-31,0.9929
 obs,sb.pas.ahorro.dop.maguana.tasa|2026-08-31,0.9936
 obs,sb.pas.ahorro.dop.maguana.tasa|2026-09-30,0.9938
 obs,sb.pas.ahorro.dop.maguana.tasa|2026-10-31,0.9935
+obs,sb.pas.ahorro.dop.maguana.tasa|2026-11-30,0.993
 obs,sb.pas.ahorro.dop.mocana.monto|2024-12-31,3332232359.43
 obs,sb.pas.ahorro.dop.mocana.monto|2025-01-31,3334687696.03
 obs,sb.pas.ahorro.dop.mocana.monto|2025-02-28,3351009295.8
@@ -14057,6 +14104,7 @@ obs,sb.pas.ahorro.dop.motor_credito.monto|2026-07-31,648935778.24
 obs,sb.pas.ahorro.dop.motor_credito.monto|2026-08-31,664732103.57
 obs,sb.pas.ahorro.dop.motor_credito.monto|2026-09-30,793968245.65
 obs,sb.pas.ahorro.dop.motor_credito.monto|2026-10-31,515298623.39
+obs,sb.pas.ahorro.dop.motor_credito.monto|2026-11-30,736159288.63
 obs,sb.pas.ahorro.dop.motor_credito.tasa|2024-12-31,10.0585
 obs,sb.pas.ahorro.dop.motor_credito.tasa|2025-01-31,9.6298
 obs,sb.pas.ahorro.dop.motor_credito.tasa|2025-02-28,9.3718
@@ -14080,6 +14128,7 @@ obs,sb.pas.ahorro.dop.motor_credito.tasa|2026-07-31,5.7929
 obs,sb.pas.ahorro.dop.motor_credito.tasa|2026-08-31,5.854
 obs,sb.pas.ahorro.dop.motor_credito.tasa|2026-09-30,6.3288
 obs,sb.pas.ahorro.dop.motor_credito.tasa|2026-10-31,4.6679
+obs,sb.pas.ahorro.dop.motor_credito.tasa|2026-11-30,5.2708
 obs,sb.pas.ahorro.dop.optima.monto|2024-12-31,5792984.15
 obs,sb.pas.ahorro.dop.optima.monto|2025-01-31,12851616.2
 obs,sb.pas.ahorro.dop.optima.monto|2025-02-28,14956341.32
@@ -14103,6 +14152,7 @@ obs,sb.pas.ahorro.dop.optima.monto|2026-07-31,14284137.61
 obs,sb.pas.ahorro.dop.optima.monto|2026-08-31,20003511.76
 obs,sb.pas.ahorro.dop.optima.monto|2026-09-30,33111549.03
 obs,sb.pas.ahorro.dop.optima.monto|2026-10-31,50895931.12
+obs,sb.pas.ahorro.dop.optima.monto|2026-11-30,63055036.96
 obs,sb.pas.ahorro.dop.optima.tasa|2024-12-31,7
 obs,sb.pas.ahorro.dop.optima.tasa|2025-01-31,7
 obs,sb.pas.ahorro.dop.optima.tasa|2025-02-28,7
@@ -14126,6 +14176,7 @@ obs,sb.pas.ahorro.dop.optima.tasa|2026-07-31,7
 obs,sb.pas.ahorro.dop.optima.tasa|2026-08-31,7
 obs,sb.pas.ahorro.dop.optima.tasa|2026-09-30,7
 obs,sb.pas.ahorro.dop.optima.tasa|2026-10-31,7
+obs,sb.pas.ahorro.dop.optima.tasa|2026-11-30,7
 obs,sb.pas.ahorro.dop.peravia.monto|2024-12-31,2147442746
 obs,sb.pas.ahorro.dop.peravia.monto|2025-01-31,2176962882.98
 obs,sb.pas.ahorro.dop.peravia.monto|2025-02-28,2210669245.6
@@ -14149,6 +14200,7 @@ obs,sb.pas.ahorro.dop.peravia.monto|2026-07-31,2375730415.84
 obs,sb.pas.ahorro.dop.peravia.monto|2026-08-31,2359040081.06
 obs,sb.pas.ahorro.dop.peravia.monto|2026-09-30,2385098999.63
 obs,sb.pas.ahorro.dop.peravia.monto|2026-10-31,2359092402.35
+obs,sb.pas.ahorro.dop.peravia.monto|2026-11-30,2312826426.39
 obs,sb.pas.ahorro.dop.peravia.tasa|2024-12-31,0.1462
 obs,sb.pas.ahorro.dop.peravia.tasa|2025-01-31,0.1477
 obs,sb.pas.ahorro.dop.peravia.tasa|2025-02-28,0.1497
@@ -14172,6 +14224,7 @@ obs,sb.pas.ahorro.dop.peravia.tasa|2026-07-31,0.1539
 obs,sb.pas.ahorro.dop.peravia.tasa|2026-08-31,0.155
 obs,sb.pas.ahorro.dop.peravia.tasa|2026-09-30,0.1551
 obs,sb.pas.ahorro.dop.peravia.tasa|2026-10-31,0.1561
+obs,sb.pas.ahorro.dop.peravia.tasa|2026-11-30,0.1556
 obs,sb.pas.ahorro.dop.popular.monto|2024-12-31,96002374851
 obs,sb.pas.ahorro.dop.popular.monto|2025-01-31,95310347730
 obs,sb.pas.ahorro.dop.popular.monto|2025-02-28,96563045425
@@ -14195,6 +14248,7 @@ obs,sb.pas.ahorro.dop.popular.monto|2026-07-31,100698597413
 obs,sb.pas.ahorro.dop.popular.monto|2026-08-31,99767197706
 obs,sb.pas.ahorro.dop.popular.monto|2026-09-30,99927627881
 obs,sb.pas.ahorro.dop.popular.monto|2026-10-31,100610552578
+obs,sb.pas.ahorro.dop.popular.monto|2026-11-30,99560727510
 obs,sb.pas.ahorro.dop.popular.tasa|2024-12-31,0.3608
 obs,sb.pas.ahorro.dop.popular.tasa|2025-01-31,0.3624
 obs,sb.pas.ahorro.dop.popular.tasa|2025-02-28,0.3629
@@ -14218,6 +14272,7 @@ obs,sb.pas.ahorro.dop.popular.tasa|2026-07-31,0.3573
 obs,sb.pas.ahorro.dop.popular.tasa|2026-08-31,0.3586
 obs,sb.pas.ahorro.dop.popular.tasa|2026-09-30,0.1522
 obs,sb.pas.ahorro.dop.popular.tasa|2026-10-31,0.1506
+obs,sb.pas.ahorro.dop.popular.tasa|2026-11-30,0.1476
 obs,sb.pas.ahorro.dop.promerica.monto|2024-12-31,1906982903.49
 obs,sb.pas.ahorro.dop.promerica.monto|2025-01-31,1546915292.04
 obs,sb.pas.ahorro.dop.promerica.monto|2025-02-28,1586433889.03
@@ -14241,6 +14296,7 @@ obs,sb.pas.ahorro.dop.promerica.monto|2026-07-31,2524513426.6
 obs,sb.pas.ahorro.dop.promerica.monto|2026-08-31,2707220982.86
 obs,sb.pas.ahorro.dop.promerica.monto|2026-09-30,3195855531.3
 obs,sb.pas.ahorro.dop.promerica.monto|2026-10-31,2910115604.38
+obs,sb.pas.ahorro.dop.promerica.monto|2026-11-30,3209729192.02
 obs,sb.pas.ahorro.dop.promerica.tasa|2024-12-31,3.0012
 obs,sb.pas.ahorro.dop.promerica.tasa|2025-01-31,1.4462
 obs,sb.pas.ahorro.dop.promerica.tasa|2025-02-28,1.1586
@@ -14264,6 +14320,7 @@ obs,sb.pas.ahorro.dop.promerica.tasa|2026-07-31,3.7081
 obs,sb.pas.ahorro.dop.promerica.tasa|2026-08-31,3.2985
 obs,sb.pas.ahorro.dop.promerica.tasa|2026-09-30,2.9487
 obs,sb.pas.ahorro.dop.promerica.tasa|2026-10-31,3.2065
+obs,sb.pas.ahorro.dop.promerica.tasa|2026-11-30,2.93
 obs,sb.pas.ahorro.dop.qik_banco_digital.monto|2024-12-31,3705450734.69
 obs,sb.pas.ahorro.dop.qik_banco_digital.monto|2025-01-31,3403315174.03
 obs,sb.pas.ahorro.dop.qik_banco_digital.monto|2025-02-28,3429752325.91
@@ -14287,6 +14344,7 @@ obs,sb.pas.ahorro.dop.qik_banco_digital.monto|2026-07-31,5986789876.43
 obs,sb.pas.ahorro.dop.qik_banco_digital.monto|2026-08-31,6066824884.93
 obs,sb.pas.ahorro.dop.qik_banco_digital.monto|2026-09-30,6180079012.26
 obs,sb.pas.ahorro.dop.qik_banco_digital.monto|2026-10-31,6416327023.65
+obs,sb.pas.ahorro.dop.qik_banco_digital.monto|2026-11-30,6230586965.26
 obs,sb.pas.ahorro.dop.qik_banco_digital.tasa|2024-12-31,6.3697
 obs,sb.pas.ahorro.dop.qik_banco_digital.tasa|2025-01-31,6.0738
 obs,sb.pas.ahorro.dop.qik_banco_digital.tasa|2025-02-28,6.0712
@@ -14310,6 +14368,7 @@ obs,sb.pas.ahorro.dop.qik_banco_digital.tasa|2026-07-31,4.332
 obs,sb.pas.ahorro.dop.qik_banco_digital.tasa|2026-08-31,4.3359
 obs,sb.pas.ahorro.dop.qik_banco_digital.tasa|2026-09-30,4.3686
 obs,sb.pas.ahorro.dop.qik_banco_digital.tasa|2026-10-31,4.2746
+obs,sb.pas.ahorro.dop.qik_banco_digital.tasa|2026-11-30,4.2912
 obs,sb.pas.ahorro.dop.romana.monto|2024-12-31,1222578482.74
 obs,sb.pas.ahorro.dop.romana.monto|2025-01-31,1229147290.19
 obs,sb.pas.ahorro.dop.romana.monto|2025-02-28,1257097424.46
@@ -14333,6 +14392,7 @@ obs,sb.pas.ahorro.dop.romana.monto|2026-07-31,1567133102.59
 obs,sb.pas.ahorro.dop.romana.monto|2026-08-31,1578294591.74
 obs,sb.pas.ahorro.dop.romana.monto|2026-09-30,1604854142.72
 obs,sb.pas.ahorro.dop.romana.monto|2026-10-31,1573062928.03
+obs,sb.pas.ahorro.dop.romana.monto|2026-11-30,1589812843.37
 obs,sb.pas.ahorro.dop.romana.tasa|2024-12-31,0.25
 obs,sb.pas.ahorro.dop.romana.tasa|2025-01-31,0.2503
 obs,sb.pas.ahorro.dop.romana.tasa|2025-02-28,0.2502
@@ -14356,6 +14416,7 @@ obs,sb.pas.ahorro.dop.romana.tasa|2026-07-31,0.2498
 obs,sb.pas.ahorro.dop.romana.tasa|2026-08-31,0.4619
 obs,sb.pas.ahorro.dop.romana.tasa|2026-09-30,0.2707
 obs,sb.pas.ahorro.dop.romana.tasa|2026-10-31,0.2501
+obs,sb.pas.ahorro.dop.romana.tasa|2026-11-30,0.2501
 obs,sb.pas.ahorro.dop.santa_cruz.monto|2024-12-31,12301755099.69
 obs,sb.pas.ahorro.dop.santa_cruz.monto|2025-01-31,11922309489.71
 obs,sb.pas.ahorro.dop.santa_cruz.monto|2025-02-28,12151534328.27
@@ -14379,6 +14440,7 @@ obs,sb.pas.ahorro.dop.santa_cruz.monto|2026-07-31,14317977384.56
 obs,sb.pas.ahorro.dop.santa_cruz.monto|2026-08-31,14687354583.64
 obs,sb.pas.ahorro.dop.santa_cruz.monto|2026-09-30,15116228738.78
 obs,sb.pas.ahorro.dop.santa_cruz.monto|2026-10-31,14121874350.98
+obs,sb.pas.ahorro.dop.santa_cruz.monto|2026-11-30,14731098741.34
 obs,sb.pas.ahorro.dop.santa_cruz.tasa|2024-12-31,1.955
 obs,sb.pas.ahorro.dop.santa_cruz.tasa|2025-01-31,1.9219
 obs,sb.pas.ahorro.dop.santa_cruz.tasa|2025-02-28,1.8564
@@ -14402,6 +14464,7 @@ obs,sb.pas.ahorro.dop.santa_cruz.tasa|2026-07-31,1.6448
 obs,sb.pas.ahorro.dop.santa_cruz.tasa|2026-08-31,1.5615
 obs,sb.pas.ahorro.dop.santa_cruz.tasa|2026-09-30,1.5053
 obs,sb.pas.ahorro.dop.santa_cruz.tasa|2026-10-31,1.0023
+obs,sb.pas.ahorro.dop.santa_cruz.tasa|2026-11-30,1.3659
 obs,sb.pas.ahorro.dop.scotiabank.monto|2024-12-31,17329349582.28
 obs,sb.pas.ahorro.dop.scotiabank.monto|2025-01-31,17024356271.57
 obs,sb.pas.ahorro.dop.scotiabank.monto|2025-02-28,17008318097.44
@@ -14425,6 +14488,7 @@ obs,sb.pas.ahorro.dop.scotiabank.monto|2026-07-31,17636612335.4
 obs,sb.pas.ahorro.dop.scotiabank.monto|2026-08-31,17722636475.51
 obs,sb.pas.ahorro.dop.scotiabank.monto|2026-09-30,17636528070.76
 obs,sb.pas.ahorro.dop.scotiabank.monto|2026-10-31,17403855182.58
+obs,sb.pas.ahorro.dop.scotiabank.monto|2026-11-30,17518750254.93
 obs,sb.pas.ahorro.dop.scotiabank.tasa|2024-12-31,1.1321
 obs,sb.pas.ahorro.dop.scotiabank.tasa|2025-01-31,1.1734
 obs,sb.pas.ahorro.dop.scotiabank.tasa|2025-02-28,1.1813
@@ -14448,6 +14512,7 @@ obs,sb.pas.ahorro.dop.scotiabank.tasa|2026-07-31,1.4762
 obs,sb.pas.ahorro.dop.scotiabank.tasa|2026-08-31,1.5223
 obs,sb.pas.ahorro.dop.scotiabank.tasa|2026-09-30,1.4844
 obs,sb.pas.ahorro.dop.scotiabank.tasa|2026-10-31,1.4802
+obs,sb.pas.ahorro.dop.scotiabank.tasa|2026-11-30,1.4697
 obs,sb.pas.ahorro.dop.union.monto|2024-12-31,619266087
 obs,sb.pas.ahorro.dop.union.monto|2025-01-31,701056750
 obs,sb.pas.ahorro.dop.union.monto|2025-02-28,674573239
@@ -14471,6 +14536,7 @@ obs,sb.pas.ahorro.dop.union.monto|2026-07-31,1186142530
 obs,sb.pas.ahorro.dop.union.monto|2026-08-31,757211055
 obs,sb.pas.ahorro.dop.union.monto|2026-09-30,697342111
 obs,sb.pas.ahorro.dop.union.monto|2026-10-31,959658766
+obs,sb.pas.ahorro.dop.union.monto|2026-11-30,976580523
 obs,sb.pas.ahorro.dop.union.tasa|2024-12-31,0.7145
 obs,sb.pas.ahorro.dop.union.tasa|2025-01-31,0.3661
 obs,sb.pas.ahorro.dop.union.tasa|2025-02-28,0.4035
@@ -14494,6 +14560,7 @@ obs,sb.pas.ahorro.dop.union.tasa|2026-07-31,0.2507
 obs,sb.pas.ahorro.dop.union.tasa|2026-08-31,0.3233
 obs,sb.pas.ahorro.dop.union.tasa|2026-09-30,0.3752
 obs,sb.pas.ahorro.dop.union.tasa|2026-10-31,0.1961
+obs,sb.pas.ahorro.dop.union.tasa|2026-11-30,0.1672
 obs,sb.pas.ahorro.dop.vimenca.monto|2024-12-31,1339137274.33
 obs,sb.pas.ahorro.dop.vimenca.monto|2025-01-31,1058389409.49
 obs,sb.pas.ahorro.dop.vimenca.monto|2025-02-28,1073436104.45
@@ -14517,6 +14584,7 @@ obs,sb.pas.ahorro.dop.vimenca.monto|2026-07-31,1449928718.18
 obs,sb.pas.ahorro.dop.vimenca.monto|2026-08-31,1536766963.17
 obs,sb.pas.ahorro.dop.vimenca.monto|2026-09-30,1814315321.27
 obs,sb.pas.ahorro.dop.vimenca.monto|2026-10-31,1632865529.09
+obs,sb.pas.ahorro.dop.vimenca.monto|2026-11-30,1631399193.15
 obs,sb.pas.ahorro.dop.vimenca.tasa|2024-12-31,1.0696
 obs,sb.pas.ahorro.dop.vimenca.tasa|2025-01-31,0.6411
 obs,sb.pas.ahorro.dop.vimenca.tasa|2025-02-28,1.0411
@@ -14540,6 +14608,7 @@ obs,sb.pas.ahorro.dop.vimenca.tasa|2026-07-31,6.1945
 obs,sb.pas.ahorro.dop.vimenca.tasa|2026-08-31,2.9499
 obs,sb.pas.ahorro.dop.vimenca.tasa|2026-09-30,2.8219
 obs,sb.pas.ahorro.dop.vimenca.tasa|2026-10-31,3.1398
+obs,sb.pas.ahorro.dop.vimenca.tasa|2026-11-30,3.277
 obs,sb.pas.ahorro.usd.ademi.monto|2024-12-31,666018909.91
 obs,sb.pas.ahorro.usd.ademi.monto|2025-01-31,782139070.92
 obs,sb.pas.ahorro.usd.ademi.monto|2025-02-28,783658427.71
@@ -14563,6 +14632,7 @@ obs,sb.pas.ahorro.usd.ademi.monto|2026-07-31,1599041768.62
 obs,sb.pas.ahorro.usd.ademi.monto|2026-08-31,1422438545.16
 obs,sb.pas.ahorro.usd.ademi.monto|2026-09-30,1497238304.21
 obs,sb.pas.ahorro.usd.ademi.monto|2026-10-31,1520464352.77
+obs,sb.pas.ahorro.usd.ademi.monto|2026-11-30,1387798664.36
 obs,sb.pas.ahorro.usd.ademi.tasa|2024-12-31,0.5258
 obs,sb.pas.ahorro.usd.ademi.tasa|2025-01-31,0.4784
 obs,sb.pas.ahorro.usd.ademi.tasa|2025-02-28,0.479
@@ -14586,6 +14656,7 @@ obs,sb.pas.ahorro.usd.ademi.tasa|2026-07-31,0.7673
 obs,sb.pas.ahorro.usd.ademi.tasa|2026-08-31,0.7727
 obs,sb.pas.ahorro.usd.ademi.tasa|2026-09-30,0.779
 obs,sb.pas.ahorro.usd.ademi.tasa|2026-10-31,1.2713
+obs,sb.pas.ahorro.usd.ademi.tasa|2026-11-30,1.2147
 obs,sb.pas.ahorro.usd.banesco.monto|2024-12-31,7798205675.28
 obs,sb.pas.ahorro.usd.banesco.monto|2025-01-31,8028855672.9
 obs,sb.pas.ahorro.usd.banesco.monto|2025-02-28,7038576815.44
@@ -14609,6 +14680,7 @@ obs,sb.pas.ahorro.usd.banesco.monto|2026-07-31,15180036104.69
 obs,sb.pas.ahorro.usd.banesco.monto|2026-08-31,15400008212.35
 obs,sb.pas.ahorro.usd.banesco.monto|2026-09-30,14431614578.72
 obs,sb.pas.ahorro.usd.banesco.monto|2026-10-31,15883834711.3
+obs,sb.pas.ahorro.usd.banesco.monto|2026-11-30,16387744869.12
 obs,sb.pas.ahorro.usd.banesco.tasa|2024-12-31,3
 obs,sb.pas.ahorro.usd.banesco.tasa|2025-01-31,1.8517
 obs,sb.pas.ahorro.usd.banesco.tasa|2025-02-28,2.1291
@@ -14632,6 +14704,7 @@ obs,sb.pas.ahorro.usd.banesco.tasa|2026-07-31,2.4499
 obs,sb.pas.ahorro.usd.banesco.tasa|2026-08-31,2.5152
 obs,sb.pas.ahorro.usd.banesco.tasa|2026-09-30,2.4549
 obs,sb.pas.ahorro.usd.banesco.tasa|2026-10-31,2.4641
+obs,sb.pas.ahorro.usd.banesco.tasa|2026-11-30,2.3109
 obs,sb.pas.ahorro.usd.banreservas.monto|2024-12-31,153504461315.96
 obs,sb.pas.ahorro.usd.banreservas.monto|2025-01-31,167418937423.15
 obs,sb.pas.ahorro.usd.banreservas.monto|2025-02-28,151275699404.01
@@ -14655,6 +14728,7 @@ obs,sb.pas.ahorro.usd.banreservas.monto|2026-07-31,168931015476.9
 obs,sb.pas.ahorro.usd.banreservas.monto|2026-08-31,188513812448.76
 obs,sb.pas.ahorro.usd.banreservas.monto|2026-09-30,197306354177.29
 obs,sb.pas.ahorro.usd.banreservas.monto|2026-10-31,190907337319.34
+obs,sb.pas.ahorro.usd.banreservas.monto|2026-11-30,195749598065.86
 obs,sb.pas.ahorro.usd.banreservas.tasa|2024-12-31,0.2827
 obs,sb.pas.ahorro.usd.banreservas.tasa|2025-01-31,0
 obs,sb.pas.ahorro.usd.banreservas.tasa|2025-02-28,0
@@ -14678,6 +14752,7 @@ obs,sb.pas.ahorro.usd.banreservas.tasa|2026-07-31,0.0247
 obs,sb.pas.ahorro.usd.banreservas.tasa|2026-08-31,0.0379
 obs,sb.pas.ahorro.usd.banreservas.tasa|2026-09-30,0.073
 obs,sb.pas.ahorro.usd.banreservas.tasa|2026-10-31,0.0549
+obs,sb.pas.ahorro.usd.banreservas.tasa|2026-11-30,0.0613
 obs,sb.pas.ahorro.usd.bdi.monto|2024-12-31,4901572254.4
 obs,sb.pas.ahorro.usd.bdi.monto|2025-01-31,5205809973.52
 obs,sb.pas.ahorro.usd.bdi.monto|2025-02-28,5356643169.63
@@ -14701,6 +14776,7 @@ obs,sb.pas.ahorro.usd.bdi.monto|2026-07-31,5793353759
 obs,sb.pas.ahorro.usd.bdi.monto|2026-08-31,6253148672.28
 obs,sb.pas.ahorro.usd.bdi.monto|2026-09-30,6334238540
 obs,sb.pas.ahorro.usd.bdi.monto|2026-10-31,5915849402.07
+obs,sb.pas.ahorro.usd.bdi.monto|2026-11-30,6388745771.01
 obs,sb.pas.ahorro.usd.bdi.tasa|2024-12-31,0.372
 obs,sb.pas.ahorro.usd.bdi.tasa|2025-01-31,0.3396
 obs,sb.pas.ahorro.usd.bdi.tasa|2025-02-28,0.4123
@@ -14724,6 +14800,7 @@ obs,sb.pas.ahorro.usd.bdi.tasa|2026-07-31,0.1984
 obs,sb.pas.ahorro.usd.bdi.tasa|2026-08-31,0.1852
 obs,sb.pas.ahorro.usd.bdi.tasa|2026-09-30,0.162
 obs,sb.pas.ahorro.usd.bdi.tasa|2026-10-31,0.1825
+obs,sb.pas.ahorro.usd.bdi.tasa|2026-11-30,0.2141
 obs,sb.pas.ahorro.usd.bhd.monto|2024-12-31,85834646439.77
 obs,sb.pas.ahorro.usd.bhd.monto|2025-01-31,88060163854.01
 obs,sb.pas.ahorro.usd.bhd.monto|2025-02-28,89280913674.42
@@ -14747,6 +14824,7 @@ obs,sb.pas.ahorro.usd.bhd.monto|2026-07-31,111276575102.25
 obs,sb.pas.ahorro.usd.bhd.monto|2026-08-31,112411893282.08
 obs,sb.pas.ahorro.usd.bhd.monto|2026-09-30,110177629724.43
 obs,sb.pas.ahorro.usd.bhd.monto|2026-10-31,108035776419.44
+obs,sb.pas.ahorro.usd.bhd.monto|2026-11-30,109153076192.36
 obs,sb.pas.ahorro.usd.bhd.tasa|2024-12-31,0.1341
 obs,sb.pas.ahorro.usd.bhd.tasa|2025-01-31,0.1331
 obs,sb.pas.ahorro.usd.bhd.tasa|2025-02-28,0.1364
@@ -14770,6 +14848,7 @@ obs,sb.pas.ahorro.usd.bhd.tasa|2026-07-31,0.1409
 obs,sb.pas.ahorro.usd.bhd.tasa|2026-08-31,0.137
 obs,sb.pas.ahorro.usd.bhd.tasa|2026-09-30,0.143
 obs,sb.pas.ahorro.usd.bhd.tasa|2026-10-31,0.1379
+obs,sb.pas.ahorro.usd.bhd.tasa|2026-11-30,0.1375
 obs,sb.pas.ahorro.usd.blh.monto|2024-12-31,7620606943.47
 obs,sb.pas.ahorro.usd.blh.monto|2025-01-31,7473719353.01
 obs,sb.pas.ahorro.usd.blh.monto|2025-02-28,7522889553.84
@@ -14793,6 +14872,7 @@ obs,sb.pas.ahorro.usd.blh.monto|2026-07-31,10236492276.07
 obs,sb.pas.ahorro.usd.blh.monto|2026-08-31,10439693757.22
 obs,sb.pas.ahorro.usd.blh.monto|2026-09-30,10583825279.84
 obs,sb.pas.ahorro.usd.blh.monto|2026-10-31,10655416609.24
+obs,sb.pas.ahorro.usd.blh.monto|2026-11-30,10617984259.69
 obs,sb.pas.ahorro.usd.blh.tasa|2024-12-31,0.1519
 obs,sb.pas.ahorro.usd.blh.tasa|2025-01-31,0.1624
 obs,sb.pas.ahorro.usd.blh.tasa|2025-02-28,0.1534
@@ -14816,6 +14896,7 @@ obs,sb.pas.ahorro.usd.blh.tasa|2026-07-31,0.1618
 obs,sb.pas.ahorro.usd.blh.tasa|2026-08-31,0.1654
 obs,sb.pas.ahorro.usd.blh.tasa|2026-09-30,0.1578
 obs,sb.pas.ahorro.usd.blh.tasa|2026-10-31,0.1609
+obs,sb.pas.ahorro.usd.blh.tasa|2026-11-30,0.1568
 obs,sb.pas.ahorro.usd.caribe.monto|2024-12-31,2781913916.27
 obs,sb.pas.ahorro.usd.caribe.monto|2025-01-31,3303420455.68
 obs,sb.pas.ahorro.usd.caribe.monto|2025-02-28,3321831013.41
@@ -14839,6 +14920,7 @@ obs,sb.pas.ahorro.usd.caribe.monto|2026-07-31,3596082412.23
 obs,sb.pas.ahorro.usd.caribe.monto|2026-08-31,3839179256.58
 obs,sb.pas.ahorro.usd.caribe.monto|2026-09-30,3810736636.38
 obs,sb.pas.ahorro.usd.caribe.monto|2026-10-31,4014500415.52
+obs,sb.pas.ahorro.usd.caribe.monto|2026-11-30,3878035374.5
 obs,sb.pas.ahorro.usd.caribe.tasa|2024-12-31,0.6696
 obs,sb.pas.ahorro.usd.caribe.tasa|2025-01-31,1.397
 obs,sb.pas.ahorro.usd.caribe.tasa|2025-02-28,1.3583
@@ -14862,6 +14944,7 @@ obs,sb.pas.ahorro.usd.caribe.tasa|2026-07-31,0.6358
 obs,sb.pas.ahorro.usd.caribe.tasa|2026-08-31,0.7413
 obs,sb.pas.ahorro.usd.caribe.tasa|2026-09-30,0.8151
 obs,sb.pas.ahorro.usd.caribe.tasa|2026-10-31,0.7443
+obs,sb.pas.ahorro.usd.caribe.tasa|2026-11-30,0.9101
 obs,sb.pas.ahorro.usd.citibank.monto|2024-12-31,2732913066.74
 obs,sb.pas.ahorro.usd.citibank.monto|2025-01-31,2645467560.53
 obs,sb.pas.ahorro.usd.citibank.monto|2025-02-28,2863054459.83
@@ -14885,6 +14968,7 @@ obs,sb.pas.ahorro.usd.citibank.monto|2026-07-31,3782544264.81
 obs,sb.pas.ahorro.usd.citibank.monto|2026-08-31,3097697886.16
 obs,sb.pas.ahorro.usd.citibank.monto|2026-09-30,2701224786.29
 obs,sb.pas.ahorro.usd.citibank.monto|2026-10-31,3343606767.67
+obs,sb.pas.ahorro.usd.citibank.monto|2026-11-30,3074701785.64
 obs,sb.pas.ahorro.usd.citibank.tasa|2024-12-31,0.0149
 obs,sb.pas.ahorro.usd.citibank.tasa|2025-01-31,0.0179
 obs,sb.pas.ahorro.usd.citibank.tasa|2025-02-28,0.0124
@@ -14908,6 +14992,7 @@ obs,sb.pas.ahorro.usd.citibank.tasa|2026-07-31,0.0099
 obs,sb.pas.ahorro.usd.citibank.tasa|2026-08-31,0.0107
 obs,sb.pas.ahorro.usd.citibank.tasa|2026-09-30,0.0106
 obs,sb.pas.ahorro.usd.citibank.tasa|2026-10-31,0.01
+obs,sb.pas.ahorro.usd.citibank.tasa|2026-11-30,0.0188
 obs,sb.pas.ahorro.usd.jmmb.monto|2024-12-31,271711354.47
 obs,sb.pas.ahorro.usd.jmmb.monto|2025-01-31,318547859.44
 obs,sb.pas.ahorro.usd.jmmb.monto|2025-02-28,573966322.01
@@ -14931,6 +15016,7 @@ obs,sb.pas.ahorro.usd.jmmb.monto|2026-07-31,670277600.16
 obs,sb.pas.ahorro.usd.jmmb.monto|2026-08-31,653564397.68
 obs,sb.pas.ahorro.usd.jmmb.monto|2026-09-30,858641014.07
 obs,sb.pas.ahorro.usd.jmmb.monto|2026-10-31,683563171.98
+obs,sb.pas.ahorro.usd.jmmb.monto|2026-11-30,809813396.41
 obs,sb.pas.ahorro.usd.jmmb.tasa|2024-12-31,3.3586
 obs,sb.pas.ahorro.usd.jmmb.tasa|2025-01-31,3.419
 obs,sb.pas.ahorro.usd.jmmb.tasa|2025-02-28,3.5399
@@ -14954,6 +15040,7 @@ obs,sb.pas.ahorro.usd.jmmb.tasa|2026-07-31,1.2488
 obs,sb.pas.ahorro.usd.jmmb.tasa|2026-08-31,1.6787
 obs,sb.pas.ahorro.usd.jmmb.tasa|2026-09-30,1.4247
 obs,sb.pas.ahorro.usd.jmmb.tasa|2026-10-31,1.2038
+obs,sb.pas.ahorro.usd.jmmb.tasa|2026-11-30,1.1395
 obs,sb.pas.ahorro.usd.lafise.monto|2024-12-31,5645053332.31
 obs,sb.pas.ahorro.usd.lafise.monto|2025-01-31,5882023588.64
 obs,sb.pas.ahorro.usd.lafise.monto|2025-02-28,5767376008.24
@@ -14977,6 +15064,7 @@ obs,sb.pas.ahorro.usd.lafise.monto|2026-07-31,5310546290.98
 obs,sb.pas.ahorro.usd.lafise.monto|2026-08-31,7119003992.17
 obs,sb.pas.ahorro.usd.lafise.monto|2026-09-30,7080599126.09
 obs,sb.pas.ahorro.usd.lafise.monto|2026-10-31,6093712911.74
+obs,sb.pas.ahorro.usd.lafise.monto|2026-11-30,5476484414.56
 obs,sb.pas.ahorro.usd.lafise.tasa|2024-12-31,3.8948
 obs,sb.pas.ahorro.usd.lafise.tasa|2025-01-31,3.6786
 obs,sb.pas.ahorro.usd.lafise.tasa|2025-02-28,3.1637
@@ -15000,6 +15088,7 @@ obs,sb.pas.ahorro.usd.lafise.tasa|2026-07-31,2.5145
 obs,sb.pas.ahorro.usd.lafise.tasa|2026-08-31,2.2423
 obs,sb.pas.ahorro.usd.lafise.tasa|2026-09-30,2.3066
 obs,sb.pas.ahorro.usd.lafise.tasa|2026-10-31,2.3526
+obs,sb.pas.ahorro.usd.lafise.tasa|2026-11-30,5.3954
 obs,sb.pas.ahorro.usd.popular.monto|2024-12-31,176912966434
 obs,sb.pas.ahorro.usd.popular.monto|2025-01-31,177537545490
 obs,sb.pas.ahorro.usd.popular.monto|2025-02-28,179600880825
@@ -15023,6 +15112,7 @@ obs,sb.pas.ahorro.usd.popular.monto|2026-07-31,193804912335
 obs,sb.pas.ahorro.usd.popular.monto|2026-08-31,205076606128
 obs,sb.pas.ahorro.usd.popular.monto|2026-09-30,196466218123
 obs,sb.pas.ahorro.usd.popular.monto|2026-10-31,195542301912
+obs,sb.pas.ahorro.usd.popular.monto|2026-11-30,198742131432
 obs,sb.pas.ahorro.usd.popular.tasa|2024-12-31,0.0839
 obs,sb.pas.ahorro.usd.popular.tasa|2025-01-31,0.083
 obs,sb.pas.ahorro.usd.popular.tasa|2025-02-28,0.0873
@@ -15046,6 +15136,7 @@ obs,sb.pas.ahorro.usd.popular.tasa|2026-07-31,0.057
 obs,sb.pas.ahorro.usd.popular.tasa|2026-08-31,0.0545
 obs,sb.pas.ahorro.usd.popular.tasa|2026-09-30,0.0559
 obs,sb.pas.ahorro.usd.popular.tasa|2026-10-31,0.0569
+obs,sb.pas.ahorro.usd.popular.tasa|2026-11-30,0.0658
 obs,sb.pas.ahorro.usd.promerica.monto|2024-12-31,9140867087.48
 obs,sb.pas.ahorro.usd.promerica.monto|2025-01-31,9525297697.74
 obs,sb.pas.ahorro.usd.promerica.monto|2025-02-28,9824022932.85
@@ -15069,6 +15160,7 @@ obs,sb.pas.ahorro.usd.promerica.monto|2026-07-31,11900500142.12
 obs,sb.pas.ahorro.usd.promerica.monto|2026-08-31,11738323768.94
 obs,sb.pas.ahorro.usd.promerica.monto|2026-09-30,13628191352.05
 obs,sb.pas.ahorro.usd.promerica.monto|2026-10-31,9955691691.9
+obs,sb.pas.ahorro.usd.promerica.monto|2026-11-30,11034719980.02
 obs,sb.pas.ahorro.usd.promerica.tasa|2024-12-31,1.2054
 obs,sb.pas.ahorro.usd.promerica.tasa|2025-01-31,1.3705
 obs,sb.pas.ahorro.usd.promerica.tasa|2025-02-28,1.0688
@@ -15092,6 +15184,7 @@ obs,sb.pas.ahorro.usd.promerica.tasa|2026-07-31,0.4801
 obs,sb.pas.ahorro.usd.promerica.tasa|2026-08-31,0.8781
 obs,sb.pas.ahorro.usd.promerica.tasa|2026-09-30,0.6532
 obs,sb.pas.ahorro.usd.promerica.tasa|2026-10-31,0.9839
+obs,sb.pas.ahorro.usd.promerica.tasa|2026-11-30,0.9388
 obs,sb.pas.ahorro.usd.qik_banco_digital.monto|2025-11-30,18910194.55
 obs,sb.pas.ahorro.usd.qik_banco_digital.monto|2025-12-31,166412927.1
 obs,sb.pas.ahorro.usd.qik_banco_digital.monto|2026-01-31,228418022.74
@@ -15104,6 +15197,7 @@ obs,sb.pas.ahorro.usd.qik_banco_digital.monto|2026-07-31,1028217413.11
 obs,sb.pas.ahorro.usd.qik_banco_digital.monto|2026-08-31,1068888735.49
 obs,sb.pas.ahorro.usd.qik_banco_digital.monto|2026-09-30,1185218341.95
 obs,sb.pas.ahorro.usd.qik_banco_digital.monto|2026-10-31,1436503660.51
+obs,sb.pas.ahorro.usd.qik_banco_digital.monto|2026-11-30,1195862524.11
 obs,sb.pas.ahorro.usd.qik_banco_digital.tasa|2025-11-30,1.9151
 obs,sb.pas.ahorro.usd.qik_banco_digital.tasa|2025-12-31,0.9367
 obs,sb.pas.ahorro.usd.qik_banco_digital.tasa|2026-01-31,0.8936
@@ -15116,6 +15210,7 @@ obs,sb.pas.ahorro.usd.qik_banco_digital.tasa|2026-07-31,2.167
 obs,sb.pas.ahorro.usd.qik_banco_digital.tasa|2026-08-31,2.1351
 obs,sb.pas.ahorro.usd.qik_banco_digital.tasa|2026-09-30,2.2144
 obs,sb.pas.ahorro.usd.qik_banco_digital.tasa|2026-10-31,2.4963
+obs,sb.pas.ahorro.usd.qik_banco_digital.tasa|2026-11-30,2.1598
 obs,sb.pas.ahorro.usd.santa_cruz.monto|2024-12-31,24446198768.7
 obs,sb.pas.ahorro.usd.santa_cruz.monto|2025-01-31,26187434753.73
 obs,sb.pas.ahorro.usd.santa_cruz.monto|2025-02-28,27098199988.76
@@ -15139,6 +15234,7 @@ obs,sb.pas.ahorro.usd.santa_cruz.monto|2026-07-31,35986859258.57
 obs,sb.pas.ahorro.usd.santa_cruz.monto|2026-08-31,35191488377.08
 obs,sb.pas.ahorro.usd.santa_cruz.monto|2026-09-30,35788665513.14
 obs,sb.pas.ahorro.usd.santa_cruz.monto|2026-10-31,34325949563.57
+obs,sb.pas.ahorro.usd.santa_cruz.monto|2026-11-30,34231212450.36
 obs,sb.pas.ahorro.usd.santa_cruz.tasa|2024-12-31,0.0729
 obs,sb.pas.ahorro.usd.santa_cruz.tasa|2025-01-31,0.0576
 obs,sb.pas.ahorro.usd.santa_cruz.tasa|2025-02-28,0.0746
@@ -15162,6 +15258,7 @@ obs,sb.pas.ahorro.usd.santa_cruz.tasa|2026-07-31,0.1034
 obs,sb.pas.ahorro.usd.santa_cruz.tasa|2026-08-31,0.1013
 obs,sb.pas.ahorro.usd.santa_cruz.tasa|2026-09-30,0.1012
 obs,sb.pas.ahorro.usd.santa_cruz.tasa|2026-10-31,0.0864
+obs,sb.pas.ahorro.usd.santa_cruz.tasa|2026-11-30,0.0635
 obs,sb.pas.ahorro.usd.scotiabank.monto|2024-12-31,35982619278.41
 obs,sb.pas.ahorro.usd.scotiabank.monto|2025-01-31,35693067201.37
 obs,sb.pas.ahorro.usd.scotiabank.monto|2025-02-28,38440980085.69
@@ -15185,6 +15282,7 @@ obs,sb.pas.ahorro.usd.scotiabank.monto|2026-07-31,38653612326.68
 obs,sb.pas.ahorro.usd.scotiabank.monto|2026-08-31,38295841693.33
 obs,sb.pas.ahorro.usd.scotiabank.monto|2026-09-30,37699090424.77
 obs,sb.pas.ahorro.usd.scotiabank.monto|2026-10-31,38576949806.64
+obs,sb.pas.ahorro.usd.scotiabank.monto|2026-11-30,40518089560.74
 obs,sb.pas.ahorro.usd.scotiabank.tasa|2024-12-31,0.2498
 obs,sb.pas.ahorro.usd.scotiabank.tasa|2025-01-31,0.2436
 obs,sb.pas.ahorro.usd.scotiabank.tasa|2025-02-28,0.2635
@@ -15208,6 +15306,7 @@ obs,sb.pas.ahorro.usd.scotiabank.tasa|2026-07-31,0.256
 obs,sb.pas.ahorro.usd.scotiabank.tasa|2026-08-31,0.236
 obs,sb.pas.ahorro.usd.scotiabank.tasa|2026-09-30,0.2325
 obs,sb.pas.ahorro.usd.scotiabank.tasa|2026-10-31,0.234
+obs,sb.pas.ahorro.usd.scotiabank.tasa|2026-11-30,0.2538
 obs,sb.pas.ahorro.usd.vimenca.monto|2024-12-31,971711976.95
 obs,sb.pas.ahorro.usd.vimenca.monto|2025-01-31,792713920.93
 obs,sb.pas.ahorro.usd.vimenca.monto|2025-02-28,1040551916.71
@@ -15231,6 +15330,7 @@ obs,sb.pas.ahorro.usd.vimenca.monto|2026-07-31,1278155543.14
 obs,sb.pas.ahorro.usd.vimenca.monto|2026-08-31,1400076791.79
 obs,sb.pas.ahorro.usd.vimenca.monto|2026-09-30,1524325085.13
 obs,sb.pas.ahorro.usd.vimenca.monto|2026-10-31,1229711113.5
+obs,sb.pas.ahorro.usd.vimenca.monto|2026-11-30,1478809187.01
 obs,sb.pas.ahorro.usd.vimenca.tasa|2024-12-31,1.1406
 obs,sb.pas.ahorro.usd.vimenca.tasa|2025-01-31,0.4485
 obs,sb.pas.ahorro.usd.vimenca.tasa|2025-02-28,0.6543
@@ -15254,6 +15354,7 @@ obs,sb.pas.ahorro.usd.vimenca.tasa|2026-07-31,2.5331
 obs,sb.pas.ahorro.usd.vimenca.tasa|2026-08-31,1.8652
 obs,sb.pas.ahorro.usd.vimenca.tasa|2026-09-30,1.9385
 obs,sb.pas.ahorro.usd.vimenca.tasa|2026-10-31,1.8017
+obs,sb.pas.ahorro.usd.vimenca.tasa|2026-11-30,2.0724
 obs,sb.pas.plazo.dop.ademi.monto|2024-12-31,8598883383.14
 obs,sb.pas.plazo.dop.ademi.monto|2025-01-31,8512949709.6
 obs,sb.pas.plazo.dop.ademi.monto|2025-02-28,8554480372.35
@@ -15277,6 +15378,7 @@ obs,sb.pas.plazo.dop.ademi.monto|2026-07-31,9532306613.34
 obs,sb.pas.plazo.dop.ademi.monto|2026-08-31,9758125207.65
 obs,sb.pas.plazo.dop.ademi.monto|2026-09-30,9828346594.77
 obs,sb.pas.plazo.dop.ademi.monto|2026-10-31,9639399889.74
+obs,sb.pas.plazo.dop.ademi.monto|2026-11-30,9656071414.24
 obs,sb.pas.plazo.dop.ademi.tasa|2024-12-31,10.1118
 obs,sb.pas.plazo.dop.ademi.tasa|2025-01-31,9.9398
 obs,sb.pas.plazo.dop.ademi.tasa|2025-02-28,9.8764
@@ -15300,6 +15402,7 @@ obs,sb.pas.plazo.dop.ademi.tasa|2026-07-31,7.8473
 obs,sb.pas.plazo.dop.ademi.tasa|2026-08-31,7.852
 obs,sb.pas.plazo.dop.ademi.tasa|2026-09-30,7.8366
 obs,sb.pas.plazo.dop.ademi.tasa|2026-10-31,7.8105
+obs,sb.pas.plazo.dop.ademi.tasa|2026-11-30,7.7817
 obs,sb.pas.plazo.dop.adopem.monto|2024-12-31,3948636648.02
 obs,sb.pas.plazo.dop.adopem.monto|2025-01-31,3981191504.99
 obs,sb.pas.plazo.dop.adopem.monto|2025-02-28,4060738293.05
@@ -15323,6 +15426,7 @@ obs,sb.pas.plazo.dop.adopem.monto|2026-07-31,5054636557.75
 obs,sb.pas.plazo.dop.adopem.monto|2026-08-31,5093774297.57
 obs,sb.pas.plazo.dop.adopem.monto|2026-09-30,5166007255.04
 obs,sb.pas.plazo.dop.adopem.monto|2026-10-31,5161770052.78
+obs,sb.pas.plazo.dop.adopem.monto|2026-11-30,5194864562.1
 obs,sb.pas.plazo.dop.adopem.tasa|2024-12-31,9.0485
 obs,sb.pas.plazo.dop.adopem.tasa|2025-01-31,9.0608
 obs,sb.pas.plazo.dop.adopem.tasa|2025-02-28,9.0681
@@ -15346,6 +15450,7 @@ obs,sb.pas.plazo.dop.adopem.tasa|2026-07-31,7.8808
 obs,sb.pas.plazo.dop.adopem.tasa|2026-08-31,7.8919
 obs,sb.pas.plazo.dop.adopem.tasa|2026-09-30,7.9022
 obs,sb.pas.plazo.dop.adopem.tasa|2026-10-31,7.8877
+obs,sb.pas.plazo.dop.adopem.tasa|2026-11-30,7.9024
 obs,sb.pas.plazo.dop.alaver.monto|2024-12-31,6931196746.03
 obs,sb.pas.plazo.dop.alaver.monto|2025-01-31,7012001886.88
 obs,sb.pas.plazo.dop.alaver.monto|2025-02-28,7124284606.37
@@ -15369,6 +15474,7 @@ obs,sb.pas.plazo.dop.alaver.monto|2026-07-31,8404699808.44
 obs,sb.pas.plazo.dop.alaver.monto|2026-08-31,8659751497.21
 obs,sb.pas.plazo.dop.alaver.monto|2026-09-30,9260861120.69
 obs,sb.pas.plazo.dop.alaver.monto|2026-10-31,9131312230.2
+obs,sb.pas.plazo.dop.alaver.monto|2026-11-30,9197172572.27
 obs,sb.pas.plazo.dop.alaver.tasa|2024-12-31,9.0766
 obs,sb.pas.plazo.dop.alaver.tasa|2025-01-31,9.1163
 obs,sb.pas.plazo.dop.alaver.tasa|2025-02-28,9.1255
@@ -15392,6 +15498,7 @@ obs,sb.pas.plazo.dop.alaver.tasa|2026-07-31,7.5287
 obs,sb.pas.plazo.dop.alaver.tasa|2026-08-31,7.625
 obs,sb.pas.plazo.dop.alaver.tasa|2026-09-30,7.7527
 obs,sb.pas.plazo.dop.alaver.tasa|2026-10-31,7.693
+obs,sb.pas.plazo.dop.alaver.tasa|2026-11-30,7.696
 obs,sb.pas.plazo.dop.apap.monto|2024-12-31,89095623574.43
 obs,sb.pas.plazo.dop.apap.monto|2025-01-31,88931073448.82
 obs,sb.pas.plazo.dop.apap.monto|2025-02-28,89215636396.85
@@ -15415,6 +15522,7 @@ obs,sb.pas.plazo.dop.apap.monto|2026-07-31,98245170964.68
 obs,sb.pas.plazo.dop.apap.monto|2026-08-31,101300482780.26
 obs,sb.pas.plazo.dop.apap.monto|2026-09-30,103725172795.07
 obs,sb.pas.plazo.dop.apap.monto|2026-10-31,107819114998.06
+obs,sb.pas.plazo.dop.apap.monto|2026-11-30,107114112681.65
 obs,sb.pas.plazo.dop.apap.tasa|2024-12-31,10.0453
 obs,sb.pas.plazo.dop.apap.tasa|2025-01-31,9.902
 obs,sb.pas.plazo.dop.apap.tasa|2025-02-28,9.725
@@ -15438,6 +15546,7 @@ obs,sb.pas.plazo.dop.apap.tasa|2026-07-31,7.9599
 obs,sb.pas.plazo.dop.apap.tasa|2026-08-31,7.9808
 obs,sb.pas.plazo.dop.apap.tasa|2026-09-30,7.9931
 obs,sb.pas.plazo.dop.apap.tasa|2026-10-31,7.9884
+obs,sb.pas.plazo.dop.apap.tasa|2026-11-30,8.0574
 obs,sb.pas.plazo.dop.atlantico.monto|2024-12-31,2055087608
 obs,sb.pas.plazo.dop.atlantico.monto|2025-01-31,2020484089
 obs,sb.pas.plazo.dop.atlantico.monto|2025-02-28,2204659511
@@ -15461,6 +15570,7 @@ obs,sb.pas.plazo.dop.atlantico.monto|2026-07-31,2676996904
 obs,sb.pas.plazo.dop.atlantico.monto|2026-08-31,2661074638
 obs,sb.pas.plazo.dop.atlantico.monto|2026-09-30,2628668662
 obs,sb.pas.plazo.dop.atlantico.monto|2026-10-31,2674813863
+obs,sb.pas.plazo.dop.atlantico.monto|2026-11-30,2587505024
 obs,sb.pas.plazo.dop.atlantico.tasa|2024-12-31,12.447
 obs,sb.pas.plazo.dop.atlantico.tasa|2025-01-31,12.5407
 obs,sb.pas.plazo.dop.atlantico.tasa|2025-02-28,12.5735
@@ -15484,6 +15594,7 @@ obs,sb.pas.plazo.dop.atlantico.tasa|2026-07-31,10.628
 obs,sb.pas.plazo.dop.atlantico.tasa|2026-08-31,10.5811
 obs,sb.pas.plazo.dop.atlantico.tasa|2026-09-30,10.5155
 obs,sb.pas.plazo.dop.atlantico.tasa|2026-10-31,10.5493
+obs,sb.pas.plazo.dop.atlantico.tasa|2026-11-30,10.5447
 obs,sb.pas.plazo.dop.banco_bacc.monto|2024-12-31,1548415173
 obs,sb.pas.plazo.dop.banco_bacc.monto|2025-01-31,1541549394
 obs,sb.pas.plazo.dop.banco_bacc.monto|2025-02-28,1479624646
@@ -15507,6 +15618,7 @@ obs,sb.pas.plazo.dop.banco_bacc.monto|2026-07-31,1801141548
 obs,sb.pas.plazo.dop.banco_bacc.monto|2026-08-31,1914933627
 obs,sb.pas.plazo.dop.banco_bacc.monto|2026-09-30,1970676726
 obs,sb.pas.plazo.dop.banco_bacc.monto|2026-10-31,2025396004
+obs,sb.pas.plazo.dop.banco_bacc.monto|2026-11-30,2010141965
 obs,sb.pas.plazo.dop.banco_bacc.tasa|2024-12-31,9.8267
 obs,sb.pas.plazo.dop.banco_bacc.tasa|2025-01-31,9.7883
 obs,sb.pas.plazo.dop.banco_bacc.tasa|2025-02-28,9.5746
@@ -15530,6 +15642,7 @@ obs,sb.pas.plazo.dop.banco_bacc.tasa|2026-07-31,8.8601
 obs,sb.pas.plazo.dop.banco_bacc.tasa|2026-08-31,8.9055
 obs,sb.pas.plazo.dop.banco_bacc.tasa|2026-09-30,8.8735
 obs,sb.pas.plazo.dop.banco_bacc.tasa|2026-10-31,8.8714
+obs,sb.pas.plazo.dop.banco_bacc.tasa|2026-11-30,8.8811
 obs,sb.pas.plazo.dop.bancotui.monto|2024-12-31,1130753401
 obs,sb.pas.plazo.dop.bancotui.monto|2025-01-31,1131399187
 obs,sb.pas.plazo.dop.bancotui.monto|2025-02-28,1108456655
@@ -15553,6 +15666,7 @@ obs,sb.pas.plazo.dop.bancotui.monto|2026-07-31,1583177296
 obs,sb.pas.plazo.dop.bancotui.monto|2026-08-31,1596109156
 obs,sb.pas.plazo.dop.bancotui.monto|2026-09-30,1601587695
 obs,sb.pas.plazo.dop.bancotui.monto|2026-10-31,1635888337
+obs,sb.pas.plazo.dop.bancotui.monto|2026-11-30,1648520999
 obs,sb.pas.plazo.dop.bancotui.tasa|2024-12-31,8.9629
 obs,sb.pas.plazo.dop.bancotui.tasa|2025-01-31,9.0114
 obs,sb.pas.plazo.dop.bancotui.tasa|2025-02-28,8.9858
@@ -15576,6 +15690,7 @@ obs,sb.pas.plazo.dop.bancotui.tasa|2026-07-31,9.1289
 obs,sb.pas.plazo.dop.bancotui.tasa|2026-08-31,9.1938
 obs,sb.pas.plazo.dop.bancotui.tasa|2026-09-30,9.1932
 obs,sb.pas.plazo.dop.bancotui.tasa|2026-10-31,9.198
+obs,sb.pas.plazo.dop.bancotui.tasa|2026-11-30,9.1958
 obs,sb.pas.plazo.dop.bandex.monto|2024-12-31,7209983
 obs,sb.pas.plazo.dop.bandex.monto|2025-01-31,7210627
 obs,sb.pas.plazo.dop.bandex.monto|2025-02-28,7211270
@@ -15599,6 +15714,7 @@ obs,sb.pas.plazo.dop.bandex.monto|2026-07-31,10379278898
 obs,sb.pas.plazo.dop.bandex.monto|2026-08-31,10410834027
 obs,sb.pas.plazo.dop.bandex.monto|2026-09-30,10442421843
 obs,sb.pas.plazo.dop.bandex.monto|2026-10-31,10176688739
+obs,sb.pas.plazo.dop.bandex.monto|2026-11-30,10084395176
 obs,sb.pas.plazo.dop.bandex.tasa|2024-12-31,1.9328
 obs,sb.pas.plazo.dop.bandex.tasa|2025-01-31,1.9337
 obs,sb.pas.plazo.dop.bandex.tasa|2025-02-28,1.9327
@@ -15622,6 +15738,7 @@ obs,sb.pas.plazo.dop.bandex.tasa|2026-07-31,8.0696
 obs,sb.pas.plazo.dop.bandex.tasa|2026-08-31,7.8731
 obs,sb.pas.plazo.dop.bandex.tasa|2026-09-30,7.9121
 obs,sb.pas.plazo.dop.bandex.tasa|2026-10-31,8.0017
+obs,sb.pas.plazo.dop.bandex.tasa|2026-11-30,7.836
 obs,sb.pas.plazo.dop.banesco.monto|2024-12-31,18209028046.52
 obs,sb.pas.plazo.dop.banesco.monto|2025-01-31,16573689183.62
 obs,sb.pas.plazo.dop.banesco.monto|2025-02-28,15833175736.75
@@ -15645,6 +15762,7 @@ obs,sb.pas.plazo.dop.banesco.monto|2026-07-31,10564666598.35
 obs,sb.pas.plazo.dop.banesco.monto|2026-08-31,10664048646.14
 obs,sb.pas.plazo.dop.banesco.monto|2026-09-30,10809825798.09
 obs,sb.pas.plazo.dop.banesco.monto|2026-10-31,10849935063.04
+obs,sb.pas.plazo.dop.banesco.monto|2026-11-30,11099087289.87
 obs,sb.pas.plazo.dop.banesco.tasa|2024-12-31,11.7565
 obs,sb.pas.plazo.dop.banesco.tasa|2025-01-31,12.7557
 obs,sb.pas.plazo.dop.banesco.tasa|2025-02-28,11.0879
@@ -15668,6 +15786,7 @@ obs,sb.pas.plazo.dop.banesco.tasa|2026-07-31,8.5394
 obs,sb.pas.plazo.dop.banesco.tasa|2026-08-31,8.6303
 obs,sb.pas.plazo.dop.banesco.tasa|2026-09-30,8.6919
 obs,sb.pas.plazo.dop.banesco.tasa|2026-10-31,8.6508
+obs,sb.pas.plazo.dop.banesco.tasa|2026-11-30,8.6151
 obs,sb.pas.plazo.dop.banfondesa.monto|2024-12-31,7263243696.31
 obs,sb.pas.plazo.dop.banfondesa.monto|2025-01-31,7458997807.24
 obs,sb.pas.plazo.dop.banfondesa.monto|2025-02-28,7484838842.5
@@ -15691,6 +15810,7 @@ obs,sb.pas.plazo.dop.banfondesa.monto|2026-07-31,10624514715.87
 obs,sb.pas.plazo.dop.banfondesa.monto|2026-08-31,10789367896.92
 obs,sb.pas.plazo.dop.banfondesa.monto|2026-09-30,10919551444.94
 obs,sb.pas.plazo.dop.banfondesa.monto|2026-10-31,11145489433.28
+obs,sb.pas.plazo.dop.banfondesa.monto|2026-11-30,10935070194.76
 obs,sb.pas.plazo.dop.banfondesa.tasa|2024-12-31,10.945
 obs,sb.pas.plazo.dop.banfondesa.tasa|2025-01-31,10.8775
 obs,sb.pas.plazo.dop.banfondesa.tasa|2025-02-28,10.8182
@@ -15714,6 +15834,7 @@ obs,sb.pas.plazo.dop.banfondesa.tasa|2026-07-31,9.5589
 obs,sb.pas.plazo.dop.banfondesa.tasa|2026-08-31,9.5013
 obs,sb.pas.plazo.dop.banfondesa.tasa|2026-09-30,9.4719
 obs,sb.pas.plazo.dop.banfondesa.tasa|2026-10-31,9.4891
+obs,sb.pas.plazo.dop.banfondesa.tasa|2026-11-30,9.4638
 obs,sb.pas.plazo.dop.banreservas.monto|2024-12-31,282006544851.5
 obs,sb.pas.plazo.dop.banreservas.monto|2025-01-31,309034352832.01
 obs,sb.pas.plazo.dop.banreservas.monto|2025-02-28,317408040923.1
@@ -15737,6 +15858,7 @@ obs,sb.pas.plazo.dop.banreservas.monto|2026-07-31,464672078249.71
 obs,sb.pas.plazo.dop.banreservas.monto|2026-08-31,493856925180.48
 obs,sb.pas.plazo.dop.banreservas.monto|2026-09-30,451272785627.54
 obs,sb.pas.plazo.dop.banreservas.monto|2026-10-31,453597132125.19
+obs,sb.pas.plazo.dop.banreservas.monto|2026-11-30,425280045261.33
 obs,sb.pas.plazo.dop.banreservas.tasa|2024-12-31,9.6475
 obs,sb.pas.plazo.dop.banreservas.tasa|2025-01-31,9.7644
 obs,sb.pas.plazo.dop.banreservas.tasa|2025-02-28,9.6977
@@ -15760,6 +15882,7 @@ obs,sb.pas.plazo.dop.banreservas.tasa|2026-07-31,7.0927
 obs,sb.pas.plazo.dop.banreservas.tasa|2026-08-31,7.2097
 obs,sb.pas.plazo.dop.banreservas.tasa|2026-09-30,7.8731
 obs,sb.pas.plazo.dop.banreservas.tasa|2026-10-31,7.841
+obs,sb.pas.plazo.dop.banreservas.tasa|2026-11-30,8.2827
 obs,sb.pas.plazo.dop.bdi.monto|2024-12-31,9340888498.16
 obs,sb.pas.plazo.dop.bdi.monto|2025-01-31,9429894592.49
 obs,sb.pas.plazo.dop.bdi.monto|2025-02-28,9112321421.66
@@ -15783,6 +15906,7 @@ obs,sb.pas.plazo.dop.bdi.monto|2026-07-31,9763734938.08
 obs,sb.pas.plazo.dop.bdi.monto|2026-08-31,10669029498.22
 obs,sb.pas.plazo.dop.bdi.monto|2026-09-30,10698804523
 obs,sb.pas.plazo.dop.bdi.monto|2026-10-31,10756908716.19
+obs,sb.pas.plazo.dop.bdi.monto|2026-11-30,10813354239.21
 obs,sb.pas.plazo.dop.bdi.tasa|2024-12-31,11.2472
 obs,sb.pas.plazo.dop.bdi.tasa|2025-01-31,11.1509
 obs,sb.pas.plazo.dop.bdi.tasa|2025-02-28,10.9816
@@ -15806,6 +15930,7 @@ obs,sb.pas.plazo.dop.bdi.tasa|2026-07-31,8.6983
 obs,sb.pas.plazo.dop.bdi.tasa|2026-08-31,8.8679
 obs,sb.pas.plazo.dop.bdi.tasa|2026-09-30,8.8784
 obs,sb.pas.plazo.dop.bdi.tasa|2026-10-31,8.897
+obs,sb.pas.plazo.dop.bdi.tasa|2026-11-30,8.8804
 obs,sb.pas.plazo.dop.bhd.monto|2024-12-31,176540300148.29
 obs,sb.pas.plazo.dop.bhd.monto|2025-01-31,176684514189.67
 obs,sb.pas.plazo.dop.bhd.monto|2025-02-28,178885510291.04
@@ -15829,6 +15954,7 @@ obs,sb.pas.plazo.dop.bhd.monto|2026-07-31,169756108447.12
 obs,sb.pas.plazo.dop.bhd.monto|2026-08-31,170097432895.2
 obs,sb.pas.plazo.dop.bhd.monto|2026-09-30,170981337421.22
 obs,sb.pas.plazo.dop.bhd.monto|2026-10-31,171091906256.07
+obs,sb.pas.plazo.dop.bhd.monto|2026-11-30,173772640297.49
 obs,sb.pas.plazo.dop.bhd.tasa|2024-12-31,10.4079
 obs,sb.pas.plazo.dop.bhd.tasa|2025-01-31,10.211
 obs,sb.pas.plazo.dop.bhd.tasa|2025-02-28,10.0468
@@ -15852,6 +15978,7 @@ obs,sb.pas.plazo.dop.bhd.tasa|2026-07-31,7.8752
 obs,sb.pas.plazo.dop.bhd.tasa|2026-08-31,7.8565
 obs,sb.pas.plazo.dop.bhd.tasa|2026-09-30,7.7763
 obs,sb.pas.plazo.dop.bhd.tasa|2026-10-31,7.7843
+obs,sb.pas.plazo.dop.bhd.tasa|2026-11-30,7.7124
 obs,sb.pas.plazo.dop.blh.monto|2024-12-31,7035320667.46
 obs,sb.pas.plazo.dop.blh.monto|2025-01-31,7314617969.96
 obs,sb.pas.plazo.dop.blh.monto|2025-02-28,7490152288.91
@@ -15875,6 +16002,7 @@ obs,sb.pas.plazo.dop.blh.monto|2026-07-31,7609291101.95
 obs,sb.pas.plazo.dop.blh.monto|2026-08-31,7737963726.35
 obs,sb.pas.plazo.dop.blh.monto|2026-09-30,7715971840.59
 obs,sb.pas.plazo.dop.blh.monto|2026-10-31,7640646788.98
+obs,sb.pas.plazo.dop.blh.monto|2026-11-30,7496943621.11
 obs,sb.pas.plazo.dop.blh.tasa|2024-12-31,10.1863
 obs,sb.pas.plazo.dop.blh.tasa|2025-01-31,10.2118
 obs,sb.pas.plazo.dop.blh.tasa|2025-02-28,10.2227
@@ -15898,6 +16026,7 @@ obs,sb.pas.plazo.dop.blh.tasa|2026-07-31,7.8092
 obs,sb.pas.plazo.dop.blh.tasa|2026-08-31,7.8753
 obs,sb.pas.plazo.dop.blh.tasa|2026-09-30,7.8508
 obs,sb.pas.plazo.dop.blh.tasa|2026-10-31,7.8465
+obs,sb.pas.plazo.dop.blh.tasa|2026-11-30,7.8109
 obs,sb.pas.plazo.dop.bonanza.monto|2024-12-31,353802227.88
 obs,sb.pas.plazo.dop.bonanza.monto|2025-01-31,355279525.11
 obs,sb.pas.plazo.dop.bonanza.monto|2025-02-28,362053144.57
@@ -15921,6 +16050,7 @@ obs,sb.pas.plazo.dop.bonanza.monto|2026-07-31,678407949.27
 obs,sb.pas.plazo.dop.bonanza.monto|2026-08-31,739928669.2
 obs,sb.pas.plazo.dop.bonanza.monto|2026-09-30,769337311.94
 obs,sb.pas.plazo.dop.bonanza.monto|2026-10-31,783481910.66
+obs,sb.pas.plazo.dop.bonanza.monto|2026-11-30,780902101.32
 obs,sb.pas.plazo.dop.bonanza.tasa|2024-12-31,9.9655
 obs,sb.pas.plazo.dop.bonanza.tasa|2025-01-31,10.1867
 obs,sb.pas.plazo.dop.bonanza.tasa|2025-02-28,10.1669
@@ -15944,6 +16074,7 @@ obs,sb.pas.plazo.dop.bonanza.tasa|2026-07-31,10.4057
 obs,sb.pas.plazo.dop.bonanza.tasa|2026-08-31,10.3579
 obs,sb.pas.plazo.dop.bonanza.tasa|2026-09-30,10.3717
 obs,sb.pas.plazo.dop.bonanza.tasa|2026-10-31,10.3672
+obs,sb.pas.plazo.dop.bonanza.tasa|2026-11-30,10.4782
 obs,sb.pas.plazo.dop.bonao.monto|2024-12-31,3047073991
 obs,sb.pas.plazo.dop.bonao.monto|2025-01-31,3059237905
 obs,sb.pas.plazo.dop.bonao.monto|2025-02-28,3187421458
@@ -15967,6 +16098,7 @@ obs,sb.pas.plazo.dop.bonao.monto|2026-07-31,3491022114
 obs,sb.pas.plazo.dop.bonao.monto|2026-08-31,3570994449
 obs,sb.pas.plazo.dop.bonao.monto|2026-09-30,3553753598
 obs,sb.pas.plazo.dop.bonao.monto|2026-10-31,3616803410
+obs,sb.pas.plazo.dop.bonao.monto|2026-11-30,3645535359
 obs,sb.pas.plazo.dop.bonao.tasa|2024-12-31,9.7271
 obs,sb.pas.plazo.dop.bonao.tasa|2025-01-31,9.6485
 obs,sb.pas.plazo.dop.bonao.tasa|2025-02-28,9.6571
@@ -15990,6 +16122,7 @@ obs,sb.pas.plazo.dop.bonao.tasa|2026-07-31,6.9362
 obs,sb.pas.plazo.dop.bonao.tasa|2026-08-31,6.9336
 obs,sb.pas.plazo.dop.bonao.tasa|2026-09-30,7.0528
 obs,sb.pas.plazo.dop.bonao.tasa|2026-10-31,7.0708
+obs,sb.pas.plazo.dop.bonao.tasa|2026-11-30,7.1989
 obs,sb.pas.plazo.dop.caribe.monto|2024-12-31,20699776670.95
 obs,sb.pas.plazo.dop.caribe.monto|2025-01-31,20632397871.5
 obs,sb.pas.plazo.dop.caribe.monto|2025-02-28,21643079071.11
@@ -16013,6 +16146,7 @@ obs,sb.pas.plazo.dop.caribe.monto|2026-07-31,26881715544.42
 obs,sb.pas.plazo.dop.caribe.monto|2026-08-31,27278966392.16
 obs,sb.pas.plazo.dop.caribe.monto|2026-09-30,25737759662.84
 obs,sb.pas.plazo.dop.caribe.monto|2026-10-31,25032278904.49
+obs,sb.pas.plazo.dop.caribe.monto|2026-11-30,24823826831.5
 obs,sb.pas.plazo.dop.caribe.tasa|2024-12-31,11.8128
 obs,sb.pas.plazo.dop.caribe.tasa|2025-01-31,11.5691
 obs,sb.pas.plazo.dop.caribe.tasa|2025-02-28,11.3949
@@ -16036,6 +16170,7 @@ obs,sb.pas.plazo.dop.caribe.tasa|2026-07-31,9.3807
 obs,sb.pas.plazo.dop.caribe.tasa|2026-08-31,9.3391
 obs,sb.pas.plazo.dop.caribe.tasa|2026-09-30,8.9645
 obs,sb.pas.plazo.dop.caribe.tasa|2026-10-31,8.851
+obs,sb.pas.plazo.dop.caribe.tasa|2026-11-30,8.8662
 obs,sb.pas.plazo.dop.cibao.monto|2024-12-31,41412430079.31
 obs,sb.pas.plazo.dop.cibao.monto|2025-01-31,42430858343.68
 obs,sb.pas.plazo.dop.cibao.monto|2025-02-28,43537332911.16
@@ -16059,6 +16194,7 @@ obs,sb.pas.plazo.dop.cibao.monto|2026-07-31,57722550723.84
 obs,sb.pas.plazo.dop.cibao.monto|2026-08-31,57942409362.22
 obs,sb.pas.plazo.dop.cibao.monto|2026-09-30,59053192840.21
 obs,sb.pas.plazo.dop.cibao.monto|2026-10-31,59785727197.81
+obs,sb.pas.plazo.dop.cibao.monto|2026-11-30,58043691674.42
 obs,sb.pas.plazo.dop.cibao.tasa|2024-12-31,8.9401
 obs,sb.pas.plazo.dop.cibao.tasa|2025-01-31,8.9535
 obs,sb.pas.plazo.dop.cibao.tasa|2025-02-28,8.9135
@@ -16082,6 +16218,7 @@ obs,sb.pas.plazo.dop.cibao.tasa|2026-07-31,7.6816
 obs,sb.pas.plazo.dop.cibao.tasa|2026-08-31,7.7282
 obs,sb.pas.plazo.dop.cibao.tasa|2026-09-30,7.6883
 obs,sb.pas.plazo.dop.cibao.tasa|2026-10-31,7.6889
+obs,sb.pas.plazo.dop.cibao.tasa|2026-11-30,7.503
 obs,sb.pas.plazo.dop.citibank.monto|2024-12-31,797877376.87
 obs,sb.pas.plazo.dop.citibank.monto|2025-01-31,806363530.31
 obs,sb.pas.plazo.dop.citibank.monto|2025-02-28,84156195.41
@@ -16105,6 +16242,7 @@ obs,sb.pas.plazo.dop.citibank.monto|2026-07-31,87022687.23
 obs,sb.pas.plazo.dop.citibank.monto|2026-08-31,86619132.05
 obs,sb.pas.plazo.dop.citibank.monto|2026-09-30,87016837.33
 obs,sb.pas.plazo.dop.citibank.monto|2026-10-31,87428428.52
+obs,sb.pas.plazo.dop.citibank.monto|2026-11-30,86989269.21
 obs,sb.pas.plazo.dop.citibank.tasa|2024-12-31,12.3417
 obs,sb.pas.plazo.dop.citibank.tasa|2025-01-31,12.3473
 obs,sb.pas.plazo.dop.citibank.tasa|2025-02-28,5.2877
@@ -16128,6 +16266,7 @@ obs,sb.pas.plazo.dop.citibank.tasa|2026-07-31,5.5868
 obs,sb.pas.plazo.dop.citibank.tasa|2026-08-31,5.5704
 obs,sb.pas.plazo.dop.citibank.tasa|2026-09-30,5.5744
 obs,sb.pas.plazo.dop.citibank.tasa|2026-10-31,5.5784
+obs,sb.pas.plazo.dop.citibank.tasa|2026-11-30,5.5611
 obs,sb.pas.plazo.dop.cofaci.monto|2024-12-31,408571563.57
 obs,sb.pas.plazo.dop.cofaci.monto|2025-01-31,406132811.87
 obs,sb.pas.plazo.dop.cofaci.monto|2025-02-28,411890153.55
@@ -16151,6 +16290,7 @@ obs,sb.pas.plazo.dop.cofaci.monto|2026-07-31,616568598.67
 obs,sb.pas.plazo.dop.cofaci.monto|2026-08-31,641910605.6
 obs,sb.pas.plazo.dop.cofaci.monto|2026-09-30,643754269.74
 obs,sb.pas.plazo.dop.cofaci.monto|2026-10-31,562729993.78
+obs,sb.pas.plazo.dop.cofaci.monto|2026-11-30,569252254.35
 obs,sb.pas.plazo.dop.cofaci.tasa|2024-12-31,9.3244
 obs,sb.pas.plazo.dop.cofaci.tasa|2025-01-31,9.3319
 obs,sb.pas.plazo.dop.cofaci.tasa|2025-02-28,9.3257
@@ -16174,6 +16314,7 @@ obs,sb.pas.plazo.dop.cofaci.tasa|2026-07-31,8.1163
 obs,sb.pas.plazo.dop.cofaci.tasa|2026-08-31,8.1715
 obs,sb.pas.plazo.dop.cofaci.tasa|2026-09-30,8.1718
 obs,sb.pas.plazo.dop.cofaci.tasa|2026-10-31,8.9319
+obs,sb.pas.plazo.dop.cofaci.tasa|2026-11-30,8.9377
 obs,sb.pas.plazo.dop.confisa.monto|2024-12-31,2997346079.04
 obs,sb.pas.plazo.dop.confisa.monto|2025-01-31,3009777410.96
 obs,sb.pas.plazo.dop.confisa.monto|2025-02-28,3106511289.19
@@ -16197,6 +16338,7 @@ obs,sb.pas.plazo.dop.confisa.monto|2026-07-31,3616699225.08
 obs,sb.pas.plazo.dop.confisa.monto|2026-08-31,3629698774.61
 obs,sb.pas.plazo.dop.confisa.monto|2026-09-30,3701788140.02
 obs,sb.pas.plazo.dop.confisa.monto|2026-10-31,3804435009.15
+obs,sb.pas.plazo.dop.confisa.monto|2026-11-30,3903199055.26
 obs,sb.pas.plazo.dop.confisa.tasa|2024-12-31,10.2948
 obs,sb.pas.plazo.dop.confisa.tasa|2025-01-31,10.304
 obs,sb.pas.plazo.dop.confisa.tasa|2025-02-28,10.3209
@@ -16220,6 +16362,7 @@ obs,sb.pas.plazo.dop.confisa.tasa|2026-07-31,10.2273
 obs,sb.pas.plazo.dop.confisa.tasa|2026-08-31,10.1935
 obs,sb.pas.plazo.dop.confisa.tasa|2026-09-30,10.1464
 obs,sb.pas.plazo.dop.confisa.tasa|2026-10-31,10.0988
+obs,sb.pas.plazo.dop.confisa.tasa|2026-11-30,10.0479
 obs,sb.pas.plazo.dop.duarte.monto|2024-12-31,6127337661
 obs,sb.pas.plazo.dop.duarte.monto|2025-01-31,6134190648
 obs,sb.pas.plazo.dop.duarte.monto|2025-02-28,6212740839
@@ -16243,6 +16386,7 @@ obs,sb.pas.plazo.dop.duarte.monto|2026-07-31,5816843863
 obs,sb.pas.plazo.dop.duarte.monto|2026-08-31,6038643598
 obs,sb.pas.plazo.dop.duarte.monto|2026-09-30,6003843236
 obs,sb.pas.plazo.dop.duarte.monto|2026-10-31,5979196010
+obs,sb.pas.plazo.dop.duarte.monto|2026-11-30,5959477922
 obs,sb.pas.plazo.dop.duarte.tasa|2024-12-31,9.5049
 obs,sb.pas.plazo.dop.duarte.tasa|2025-01-31,9.4246
 obs,sb.pas.plazo.dop.duarte.tasa|2025-02-28,9.2552
@@ -16266,6 +16410,7 @@ obs,sb.pas.plazo.dop.duarte.tasa|2026-07-31,7.3353
 obs,sb.pas.plazo.dop.duarte.tasa|2026-08-31,7.3852
 obs,sb.pas.plazo.dop.duarte.tasa|2026-09-30,7.4171
 obs,sb.pas.plazo.dop.duarte.tasa|2026-10-31,7.3433
+obs,sb.pas.plazo.dop.duarte.tasa|2026-11-30,7.307
 obs,sb.pas.plazo.dop.fihogar.monto|2024-12-31,2336017045
 obs,sb.pas.plazo.dop.fihogar.monto|2025-01-31,2350369516
 obs,sb.pas.plazo.dop.fihogar.monto|2025-02-28,2398492458
@@ -16289,6 +16434,7 @@ obs,sb.pas.plazo.dop.fihogar.monto|2026-07-31,2567831224
 obs,sb.pas.plazo.dop.fihogar.monto|2026-08-31,2566213977
 obs,sb.pas.plazo.dop.fihogar.monto|2026-09-30,2573147984
 obs,sb.pas.plazo.dop.fihogar.monto|2026-10-31,2589398218
+obs,sb.pas.plazo.dop.fihogar.monto|2026-11-30,2594219529
 obs,sb.pas.plazo.dop.fihogar.tasa|2024-12-31,10.2237
 obs,sb.pas.plazo.dop.fihogar.tasa|2025-01-31,10.2446
 obs,sb.pas.plazo.dop.fihogar.tasa|2025-02-28,10.314
@@ -16312,6 +16458,7 @@ obs,sb.pas.plazo.dop.fihogar.tasa|2026-07-31,9.3578
 obs,sb.pas.plazo.dop.fihogar.tasa|2026-08-31,9.3357
 obs,sb.pas.plazo.dop.fihogar.tasa|2026-09-30,9.321
 obs,sb.pas.plazo.dop.fihogar.tasa|2026-10-31,9.3236
+obs,sb.pas.plazo.dop.fihogar.tasa|2026-11-30,9.3295
 obs,sb.pas.plazo.dop.gruficorp.monto|2024-12-31,1078658403.73
 obs,sb.pas.plazo.dop.gruficorp.monto|2025-01-31,1073389546.85
 obs,sb.pas.plazo.dop.gruficorp.monto|2025-02-28,1084312548.62
@@ -16335,6 +16482,7 @@ obs,sb.pas.plazo.dop.gruficorp.monto|2026-07-31,1270361791.89
 obs,sb.pas.plazo.dop.gruficorp.monto|2026-08-31,1280559385.44
 obs,sb.pas.plazo.dop.gruficorp.monto|2026-09-30,1282026242.79
 obs,sb.pas.plazo.dop.gruficorp.monto|2026-10-31,1287698371.62
+obs,sb.pas.plazo.dop.gruficorp.monto|2026-11-30,1292673346.89
 obs,sb.pas.plazo.dop.gruficorp.tasa|2024-12-31,9.4706
 obs,sb.pas.plazo.dop.gruficorp.tasa|2025-01-31,9.4092
 obs,sb.pas.plazo.dop.gruficorp.tasa|2025-02-28,9.4642
@@ -16358,6 +16506,7 @@ obs,sb.pas.plazo.dop.gruficorp.tasa|2026-07-31,9.3488
 obs,sb.pas.plazo.dop.gruficorp.tasa|2026-08-31,9.3444
 obs,sb.pas.plazo.dop.gruficorp.tasa|2026-09-30,9.4227
 obs,sb.pas.plazo.dop.gruficorp.tasa|2026-10-31,9.456
+obs,sb.pas.plazo.dop.gruficorp.tasa|2026-11-30,9.4295
 obs,sb.pas.plazo.dop.jmmb.monto|2024-12-31,5950915254.66
 obs,sb.pas.plazo.dop.jmmb.monto|2025-01-31,5636027429.1
 obs,sb.pas.plazo.dop.jmmb.monto|2025-02-28,5727554160.23
@@ -16381,6 +16530,7 @@ obs,sb.pas.plazo.dop.jmmb.monto|2026-07-31,6598784041.92
 obs,sb.pas.plazo.dop.jmmb.monto|2026-08-31,6721144244.04
 obs,sb.pas.plazo.dop.jmmb.monto|2026-09-30,6928414894.91
 obs,sb.pas.plazo.dop.jmmb.monto|2026-10-31,6728785742.87
+obs,sb.pas.plazo.dop.jmmb.monto|2026-11-30,6386170747.91
 obs,sb.pas.plazo.dop.jmmb.tasa|2024-12-31,11.7239
 obs,sb.pas.plazo.dop.jmmb.tasa|2025-01-31,11.3293
 obs,sb.pas.plazo.dop.jmmb.tasa|2025-02-28,11.1605
@@ -16404,6 +16554,7 @@ obs,sb.pas.plazo.dop.jmmb.tasa|2026-07-31,8.8851
 obs,sb.pas.plazo.dop.jmmb.tasa|2026-08-31,8.907
 obs,sb.pas.plazo.dop.jmmb.tasa|2026-09-30,8.8969
 obs,sb.pas.plazo.dop.jmmb.tasa|2026-10-31,8.8148
+obs,sb.pas.plazo.dop.jmmb.tasa|2026-11-30,8.7909
 obs,sb.pas.plazo.dop.la_nacional.monto|2024-12-31,21833136361.16
 obs,sb.pas.plazo.dop.la_nacional.monto|2025-01-31,21957831163.72
 obs,sb.pas.plazo.dop.la_nacional.monto|2025-02-28,22484199543.73
@@ -16427,6 +16578,7 @@ obs,sb.pas.plazo.dop.la_nacional.monto|2026-07-31,26676494116.64
 obs,sb.pas.plazo.dop.la_nacional.monto|2026-08-31,26734238363.11
 obs,sb.pas.plazo.dop.la_nacional.monto|2026-09-30,27201842504.3
 obs,sb.pas.plazo.dop.la_nacional.monto|2026-10-31,26984102066
+obs,sb.pas.plazo.dop.la_nacional.monto|2026-11-30,26781668919.28
 obs,sb.pas.plazo.dop.la_nacional.tasa|2024-12-31,9.4357
 obs,sb.pas.plazo.dop.la_nacional.tasa|2025-01-31,9.377
 obs,sb.pas.plazo.dop.la_nacional.tasa|2025-02-28,9.3476
@@ -16450,6 +16602,7 @@ obs,sb.pas.plazo.dop.la_nacional.tasa|2026-07-31,8.0792
 obs,sb.pas.plazo.dop.la_nacional.tasa|2026-08-31,8.1284
 obs,sb.pas.plazo.dop.la_nacional.tasa|2026-09-30,8.1224
 obs,sb.pas.plazo.dop.la_nacional.tasa|2026-10-31,8.126
+obs,sb.pas.plazo.dop.la_nacional.tasa|2026-11-30,8.092
 obs,sb.pas.plazo.dop.lafise.monto|2024-12-31,3852912280.78
 obs,sb.pas.plazo.dop.lafise.monto|2025-01-31,3213368057.18
 obs,sb.pas.plazo.dop.lafise.monto|2025-02-28,3220497207.53
@@ -16473,6 +16626,7 @@ obs,sb.pas.plazo.dop.lafise.monto|2026-07-31,5182737046.84
 obs,sb.pas.plazo.dop.lafise.monto|2026-08-31,5485168269.23
 obs,sb.pas.plazo.dop.lafise.monto|2026-09-30,6139315510.02
 obs,sb.pas.plazo.dop.lafise.monto|2026-10-31,6615368919.86
+obs,sb.pas.plazo.dop.lafise.monto|2026-11-30,6860237673.68
 obs,sb.pas.plazo.dop.lafise.tasa|2024-12-31,11.7106
 obs,sb.pas.plazo.dop.lafise.tasa|2025-01-31,11.1248
 obs,sb.pas.plazo.dop.lafise.tasa|2025-02-28,10.8088
@@ -16496,6 +16650,7 @@ obs,sb.pas.plazo.dop.lafise.tasa|2026-07-31,9.0636
 obs,sb.pas.plazo.dop.lafise.tasa|2026-08-31,9.0427
 obs,sb.pas.plazo.dop.lafise.tasa|2026-09-30,8.8658
 obs,sb.pas.plazo.dop.lafise.tasa|2026-10-31,9.0004
+obs,sb.pas.plazo.dop.lafise.tasa|2026-11-30,9.0505
 obs,sb.pas.plazo.dop.leasconfisa.monto|2024-12-31,1237368859.73
 obs,sb.pas.plazo.dop.leasconfisa.monto|2025-01-31,1253299792.31
 obs,sb.pas.plazo.dop.leasconfisa.monto|2025-02-28,1259987847.61
@@ -16519,6 +16674,7 @@ obs,sb.pas.plazo.dop.leasconfisa.monto|2026-07-31,1727444040.39
 obs,sb.pas.plazo.dop.leasconfisa.monto|2026-08-31,1742299056.25
 obs,sb.pas.plazo.dop.leasconfisa.monto|2026-09-30,1744636675.34
 obs,sb.pas.plazo.dop.leasconfisa.monto|2026-10-31,1727638004.43
+obs,sb.pas.plazo.dop.leasconfisa.monto|2026-11-30,1729701832.34
 obs,sb.pas.plazo.dop.leasconfisa.tasa|2024-12-31,10.7931
 obs,sb.pas.plazo.dop.leasconfisa.tasa|2025-01-31,10.8237
 obs,sb.pas.plazo.dop.leasconfisa.tasa|2025-02-28,10.8207
@@ -16542,6 +16698,7 @@ obs,sb.pas.plazo.dop.leasconfisa.tasa|2026-07-31,10.7361
 obs,sb.pas.plazo.dop.leasconfisa.tasa|2026-08-31,10.698
 obs,sb.pas.plazo.dop.leasconfisa.tasa|2026-09-30,10.6616
 obs,sb.pas.plazo.dop.leasconfisa.tasa|2026-10-31,10.5607
+obs,sb.pas.plazo.dop.leasconfisa.tasa|2026-11-30,10.5224
 obs,sb.pas.plazo.dop.maguana.monto|2024-12-31,1680346412.84
 obs,sb.pas.plazo.dop.maguana.monto|2025-01-31,1705162656
 obs,sb.pas.plazo.dop.maguana.monto|2025-02-28,1735986226.84
@@ -16565,6 +16722,7 @@ obs,sb.pas.plazo.dop.maguana.monto|2026-07-31,2561670967.06
 obs,sb.pas.plazo.dop.maguana.monto|2026-08-31,2611886307
 obs,sb.pas.plazo.dop.maguana.monto|2026-09-30,2652743190.43
 obs,sb.pas.plazo.dop.maguana.monto|2026-10-31,2656085788.55
+obs,sb.pas.plazo.dop.maguana.monto|2026-11-30,2676036180.75
 obs,sb.pas.plazo.dop.maguana.tasa|2024-12-31,9.1473
 obs,sb.pas.plazo.dop.maguana.tasa|2025-01-31,9.2117
 obs,sb.pas.plazo.dop.maguana.tasa|2025-02-28,9.3258
@@ -16588,6 +16746,7 @@ obs,sb.pas.plazo.dop.maguana.tasa|2026-07-31,9.6116
 obs,sb.pas.plazo.dop.maguana.tasa|2026-08-31,9.6054
 obs,sb.pas.plazo.dop.maguana.tasa|2026-09-30,9.6184
 obs,sb.pas.plazo.dop.maguana.tasa|2026-10-31,9.5909
+obs,sb.pas.plazo.dop.maguana.tasa|2026-11-30,9.5957
 obs,sb.pas.plazo.dop.mocana.monto|2024-12-31,2783231867.07
 obs,sb.pas.plazo.dop.mocana.monto|2025-01-31,2808839943.1
 obs,sb.pas.plazo.dop.mocana.monto|2025-02-28,2860344141.7
@@ -16657,6 +16816,7 @@ obs,sb.pas.plazo.dop.monumental.monto|2026-07-31,347982926.67
 obs,sb.pas.plazo.dop.monumental.monto|2026-08-31,348046925.89
 obs,sb.pas.plazo.dop.monumental.monto|2026-09-30,348190821.88
 obs,sb.pas.plazo.dop.monumental.monto|2026-10-31,341960940.57
+obs,sb.pas.plazo.dop.monumental.monto|2026-11-30,342296164
 obs,sb.pas.plazo.dop.monumental.tasa|2024-12-31,9.2047
 obs,sb.pas.plazo.dop.monumental.tasa|2025-01-31,9.2118
 obs,sb.pas.plazo.dop.monumental.tasa|2025-02-28,9.2161
@@ -16680,6 +16840,7 @@ obs,sb.pas.plazo.dop.monumental.tasa|2026-07-31,8.8821
 obs,sb.pas.plazo.dop.monumental.tasa|2026-08-31,8.7947
 obs,sb.pas.plazo.dop.monumental.tasa|2026-09-30,8.7944
 obs,sb.pas.plazo.dop.monumental.tasa|2026-10-31,8.6638
+obs,sb.pas.plazo.dop.monumental.tasa|2026-11-30,8.4839
 obs,sb.pas.plazo.dop.motor_credito.monto|2024-12-31,9216254067.11
 obs,sb.pas.plazo.dop.motor_credito.monto|2025-01-31,9713214402.26
 obs,sb.pas.plazo.dop.motor_credito.monto|2025-02-28,9982377548.25
@@ -16703,6 +16864,7 @@ obs,sb.pas.plazo.dop.motor_credito.monto|2026-07-31,12352767763.16
 obs,sb.pas.plazo.dop.motor_credito.monto|2026-08-31,12597306572.74
 obs,sb.pas.plazo.dop.motor_credito.monto|2026-09-30,12677715942.99
 obs,sb.pas.plazo.dop.motor_credito.monto|2026-10-31,12845728174.77
+obs,sb.pas.plazo.dop.motor_credito.monto|2026-11-30,12702665002.32
 obs,sb.pas.plazo.dop.motor_credito.tasa|2024-12-31,11.548
 obs,sb.pas.plazo.dop.motor_credito.tasa|2025-01-31,11.4402
 obs,sb.pas.plazo.dop.motor_credito.tasa|2025-02-28,11.3057
@@ -16726,6 +16888,7 @@ obs,sb.pas.plazo.dop.motor_credito.tasa|2026-07-31,9.6922
 obs,sb.pas.plazo.dop.motor_credito.tasa|2026-08-31,9.6447
 obs,sb.pas.plazo.dop.motor_credito.tasa|2026-09-30,9.5727
 obs,sb.pas.plazo.dop.motor_credito.tasa|2026-10-31,9.5106
+obs,sb.pas.plazo.dop.motor_credito.tasa|2026-11-30,9.5016
 obs,sb.pas.plazo.dop.norpresa.monto|2024-12-31,940468346
 obs,sb.pas.plazo.dop.norpresa.monto|2025-01-31,946534431
 obs,sb.pas.plazo.dop.norpresa.monto|2025-02-28,967352186
@@ -16749,6 +16912,7 @@ obs,sb.pas.plazo.dop.norpresa.monto|2026-07-31,1021148267
 obs,sb.pas.plazo.dop.norpresa.monto|2026-08-31,1018490826
 obs,sb.pas.plazo.dop.norpresa.monto|2026-09-30,1029674216
 obs,sb.pas.plazo.dop.norpresa.monto|2026-10-31,1016155806
+obs,sb.pas.plazo.dop.norpresa.monto|2026-11-30,1020272733
 obs,sb.pas.plazo.dop.norpresa.tasa|2024-12-31,10.8322
 obs,sb.pas.plazo.dop.norpresa.tasa|2025-01-31,10.9292
 obs,sb.pas.plazo.dop.norpresa.tasa|2025-02-28,10.919
@@ -16772,6 +16936,7 @@ obs,sb.pas.plazo.dop.norpresa.tasa|2026-07-31,9.1212
 obs,sb.pas.plazo.dop.norpresa.tasa|2026-08-31,9.16
 obs,sb.pas.plazo.dop.norpresa.tasa|2026-09-30,9.1602
 obs,sb.pas.plazo.dop.norpresa.tasa|2026-10-31,9.2233
+obs,sb.pas.plazo.dop.norpresa.tasa|2026-11-30,9.2283
 obs,sb.pas.plazo.dop.oficorp.monto|2024-12-31,78856644.14
 obs,sb.pas.plazo.dop.oficorp.monto|2025-01-31,78258744.92
 obs,sb.pas.plazo.dop.oficorp.monto|2025-02-28,78460345.95
@@ -16795,6 +16960,7 @@ obs,sb.pas.plazo.dop.oficorp.monto|2026-07-31,75968792.58
 obs,sb.pas.plazo.dop.oficorp.monto|2026-08-31,75995178.25
 obs,sb.pas.plazo.dop.oficorp.monto|2026-09-30,76262937.64
 obs,sb.pas.plazo.dop.oficorp.monto|2026-10-31,75441313.83
+obs,sb.pas.plazo.dop.oficorp.monto|2026-11-30,73314017.33
 obs,sb.pas.plazo.dop.oficorp.tasa|2024-12-31,8.275
 obs,sb.pas.plazo.dop.oficorp.tasa|2025-01-31,8.2607
 obs,sb.pas.plazo.dop.oficorp.tasa|2025-02-28,8.2005
@@ -16818,6 +16984,7 @@ obs,sb.pas.plazo.dop.oficorp.tasa|2026-07-31,7.8623
 obs,sb.pas.plazo.dop.oficorp.tasa|2026-08-31,7.8673
 obs,sb.pas.plazo.dop.oficorp.tasa|2026-09-30,7.839
 obs,sb.pas.plazo.dop.oficorp.tasa|2026-10-31,7.8389
+obs,sb.pas.plazo.dop.oficorp.tasa|2026-11-30,7.7502
 obs,sb.pas.plazo.dop.optima.monto|2024-12-31,743188083.49
 obs,sb.pas.plazo.dop.optima.monto|2025-01-31,734826944.79
 obs,sb.pas.plazo.dop.optima.monto|2025-02-28,737797599.53
@@ -16841,6 +17008,7 @@ obs,sb.pas.plazo.dop.optima.monto|2026-07-31,791523087.82
 obs,sb.pas.plazo.dop.optima.monto|2026-08-31,810680943.36
 obs,sb.pas.plazo.dop.optima.monto|2026-09-30,808309040.99
 obs,sb.pas.plazo.dop.optima.monto|2026-10-31,831686183.13
+obs,sb.pas.plazo.dop.optima.monto|2026-11-30,806477777.86
 obs,sb.pas.plazo.dop.optima.tasa|2024-12-31,11.7366
 obs,sb.pas.plazo.dop.optima.tasa|2025-01-31,11.7401
 obs,sb.pas.plazo.dop.optima.tasa|2025-02-28,11.7141
@@ -16864,6 +17032,7 @@ obs,sb.pas.plazo.dop.optima.tasa|2026-07-31,10.3082
 obs,sb.pas.plazo.dop.optima.tasa|2026-08-31,10.2603
 obs,sb.pas.plazo.dop.optima.tasa|2026-09-30,10.2603
 obs,sb.pas.plazo.dop.optima.tasa|2026-10-31,10.2337
+obs,sb.pas.plazo.dop.optima.tasa|2026-11-30,10.2514
 obs,sb.pas.plazo.dop.peravia.monto|2024-12-31,1998962440
 obs,sb.pas.plazo.dop.peravia.monto|2025-01-31,2040399303.02
 obs,sb.pas.plazo.dop.peravia.monto|2025-02-28,2049298147.4
@@ -16887,6 +17056,7 @@ obs,sb.pas.plazo.dop.peravia.monto|2026-07-31,2398624232.16
 obs,sb.pas.plazo.dop.peravia.monto|2026-08-31,2393835892.94
 obs,sb.pas.plazo.dop.peravia.monto|2026-09-30,2352322887.37
 obs,sb.pas.plazo.dop.peravia.monto|2026-10-31,2368199345.65
+obs,sb.pas.plazo.dop.peravia.monto|2026-11-30,2378577435.61
 obs,sb.pas.plazo.dop.peravia.tasa|2024-12-31,8.6182
 obs,sb.pas.plazo.dop.peravia.tasa|2025-01-31,8.6459
 obs,sb.pas.plazo.dop.peravia.tasa|2025-02-28,8.6399
@@ -16910,6 +17080,7 @@ obs,sb.pas.plazo.dop.peravia.tasa|2026-07-31,7.9238
 obs,sb.pas.plazo.dop.peravia.tasa|2026-08-31,7.9197
 obs,sb.pas.plazo.dop.peravia.tasa|2026-09-30,7.9032
 obs,sb.pas.plazo.dop.peravia.tasa|2026-10-31,7.8828
+obs,sb.pas.plazo.dop.peravia.tasa|2026-11-30,7.8846
 obs,sb.pas.plazo.dop.popular.monto|2024-12-31,146636560577
 obs,sb.pas.plazo.dop.popular.monto|2025-01-31,145783867342
 obs,sb.pas.plazo.dop.popular.monto|2025-02-28,141792502800
@@ -16933,6 +17104,7 @@ obs,sb.pas.plazo.dop.popular.monto|2026-07-31,155199214801
 obs,sb.pas.plazo.dop.popular.monto|2026-08-31,155878742177
 obs,sb.pas.plazo.dop.popular.monto|2026-09-30,156729777415
 obs,sb.pas.plazo.dop.popular.monto|2026-10-31,150798657399
+obs,sb.pas.plazo.dop.popular.monto|2026-11-30,152255021490
 obs,sb.pas.plazo.dop.popular.tasa|2024-12-31,10.3997
 obs,sb.pas.plazo.dop.popular.tasa|2025-01-31,10.0896
 obs,sb.pas.plazo.dop.popular.tasa|2025-02-28,9.4162
@@ -16956,6 +17128,7 @@ obs,sb.pas.plazo.dop.popular.tasa|2026-07-31,7.2872
 obs,sb.pas.plazo.dop.popular.tasa|2026-08-31,7.388
 obs,sb.pas.plazo.dop.popular.tasa|2026-09-30,7.2392
 obs,sb.pas.plazo.dop.popular.tasa|2026-10-31,0.0575
+obs,sb.pas.plazo.dop.popular.tasa|2026-11-30,0.0719
 obs,sb.pas.plazo.dop.promerica.monto|2024-12-31,21073987659.04
 obs,sb.pas.plazo.dop.promerica.monto|2025-01-31,20006316729.34
 obs,sb.pas.plazo.dop.promerica.monto|2025-02-28,20131868621.8
@@ -16979,6 +17152,7 @@ obs,sb.pas.plazo.dop.promerica.monto|2026-07-31,25701475629.11
 obs,sb.pas.plazo.dop.promerica.monto|2026-08-31,26884633030.79
 obs,sb.pas.plazo.dop.promerica.monto|2026-09-30,27366626930.16
 obs,sb.pas.plazo.dop.promerica.monto|2026-10-31,29681208215.67
+obs,sb.pas.plazo.dop.promerica.monto|2026-11-30,30166085867.22
 obs,sb.pas.plazo.dop.promerica.tasa|2024-12-31,11.2373
 obs,sb.pas.plazo.dop.promerica.tasa|2025-01-31,10.6416
 obs,sb.pas.plazo.dop.promerica.tasa|2025-02-28,10.3634
@@ -17002,6 +17176,7 @@ obs,sb.pas.plazo.dop.promerica.tasa|2026-07-31,8.6475
 obs,sb.pas.plazo.dop.promerica.tasa|2026-08-31,8.4911
 obs,sb.pas.plazo.dop.promerica.tasa|2026-09-30,8.2633
 obs,sb.pas.plazo.dop.promerica.tasa|2026-10-31,8.3194
+obs,sb.pas.plazo.dop.promerica.tasa|2026-11-30,8.4
 obs,sb.pas.plazo.dop.qik_banco_digital.monto|2024-12-31,1251929748.3
 obs,sb.pas.plazo.dop.qik_banco_digital.monto|2025-01-31,1420792701.29
 obs,sb.pas.plazo.dop.qik_banco_digital.monto|2025-02-28,1623030064.09
@@ -17025,6 +17200,7 @@ obs,sb.pas.plazo.dop.qik_banco_digital.monto|2026-07-31,5205466931.28
 obs,sb.pas.plazo.dop.qik_banco_digital.monto|2026-08-31,5496322556.41
 obs,sb.pas.plazo.dop.qik_banco_digital.monto|2026-09-30,5910436298.39
 obs,sb.pas.plazo.dop.qik_banco_digital.monto|2026-10-31,5894670696.57
+obs,sb.pas.plazo.dop.qik_banco_digital.monto|2026-11-30,6573726643.45
 obs,sb.pas.plazo.dop.qik_banco_digital.tasa|2024-12-31,8.4482
 obs,sb.pas.plazo.dop.qik_banco_digital.tasa|2025-01-31,8.4428
 obs,sb.pas.plazo.dop.qik_banco_digital.tasa|2025-02-28,8.4109
@@ -17048,6 +17224,7 @@ obs,sb.pas.plazo.dop.qik_banco_digital.tasa|2026-07-31,7.7122
 obs,sb.pas.plazo.dop.qik_banco_digital.tasa|2026-08-31,7.8256
 obs,sb.pas.plazo.dop.qik_banco_digital.tasa|2026-09-30,7.8881
 obs,sb.pas.plazo.dop.qik_banco_digital.tasa|2026-10-31,7.8744
+obs,sb.pas.plazo.dop.qik_banco_digital.tasa|2026-11-30,7.7342
 obs,sb.pas.plazo.dop.romana.monto|2024-12-31,2999282086.36
 obs,sb.pas.plazo.dop.romana.monto|2025-01-31,3049757360.23
 obs,sb.pas.plazo.dop.romana.monto|2025-02-28,3089381285.08
@@ -17071,6 +17248,7 @@ obs,sb.pas.plazo.dop.romana.monto|2026-07-31,3716551636.36
 obs,sb.pas.plazo.dop.romana.monto|2026-08-31,3708351816.95
 obs,sb.pas.plazo.dop.romana.monto|2026-09-30,3772581221.56
 obs,sb.pas.plazo.dop.romana.monto|2026-10-31,3740681826.89
+obs,sb.pas.plazo.dop.romana.monto|2026-11-30,3692073035.58
 obs,sb.pas.plazo.dop.romana.tasa|2024-12-31,9.3201
 obs,sb.pas.plazo.dop.romana.tasa|2025-01-31,9.3444
 obs,sb.pas.plazo.dop.romana.tasa|2025-02-28,9.3271
@@ -17094,6 +17272,7 @@ obs,sb.pas.plazo.dop.romana.tasa|2026-07-31,7.6693
 obs,sb.pas.plazo.dop.romana.tasa|2026-08-31,5.8721
 obs,sb.pas.plazo.dop.romana.tasa|2026-09-30,7.3896
 obs,sb.pas.plazo.dop.romana.tasa|2026-10-31,7.3318
+obs,sb.pas.plazo.dop.romana.tasa|2026-11-30,7.3367
 obs,sb.pas.plazo.dop.santa_cruz.monto|2024-12-31,55617338407.12
 obs,sb.pas.plazo.dop.santa_cruz.monto|2025-01-31,57051271705.78
 obs,sb.pas.plazo.dop.santa_cruz.monto|2025-02-28,57368079552.12
@@ -17117,6 +17296,7 @@ obs,sb.pas.plazo.dop.santa_cruz.monto|2026-07-31,53308641725.84
 obs,sb.pas.plazo.dop.santa_cruz.monto|2026-08-31,52424512963.71
 obs,sb.pas.plazo.dop.santa_cruz.monto|2026-09-30,49735586070.34
 obs,sb.pas.plazo.dop.santa_cruz.monto|2026-10-31,49178651371.59
+obs,sb.pas.plazo.dop.santa_cruz.monto|2026-11-30,48029227807.11
 obs,sb.pas.plazo.dop.santa_cruz.tasa|2024-12-31,11.3658
 obs,sb.pas.plazo.dop.santa_cruz.tasa|2025-01-31,10.9589
 obs,sb.pas.plazo.dop.santa_cruz.tasa|2025-02-28,10.7316
@@ -17140,6 +17320,7 @@ obs,sb.pas.plazo.dop.santa_cruz.tasa|2026-07-31,8.14
 obs,sb.pas.plazo.dop.santa_cruz.tasa|2026-08-31,8.1575
 obs,sb.pas.plazo.dop.santa_cruz.tasa|2026-09-30,7.9372
 obs,sb.pas.plazo.dop.santa_cruz.tasa|2026-10-31,7.7595
+obs,sb.pas.plazo.dop.santa_cruz.tasa|2026-11-30,7.9691
 obs,sb.pas.plazo.dop.scotiabank.monto|2024-12-31,46505035068.36
 obs,sb.pas.plazo.dop.scotiabank.monto|2025-01-31,47195135234.06
 obs,sb.pas.plazo.dop.scotiabank.monto|2025-02-28,47767720561.59
@@ -17163,6 +17344,7 @@ obs,sb.pas.plazo.dop.scotiabank.monto|2026-07-31,46784556495.19
 obs,sb.pas.plazo.dop.scotiabank.monto|2026-08-31,46516909633.23
 obs,sb.pas.plazo.dop.scotiabank.monto|2026-09-30,48135658964.72
 obs,sb.pas.plazo.dop.scotiabank.monto|2026-10-31,49284687464.84
+obs,sb.pas.plazo.dop.scotiabank.monto|2026-11-30,50269007995.01
 obs,sb.pas.plazo.dop.scotiabank.tasa|2024-12-31,9.1898
 obs,sb.pas.plazo.dop.scotiabank.tasa|2025-01-31,9.271
 obs,sb.pas.plazo.dop.scotiabank.tasa|2025-02-28,9.2994
@@ -17186,6 +17368,7 @@ obs,sb.pas.plazo.dop.scotiabank.tasa|2026-07-31,7.1115
 obs,sb.pas.plazo.dop.scotiabank.tasa|2026-08-31,7.1568
 obs,sb.pas.plazo.dop.scotiabank.tasa|2026-09-30,7.2335
 obs,sb.pas.plazo.dop.scotiabank.tasa|2026-10-31,7.3002
+obs,sb.pas.plazo.dop.scotiabank.tasa|2026-11-30,7.2953
 obs,sb.pas.plazo.dop.union.monto|2024-12-31,3764561837
 obs,sb.pas.plazo.dop.union.monto|2025-01-31,3443783128
 obs,sb.pas.plazo.dop.union.monto|2025-02-28,3495907172
@@ -17209,6 +17392,7 @@ obs,sb.pas.plazo.dop.union.monto|2026-07-31,5821978056
 obs,sb.pas.plazo.dop.union.monto|2026-08-31,5443987144
 obs,sb.pas.plazo.dop.union.monto|2026-09-30,5327469968
 obs,sb.pas.plazo.dop.union.monto|2026-10-31,5310644284
+obs,sb.pas.plazo.dop.union.monto|2026-11-30,5990878204
 obs,sb.pas.plazo.dop.union.tasa|2024-12-31,10.8605
 obs,sb.pas.plazo.dop.union.tasa|2025-01-31,10.8317
 obs,sb.pas.plazo.dop.union.tasa|2025-02-28,10.8114
@@ -17232,6 +17416,7 @@ obs,sb.pas.plazo.dop.union.tasa|2026-07-31,10.3578
 obs,sb.pas.plazo.dop.union.tasa|2026-08-31,10.2976
 obs,sb.pas.plazo.dop.union.tasa|2026-09-30,10.2325
 obs,sb.pas.plazo.dop.union.tasa|2026-10-31,10.2774
+obs,sb.pas.plazo.dop.union.tasa|2026-11-30,10.1073
 obs,sb.pas.plazo.dop.vimenca.monto|2024-12-31,11784987482.31
 obs,sb.pas.plazo.dop.vimenca.monto|2025-01-31,12020306243.91
 obs,sb.pas.plazo.dop.vimenca.monto|2025-02-28,11969296889.7
@@ -17255,6 +17440,7 @@ obs,sb.pas.plazo.dop.vimenca.monto|2026-07-31,12901546325.82
 obs,sb.pas.plazo.dop.vimenca.monto|2026-08-31,12183506522.57
 obs,sb.pas.plazo.dop.vimenca.monto|2026-09-30,12428812092.27
 obs,sb.pas.plazo.dop.vimenca.monto|2026-10-31,12874542722.36
+obs,sb.pas.plazo.dop.vimenca.monto|2026-11-30,12398667423.53
 obs,sb.pas.plazo.dop.vimenca.tasa|2024-12-31,10.9308
 obs,sb.pas.plazo.dop.vimenca.tasa|2025-01-31,10.7682
 obs,sb.pas.plazo.dop.vimenca.tasa|2025-02-28,10.5688
@@ -17278,6 +17464,7 @@ obs,sb.pas.plazo.dop.vimenca.tasa|2026-07-31,9.9889
 obs,sb.pas.plazo.dop.vimenca.tasa|2026-08-31,9.8188
 obs,sb.pas.plazo.dop.vimenca.tasa|2026-09-30,9.7196
 obs,sb.pas.plazo.dop.vimenca.tasa|2026-10-31,9.6514
+obs,sb.pas.plazo.dop.vimenca.tasa|2026-11-30,9.4264
 obs,sb.pas.plazo.usd.ademi.monto|2024-12-31,1351936641.13
 obs,sb.pas.plazo.usd.ademi.monto|2025-01-31,1429389334.87
 obs,sb.pas.plazo.usd.ademi.monto|2025-02-28,1647732310.06
@@ -17301,6 +17488,7 @@ obs,sb.pas.plazo.usd.ademi.monto|2026-07-31,1948545437.02
 obs,sb.pas.plazo.usd.ademi.monto|2026-08-31,2075083276.06
 obs,sb.pas.plazo.usd.ademi.monto|2026-09-30,2151430995.76
 obs,sb.pas.plazo.usd.ademi.monto|2026-10-31,2107285566.12
+obs,sb.pas.plazo.usd.ademi.monto|2026-11-30,2119134376
 obs,sb.pas.plazo.usd.ademi.tasa|2024-12-31,5.6884
 obs,sb.pas.plazo.usd.ademi.tasa|2025-01-31,5.6116
 obs,sb.pas.plazo.usd.ademi.tasa|2025-02-28,5.6025
@@ -17324,6 +17512,7 @@ obs,sb.pas.plazo.usd.ademi.tasa|2026-07-31,4.8899
 obs,sb.pas.plazo.usd.ademi.tasa|2026-08-31,4.8072
 obs,sb.pas.plazo.usd.ademi.tasa|2026-09-30,4.7863
 obs,sb.pas.plazo.usd.ademi.tasa|2026-10-31,4.5639
+obs,sb.pas.plazo.usd.ademi.tasa|2026-11-30,4.6465
 obs,sb.pas.plazo.usd.bandex.monto|2024-12-31,27680012
 obs,sb.pas.plazo.usd.bandex.monto|2025-01-31,28030457
 obs,sb.pas.plazo.usd.bandex.monto|2025-02-28,28278703
@@ -17347,6 +17536,7 @@ obs,sb.pas.plazo.usd.bandex.monto|2026-07-31,26847510
 obs,sb.pas.plazo.usd.bandex.monto|2026-08-31,27065587
 obs,sb.pas.plazo.usd.bandex.monto|2026-09-30,27535435
 obs,sb.pas.plazo.usd.bandex.monto|2026-10-31,27854371
+obs,sb.pas.plazo.usd.bandex.monto|2026-11-30,28358664
 obs,sb.pas.plazo.usd.bandex.tasa|2024-12-31,1
 obs,sb.pas.plazo.usd.bandex.tasa|2025-01-31,1
 obs,sb.pas.plazo.usd.bandex.tasa|2025-02-28,1
@@ -17370,6 +17560,7 @@ obs,sb.pas.plazo.usd.bandex.tasa|2026-07-31,1
 obs,sb.pas.plazo.usd.bandex.tasa|2026-08-31,1
 obs,sb.pas.plazo.usd.bandex.tasa|2026-09-30,1
 obs,sb.pas.plazo.usd.bandex.tasa|2026-10-31,1
+obs,sb.pas.plazo.usd.bandex.tasa|2026-11-30,1
 obs,sb.pas.plazo.usd.banesco.monto|2024-12-31,10117639443.45
 obs,sb.pas.plazo.usd.banesco.monto|2025-01-31,10487243302.54
 obs,sb.pas.plazo.usd.banesco.monto|2025-02-28,10784225393.46
@@ -17393,6 +17584,7 @@ obs,sb.pas.plazo.usd.banesco.monto|2026-07-31,8467339012.94
 obs,sb.pas.plazo.usd.banesco.monto|2026-08-31,10621927323.1
 obs,sb.pas.plazo.usd.banesco.monto|2026-09-30,11709972560.86
 obs,sb.pas.plazo.usd.banesco.monto|2026-10-31,12051986941.38
+obs,sb.pas.plazo.usd.banesco.monto|2026-11-30,11435209498.15
 obs,sb.pas.plazo.usd.banesco.tasa|2024-12-31,4.6893
 obs,sb.pas.plazo.usd.banesco.tasa|2025-01-31,5.2848
 obs,sb.pas.plazo.usd.banesco.tasa|2025-02-28,5.2054
@@ -17416,6 +17608,7 @@ obs,sb.pas.plazo.usd.banesco.tasa|2026-07-31,4.8907
 obs,sb.pas.plazo.usd.banesco.tasa|2026-08-31,4.841
 obs,sb.pas.plazo.usd.banesco.tasa|2026-09-30,4.9369
 obs,sb.pas.plazo.usd.banesco.tasa|2026-10-31,4.8533
+obs,sb.pas.plazo.usd.banesco.tasa|2026-11-30,4.9633
 obs,sb.pas.plazo.usd.banreservas.monto|2024-12-31,78665392072.04
 obs,sb.pas.plazo.usd.banreservas.monto|2025-01-31,80364196547.84
 obs,sb.pas.plazo.usd.banreservas.monto|2025-02-28,90315610162
@@ -17439,6 +17632,7 @@ obs,sb.pas.plazo.usd.banreservas.monto|2026-07-31,119001746587.14
 obs,sb.pas.plazo.usd.banreservas.monto|2026-08-31,125071671142.24
 obs,sb.pas.plazo.usd.banreservas.monto|2026-09-30,129365010710.73
 obs,sb.pas.plazo.usd.banreservas.monto|2026-10-31,126242549580.66
+obs,sb.pas.plazo.usd.banreservas.monto|2026-11-30,123386786480.03
 obs,sb.pas.plazo.usd.banreservas.tasa|2024-12-31,4.5817
 obs,sb.pas.plazo.usd.banreservas.tasa|2025-01-31,4.5328
 obs,sb.pas.plazo.usd.banreservas.tasa|2025-02-28,4.6303
@@ -17462,6 +17656,7 @@ obs,sb.pas.plazo.usd.banreservas.tasa|2026-07-31,4.2558
 obs,sb.pas.plazo.usd.banreservas.tasa|2026-08-31,4.2715
 obs,sb.pas.plazo.usd.banreservas.tasa|2026-09-30,4.2859
 obs,sb.pas.plazo.usd.banreservas.tasa|2026-10-31,4.1755
+obs,sb.pas.plazo.usd.banreservas.tasa|2026-11-30,4.2124
 obs,sb.pas.plazo.usd.bdi.monto|2024-12-31,7045737156.12
 obs,sb.pas.plazo.usd.bdi.monto|2025-01-31,6807596162.34
 obs,sb.pas.plazo.usd.bdi.monto|2025-02-28,6883737772.73
@@ -17485,6 +17680,7 @@ obs,sb.pas.plazo.usd.bdi.monto|2026-07-31,9153368984.26
 obs,sb.pas.plazo.usd.bdi.monto|2026-08-31,9231737501.72
 obs,sb.pas.plazo.usd.bdi.monto|2026-09-30,9466110331
 obs,sb.pas.plazo.usd.bdi.monto|2026-10-31,9748101931.21
+obs,sb.pas.plazo.usd.bdi.monto|2026-11-30,9970297506.99
 obs,sb.pas.plazo.usd.bdi.tasa|2024-12-31,5.2819
 obs,sb.pas.plazo.usd.bdi.tasa|2025-01-31,5.1746
 obs,sb.pas.plazo.usd.bdi.tasa|2025-02-28,5.2038
@@ -17508,6 +17704,7 @@ obs,sb.pas.plazo.usd.bdi.tasa|2026-07-31,4.0274
 obs,sb.pas.plazo.usd.bdi.tasa|2026-08-31,4.0772
 obs,sb.pas.plazo.usd.bdi.tasa|2026-09-30,4.059
 obs,sb.pas.plazo.usd.bdi.tasa|2026-10-31,4.1332
+obs,sb.pas.plazo.usd.bdi.tasa|2026-11-30,4.1627
 obs,sb.pas.plazo.usd.bhd.monto|2024-12-31,57285829164.23
 obs,sb.pas.plazo.usd.bhd.monto|2025-01-31,59922021078.69
 obs,sb.pas.plazo.usd.bhd.monto|2025-02-28,61769463771.58
@@ -17531,6 +17728,7 @@ obs,sb.pas.plazo.usd.bhd.monto|2026-07-31,64993264456.75
 obs,sb.pas.plazo.usd.bhd.monto|2026-08-31,63505296220.92
 obs,sb.pas.plazo.usd.bhd.monto|2026-09-30,65762840897.57
 obs,sb.pas.plazo.usd.bhd.monto|2026-10-31,68311524423.56
+obs,sb.pas.plazo.usd.bhd.monto|2026-11-30,68022761382.64
 obs,sb.pas.plazo.usd.bhd.tasa|2024-12-31,4.9624
 obs,sb.pas.plazo.usd.bhd.tasa|2025-01-31,4.8821
 obs,sb.pas.plazo.usd.bhd.tasa|2025-02-28,4.805
@@ -17554,6 +17752,7 @@ obs,sb.pas.plazo.usd.bhd.tasa|2026-07-31,3.905
 obs,sb.pas.plazo.usd.bhd.tasa|2026-08-31,3.8732
 obs,sb.pas.plazo.usd.bhd.tasa|2026-09-30,3.8743
 obs,sb.pas.plazo.usd.bhd.tasa|2026-10-31,3.9042
+obs,sb.pas.plazo.usd.bhd.tasa|2026-11-30,3.9518
 obs,sb.pas.plazo.usd.blh.monto|2024-12-31,5826538144.99
 obs,sb.pas.plazo.usd.blh.monto|2025-01-31,5806358697.52
 obs,sb.pas.plazo.usd.blh.monto|2025-02-28,6011978143.79
@@ -17577,6 +17776,7 @@ obs,sb.pas.plazo.usd.blh.monto|2026-07-31,7786339051.2
 obs,sb.pas.plazo.usd.blh.monto|2026-08-31,8043928512.9
 obs,sb.pas.plazo.usd.blh.monto|2026-09-30,8555554067.12
 obs,sb.pas.plazo.usd.blh.monto|2026-10-31,8809757874.59
+obs,sb.pas.plazo.usd.blh.monto|2026-11-30,8595586894.9
 obs,sb.pas.plazo.usd.blh.tasa|2024-12-31,4.7045
 obs,sb.pas.plazo.usd.blh.tasa|2025-01-31,4.6679
 obs,sb.pas.plazo.usd.blh.tasa|2025-02-28,4.6757
@@ -17600,6 +17800,7 @@ obs,sb.pas.plazo.usd.blh.tasa|2026-07-31,4.1892
 obs,sb.pas.plazo.usd.blh.tasa|2026-08-31,4.1073
 obs,sb.pas.plazo.usd.blh.tasa|2026-09-30,4.0779
 obs,sb.pas.plazo.usd.blh.tasa|2026-10-31,4.0504
+obs,sb.pas.plazo.usd.blh.tasa|2026-11-30,4.0231
 obs,sb.pas.plazo.usd.caribe.monto|2024-12-31,8238820684.66
 obs,sb.pas.plazo.usd.caribe.monto|2025-01-31,7022199984.32
 obs,sb.pas.plazo.usd.caribe.monto|2025-02-28,6651070187.99
@@ -17623,6 +17824,7 @@ obs,sb.pas.plazo.usd.caribe.monto|2026-07-31,11853471827.74
 obs,sb.pas.plazo.usd.caribe.monto|2026-08-31,11519991822.88
 obs,sb.pas.plazo.usd.caribe.monto|2026-09-30,11197614982.49
 obs,sb.pas.plazo.usd.caribe.monto|2026-10-31,11399042749.66
+obs,sb.pas.plazo.usd.caribe.monto|2026-11-30,11254353476.02
 obs,sb.pas.plazo.usd.caribe.tasa|2024-12-31,5.5716
 obs,sb.pas.plazo.usd.caribe.tasa|2025-01-31,5.7882
 obs,sb.pas.plazo.usd.caribe.tasa|2025-02-28,5.7466
@@ -17646,6 +17848,7 @@ obs,sb.pas.plazo.usd.caribe.tasa|2026-07-31,4.6754
 obs,sb.pas.plazo.usd.caribe.tasa|2026-08-31,4.5691
 obs,sb.pas.plazo.usd.caribe.tasa|2026-09-30,4.4954
 obs,sb.pas.plazo.usd.caribe.tasa|2026-10-31,4.5838
+obs,sb.pas.plazo.usd.caribe.tasa|2026-11-30,4.6137
 obs,sb.pas.plazo.usd.citibank.monto|2024-12-31,461945802.51
 obs,sb.pas.plazo.usd.citibank.monto|2025-01-31,467422866.49
 obs,sb.pas.plazo.usd.citibank.monto|2025-02-28,657626038.51
@@ -17669,6 +17872,7 @@ obs,sb.pas.plazo.usd.citibank.monto|2026-07-31,455807941.63
 obs,sb.pas.plazo.usd.citibank.monto|2026-08-31,458801294.57
 obs,sb.pas.plazo.usd.citibank.monto|2026-09-30,844234126.51
 obs,sb.pas.plazo.usd.citibank.monto|2026-10-31,543737025.73
+obs,sb.pas.plazo.usd.citibank.monto|2026-11-30,553320713.34
 obs,sb.pas.plazo.usd.citibank.tasa|2024-12-31,3.5129
 obs,sb.pas.plazo.usd.citibank.tasa|2025-01-31,3.5129
 obs,sb.pas.plazo.usd.citibank.tasa|2025-02-28,3.3732
@@ -17692,6 +17896,7 @@ obs,sb.pas.plazo.usd.citibank.tasa|2026-07-31,2.7857
 obs,sb.pas.plazo.usd.citibank.tasa|2026-08-31,2.7876
 obs,sb.pas.plazo.usd.citibank.tasa|2026-09-30,2.9943
 obs,sb.pas.plazo.usd.citibank.tasa|2026-10-31,2.8421
+obs,sb.pas.plazo.usd.citibank.tasa|2026-11-30,2.8491
 obs,sb.pas.plazo.usd.jmmb.monto|2024-12-31,570003755.49
 obs,sb.pas.plazo.usd.jmmb.monto|2025-01-31,565168873.5
 obs,sb.pas.plazo.usd.jmmb.monto|2025-02-28,617227742.87
@@ -17715,6 +17920,7 @@ obs,sb.pas.plazo.usd.jmmb.monto|2026-07-31,1612114188.95
 obs,sb.pas.plazo.usd.jmmb.monto|2026-08-31,1593655504.36
 obs,sb.pas.plazo.usd.jmmb.monto|2026-09-30,1607386372.49
 obs,sb.pas.plazo.usd.jmmb.monto|2026-10-31,1564065022.65
+obs,sb.pas.plazo.usd.jmmb.monto|2026-11-30,1413411025.89
 obs,sb.pas.plazo.usd.jmmb.tasa|2024-12-31,5.6483
 obs,sb.pas.plazo.usd.jmmb.tasa|2025-01-31,5.4302
 obs,sb.pas.plazo.usd.jmmb.tasa|2025-02-28,5.3808
@@ -17738,6 +17944,7 @@ obs,sb.pas.plazo.usd.jmmb.tasa|2026-07-31,4.6315
 obs,sb.pas.plazo.usd.jmmb.tasa|2026-08-31,4.5505
 obs,sb.pas.plazo.usd.jmmb.tasa|2026-09-30,4.5229
 obs,sb.pas.plazo.usd.jmmb.tasa|2026-10-31,4.4644
+obs,sb.pas.plazo.usd.jmmb.tasa|2026-11-30,4.3446
 obs,sb.pas.plazo.usd.lafise.monto|2024-12-31,2922213396.63
 obs,sb.pas.plazo.usd.lafise.monto|2025-01-31,2817462372.06
 obs,sb.pas.plazo.usd.lafise.monto|2025-02-28,3029656737.58
@@ -17761,6 +17968,7 @@ obs,sb.pas.plazo.usd.lafise.monto|2026-07-31,5065024108.31
 obs,sb.pas.plazo.usd.lafise.monto|2026-08-31,5285636848.08
 obs,sb.pas.plazo.usd.lafise.monto|2026-09-30,5656732663.33
 obs,sb.pas.plazo.usd.lafise.monto|2026-10-31,6764039385.66
+obs,sb.pas.plazo.usd.lafise.monto|2026-11-30,6786090426.42
 obs,sb.pas.plazo.usd.lafise.tasa|2024-12-31,5.8225
 obs,sb.pas.plazo.usd.lafise.tasa|2025-01-31,5.7196
 obs,sb.pas.plazo.usd.lafise.tasa|2025-02-28,5.6979
@@ -17784,6 +17992,7 @@ obs,sb.pas.plazo.usd.lafise.tasa|2026-07-31,4.6952
 obs,sb.pas.plazo.usd.lafise.tasa|2026-08-31,4.7122
 obs,sb.pas.plazo.usd.lafise.tasa|2026-09-30,4.7412
 obs,sb.pas.plazo.usd.lafise.tasa|2026-10-31,4.7081
+obs,sb.pas.plazo.usd.lafise.tasa|2026-11-30,6.4062
 obs,sb.pas.plazo.usd.popular.monto|2024-12-31,71757865560
 obs,sb.pas.plazo.usd.popular.monto|2025-01-31,79135089972
 obs,sb.pas.plazo.usd.popular.monto|2025-02-28,83835365268
@@ -17807,6 +18016,7 @@ obs,sb.pas.plazo.usd.popular.monto|2026-07-31,116286593250
 obs,sb.pas.plazo.usd.popular.monto|2026-08-31,116860201825
 obs,sb.pas.plazo.usd.popular.monto|2026-09-30,116762949466
 obs,sb.pas.plazo.usd.popular.monto|2026-10-31,121209386627
+obs,sb.pas.plazo.usd.popular.monto|2026-11-30,122941029616
 obs,sb.pas.plazo.usd.popular.tasa|2024-12-31,4.8883
 obs,sb.pas.plazo.usd.popular.tasa|2025-01-31,4.9513
 obs,sb.pas.plazo.usd.popular.tasa|2025-02-28,4.9277
@@ -17830,6 +18040,7 @@ obs,sb.pas.plazo.usd.popular.tasa|2026-07-31,3.9457
 obs,sb.pas.plazo.usd.popular.tasa|2026-08-31,3.7838
 obs,sb.pas.plazo.usd.popular.tasa|2026-09-30,3.7758
 obs,sb.pas.plazo.usd.popular.tasa|2026-10-31,0.0316
+obs,sb.pas.plazo.usd.popular.tasa|2026-11-30,0.0401
 obs,sb.pas.plazo.usd.promerica.monto|2024-12-31,9496522887.54
 obs,sb.pas.plazo.usd.promerica.monto|2025-01-31,9074497522.59
 obs,sb.pas.plazo.usd.promerica.monto|2025-02-28,9009369187.75
@@ -17853,6 +18064,7 @@ obs,sb.pas.plazo.usd.promerica.monto|2026-07-31,12275169551.61
 obs,sb.pas.plazo.usd.promerica.monto|2026-08-31,12639061219.24
 obs,sb.pas.plazo.usd.promerica.monto|2026-09-30,12909476125.14
 obs,sb.pas.plazo.usd.promerica.monto|2026-10-31,13425175038.34
+obs,sb.pas.plazo.usd.promerica.monto|2026-11-30,12811479409.13
 obs,sb.pas.plazo.usd.promerica.tasa|2024-12-31,5.8524
 obs,sb.pas.plazo.usd.promerica.tasa|2025-01-31,5.5683
 obs,sb.pas.plazo.usd.promerica.tasa|2025-02-28,5.4498
@@ -17876,6 +18088,7 @@ obs,sb.pas.plazo.usd.promerica.tasa|2026-07-31,4.3246
 obs,sb.pas.plazo.usd.promerica.tasa|2026-08-31,4.21
 obs,sb.pas.plazo.usd.promerica.tasa|2026-09-30,4.1926
 obs,sb.pas.plazo.usd.promerica.tasa|2026-10-31,4.342
+obs,sb.pas.plazo.usd.promerica.tasa|2026-11-30,4.3713
 obs,sb.pas.plazo.usd.santa_cruz.monto|2024-12-31,21559022646.88
 obs,sb.pas.plazo.usd.santa_cruz.monto|2025-01-31,20117503427.19
 obs,sb.pas.plazo.usd.santa_cruz.monto|2025-02-28,21437130422.9
@@ -17899,6 +18112,7 @@ obs,sb.pas.plazo.usd.santa_cruz.monto|2026-07-31,32561091758.12
 obs,sb.pas.plazo.usd.santa_cruz.monto|2026-08-31,34245150698.78
 obs,sb.pas.plazo.usd.santa_cruz.monto|2026-09-30,34470952306.81
 obs,sb.pas.plazo.usd.santa_cruz.monto|2026-10-31,35097240133.04
+obs,sb.pas.plazo.usd.santa_cruz.monto|2026-11-30,35554878066.21
 obs,sb.pas.plazo.usd.santa_cruz.tasa|2024-12-31,4.7819
 obs,sb.pas.plazo.usd.santa_cruz.tasa|2025-01-31,4.65
 obs,sb.pas.plazo.usd.santa_cruz.tasa|2025-02-28,4.4641
@@ -17922,6 +18136,7 @@ obs,sb.pas.plazo.usd.santa_cruz.tasa|2026-07-31,3.6701
 obs,sb.pas.plazo.usd.santa_cruz.tasa|2026-08-31,3.6788
 obs,sb.pas.plazo.usd.santa_cruz.tasa|2026-09-30,3.6615
 obs,sb.pas.plazo.usd.santa_cruz.tasa|2026-10-31,3.7111
+obs,sb.pas.plazo.usd.santa_cruz.tasa|2026-11-30,3.7189
 obs,sb.pas.plazo.usd.scotiabank.monto|2024-12-31,9012162860.84
 obs,sb.pas.plazo.usd.scotiabank.monto|2025-01-31,9197930958.99
 obs,sb.pas.plazo.usd.scotiabank.monto|2025-02-28,9545254359.6
@@ -17945,6 +18160,7 @@ obs,sb.pas.plazo.usd.scotiabank.monto|2026-07-31,13124728851.48
 obs,sb.pas.plazo.usd.scotiabank.monto|2026-08-31,13520614180.19
 obs,sb.pas.plazo.usd.scotiabank.monto|2026-09-30,14266739559.63
 obs,sb.pas.plazo.usd.scotiabank.monto|2026-10-31,14230012103.05
+obs,sb.pas.plazo.usd.scotiabank.monto|2026-11-30,14207303922.94
 obs,sb.pas.plazo.usd.scotiabank.tasa|2024-12-31,3.0102
 obs,sb.pas.plazo.usd.scotiabank.tasa|2025-01-31,3.0496
 obs,sb.pas.plazo.usd.scotiabank.tasa|2025-02-28,3.0474
@@ -17968,6 +18184,7 @@ obs,sb.pas.plazo.usd.scotiabank.tasa|2026-07-31,2.554
 obs,sb.pas.plazo.usd.scotiabank.tasa|2026-08-31,2.5887
 obs,sb.pas.plazo.usd.scotiabank.tasa|2026-09-30,2.5868
 obs,sb.pas.plazo.usd.scotiabank.tasa|2026-10-31,2.6115
+obs,sb.pas.plazo.usd.scotiabank.tasa|2026-11-30,2.5649
 obs,sb.pas.plazo.usd.vimenca.monto|2024-12-31,3284054839.07
 obs,sb.pas.plazo.usd.vimenca.monto|2025-01-31,3371598317.54
 obs,sb.pas.plazo.usd.vimenca.monto|2025-02-28,3431510960.06
@@ -17991,6 +18208,7 @@ obs,sb.pas.plazo.usd.vimenca.monto|2026-07-31,5539264816.23
 obs,sb.pas.plazo.usd.vimenca.monto|2026-08-31,5605871306.09
 obs,sb.pas.plazo.usd.vimenca.monto|2026-09-30,5567030349.25
 obs,sb.pas.plazo.usd.vimenca.monto|2026-10-31,5918947744.04
+obs,sb.pas.plazo.usd.vimenca.monto|2026-11-30,5703444942.71
 obs,sb.pas.plazo.usd.vimenca.tasa|2024-12-31,5.266
 obs,sb.pas.plazo.usd.vimenca.tasa|2025-01-31,5.1939
 obs,sb.pas.plazo.usd.vimenca.tasa|2025-02-28,5.1226
@@ -18014,3 +18232,4 @@ obs,sb.pas.plazo.usd.vimenca.tasa|2026-07-31,5.1653
 obs,sb.pas.plazo.usd.vimenca.tasa|2026-08-31,5.2905
 obs,sb.pas.plazo.usd.vimenca.tasa|2026-09-30,5.3227
 obs,sb.pas.plazo.usd.vimenca.tasa|2026-10-31,5.2876
+obs,sb.pas.plazo.usd.vimenca.tasa|2026-11-30,5.1304

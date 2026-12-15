@@ -28,6 +28,7 @@ obs,sipen.afiliados.atlantico|2026-07-31,90942
 obs,sipen.afiliados.atlantico|2026-08-31,92042
 obs,sipen.afiliados.atlantico|2026-09-30,92066
 obs,sipen.afiliados.atlantico|2026-10-31,92033
+obs,sipen.afiliados.atlantico|2026-11-30,92021
 obs,sipen.afiliados.banco_central|2025-03-31,1357
 obs,sipen.afiliados.banco_central|2025-04-30,1357
 obs,sipen.afiliados.banco_central|2025-05-31,1357
@@ -46,6 +47,7 @@ obs,sipen.afiliados.banco_central|2026-07-31,1297
 obs,sipen.afiliados.banco_central|2026-08-31,1301
 obs,sipen.afiliados.banco_central|2026-09-30,1300
 obs,sipen.afiliados.banco_central|2026-10-31,1298
+obs,sipen.afiliados.banco_central|2026-11-30,1295
 obs,sipen.afiliados.banco_de_reservas|2025-03-31,2571
 obs,sipen.afiliados.banco_de_reservas|2025-04-30,2571
 obs,sipen.afiliados.banco_de_reservas|2025-05-31,2571
@@ -64,6 +66,7 @@ obs,sipen.afiliados.banco_de_reservas|2026-07-31,2367
 obs,sipen.afiliados.banco_de_reservas|2026-08-31,2377
 obs,sipen.afiliados.banco_de_reservas|2026-09-30,2376
 obs,sipen.afiliados.banco_de_reservas|2026-10-31,2372
+obs,sipen.afiliados.banco_de_reservas|2026-11-30,2368
 obs,sipen.afiliados.crecer|2025-03-31,1514388
 obs,sipen.afiliados.crecer|2025-04-30,1519692
 obs,sipen.afiliados.crecer|2025-05-31,1525444
@@ -82,6 +85,7 @@ obs,sipen.afiliados.crecer|2026-07-31,1343834
 obs,sipen.afiliados.crecer|2026-08-31,1385828
 obs,sipen.afiliados.crecer|2026-09-30,1388721
 obs,sipen.afiliados.crecer|2026-10-31,1390666
+obs,sipen.afiliados.crecer|2026-11-30,1394859
 obs,sipen.afiliados.inabima|2025-03-31,162371
 obs,sipen.afiliados.inabima|2025-04-30,162796
 obs,sipen.afiliados.inabima|2025-05-31,162971
@@ -100,6 +104,7 @@ obs,sipen.afiliados.inabima|2026-07-31,165702
 obs,sipen.afiliados.inabima|2026-08-31,166591
 obs,sipen.afiliados.inabima|2026-09-30,166695
 obs,sipen.afiliados.inabima|2026-10-31,166526
+obs,sipen.afiliados.inabima|2026-11-30,166114
 obs,sipen.afiliados.jmmb_bdi|2025-03-31,18787
 obs,sipen.afiliados.jmmb_bdi|2025-04-30,19476
 obs,sipen.afiliados.jmmb_bdi|2025-05-31,19809
@@ -118,6 +123,7 @@ obs,sipen.afiliados.jmmb_bdi|2026-07-31,15026
 obs,sipen.afiliados.jmmb_bdi|2026-08-31,15282
 obs,sipen.afiliados.jmmb_bdi|2026-09-30,15354
 obs,sipen.afiliados.jmmb_bdi|2026-10-31,15438
+obs,sipen.afiliados.jmmb_bdi|2026-11-30,15461
 obs,sipen.afiliados.ministerio_de_hacienda|2025-03-31,111186
 obs,sipen.afiliados.ministerio_de_hacienda|2025-04-30,111186
 obs,sipen.afiliados.ministerio_de_hacienda|2025-05-31,111186
@@ -136,10 +142,12 @@ obs,sipen.afiliados.ministerio_de_hacienda|2026-07-31,89995
 obs,sipen.afiliados.ministerio_de_hacienda|2026-08-31,90190
 obs,sipen.afiliados.ministerio_de_hacienda|2026-09-30,90079
 obs,sipen.afiliados.ministerio_de_hacienda|2026-10-31,89970
+obs,sipen.afiliados.ministerio_de_hacienda|2026-11-30,89894
 obs,sipen.afiliados.policia_nacional|2026-07-31,66990
 obs,sipen.afiliados.policia_nacional|2026-08-31,66996
 obs,sipen.afiliados.policia_nacional|2026-09-30,67012
 obs,sipen.afiliados.policia_nacional|2026-10-31,66940
+obs,sipen.afiliados.policia_nacional|2026-11-30,68706
 obs,sipen.afiliados.popular|2025-03-31,1620409
 obs,sipen.afiliados.popular|2025-04-30,1627987
 obs,sipen.afiliados.popular|2025-05-31,1636198
@@ -158,6 +166,7 @@ obs,sipen.afiliados.popular|2026-07-31,1500099
 obs,sipen.afiliados.popular|2026-08-31,1580809
 obs,sipen.afiliados.popular|2026-09-30,1585917
 obs,sipen.afiliados.popular|2026-10-31,1589481
+obs,sipen.afiliados.popular|2026-11-30,1593654
 obs,sipen.afiliados.reservas|2025-03-31,711741
 obs,sipen.afiliados.reservas|2025-04-30,716111
 obs,sipen.afiliados.reservas|2025-05-31,720693
@@ -176,6 +185,7 @@ obs,sipen.afiliados.reservas|2026-07-31,612053
 obs,sipen.afiliados.reservas|2026-08-31,643451
 obs,sipen.afiliados.reservas|2026-09-30,645253
 obs,sipen.afiliados.reservas|2026-10-31,647218
+obs,sipen.afiliados.reservas|2026-11-30,650281
 obs,sipen.afiliados.romana|2025-03-31,34756
 obs,sipen.afiliados.romana|2025-04-30,34819
 obs,sipen.afiliados.romana|2025-05-31,34879
@@ -209,6 +219,7 @@ obs,sipen.afiliados.siembra|2026-07-31,981075
 obs,sipen.afiliados.siembra|2026-08-31,1014905
 obs,sipen.afiliados.siembra|2026-09-30,1017850
 obs,sipen.afiliados.siembra|2026-10-31,1019610
+obs,sipen.afiliados.siembra|2026-11-30,1022000
 obs,sipen.afiliados.sistema|2025-03-31,5368876
 obs,sipen.afiliados.sistema|2025-04-30,5392563
 obs,sipen.afiliados.sistema|2025-05-31,5417158
@@ -227,6 +238,7 @@ obs,sipen.afiliados.sistema|2026-07-31,4895292
 obs,sipen.afiliados.sistema|2026-08-31,4917548
 obs,sipen.afiliados.sistema|2026-09-30,4930118
 obs,sipen.afiliados.sistema|2026-10-31,4939048
+obs,sipen.afiliados.sistema|2026-11-30,4953682
 obs,sipen.cotizantes.aps|2026-07-31,17
 obs,sipen.cotizantes.aps|2026-08-31,45
 obs,sipen.cotizantes.aps|2026-09-30,158
@@ -249,6 +261,7 @@ obs,sipen.cotizantes.atlantico|2026-07-31,49255
 obs,sipen.cotizantes.atlantico|2026-08-31,49043
 obs,sipen.cotizantes.atlantico|2026-09-30,48955
 obs,sipen.cotizantes.atlantico|2026-10-31,48841
+obs,sipen.cotizantes.atlantico|2026-11-30,49011
 obs,sipen.cotizantes.banco_central|2025-03-31,231
 obs,sipen.cotizantes.banco_central|2025-04-30,222
 obs,sipen.cotizantes.banco_central|2025-05-31,223
@@ -267,6 +280,7 @@ obs,sipen.cotizantes.banco_central|2026-07-31,208
 obs,sipen.cotizantes.banco_central|2026-08-31,203
 obs,sipen.cotizantes.banco_central|2026-09-30,203
 obs,sipen.cotizantes.banco_central|2026-10-31,197
+obs,sipen.cotizantes.banco_central|2026-11-30,197
 obs,sipen.cotizantes.banco_de_reservas|2025-03-31,1191
 obs,sipen.cotizantes.banco_de_reservas|2025-04-30,1188
 obs,sipen.cotizantes.banco_de_reservas|2025-05-31,1161
@@ -285,6 +299,7 @@ obs,sipen.cotizantes.banco_de_reservas|2026-07-31,1072
 obs,sipen.cotizantes.banco_de_reservas|2026-08-31,1057
 obs,sipen.cotizantes.banco_de_reservas|2026-09-30,1034
 obs,sipen.cotizantes.banco_de_reservas|2026-10-31,1021
+obs,sipen.cotizantes.banco_de_reservas|2026-11-30,1022
 obs,sipen.cotizantes.crecer|2025-03-31,546064
 obs,sipen.cotizantes.crecer|2025-04-30,543558
 obs,sipen.cotizantes.crecer|2025-05-31,546272
@@ -303,6 +318,7 @@ obs,sipen.cotizantes.crecer|2026-07-31,581956
 obs,sipen.cotizantes.crecer|2026-08-31,582881
 obs,sipen.cotizantes.crecer|2026-09-30,583731
 obs,sipen.cotizantes.crecer|2026-10-31,585483
+obs,sipen.cotizantes.crecer|2026-11-30,590291
 obs,sipen.cotizantes.inabima|2025-03-31,132616
 obs,sipen.cotizantes.inabima|2025-04-30,132901
 obs,sipen.cotizantes.inabima|2025-05-31,133029
@@ -321,6 +337,7 @@ obs,sipen.cotizantes.inabima|2026-07-31,136960
 obs,sipen.cotizantes.inabima|2026-08-31,135330
 obs,sipen.cotizantes.inabima|2026-09-30,136287
 obs,sipen.cotizantes.inabima|2026-10-31,133715
+obs,sipen.cotizantes.inabima|2026-11-30,134101
 obs,sipen.cotizantes.jmmb_bdi|2025-03-31,8893
 obs,sipen.cotizantes.jmmb_bdi|2025-04-30,9528
 obs,sipen.cotizantes.jmmb_bdi|2025-05-31,9644
@@ -339,6 +356,7 @@ obs,sipen.cotizantes.jmmb_bdi|2026-07-31,10964
 obs,sipen.cotizantes.jmmb_bdi|2026-08-31,10916
 obs,sipen.cotizantes.jmmb_bdi|2026-09-30,10877
 obs,sipen.cotizantes.jmmb_bdi|2026-10-31,10932
+obs,sipen.cotizantes.jmmb_bdi|2026-11-30,10880
 obs,sipen.cotizantes.ministerio_de_hacienda|2025-03-31,23718
 obs,sipen.cotizantes.ministerio_de_hacienda|2025-04-30,23686
 obs,sipen.cotizantes.ministerio_de_hacienda|2025-05-31,23815
@@ -357,10 +375,12 @@ obs,sipen.cotizantes.ministerio_de_hacienda|2026-07-31,22406
 obs,sipen.cotizantes.ministerio_de_hacienda|2026-08-31,22009
 obs,sipen.cotizantes.ministerio_de_hacienda|2026-09-30,22140
 obs,sipen.cotizantes.ministerio_de_hacienda|2026-10-31,21959
+obs,sipen.cotizantes.ministerio_de_hacienda|2026-11-30,21919
 obs,sipen.cotizantes.policia_nacional|2026-07-31,47741
 obs,sipen.cotizantes.policia_nacional|2026-08-31,47006
 obs,sipen.cotizantes.policia_nacional|2026-09-30,47233
 obs,sipen.cotizantes.policia_nacional|2026-10-31,47357
+obs,sipen.cotizantes.policia_nacional|2026-11-30,49017
 obs,sipen.cotizantes.popular|2025-03-31,686903
 obs,sipen.cotizantes.popular|2025-04-30,684955
 obs,sipen.cotizantes.popular|2025-05-31,688786
@@ -379,6 +399,7 @@ obs,sipen.cotizantes.popular|2026-07-31,738488
 obs,sipen.cotizantes.popular|2026-08-31,756257
 obs,sipen.cotizantes.popular|2026-09-30,758941
 obs,sipen.cotizantes.popular|2026-10-31,760627
+obs,sipen.cotizantes.popular|2026-11-30,765156
 obs,sipen.cotizantes.reservas|2025-03-31,319311
 obs,sipen.cotizantes.reservas|2025-04-30,318701
 obs,sipen.cotizantes.reservas|2025-05-31,324722
@@ -397,6 +418,7 @@ obs,sipen.cotizantes.reservas|2026-07-31,351720
 obs,sipen.cotizantes.reservas|2026-08-31,355275
 obs,sipen.cotizantes.reservas|2026-09-30,356529
 obs,sipen.cotizantes.reservas|2026-10-31,359110
+obs,sipen.cotizantes.reservas|2026-11-30,362437
 obs,sipen.cotizantes.romana|2025-03-31,15627
 obs,sipen.cotizantes.romana|2025-04-30,15518
 obs,sipen.cotizantes.romana|2025-05-31,15458
@@ -431,6 +453,7 @@ obs,sipen.cotizantes.siembra|2026-07-31,461064
 obs,sipen.cotizantes.siembra|2026-08-31,462251
 obs,sipen.cotizantes.siembra|2026-09-30,463239
 obs,sipen.cotizantes.siembra|2026-10-31,463741
+obs,sipen.cotizantes.siembra|2026-11-30,466163
 obs,sipen.cotizantes.sistema|2025-03-31,2230869
 obs,sipen.cotizantes.sistema|2025-04-30,2226931
 obs,sipen.cotizantes.sistema|2025-05-31,2242332
@@ -449,6 +472,7 @@ obs,sipen.cotizantes.sistema|2026-07-31,2437079
 obs,sipen.cotizantes.sistema|2026-08-31,2408102
 obs,sipen.cotizantes.sistema|2026-09-30,2418682
 obs,sipen.cotizantes.sistema|2026-10-31,2416546
+obs,sipen.cotizantes.sistema|2026-11-30,2433657
 obs,sipen.patrimonio.aps|2026-07-31,62531.84
 obs,sipen.patrimonio.aps|2026-08-31,74972880.76
 obs,sipen.patrimonio.aps|2026-09-30,118390850.77
@@ -471,6 +495,7 @@ obs,sipen.patrimonio.atlantico|2026-07-31,25605402192.86
 obs,sipen.patrimonio.atlantico|2026-08-31,25917808583.5
 obs,sipen.patrimonio.atlantico|2026-09-30,26294909409.44
 obs,sipen.patrimonio.atlantico|2026-10-31,26810838135.05
+obs,sipen.patrimonio.atlantico|2026-11-30,27162076157.39
 obs,sipen.patrimonio.banco_central|2025-03-31,28492099713.89
 obs,sipen.patrimonio.banco_central|2025-04-30,28527854662.68
 obs,sipen.patrimonio.banco_central|2025-05-31,28548984374.7
@@ -489,6 +514,7 @@ obs,sipen.patrimonio.banco_central|2026-07-31,29107600306.96
 obs,sipen.patrimonio.banco_central|2026-08-31,29130912636.89
 obs,sipen.patrimonio.banco_central|2026-09-30,29183781104.42
 obs,sipen.patrimonio.banco_central|2026-10-31,29346289623.03
+obs,sipen.patrimonio.banco_central|2026-11-30,29494097054.65
 obs,sipen.patrimonio.banco_de_reservas|2025-03-31,22260751888.9
 obs,sipen.patrimonio.banco_de_reservas|2025-04-30,22283642524.35
 obs,sipen.patrimonio.banco_de_reservas|2025-05-31,22267399111.78
@@ -507,6 +533,7 @@ obs,sipen.patrimonio.banco_de_reservas|2026-07-31,22588804886.64
 obs,sipen.patrimonio.banco_de_reservas|2026-08-31,22595732894.24
 obs,sipen.patrimonio.banco_de_reservas|2026-09-30,22628395934.1
 obs,sipen.patrimonio.banco_de_reservas|2026-10-31,22823022739.27
+obs,sipen.patrimonio.banco_de_reservas|2026-11-30,22810719077.34
 obs,sipen.patrimonio.crecer|2025-03-31,267258694159.45
 obs,sipen.patrimonio.crecer|2025-04-30,267967298514.21
 obs,sipen.patrimonio.crecer|2025-05-31,269598389784.91
@@ -525,6 +552,7 @@ obs,sipen.patrimonio.crecer|2026-07-31,312723379237.04
 obs,sipen.patrimonio.crecer|2026-08-31,315572328281.02
 obs,sipen.patrimonio.crecer|2026-09-30,318211645788.1
 obs,sipen.patrimonio.crecer|2026-10-31,322491291271.82
+obs,sipen.patrimonio.crecer|2026-11-30,325965163639.63
 obs,sipen.patrimonio.fondo_de_solidaridad_social|2025-03-31,85282174522.2
 obs,sipen.patrimonio.fondo_de_solidaridad_social|2025-04-30,85903129377.96
 obs,sipen.patrimonio.fondo_de_solidaridad_social|2025-05-31,86478435314.74
@@ -543,6 +571,7 @@ obs,sipen.patrimonio.fondo_de_solidaridad_social|2026-07-31,97978248076.86
 obs,sipen.patrimonio.fondo_de_solidaridad_social|2026-08-31,98727434560.92
 obs,sipen.patrimonio.fondo_de_solidaridad_social|2026-09-30,99599339872.28
 obs,sipen.patrimonio.fondo_de_solidaridad_social|2026-10-31,101248726937.23
+obs,sipen.patrimonio.fondo_de_solidaridad_social|2026-11-30,102409170147.94
 obs,sipen.patrimonio.inabima|2025-03-31,159048079389.684
 obs,sipen.patrimonio.inabima|2025-04-30,161208251958.686
 obs,sipen.patrimonio.inabima|2025-05-31,158043706658.8
@@ -561,6 +590,7 @@ obs,sipen.patrimonio.inabima|2026-07-31,192799857996.143
 obs,sipen.patrimonio.inabima|2026-08-31,196005182249.71
 obs,sipen.patrimonio.inabima|2026-09-30,198222045085.296
 obs,sipen.patrimonio.inabima|2026-10-31,200908452993.15
+obs,sipen.patrimonio.inabima|2026-11-30,202330156055.48483
 obs,sipen.patrimonio.jmmb_bdi|2025-03-31,11454355803.72
 obs,sipen.patrimonio.jmmb_bdi|2025-04-30,11666117667.25
 obs,sipen.patrimonio.jmmb_bdi|2025-05-31,11833845018.63
@@ -579,6 +609,7 @@ obs,sipen.patrimonio.jmmb_bdi|2026-07-31,14574886861.54
 obs,sipen.patrimonio.jmmb_bdi|2026-08-31,14712555532.23
 obs,sipen.patrimonio.jmmb_bdi|2026-09-30,14832119249
 obs,sipen.patrimonio.jmmb_bdi|2026-10-31,15092947178.85
+obs,sipen.patrimonio.jmmb_bdi|2026-11-30,15222967129.59
 obs,sipen.patrimonio.popular|2025-03-31,389592969284.72
 obs,sipen.patrimonio.popular|2025-04-30,390724105430.33
 obs,sipen.patrimonio.popular|2025-05-31,393372267279.19
@@ -597,6 +628,7 @@ obs,sipen.patrimonio.popular|2026-07-31,443718150376.21
 obs,sipen.patrimonio.popular|2026-08-31,458481373818.53
 obs,sipen.patrimonio.popular|2026-09-30,462104452099.45
 obs,sipen.patrimonio.popular|2026-10-31,468119835574.94
+obs,sipen.patrimonio.popular|2026-11-30,473506574135.01
 obs,sipen.patrimonio.reservas|2025-03-31,201554272072.67
 obs,sipen.patrimonio.reservas|2025-04-30,203309598331.25
 obs,sipen.patrimonio.reservas|2025-05-31,205157287238.13
@@ -615,6 +647,7 @@ obs,sipen.patrimonio.reservas|2026-07-31,231611542349.61
 obs,sipen.patrimonio.reservas|2026-08-31,233090400352.66
 obs,sipen.patrimonio.reservas|2026-09-30,234772227361.88
 obs,sipen.patrimonio.reservas|2026-10-31,237843637639.38
+obs,sipen.patrimonio.reservas|2026-11-30,240757583021.14
 obs,sipen.patrimonio.romana|2025-03-31,10162799101.97
 obs,sipen.patrimonio.romana|2025-04-30,10340077343.22
 obs,sipen.patrimonio.romana|2025-05-31,10414935794.46
@@ -648,6 +681,7 @@ obs,sipen.patrimonio.siembra|2026-07-31,290412079825.84
 obs,sipen.patrimonio.siembra|2026-08-31,292569210874.74
 obs,sipen.patrimonio.siembra|2026-09-30,294988370865.49
 obs,sipen.patrimonio.siembra|2026-10-31,298943000007.09
+obs,sipen.patrimonio.siembra|2026-11-30,302486602359.55
 obs,sipen.patrimonio.sistema|2025-03-31,1446291663441.104
 obs,sipen.patrimonio.sistema|2025-04-30,1455467247107.3958
 obs,sipen.patrimonio.sistema|2025-05-31,1462171211403.6
@@ -666,6 +700,7 @@ obs,sipen.patrimonio.sistema|2026-07-31,1675026436765.453
 obs,sipen.patrimonio.sistema|2026-08-31,1689321879476.1199
 obs,sipen.patrimonio.sistema|2026-09-30,1703500363180.6157
 obs,sipen.patrimonio.sistema|2026-10-31,1726510640499.51
+obs,sipen.patrimonio.sistema|2026-11-30,1745172068514.1047
 obs,sipen.rentabilidad.atlantico|2025-03-31,8.2803
 obs,sipen.rentabilidad.atlantico|2025-04-30,8.0355
 obs,sipen.rentabilidad.atlantico|2025-05-31,7.7957
@@ -684,6 +719,7 @@ obs,sipen.rentabilidad.atlantico|2026-07-31,5.7327
 obs,sipen.rentabilidad.atlantico|2026-08-31,5.2413
 obs,sipen.rentabilidad.atlantico|2026-09-30,4.9511
 obs,sipen.rentabilidad.atlantico|2026-10-31,4.808
+obs,sipen.rentabilidad.atlantico|2026-11-30,4.9035
 obs,sipen.rentabilidad.crecer|2025-03-31,8.9065
 obs,sipen.rentabilidad.crecer|2025-04-30,8.5935
 obs,sipen.rentabilidad.crecer|2025-05-31,8.2994
@@ -702,6 +738,7 @@ obs,sipen.rentabilidad.crecer|2026-07-31,7.3404
 obs,sipen.rentabilidad.crecer|2026-08-31,6.6753
 obs,sipen.rentabilidad.crecer|2026-09-30,6.0426
 obs,sipen.rentabilidad.crecer|2026-10-31,5.8006
+obs,sipen.rentabilidad.crecer|2026-11-30,5.9652
 obs,sipen.rentabilidad.devolucion_otorgada_del_saldo_de_la_cci|2026-06-30,26605000
 obs,sipen.rentabilidad.fondo_de_reparto_banco_central|2025-03-31,10.6164
 obs,sipen.rentabilidad.fondo_de_reparto_banco_central|2025-04-30,10.4349
@@ -721,6 +758,7 @@ obs,sipen.rentabilidad.fondo_de_reparto_banco_central|2026-07-31,9.1866
 obs,sipen.rentabilidad.fondo_de_reparto_banco_central|2026-08-31,8.6969
 obs,sipen.rentabilidad.fondo_de_reparto_banco_central|2026-09-30,7.9722
 obs,sipen.rentabilidad.fondo_de_reparto_banco_central|2026-10-31,7.6354
+obs,sipen.rentabilidad.fondo_de_reparto_banco_central|2026-11-30,7.9672
 obs,sipen.rentabilidad.fondo_de_reparto_banco_de_reservas|2025-03-31,9.6383
 obs,sipen.rentabilidad.fondo_de_reparto_banco_de_reservas|2025-04-30,9.4076
 obs,sipen.rentabilidad.fondo_de_reparto_banco_de_reservas|2025-05-31,9.0321
@@ -739,6 +777,7 @@ obs,sipen.rentabilidad.fondo_de_reparto_banco_de_reservas|2026-07-31,6.0825
 obs,sipen.rentabilidad.fondo_de_reparto_banco_de_reservas|2026-08-31,5.537
 obs,sipen.rentabilidad.fondo_de_reparto_banco_de_reservas|2026-09-30,4.9765
 obs,sipen.rentabilidad.fondo_de_reparto_banco_de_reservas|2026-10-31,5.2727
+obs,sipen.rentabilidad.fondo_de_reparto_banco_de_reservas|2026-11-30,5.6542
 obs,sipen.rentabilidad.fondo_de_solidaridad_social|2025-03-31,10.7822
 obs,sipen.rentabilidad.fondo_de_solidaridad_social|2025-04-30,10.4855
 obs,sipen.rentabilidad.fondo_de_solidaridad_social|2025-05-31,9.882
@@ -757,6 +796,7 @@ obs,sipen.rentabilidad.fondo_de_solidaridad_social|2026-07-31,6.5822
 obs,sipen.rentabilidad.fondo_de_solidaridad_social|2026-08-31,5.9612
 obs,sipen.rentabilidad.fondo_de_solidaridad_social|2026-09-30,5.3478
 obs,sipen.rentabilidad.fondo_de_solidaridad_social|2026-10-31,5.7182
+obs,sipen.rentabilidad.fondo_de_solidaridad_social|2026-11-30,5.844
 obs,sipen.rentabilidad.inabima|2025-03-31,10.49
 obs,sipen.rentabilidad.inabima|2025-04-30,10.49
 obs,sipen.rentabilidad.inabima|2025-05-31,10.51
@@ -775,6 +815,7 @@ obs,sipen.rentabilidad.inabima|2026-07-31,9.95
 obs,sipen.rentabilidad.inabima|2026-08-31,9.77
 obs,sipen.rentabilidad.inabima|2026-09-30,9.74
 obs,sipen.rentabilidad.inabima|2026-10-31,9.71
+obs,sipen.rentabilidad.inabima|2026-11-30,9.4
 obs,sipen.rentabilidad.jmmb_bdi|2025-03-31,11.0348
 obs,sipen.rentabilidad.jmmb_bdi|2025-04-30,11.0294
 obs,sipen.rentabilidad.jmmb_bdi|2025-05-31,10.6012
@@ -793,6 +834,7 @@ obs,sipen.rentabilidad.jmmb_bdi|2026-07-31,7.4059
 obs,sipen.rentabilidad.jmmb_bdi|2026-08-31,6.8709
 obs,sipen.rentabilidad.jmmb_bdi|2026-09-30,6.3936
 obs,sipen.rentabilidad.jmmb_bdi|2026-10-31,6.5841
+obs,sipen.rentabilidad.jmmb_bdi|2026-11-30,6.4876
 obs,sipen.rentabilidad.montos_devueltos_rd|2026-06-30,6206784144309
 obs,sipen.rentabilidad.otorgadas|2026-06-30,1858000
 obs,sipen.rentabilidad.pensiones_por_retiro_programado|2026-06-30,10800
@@ -814,6 +856,7 @@ obs,sipen.rentabilidad.popular|2026-07-31,7.4954
 obs,sipen.rentabilidad.popular|2026-08-31,6.3576
 obs,sipen.rentabilidad.popular|2026-09-30,5.8575
 obs,sipen.rentabilidad.popular|2026-10-31,5.489
+obs,sipen.rentabilidad.popular|2026-11-30,5.533
 obs,sipen.rentabilidad.reservas|2025-03-31,10.8521
 obs,sipen.rentabilidad.reservas|2025-04-30,10.2931
 obs,sipen.rentabilidad.reservas|2025-05-31,9.8085
@@ -832,6 +875,7 @@ obs,sipen.rentabilidad.reservas|2026-07-31,7.9541
 obs,sipen.rentabilidad.reservas|2026-08-31,7.5313
 obs,sipen.rentabilidad.reservas|2026-09-30,7.0958
 obs,sipen.rentabilidad.reservas|2026-10-31,7.0995
+obs,sipen.rentabilidad.reservas|2026-11-30,7.2248
 obs,sipen.rentabilidad.romana|2025-03-31,10.3124
 obs,sipen.rentabilidad.romana|2025-04-30,11.2141
 obs,sipen.rentabilidad.romana|2025-05-31,10.9747
@@ -865,6 +909,7 @@ obs,sipen.rentabilidad.siembra|2026-07-31,8.2622
 obs,sipen.rentabilidad.siembra|2026-08-31,6.7927
 obs,sipen.rentabilidad.siembra|2026-09-30,6.2127
 obs,sipen.rentabilidad.siembra|2026-10-31,6.1264
+obs,sipen.rentabilidad.siembra|2026-11-30,6.2916
 obs,sipen.rentabilidad.sistema|2025-03-31,9.9395
 obs,sipen.rentabilidad.sistema|2025-04-30,9.604
 obs,sipen.rentabilidad.sistema|2025-05-31,9.3024
@@ -883,5 +928,6 @@ obs,sipen.rentabilidad.sistema|2026-07-31,7.8872
 obs,sipen.rentabilidad.sistema|2026-08-31,7.0444
 obs,sipen.rentabilidad.sistema|2026-09-30,6.5621
 obs,sipen.rentabilidad.sistema|2026-10-31,6.4173
+obs,sipen.rentabilidad.sistema|2026-11-30,6.4868
 obs,sipen.rentabilidad.solicitadas|2026-06-30,5585800
 obs,sipen.rentabilidad.solicitudes|2026-06-30,27719700
