@@ -1,7 +1,7 @@
 {
  "fuente": "bcrd_notas_convocatoria",
- "fecha_subasta": "2026-12-16",
- "fecha_valor": "2026-12-18",
+ "fecha_subasta": "2026-12-22",
+ "fecha_valor": "2026-12-23",
  "horario": "9:00 a.m.- 12:00 m.",
  "metodologia": "Precios múltiples",
  "monto_total_millones": 10000.0,
@@ -14,27 +14,27 @@
    "isin": "DO1002230824",
    "fecha_emision": "2025-03-31",
    "vencimiento": "2028-03-31",
-   "dias_al_vencimiento": 469,
+   "dias_al_vencimiento": 464,
    "monto_emision_millones": 50000.0,
    "monto_subastar_millones": 2500.0,
-   "saldo_disponible_millones": 34059.6,
+   "saldo_disponible_millones": 33911.0,
    "cupon": 10.0
   },
   {
    "isin": "DO1002261324",
    "fecha_emision": "2025-11-24",
    "vencimiento": "2028-11-24",
-   "dias_al_vencimiento": 707,
+   "dias_al_vencimiento": 702,
    "monto_emision_millones": 60000.0,
    "monto_subastar_millones": 2500.0,
-   "saldo_disponible_millones": 29266.7,
+   "saldo_disponible_millones": 29091.2,
    "cupon": 9.25
   },
   {
    "isin": "DO1002261621",
    "fecha_emision": "2026-02-01",
    "vencimiento": "2030-02-01",
-   "dias_al_vencimiento": 1141,
+   "dias_al_vencimiento": 1136,
    "monto_emision_millones": 40000.0,
    "monto_subastar_millones": 2500.0,
    "saldo_disponible_millones": 26810.3,
@@ -44,14 +44,14 @@
    "isin": "DO1002262520",
    "fecha_emision": "2026-12-05",
    "vencimiento": "2031-12-05",
-   "dias_al_vencimiento": 1813,
+   "dias_al_vencimiento": 1808,
    "monto_emision_millones": 60000.0,
    "monto_subastar_millones": 2500.0,
-   "saldo_disponible_millones": 42338.1,
+   "saldo_disponible_millones": 20044.5,
    "cupon": 10.5
   }
  ],
  "url_origen": "https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/notas_convocatoria.pdf",
- "fecha_captura": "2026-12-11T00:20:09-04:00",
- "sha256": "ff2975c9003428efbba272da090c3a56f1b6b7a427c367df532241bca6a33a2d"
+ "fecha_captura": "2026-12-18T08:50:46-04:00",
+ "sha256": "8b2ce2150c1b17b0284f8b4d9be7b099ed5e7200141f43374d2500f5874c7575"
 }
