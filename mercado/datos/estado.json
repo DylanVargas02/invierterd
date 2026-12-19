@@ -2,7 +2,7 @@
  "bcrd_tipo_cambio": {
   "fuente": "bcrd_tipo_cambio",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-19T13:34:38-04:00",
+  "ultima_consulta": "2026-12-19T19:50:38-04:00",
   "sha256": "cd4eddea7cef4ce5d9644d95f0437f401e68dc23b9a833aa308c6634820de071",
   "bytes": 359664,
   "ultima_observacion": "2026-12-17",
@@ -20,7 +20,7 @@
  "bcrd_notas": {
   "fuente": "bcrd_notas",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-19T13:34:38-04:00",
+  "ultima_consulta": "2026-12-19T19:50:39-04:00",
   "sha256": "d9204b67017e58bd84dc87321ab4c544f14dde93f423a6547ddde493b4db00e2",
   "bytes": 55373,
   "ultima_observacion": "2026-12-16",
@@ -38,7 +38,7 @@
  "bcrd_tpm": {
   "fuente": "bcrd_tpm",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-19T13:34:39-04:00",
+  "ultima_consulta": "2026-12-19T19:50:40-04:00",
   "sha256": "b9ea6227362f1090bad906ee4c026cf159591b8133723a5b1ea22566b6150334",
   "bytes": 37271,
   "ultima_observacion": "2026-12-31",
@@ -56,7 +56,7 @@
  "bcrd_ipc_general": {
   "fuente": "bcrd_ipc",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-19T13:34:39-04:00",
+  "ultima_consulta": "2026-12-19T19:50:40-04:00",
   "sha256": "950d728c4ef51d2e11e8a2c4890aae41b98a446ba5f6334b5ade1cf7c48cca87",
   "bytes": 117248,
   "ultima_observacion": "2026-11-30",
@@ -74,7 +74,7 @@
  "bcrd_ipc_subyacente": {
   "fuente": "bcrd_ipc",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-19T13:34:40-04:00",
+  "ultima_consulta": "2026-12-19T19:50:40-04:00",
   "sha256": "7e4bbe2d80ec0eca8b2f6072216ba98148b2b0bcccb90753b7c3cbd34bd4c538",
   "bytes": 61312,
   "ultima_observacion": "2026-11-30",
@@ -92,7 +92,7 @@
  "bcrd_tbm_pasiva_dop": {
   "fuente": "bcrd_tasas_bm",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-19T13:34:40-04:00",
+  "ultima_consulta": "2026-12-19T19:50:40-04:00",
   "sha256": "5cfa4342d8aba04cfa67012049c3fcc64494b162c21193d1d73374a36d500f35",
   "bytes": 147188,
   "ultima_observacion": "2026-12-17",
@@ -110,7 +110,7 @@
  "bcrd_tbm_pasiva_usd": {
   "fuente": "bcrd_tasas_bm",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-19T13:34:40-04:00",
+  "ultima_consulta": "2026-12-19T19:50:40-04:00",
   "sha256": "e5d09288f94aa21713f7c8640fb743e95726722dc66c31740d88fc0a917dd612",
   "bytes": 144044,
   "ultima_observacion": "2026-12-17",
@@ -128,7 +128,7 @@
  "bcrd_tbm_activa_dop": {
   "fuente": "bcrd_tasas_bm",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-19T13:34:40-04:00",
+  "ultima_consulta": "2026-12-19T19:50:40-04:00",
   "sha256": "fdcf81be9c61bd961e3201505a1fd5cef954ebbaa75a5ead8105a0347d737d38",
   "bytes": 40132,
   "ultima_observacion": "2026-12-17",
@@ -146,7 +146,7 @@
  "bcrd_noticias": {
   "fuente": "bcrd_noticias",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-19T13:34:41-04:00",
+  "ultima_consulta": "2026-12-19T19:50:41-04:00",
   "bytes": 207402,
   "ultima_observacion": "2026-12-17",
   "estado": "al_dia",
@@ -188,7 +188,7 @@
  "adosafi": {
   "fuente": "adosafi",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-18T16:50:25-04:00",
+  "ultima_consulta": "2026-12-19T19:50:42-04:00",
   "bytes": 32027962,
   "ultima_observacion": "2026-10-31",
   "estado": "al_dia",
@@ -207,7 +207,7 @@
    "etag": "0x8DF5C49D4D25769",
    "last_modified": "Thu, 17 Dec 2026 14:27:08 GMT"
   },
-  "ultima_consulta": "2026-12-19T13:35:12-04:00",
+  "ultima_consulta": "2026-12-19T19:50:49-04:00",
   "ultima_novedad": "2026-12-18T08:50:46-04:00",
   "sha256": "8b2ce2150c1b17b0284f8b4d9be7b099ed5e7200141f43374d2500f5874c7575",
   "ultima_observacion": "2026-12-22",
@@ -218,9 +218,9 @@
  },
  "bcrd_notas_resultados": {
   "fuente": "bcrd_notas",
-  "fallos_seguidos": 27,
+  "fallos_seguidos": 28,
   "frecuencia": "según calendario de subastas (semanal)",
-  "ultima_consulta": "2026-12-19T13:34:39-04:00",
+  "ultima_consulta": "2026-12-19T19:50:39-04:00",
   "estado": "error",
   "ultima_novedad": "2026-12-12T00:07:01-04:00",
   "salud": "error",
