@@ -109,6 +109,7 @@ function vResumen(){
   const full=groups.filter(g=>g.items.length),miss=groups.filter(g=>!g.items.length);
   $('#view').innerHTML=`<div class="res-g"><div class="col-a">
     ${S.onboarded||S.example?'':`<button class="onb-cta" id="goOnb"><span><b>Empieza tu organización financiera</b><small>Tu nombre y listo.</small></span><span aria-hidden="true">›</span></button>`}
+    ${mascotaResumenHTML()}
     <div class="qa" role="group" aria-label="Registrar">
       <button type="button" class="qa-b inc" id="qaInc"><span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Ingreso</button>
       <button type="button" class="qa-b exp" id="qaExp"><span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>Gasto</button>
@@ -136,7 +137,7 @@ function vResumen(){
     </div></div>`;
   document.querySelectorAll('[data-nm]').forEach(b=>b.onclick=()=>{netMode=b.dataset.nm;render()});
   document.querySelectorAll('details.grp,details.ent').forEach(d=>d.ontoggle=()=>{openG[d.dataset.g]=d.open});
-  const go=$('#goOnb');if(go)go.onclick=()=>openQuickStart();bindCompleta();bindPerfil();
+  const go=$('#goOnb');if(go)go.onclick=()=>openQuickStart();bindCompleta();bindPerfil();bindMascotaResumen();
   $('#qaInc').onclick=()=>openExpense('ingreso');$('#qaExp').onclick=()=>openExpense('gasto');$('#qaMore').onclick=openAddMenu;
   $('#addAcc').onclick=()=>openSaving({type:'Cuenta de ahorro'});$('#addCard').onclick=()=>openCard();$('#addInv').onclick=()=>openInvChooser();
   $('#calOpen').onclick=()=>openCalendar();

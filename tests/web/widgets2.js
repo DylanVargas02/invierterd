@@ -15,7 +15,7 @@ await c.route(/vendor\/cap-preferences\.js/,r=>r.fulfill({contentType:'text/java
 await c.route(/rest\/v1\//,r=>r.fulfill({contentType:'application/json',body:'[]'}));
 const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
 await p.goto(BASE_WWW);await p.waitForTimeout(500);await p.evaluate(()=>document.getElementById('splash')?.remove());
-await p.click('#wStart');await p.fill('#oName','Ana');for(let i=0;i<12;i++){if(await p.$('#gNo'))await p.click('#gNo');else if(await p.$('#onbLayer #oNext'))await p.click('#oNext');else break;await p.waitForTimeout(120)}
+await p.click('#wStart');await p.click('#mzOk');await p.fill('#oName','Ana');for(let i=0;i<12;i++){if(await p.$('#gNo'))await p.click('#gNo');else if(await p.$('#onbLayer #oNext'))await p.click('#oNext');else break;await p.waitForTimeout(120)}
 await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#layer').innerHTML='');
 // Datos: dos cuentas, efectivo, movimientos de este mes y del mes anterior, un bono con cupón próximo
 await p.evaluate(()=>{const S=JSON.parse(localStorage.getItem('alcancia.v1')),now=Date.now(),D=864e5,d=new Date();

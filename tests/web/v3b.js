@@ -12,7 +12,7 @@ ok((await p.$$('.wv')).length===3&&await p.$('#wMkt')&&await p.$('#wPriv'),'bien
 await p.click('#wPriv');await p.waitForTimeout(200);const pt=await p.textContent('.sheet');ok(/Qué información recopila/.test(pt)&&/terceros/.test(pt)&&/eliminen tus datos/.test(pt)&&/Cookies/.test(pt),'política de privacidad completa sobre la bienvenida');
 ok(await p.evaluate(()=>{const r=document.querySelector('.sheet').getBoundingClientRect();return document.elementFromPoint(r.left+20,r.top+40).closest('.sheet')!==null}),'la política se ve encima de la bienvenida');
 await p.keyboard.press('Escape');await p.click('#wTerms');ok(/No es asesoría/.test(await p.textContent('.sheet')),'términos de uso');await p.keyboard.press('Escape');
-await p.click('#wStart');await p.fill('#oName','Ana');for(let i=0;i<12;i++){if(await p.$('#gNo'))await p.click('#gNo');else if(await p.$('#onbLayer #oNext'))await p.click('#oNext');else break;await p.waitForTimeout(120)}
+await p.click('#wStart');await p.click('#mzOk');await p.fill('#oName','Ana');for(let i=0;i<12;i++){if(await p.$('#gNo'))await p.click('#gNo');else if(await p.$('#onbLayer #oNext'))await p.click('#oNext');else break;await p.waitForTimeout(120)}
 await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#layer').innerHTML='');
 ok(!(await p.$('#novOk')),'quien empieza no ve el aviso de novedades');
 // datos

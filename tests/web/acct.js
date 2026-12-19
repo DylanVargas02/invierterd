@@ -40,7 +40,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function gtest(p){await p.click('#accBtn');await p.click('#aGoogle');await wait(150);const a=await p.evaluate(()=>window.__oauth);await p.evaluate(()=>document.querySelector('#layer').innerHTML='');return a}
 async function login(p,email,how){await p.click(how==='onb'?'#wLogin':'#accBtn');if(how!=='onb')await p.click('#meLogin');await p.fill('#aEmail',email);await p.click('#f [type=submit]');await p.waitForSelector('.otp-b')}
 const code=async(p,c)=>{await p.fill('.otp-b >> nth=0',c);await wait(300)};
-async function onboard(p,nm){await p.click('#wStart');await p.fill('#oName',nm);await p.fill('#qsAmt','95,000');await p.click('#oNext');await wait(800);await p.evaluate(()=>{document.querySelector('#layer').innerHTML=''})}
+async function onboard(p,nm){await p.click('#wStart');await p.click('#mzOk');await p.fill('#oName',nm);await p.fill('#qsAmt','95,000');await p.click('#oNext');await wait(800);await p.evaluate(()=>{document.querySelector('#layer').innerHTML=''})}
 (async()=>{const b=await chromium.launch();
  // A · teléfono 1: completa la guía y luego crea cuenta
  const p1=await device(b,'tel1');await go(p1,BASE);await onboard(p1,'Dylan');
@@ -102,7 +102,7 @@ async function onboard(p,nm){await p.click('#wStart');await p.fill('#oName',nm);
  ok(await p8.evaluate(()=>window.__sent&&window.__sent[0])==='nueva@x.com','envía el código con signInWithOtp (crea la cuenta si no existe)');
  await code(p8,'12345678');await wait(1000);ok(await p8.$eval('#accBtn',e=>e.classList.contains('in'))&&!!(await p8.$('#onbLayer .qs')),'código → cuenta creada y abre el inicio');
  // K · aviso «Guarda tus datos» tras el primer movimiento; se puede posponer y sale como mucho una vez al día
- const p9=await device(b,'tel9');await go(p9,BASE);await p9.click('#wStart');await p9.fill('#oName','Rosa');await p9.click('#oNext');await wait(500);
+ const p9=await device(b,'tel9');await go(p9,BASE);await p9.click('#wStart');await p9.click('#mzOk');await p9.fill('#oName','Rosa');await p9.click('#oNext');await wait(500);
  ok(/Completa tu Caoba · \d de 7/.test(await p9.textContent('#view')),'resumen con «Completa tu Caoba · X de 7»');
  await p9.click('#qaExp');await p9.fill('#eAmt','350');await p9.click('#layer [type=submit]');await wait(2300);
  ok(/Guarda tus datos para verlos en otro teléfono/.test(await p9.textContent('.sheet h3'))&&!(await p9.$('#aPass'))&&!!(await p9.$('#aLater')),'tras el primer movimiento: aviso con correo y código, y «Ahora no»');

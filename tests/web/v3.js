@@ -6,7 +6,7 @@ const iso=t=>{const d=new Date(t);return new Date(d.getTime()-d.getTimezoneOffse
 (async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844}});await require('./lib.js').sinAviso(c);await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no')}catch(e){}});
 await c.route(/rest\/v1\//,r=>r.fulfill({contentType:'application/json',body:'[]'}));const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
 await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
-await p.click('#wStart');await p.fill('#oName','Dylan');for(let i=0;i<12;i++){if(await p.$('#gNo'))await p.click('#gNo');else if(await p.$('#onbLayer #oNext'))await p.click('#oNext');else break;await p.waitForTimeout(120)}
+await p.click('#wStart');await p.click('#mzOk');await p.fill('#oName','Dylan');for(let i=0;i<12;i++){if(await p.$('#gNo'))await p.click('#gNo');else if(await p.$('#onbLayer #oNext'))await p.click('#oNext');else break;await p.waitForTimeout(120)}
 await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#layer').innerHTML='');
 // 1. Formulario por bloques: certificado
 await p.click('[data-tab="inversion"]');await p.click('#heroAdd');await p.waitForTimeout(150);ok((await p.$$('.itile')).length>=8,'elegir instrumento con tarjetas visuales');
