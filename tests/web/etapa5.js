@@ -10,7 +10,7 @@ const PREF=`window.capacitorPreferences={Preferences:{set:async a=>{window.__pre
 // --- Web: respaldo
 let c=await b.newContext({viewport:{width:390,height:844},acceptDownloads:true});await require('./lib.js').sinAviso(c);let p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
 await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
-await p.click('#wStart');await p.fill('#oName','Web');for(let i=0;i<12;i++){if(await p.$('#gNo'))await p.click('#gNo');else if(await p.$('#onbLayer #oNext'))await p.click('#oNext');else break;await p.waitForTimeout(100)}
+await p.click('#wStart');await p.click('#mzOk');await p.fill('#oName','Web');for(let i=0;i<12;i++){if(await p.$('#gNo'))await p.click('#gNo');else if(await p.$('#onbLayer #oNext'))await p.click('#oNext');else break;await p.waitForTimeout(100)}
 await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#layer').innerHTML='');
 await p.click('#qaExp');await p.fill('#eAmt','777');await p.click('#eSave').catch(()=>p.click('#f [type=submit]'));await p.waitForTimeout(300);
 await p.click('#setBtn');const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#aBkE')]);const path=OUT+'/respaldo.json';await dl.saveAs(path);
@@ -25,7 +25,7 @@ await p.goto(BASE_WWW);await p.waitForTimeout(500);await p.evaluate(()=>document
 ok(await p.evaluate(()=>document.documentElement.classList.contains('native')),'app: detecta Android');
 ok(!(await p.evaluate(()=>navigator.serviceWorker&&navigator.serviceWorker.controller)),'app: sin service worker');
 // importar el respaldo de la web
-await p.click('#wStart');await p.fill('#oName','Tmp');await p.click('#oNext');await p.waitForTimeout(200);
+await p.click('#wStart');await p.click('#mzOk');await p.fill('#oName','Tmp');await p.click('#oNext');await p.waitForTimeout(200);
 await p.click('#setBtn');const [fc]=await Promise.all([p.waitForEvent('filechooser'),p.click('#aBkI')]);await fc.setFiles(path);await p.waitForTimeout(300);
 ok(/Restaurar este respaldo/.test(await p.textContent('.sheet')),'app: pide confirmar antes de restaurar');await p.click('#bkYes');await p.waitForTimeout(1500);
 let st=await p.evaluate(()=>JSON.parse(localStorage.getItem('alcancia.v1')));ok(st.name==='Web'&&st.expenses.some(e=>e.amt===777),'app: los datos de la web llegaron completos');
