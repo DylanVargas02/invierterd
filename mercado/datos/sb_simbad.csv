@@ -2398,7 +2398,7 @@ obs,sb.act.comercial.usd.santa_cruz.monto|2026-04-30,379298757.57
 obs,sb.act.comercial.usd.santa_cruz.monto|2026-05-31,1025787707.04
 obs,sb.act.comercial.usd.santa_cruz.monto|2026-06-30,1784088349.64
 obs,sb.act.comercial.usd.santa_cruz.monto|2026-07-31,718847645.73
-obs,sb.act.comercial.usd.santa_cruz.monto|2026-08-31,380028365.77
+obs,sb.act.comercial.usd.santa_cruz.monto|2026-08-31,376292961.69
 obs,sb.act.comercial.usd.santa_cruz.monto|2026-09-30,1647780239.23
 obs,sb.act.comercial.usd.santa_cruz.monto|2026-10-31,1187016162.59
 obs,sb.act.comercial.usd.santa_cruz.tasa|2024-12-31,8.9064
@@ -2421,7 +2421,7 @@ obs,sb.act.comercial.usd.santa_cruz.tasa|2026-04-30,8.2514
 obs,sb.act.comercial.usd.santa_cruz.tasa|2026-05-31,7.1861
 obs,sb.act.comercial.usd.santa_cruz.tasa|2026-06-30,6.878
 obs,sb.act.comercial.usd.santa_cruz.tasa|2026-07-31,8.1187
-obs,sb.act.comercial.usd.santa_cruz.tasa|2026-08-31,7.9857
+obs,sb.act.comercial.usd.santa_cruz.tasa|2026-08-31,7.9558
 obs,sb.act.comercial.usd.santa_cruz.tasa|2026-09-30,6.6954
 obs,sb.act.comercial.usd.santa_cruz.tasa|2026-10-31,6.8715
 obs,sb.act.comercial.usd.scotiabank.monto|2024-12-31,1532269529.28
@@ -2877,8 +2877,8 @@ obs,sb.act.consumo.dop.banesco.tasa|2026-04-30,18.5159
 obs,sb.act.consumo.dop.banesco.tasa|2026-05-31,18.5923
 obs,sb.act.consumo.dop.banesco.tasa|2026-06-30,18.8745
 obs,sb.act.consumo.dop.banesco.tasa|2026-07-31,17.7375
-obs,sb.act.consumo.dop.banesco.tasa|2026-08-31,17.2256
-obs,sb.act.consumo.dop.banesco.tasa|2026-09-30,18.1832
+obs,sb.act.consumo.dop.banesco.tasa|2026-08-31,17.2227
+obs,sb.act.consumo.dop.banesco.tasa|2026-09-30,18.1551
 obs,sb.act.consumo.dop.banesco.tasa|2026-10-31,18.0859
 obs,sb.act.consumo.dop.banfondesa.monto|2024-12-31,343886627.4
 obs,sb.act.consumo.dop.banfondesa.monto|2025-01-31,351276002.27
@@ -3887,7 +3887,7 @@ obs,sb.act.consumo.dop.motor_credito.tasa|2026-04-30,14.7542
 obs,sb.act.consumo.dop.motor_credito.tasa|2026-05-31,14.7224
 obs,sb.act.consumo.dop.motor_credito.tasa|2026-06-30,15.255
 obs,sb.act.consumo.dop.motor_credito.tasa|2026-07-31,15.3094
-obs,sb.act.consumo.dop.motor_credito.tasa|2026-08-31,15.4315
+obs,sb.act.consumo.dop.motor_credito.tasa|2026-08-31,15.4313
 obs,sb.act.consumo.dop.motor_credito.tasa|2026-09-30,13.8078
 obs,sb.act.consumo.dop.motor_credito.tasa|2026-10-31,14.5726
 obs,sb.act.consumo.dop.norpresa.monto|2024-12-31,49432316.11
@@ -4437,8 +4437,8 @@ obs,sb.act.consumo.dop.vimenca.tasa|2026-04-30,15.5288
 obs,sb.act.consumo.dop.vimenca.tasa|2026-05-31,16.3834
 obs,sb.act.consumo.dop.vimenca.tasa|2026-06-30,16.7544
 obs,sb.act.consumo.dop.vimenca.tasa|2026-07-31,16.1839
-obs,sb.act.consumo.dop.vimenca.tasa|2026-08-31,15.4217
-obs,sb.act.consumo.dop.vimenca.tasa|2026-09-30,15.7991
+obs,sb.act.consumo.dop.vimenca.tasa|2026-08-31,15.4141
+obs,sb.act.consumo.dop.vimenca.tasa|2026-09-30,15.7322
 obs,sb.act.consumo.dop.vimenca.tasa|2026-10-31,15.526
 obs,sb.act.consumo.usd.ademi.monto|2025-03-31,1322246.1
 obs,sb.act.consumo.usd.ademi.monto|2025-04-30,2927015
@@ -7133,7 +7133,7 @@ obs,sb.act.hipotecario.dop.banesco.tasa|2026-04-30,11.9972
 obs,sb.act.hipotecario.dop.banesco.tasa|2026-05-31,11.901
 obs,sb.act.hipotecario.dop.banesco.tasa|2026-06-30,12.039
 obs,sb.act.hipotecario.dop.banesco.tasa|2026-07-31,12.6571
-obs,sb.act.hipotecario.dop.banesco.tasa|2026-08-31,11.5941
+obs,sb.act.hipotecario.dop.banesco.tasa|2026-08-31,11.778
 obs,sb.act.hipotecario.dop.banesco.tasa|2026-09-30,11.8916
 obs,sb.act.hipotecario.dop.banesco.tasa|2026-10-31,11.5365
 obs,sb.act.hipotecario.dop.banfondesa.monto|2025-01-31,11693687.52
@@ -8186,7 +8186,7 @@ obs,sb.act.hipotecario.usd.ademi.monto|2026-05-31,20895677.11
 obs,sb.act.hipotecario.usd.ademi.monto|2026-06-30,60613792.68
 obs,sb.act.hipotecario.usd.ademi.monto|2026-07-31,23403983.46
 obs,sb.act.hipotecario.usd.ademi.monto|2026-08-31,22988889.3
-obs,sb.act.hipotecario.usd.ademi.monto|2026-09-30,82529057.57
+obs,sb.act.hipotecario.usd.ademi.monto|2026-09-30,26816091.17
 obs,sb.act.hipotecario.usd.ademi.monto|2026-10-31,41352806.27
 obs,sb.act.hipotecario.usd.ademi.tasa|2024-12-31,12
 obs,sb.act.hipotecario.usd.ademi.tasa|2025-02-28,12
@@ -8208,7 +8208,7 @@ obs,sb.act.hipotecario.usd.ademi.tasa|2026-05-31,11.5793
 obs,sb.act.hipotecario.usd.ademi.tasa|2026-06-30,11.1938
 obs,sb.act.hipotecario.usd.ademi.tasa|2026-07-31,11.1937
 obs,sb.act.hipotecario.usd.ademi.tasa|2026-08-31,10.5736
-obs,sb.act.hipotecario.usd.ademi.tasa|2026-09-30,9.8251
+obs,sb.act.hipotecario.usd.ademi.tasa|2026-09-30,11.5394
 obs,sb.act.hipotecario.usd.ademi.tasa|2026-10-31,12
 obs,sb.act.hipotecario.usd.banesco.monto|2024-12-31,67069764.7
 obs,sb.act.hipotecario.usd.banesco.monto|2025-01-31,15180399.54
@@ -11349,7 +11349,7 @@ obs,sb.act.vivienda.dop.banesco.tasa|2026-04-30,11.9835
 obs,sb.act.vivienda.dop.banesco.tasa|2026-05-31,11.901
 obs,sb.act.vivienda.dop.banesco.tasa|2026-06-30,12.0305
 obs,sb.act.vivienda.dop.banesco.tasa|2026-07-31,12.705
-obs,sb.act.vivienda.dop.banesco.tasa|2026-08-31,11.5941
+obs,sb.act.vivienda.dop.banesco.tasa|2026-08-31,11.778
 obs,sb.act.vivienda.dop.banesco.tasa|2026-09-30,11.8828
 obs,sb.act.vivienda.dop.banesco.tasa|2026-10-31,11.7265
 obs,sb.act.vivienda.dop.banfondesa.monto|2025-01-31,5258042.38
@@ -12344,7 +12344,7 @@ obs,sb.act.vivienda.usd.ademi.monto|2026-05-31,20895677.11
 obs,sb.act.vivienda.usd.ademi.monto|2026-06-30,45618887.48
 obs,sb.act.vivienda.usd.ademi.monto|2026-07-31,20985688.1
 obs,sb.act.vivienda.usd.ademi.monto|2026-08-31,22988889.3
-obs,sb.act.vivienda.usd.ademi.monto|2026-09-30,82529057.57
+obs,sb.act.vivienda.usd.ademi.monto|2026-09-30,26816091.17
 obs,sb.act.vivienda.usd.ademi.monto|2026-10-31,41352806.27
 obs,sb.act.vivienda.usd.ademi.tasa|2024-12-31,12
 obs,sb.act.vivienda.usd.ademi.tasa|2025-02-28,12
@@ -12366,7 +12366,7 @@ obs,sb.act.vivienda.usd.ademi.tasa|2026-05-31,11.5793
 obs,sb.act.vivienda.usd.ademi.tasa|2026-06-30,11.2575
 obs,sb.act.vivienda.usd.ademi.tasa|2026-07-31,11.2161
 obs,sb.act.vivienda.usd.ademi.tasa|2026-08-31,10.5736
-obs,sb.act.vivienda.usd.ademi.tasa|2026-09-30,9.8251
+obs,sb.act.vivienda.usd.ademi.tasa|2026-09-30,11.5394
 obs,sb.act.vivienda.usd.ademi.tasa|2026-10-31,12
 obs,sb.act.vivienda.usd.banesco.monto|2024-12-31,67069764.7
 obs,sb.act.vivienda.usd.banesco.monto|2025-01-31,15180399.54
@@ -14058,6 +14058,7 @@ obs,sb.pas.ahorro.dop.mocana.monto|2026-07-31,3663447518
 obs,sb.pas.ahorro.dop.mocana.monto|2026-08-31,3669887016
 obs,sb.pas.ahorro.dop.mocana.monto|2026-09-30,3700765391
 obs,sb.pas.ahorro.dop.mocana.monto|2026-10-31,3668115145
+obs,sb.pas.ahorro.dop.mocana.monto|2026-11-30,3621071112
 obs,sb.pas.ahorro.dop.mocana.tasa|2024-12-31,0.3099
 obs,sb.pas.ahorro.dop.mocana.tasa|2025-01-31,0.3142
 obs,sb.pas.ahorro.dop.mocana.tasa|2025-02-28,0.3193
@@ -14081,6 +14082,7 @@ obs,sb.pas.ahorro.dop.mocana.tasa|2026-07-31,0.25
 obs,sb.pas.ahorro.dop.mocana.tasa|2026-08-31,0.25
 obs,sb.pas.ahorro.dop.mocana.tasa|2026-09-30,0.25
 obs,sb.pas.ahorro.dop.mocana.tasa|2026-10-31,0.25
+obs,sb.pas.ahorro.dop.mocana.tasa|2026-11-30,0.25
 obs,sb.pas.ahorro.dop.motor_credito.monto|2024-12-31,1165827553.3
 obs,sb.pas.ahorro.dop.motor_credito.monto|2025-01-31,1032255060.4
 obs,sb.pas.ahorro.dop.motor_credito.monto|2025-02-28,822926008.3
@@ -16770,6 +16772,7 @@ obs,sb.pas.plazo.dop.mocana.monto|2026-07-31,3915480675
 obs,sb.pas.plazo.dop.mocana.monto|2026-08-31,4018560223
 obs,sb.pas.plazo.dop.mocana.monto|2026-09-30,4032172436
 obs,sb.pas.plazo.dop.mocana.monto|2026-10-31,4178150400
+obs,sb.pas.plazo.dop.mocana.monto|2026-11-30,4229137000
 obs,sb.pas.plazo.dop.mocana.tasa|2024-12-31,8.2206
 obs,sb.pas.plazo.dop.mocana.tasa|2025-01-31,8.2848
 obs,sb.pas.plazo.dop.mocana.tasa|2025-02-28,8.347
@@ -16793,6 +16796,7 @@ obs,sb.pas.plazo.dop.mocana.tasa|2026-07-31,7.6708
 obs,sb.pas.plazo.dop.mocana.tasa|2026-08-31,7.6632
 obs,sb.pas.plazo.dop.mocana.tasa|2026-09-30,7.6519
 obs,sb.pas.plazo.dop.mocana.tasa|2026-10-31,7.654
+obs,sb.pas.plazo.dop.mocana.tasa|2026-11-30,7.6556
 obs,sb.pas.plazo.dop.monumental.monto|2024-12-31,306672430.08
 obs,sb.pas.plazo.dop.monumental.monto|2025-01-31,310567126.14
 obs,sb.pas.plazo.dop.monumental.monto|2025-02-28,313120778.19
