@@ -13,7 +13,6 @@ obs,bcrd.tbm.activa_dop.0_90.dia|2026-12-16,12.6688
 obs,bcrd.tbm.activa_dop.0_90.dia|2026-12-17,13.361
 obs,bcrd.tbm.activa_dop.0_90.dia|2026-12-18,13.0301
 obs,bcrd.tbm.activa_dop.0_90.dia|2026-12-21,12.8143
-obs,bcrd.tbm.activa_dop.0_90.dia|2026-12-22,12.7612
 obs,bcrd.tbm.activa_dop.0_90.men|2017-01-31,17.66
 obs,bcrd.tbm.activa_dop.0_90.men|2017-02-28,13.23
 obs,bcrd.tbm.activa_dop.0_90.men|2017-03-31,15.99
@@ -148,7 +147,6 @@ obs,bcrd.tbm.activa_dop.181_360.dia|2026-12-16,13.7931
 obs,bcrd.tbm.activa_dop.181_360.dia|2026-12-17,12.866
 obs,bcrd.tbm.activa_dop.181_360.dia|2026-12-18,12.4409
 obs,bcrd.tbm.activa_dop.181_360.dia|2026-12-21,12.3364
-obs,bcrd.tbm.activa_dop.181_360.dia|2026-12-22,13.9054
 obs,bcrd.tbm.activa_dop.181_360.men|2017-01-31,13.66
 obs,bcrd.tbm.activa_dop.181_360.men|2017-02-28,16.12
 obs,bcrd.tbm.activa_dop.181_360.men|2017-03-31,16.7
@@ -283,7 +281,6 @@ obs,bcrd.tbm.activa_dop.2a_5a.dia|2026-12-16,13.5001
 obs,bcrd.tbm.activa_dop.2a_5a.dia|2026-12-17,16.0637
 obs,bcrd.tbm.activa_dop.2a_5a.dia|2026-12-18,16.2469
 obs,bcrd.tbm.activa_dop.2a_5a.dia|2026-12-21,16.078
-obs,bcrd.tbm.activa_dop.2a_5a.dia|2026-12-22,16.7852
 obs,bcrd.tbm.activa_dop.2a_5a.men|2017-01-31,17.96
 obs,bcrd.tbm.activa_dop.2a_5a.men|2017-02-28,17.68
 obs,bcrd.tbm.activa_dop.2a_5a.men|2017-03-31,17.88
@@ -418,7 +415,6 @@ obs,bcrd.tbm.activa_dop.361_720.dia|2026-12-16,12.3809
 obs,bcrd.tbm.activa_dop.361_720.dia|2026-12-17,13.8419
 obs,bcrd.tbm.activa_dop.361_720.dia|2026-12-18,14.5042
 obs,bcrd.tbm.activa_dop.361_720.dia|2026-12-21,13.5575
-obs,bcrd.tbm.activa_dop.361_720.dia|2026-12-22,11.502
 obs,bcrd.tbm.activa_dop.361_720.men|2017-01-31,17.71
 obs,bcrd.tbm.activa_dop.361_720.men|2017-02-28,16.63
 obs,bcrd.tbm.activa_dop.361_720.men|2017-03-31,17.05
@@ -553,7 +549,6 @@ obs,bcrd.tbm.activa_dop.91_180.dia|2026-12-16,13.4741
 obs,bcrd.tbm.activa_dop.91_180.dia|2026-12-17,13.2811
 obs,bcrd.tbm.activa_dop.91_180.dia|2026-12-18,12.9842
 obs,bcrd.tbm.activa_dop.91_180.dia|2026-12-21,11.5804
-obs,bcrd.tbm.activa_dop.91_180.dia|2026-12-22,13.8214
 obs,bcrd.tbm.activa_dop.91_180.men|2017-01-31,11.94
 obs,bcrd.tbm.activa_dop.91_180.men|2017-02-28,11.39
 obs,bcrd.tbm.activa_dop.91_180.men|2017-03-31,10.97
@@ -688,7 +683,6 @@ obs,bcrd.tbm.activa_dop.comercio.dia|2026-12-16,12.3746
 obs,bcrd.tbm.activa_dop.comercio.dia|2026-12-17,13.095
 obs,bcrd.tbm.activa_dop.comercio.dia|2026-12-18,13.1918
 obs,bcrd.tbm.activa_dop.comercio.dia|2026-12-21,12.2703
-obs,bcrd.tbm.activa_dop.comercio.dia|2026-12-22,12.3601
 obs,bcrd.tbm.activa_dop.comercio.men|2017-01-31,16.49
 obs,bcrd.tbm.activa_dop.comercio.men|2017-02-28,15.12
 obs,bcrd.tbm.activa_dop.comercio.men|2017-03-31,15.21
@@ -823,7 +817,6 @@ obs,bcrd.tbm.activa_dop.consumo.dia|2026-12-16,18.2362
 obs,bcrd.tbm.activa_dop.consumo.dia|2026-12-17,17.4853
 obs,bcrd.tbm.activa_dop.consumo.dia|2026-12-18,17.6053
 obs,bcrd.tbm.activa_dop.consumo.dia|2026-12-21,18.074
-obs,bcrd.tbm.activa_dop.consumo.dia|2026-12-22,17.4078
 obs,bcrd.tbm.activa_dop.consumo.men|2017-01-31,19.76
 obs,bcrd.tbm.activa_dop.consumo.men|2017-02-28,20
 obs,bcrd.tbm.activa_dop.consumo.men|2017-03-31,19.73
@@ -958,7 +951,6 @@ obs,bcrd.tbm.activa_dop.hipotecario.dia|2026-12-16,11.6018
 obs,bcrd.tbm.activa_dop.hipotecario.dia|2026-12-17,11.5745
 obs,bcrd.tbm.activa_dop.hipotecario.dia|2026-12-18,12.6414
 obs,bcrd.tbm.activa_dop.hipotecario.dia|2026-12-21,11.1625
-obs,bcrd.tbm.activa_dop.hipotecario.dia|2026-12-22,11.4284
 obs,bcrd.tbm.activa_dop.hipotecario.men|2017-01-31,11.72
 obs,bcrd.tbm.activa_dop.hipotecario.men|2017-02-28,11.63
 obs,bcrd.tbm.activa_dop.hipotecario.men|2017-03-31,12.02
@@ -1093,7 +1085,6 @@ obs,bcrd.tbm.activa_dop.mas_5a.dia|2026-12-16,13.8214
 obs,bcrd.tbm.activa_dop.mas_5a.dia|2026-12-17,13.3372
 obs,bcrd.tbm.activa_dop.mas_5a.dia|2026-12-18,14.4896
 obs,bcrd.tbm.activa_dop.mas_5a.dia|2026-12-21,13.7497
-obs,bcrd.tbm.activa_dop.mas_5a.dia|2026-12-22,14.6537
 obs,bcrd.tbm.activa_dop.mas_5a.men|2017-01-31,14.71
 obs,bcrd.tbm.activa_dop.mas_5a.men|2017-02-28,14.38
 obs,bcrd.tbm.activa_dop.mas_5a.men|2017-03-31,14.87
@@ -1228,7 +1219,6 @@ obs,bcrd.tbm.activa_dop.ponderado.dia|2026-12-16,13.2301
 obs,bcrd.tbm.activa_dop.ponderado.dia|2026-12-17,13.9305
 obs,bcrd.tbm.activa_dop.ponderado.dia|2026-12-18,14.0905
 obs,bcrd.tbm.activa_dop.ponderado.dia|2026-12-21,13.1171
-obs,bcrd.tbm.activa_dop.ponderado.dia|2026-12-22,13.3637
 obs,bcrd.tbm.activa_dop.ponderado.men|2017-01-31,16.69
 obs,bcrd.tbm.activa_dop.ponderado.men|2017-02-28,15.68
 obs,bcrd.tbm.activa_dop.ponderado.men|2017-03-31,15.82
