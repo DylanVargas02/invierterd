@@ -1,26 +1,26 @@
 {
  "bcrd_tipo_cambio": {
   "fuente": "bcrd_tipo_cambio",
-  "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-24T19:00:14-04:00",
+  "fallos_seguidos": 1,
+  "ultima_consulta": "2026-12-24T22:59:45-04:00",
   "sha256": "a41bacbb77116d019f61cd0b32e6f27d9b211ef3f86717c9115fc500e5e939f0",
   "bytes": 349019,
   "ultima_observacion": "2026-12-21",
-  "estado": "al_dia",
-  "mensaje": "El archivo no cambió desde la última consulta.",
+  "estado": "error",
+  "mensaje": "ValueError: Hoja Diaria: encabezado inesperado ['Año']",
   "frecuencia": "diaria (días laborables)",
   "cache": {
-   "etag": "0x8DF61DCD360E72C",
-   "last_modified": "Thu, 24 Dec 2026 16:41:57 GMT"
+   "etag": "0x8DF613D3055C018",
+   "last_modified": "Wed, 23 Dec 2026 21:39:14 GMT"
   },
   "ultima_novedad": "2026-12-21T19:00:20-04:00",
-  "salud": "al_dia",
+  "salud": "fallo",
   "dias_sin_novedad_max": 5
  },
  "bcrd_notas": {
   "fuente": "bcrd_notas",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-24T16:50:19-04:00",
+  "ultima_consulta": "2026-12-24T22:59:45-04:00",
   "sha256": "6607cd77e1b44231f1d97df50f028ebd313359b718834813c1fa3d02b211d1f9",
   "bytes": 55921,
   "ultima_observacion": "2026-12-16",
@@ -38,7 +38,7 @@
  "bcrd_tpm": {
   "fuente": "bcrd_tpm",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-24T16:50:20-04:00",
+  "ultima_consulta": "2026-12-24T22:59:46-04:00",
   "sha256": "b9ea6227362f1090bad906ee4c026cf159591b8133723a5b1ea22566b6150334",
   "bytes": 37271,
   "ultima_observacion": "2026-12-31",
@@ -56,7 +56,7 @@
  "bcrd_ipc_general": {
   "fuente": "bcrd_ipc",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-24T16:50:20-04:00",
+  "ultima_consulta": "2026-12-24T22:59:46-04:00",
   "sha256": "950d728c4ef51d2e11e8a2c4890aae41b98a446ba5f6334b5ade1cf7c48cca87",
   "bytes": 117248,
   "ultima_observacion": "2026-11-30",
@@ -74,7 +74,7 @@
  "bcrd_ipc_subyacente": {
   "fuente": "bcrd_ipc",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-24T16:50:20-04:00",
+  "ultima_consulta": "2026-12-24T22:59:46-04:00",
   "sha256": "7e4bbe2d80ec0eca8b2f6072216ba98148b2b0bcccb90753b7c3cbd34bd4c538",
   "bytes": 61312,
   "ultima_observacion": "2026-11-30",
@@ -92,25 +92,25 @@
  "bcrd_tbm_pasiva_dop": {
   "fuente": "bcrd_tasas_bm",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-24T18:45:26-04:00",
-  "sha256": "f9338798ddd1ed477b893aaa504f0efa5fb550dc7d099928d9746fe9176b6b73",
-  "bytes": 148712,
-  "ultima_observacion": "2026-12-21",
+  "ultima_consulta": "2026-12-24T22:59:46-04:00",
+  "sha256": "96e7caaeb7d360a0ddbcf66d3cec55ad4a4cf4530e9d1bb5d177ce6e2b48f17f",
+  "bytes": 149540,
+  "ultima_observacion": "2026-12-22",
   "estado": "al_dia",
-  "mensaje": "El archivo cambió pero sin datos nuevos (11 filas ya no aparecen).",
+  "mensaje": "11 nuevos, 0 cambiados, 0 no publicados por validación, 0 pendientes.",
   "frecuencia": "diaria (días laborables)",
   "cache": {
-   "etag": "0x8DF6073126E3F30",
-   "last_modified": "Tue, 22 Dec 2026 21:32:25 GMT"
+   "etag": "0x8DF61392035F841",
+   "last_modified": "Wed, 23 Dec 2026 21:10:09 GMT"
   },
-  "ultima_novedad": "2026-12-24T13:39:18-04:00",
+  "ultima_novedad": "2026-12-24T22:59:46-04:00",
   "salud": "al_dia",
   "dias_sin_novedad_max": 7
  },
  "bcrd_tbm_pasiva_usd": {
   "fuente": "bcrd_tasas_bm",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-24T18:45:26-04:00",
+  "ultima_consulta": "2026-12-24T22:59:46-04:00",
   "sha256": "6bc9e5764e144a7de4a0420a4d7eb191af340ef2a0d9bab9172f6608f37bd90d",
   "bytes": 146351,
   "ultima_observacion": "2026-12-22",
@@ -128,25 +128,25 @@
  "bcrd_tbm_activa_dop": {
   "fuente": "bcrd_tasas_bm",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-24T18:45:26-04:00",
-  "sha256": "003e4ee4397b66f23025e24dcd3307dc812a6a60afd544c58b0d427d216ad66d",
-  "bytes": 40389,
-  "ultima_observacion": "2026-12-21",
+  "ultima_consulta": "2026-12-24T22:59:46-04:00",
+  "sha256": "4d206d5082b6fddc4647da885c58ff9adfe365f6d416c08ab907a00a7f99bd4a",
+  "bytes": 40513,
+  "ultima_observacion": "2026-12-22",
   "estado": "al_dia",
-  "mensaje": "El archivo cambió pero sin datos nuevos (10 filas ya no aparecen).",
+  "mensaje": "10 nuevos, 0 cambiados, 0 no publicados por validación, 0 pendientes.",
   "frecuencia": "diaria (días laborables)",
   "cache": {
-   "etag": "0x8DF60731247A898",
-   "last_modified": "Tue, 22 Dec 2026 21:32:25 GMT"
+   "etag": "0x8DF613920165EAA",
+   "last_modified": "Wed, 23 Dec 2026 21:10:08 GMT"
   },
-  "ultima_novedad": "2026-12-24T13:39:19-04:00",
+  "ultima_novedad": "2026-12-24T22:59:46-04:00",
   "salud": "al_dia",
   "dias_sin_novedad_max": 7
  },
  "bcrd_noticias": {
   "fuente": "bcrd_noticias",
   "fallos_seguidos": 0,
-  "ultima_consulta": "2026-12-24T18:45:26-04:00",
+  "ultima_consulta": "2026-12-24T22:59:46-04:00",
   "bytes": 206898,
   "ultima_observacion": "2026-12-23",
   "estado": "al_dia",
@@ -207,7 +207,7 @@
    "etag": "0x8DF5C49D4D25769",
    "last_modified": "Thu, 17 Dec 2026 14:27:08 GMT"
   },
-  "ultima_consulta": "2026-12-24T18:45:30-04:00",
+  "ultima_consulta": "2026-12-24T22:59:47-04:00",
   "ultima_novedad": "2026-12-18T08:50:46-04:00",
   "sha256": "8b2ce2150c1b17b0284f8b4d9be7b099ed5e7200141f43374d2500f5874c7575",
   "ultima_observacion": "2026-12-22",
@@ -220,7 +220,7 @@
   "fuente": "bcrd_notas",
   "fallos_seguidos": 0,
   "frecuencia": "según calendario de subastas (semanal)",
-  "ultima_consulta": "2026-12-24T18:45:26-04:00",
+  "ultima_consulta": "2026-12-24T22:59:45-04:00",
   "estado": "al_dia",
   "ultima_novedad": "2026-12-22T18:50:20-04:00",
   "salud": "al_dia",
