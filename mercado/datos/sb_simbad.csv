@@ -25,7 +25,7 @@ inst,sb_gruficorp,"{""codigo"": ""sb_gruficorp"", ""nombre"": ""Gruficorp"", ""n
 inst,sb_jmmb,"{""codigo"": ""sb_jmmb"", ""nombre"": ""JMMB"", ""nombre_fuente"": ""JMMB"", ""regulador"": ""sb"", ""subtipo"": ""Bancos Múltiples"", ""tipo"": ""banco""}"
 inst,sb_la_nacional,"{""codigo"": ""sb_la_nacional"", ""nombre"": ""La Nacional"", ""nombre_fuente"": ""LA NACIONAL"", ""regulador"": ""sb"", ""subtipo"": ""Asociaciones de Ahorros y Préstamos"", ""tipo"": ""asociacion""}"
 inst,sb_lafise,"{""codigo"": ""sb_lafise"", ""nombre"": ""LAFISE"", ""nombre_fuente"": ""LAFISE"", ""regulador"": ""sb"", ""subtipo"": ""Bancos Múltiples"", ""tipo"": ""banco""}"
-inst,sb_leasconfisa,"{""codigo"": ""sb_leasconfisa"", ""nombre"": ""Leasconfisa"", ""nombre_fuente"": ""LEASCONFISA"", ""regulador"": ""sb"", ""subtipo"": ""Bancos de Ahorro y Crédito"", ""tipo"": ""banco""}"
+inst,sb_leasconfisa,"{""codigo"": ""sb_leasconfisa"", ""nombre"": ""Leasconfisa"", ""nombre_fuente"": ""LEASCONFISA"", ""regulador"": ""sb"", ""subtipo"": ""Corporaciones de Crédito"", ""tipo"": ""otro""}"
 inst,sb_maguana,"{""codigo"": ""sb_maguana"", ""nombre"": ""Maguana"", ""nombre_fuente"": ""MAGUANA"", ""regulador"": ""sb"", ""subtipo"": ""Asociaciones de Ahorros y Préstamos"", ""tipo"": ""asociacion""}"
 inst,sb_mocana,"{""codigo"": ""sb_mocana"", ""nombre"": ""Mocana"", ""nombre_fuente"": ""MOCANA"", ""regulador"": ""sb"", ""subtipo"": ""Asociaciones de Ahorros y Préstamos"", ""tipo"": ""asociacion""}"
 inst,sb_monumental,"{""codigo"": ""sb_monumental"", ""nombre"": ""Monumental"", ""nombre_fuente"": ""MONUMENTAL"", ""regulador"": ""sb"", ""subtipo"": ""Corporaciones de Crédito"", ""tipo"": ""otro""}"
