@@ -30,6 +30,13 @@ Cada etapa termina en un PR con sus pruebas, y la siguiente empieza cuando la an
 - PR 13 (mascotas): sigue abierto. Su selector sale al tocar «Registrar mis finanzas» y su saludo vive en Resumen, así que quien entra directo al Mercado no ve la mascota. Conviene decidir su lugar en la etapa 2.
 - Las cifras de audiencia y anuncios del plan de ruta suponían una app de gastos: hay que revisarlas antes de usarlas.
 
+## Portada del Mercado (pedido de Dylan, 29 dic 2026)
+
+La app abre en una portada con la estructura de un portal financiero, más sencilla y solo con datos que ya llegan: cinta de 7 indicadores del BCRD, noticia principal, lo más reciente, noticias por tema, dólar en 3 meses, las 5 entidades (con 1 % o más del saldo) que más pagan por depósitos a plazo y la subasta de Notas. Un bloque sin datos no se muestra.
+
+- **Fuera por falta de fuente conectada:** noticias de medios y de otras instituciones (hoy solo publica el BCRD), índices o acciones de la bolsa, petróleo, oro y lo más leído.
+- **Archivos:** `src/js/04d-mercado-portada.js` y `src/css/13-portada.css` (nuevos), `src/js/00-estado.js`, `04-mercado.js`, `07-bienvenida.js`, `10-resumen.js`, `29-novedades.js`, las pruebas del Mercado y los archivos generados. Sin cambios en datos ni en Supabase.
+
 ## Archivos de la etapa 3
 
 `src/js/00-estado.js`, `02-navegacion-graficos.js`, `10-resumen.js`, `16-navegacion.js`, `29-novedades.js`, `src/shell.html`, `src/css/90-estabilidad.css`, las pruebas que tocan la navegación, `tools/perf/` y los archivos generados. Sin cambios en los datos ni en Supabase.

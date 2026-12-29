@@ -61,7 +61,7 @@ function openWelcome(){
 }
 /* ---------- Recorrido con datos de ejemplo ---------- */
 const TOUR=[
-  ['mercado','.mk-types','Mercado','Noticias del Banco Central, dólar e inflación, y tasas de depósitos, préstamos, fondos, Notas y pensiones. Cada dato lleva su fuente y su fecha.'],
+  ['mercado','.mk-types','Mercado','La portada reúne lo del día. En las otras secciones tienes noticias del Banco Central, dólar e inflación, y tasas de depósitos, préstamos, fondos, Notas y pensiones. Cada dato lleva su fuente y su fecha.'],
   ['mercado','#mkAl','Alertas','Elige qué quieres seguir, como el dólar o la tasa de política monetaria, y Caoba te avisa aquí cuando cambie.'],
   ['resumen','.hero','Tu saldo neto','Lo que tienes menos lo que debes. Se actualiza solo, hasta con los intereses que ganan tus inversiones.'],
   ['resumen','.qa','Anota en un toque','Registra un ingreso o un gasto. En «Agregar» están las cuentas, tarjetas, préstamos, inversiones y pagos fijos.'],

@@ -7,10 +7,10 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 const f2=v=>v.toFixed(2);
 (async()=>{const b=await chromium.launch();
 for(const [w,h] of [[390,844],[1440,900]]){
-const c=await b.newContext({viewport:{width:w,height:h}});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.2');localStorage.removeItem('alcancia.v1.mkt')}catch(e){}});
+const c=await b.newContext({viewport:{width:w,height:h}});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3');localStorage.removeItem('alcancia.v1.mkt')}catch(e){}});
 await route(c);const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
 await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
-await p.click('#wMkt');await p.waitForTimeout(1800);const tag=`[${w}] `;
+await p.click('#wMkt');await p.waitForTimeout(1800);await p.click('[data-mks="moneda"]');await p.waitForTimeout(200);const tag=`[${w}] `;
 let t=await p.textContent('#view');
 ok(t.includes('Tasa de política monetaria')&&t.includes(f2(X.tpm[2])+' %')&&/▲ 25 pb en oct\.? 2026/.test(t),tag+`indicador TPM ${f2(X.tpm[2])} % (subió 25 pb en oct 2026; sep ${f2(X.tpm[0])} %)`);
 ok(t.includes('Inflación interanual')&&t.includes(f2(X.ipc)+' %'),tag+`indicador de inflación ${f2(X.ipc)} % (oct 2026)`);

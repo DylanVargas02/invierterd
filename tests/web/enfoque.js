@@ -6,7 +6,7 @@ const ESTADO={example:false,ver:4,onboarded:true,name:'Ana',base:'DOP',profile:{
   loans:[],cards:[],expenses:[{id:'e1',desc:'Supermercado',cat:'comida',amt:1500,cur:'DOP',date:Date.now()-1e6,via:''}],incomes:[],catBudget:{comida:9000},recurring:[],goals:[],alertasMk:[]};
 async function abrir(b,w,{estado,vista,dark}={}){
   const c=await b.newContext({viewport:{width:w,height:844},colorScheme:dark?'dark':'light'});
-  await c.addInitScript(([E,v])=>{try{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.2');
+  await c.addInitScript(([E,v])=>{try{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3');
     if(E)localStorage.setItem('alcancia.v1',JSON.stringify(E));if(v)localStorage.setItem('alcancia.v1.view',v)}catch(e){}},[estado||null,vista||null]);
   await route(c);const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
   await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());return {c,p,E};
@@ -18,7 +18,7 @@ for(const [w,dark] of [[320,0],[390,1],[1440,0]]){const tag=`[${w}] `;
   {const {c,p,E}=await abrir(b,w,{dark});
     ok(!(await p.evaluate(()=>{const o=document.querySelector('.onb');return o.scrollWidth>o.clientWidth+1})),tag+'bienvenida sin desborde horizontal');
     await p.screenshot({path:`${OUT}/enf_bienvenida_${w}.png`});
-    await p.click('#wMkt');await p.waitForSelector('.mk2-inds',{timeout:8000});
+    await p.click('#wMkt');await p.waitForSelector('.pt-cinta',{timeout:8000});
     ok(await activa(p)==='mercado'&&!(await p.$('.onb')),tag+'«Ver el mercado» abre el Mercado sin pedir nombre ni cuenta');
     ok(/publicados por sus fuentes/.test(await p.textContent('#notice')),tag+'el aviso distingue los datos publicados de las cifras de ejemplo');
     await p.screenshot({path:`${OUT}/enf_mercado_${w}.png`});
@@ -41,6 +41,17 @@ for(const [w,dark] of [[320,0],[390,1],[1440,0]]){const tag=`[${w}] `;
   {const {c,p}=await abrir(b,w,{estado:ESTADO,vista:'cuentas'});ok(await activa(p)==='mercado',tag+'quien dejó la app en Cuentas también entra por el Mercado');
     await p.click('[data-tab="finanzas"]');await p.click('[data-tab="cuentas"]');await p.reload();await p.waitForTimeout(400);ok(await activa(p)==='finanzas'&&await p.getAttribute('#finNav [aria-current]','data-tab')==='cuentas',tag+'al recargar la página se conserva la sección');await c.close()}
 }
+// Portada: indicadores, noticias sin repetir y datos con fuente; lo que se toca lleva a su sección
+for(const w of [320,390,768,1000,1440]){const {c,p,E}=await abrir(b,w,{estado:ESTADO});await p.waitForSelector('.pt-cinta',{timeout:8000});const T=`[${w}] portada: `;
+  const m=await p.evaluate(()=>{const g=s=>[...document.querySelectorAll(s)];return{cinta:g('.pt-i').length,cT:g('.pt-i').every(e=>/BCRD/.test(e.textContent)&&/20\d\d/.test(e.textContent)),ids:g('.pt [data-mknw]').map(e=>e.dataset.mknw),temas:g('.pt-temas h2').length,cajas:g('.pt-box').map(e=>e.textContent),dep:g('.pt-r [data-mkent] b').map(e=>parseFloat(e.textContent)),des:document.documentElement.scrollWidth>innerWidth+1,sec:document.querySelector('[data-mks][aria-pressed="true"]').dataset.mks}});
+  ok(m.sec==='portada'&&m.cinta===7&&m.cT,T+'abre ahí, con 7 indicadores, cada uno con fuente y fecha');
+  ok(m.ids.length>=12&&new Set(m.ids).size===m.ids.length&&m.temas===3,T+`${m.ids.length} noticias en 3 temas, ninguna repetida`);
+  ok(m.cajas.length===3&&/Superintendencia de Bancos/.test(m.cajas[1])&&m.dep.length===5&&m.dep.every((x,i)=>!i||x<=m.dep[i-1]),T+'dólar, depósitos de mayor a menor y Notas, con su fuente');
+  ok(!m.des,T+'sin desborde horizontal');await p.screenshot({path:`${OUT}/enf_portada_${w}.png`,fullPage:true});
+  await p.click('.pt-lb');ok(!!(await p.$('.sheet .nw-h')),T+'la noticia principal se abre');await p.keyboard.press('Escape');await p.waitForTimeout(250);
+  await p.click('.pt-i[data-mkgo="tz:prest"]');await p.waitForTimeout(200);ok(!!(await p.$('[data-tz="prest"][aria-pressed="true"]')),T+'«Préstamos» de la cinta lleva a sus tasas');
+  await p.reload();await p.waitForSelector('[data-mks]',{timeout:8000});ok(await p.getAttribute('[data-mks][aria-pressed="true"]','data-mks')==='inversion',T+'al recargar se conserva la sección');
+  ok(!E.length,T+'sin errores '+E.join(' | '));await c.close()}
 // Barra de secciones: arriba en computadora, abajo en teléfono y tableta; un solo botón de Ajustes a la vista
 for(const w of [390,999,1000,1440,1920]){const {c,p,E}=await abrir(b,w,{estado:ESTADO});await p.click('[data-tab="finanzas"]');await p.waitForTimeout(150);
   const m=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),n=r('nav.tabs'),h=r('.brand h1'),t=r('#tabs'),a=r('.top-actions'),v=r('#view');
@@ -52,16 +63,16 @@ for(const w of [390,999,1000,1440,1920]){const {c,p,E}=await abrir(b,w,{estado:E
   else ok(m.abajo&&!m.arriba,T+'la barra sigue abajo');
   ok(!m.des&&m.aj===1&&!E.length,T+'sin desborde, un solo «Ajustes» '+E.join(' | '));await c.close()}
 // Recorrido del ejemplo: empieza en el Mercado y llega al final
-{const {c,p,E}=await abrir(b,390);await p.click('#wDemo');await p.waitForSelector('.tour-card');await p.waitForSelector('.mk2-inds',{timeout:8000});
+{const {c,p,E}=await abrir(b,390);await p.click('#wDemo');await p.waitForSelector('.tour-card');await p.waitForSelector('.pt-cinta',{timeout:8000});
   ok(await p.textContent('#tourT')==='Mercado','el recorrido empieza por el Mercado');await p.waitForTimeout(300);await p.screenshot({path:OUT+'/enf_tour.png'});
   const V=[];for(let i=0;i<12&&!(await p.$('#tGo'));i++){V.push(await p.textContent('#tourT'));await p.click('#tNext');await p.waitForTimeout(200)}
   ok(V.length===9&&V[1]==='Alertas'&&V.at(-1).startsWith('Inversiones'),'recorrido completo de 9 pasos: '+V.join(', '));
   ok(/seguir el mercado/.test(await p.textContent('#tourT'))&&!E.length,'cierre del recorrido '+E.join(' | '));await c.close()}
 // Sin conexión en la pantalla de entrada: no se piden los datos sin parar, y «Reintentar» funciona
-{const c=await b.newContext({viewport:{width:390,height:844}});await c.addInitScript(()=>{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.2')});
+{const c=await b.newContext({viewport:{width:390,height:844}});await c.addInitScript(()=>{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3')});
   await route(c);let cae=true,n=0;await c.route(/supabase\.co|raw\.githubusercontent/,r=>{n++;return cae?r.abort():r.fallback()});
   const p=await c.newPage();await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());await p.click('#wMkt');await p.waitForTimeout(3000);
   ok(n>0&&n<=40,`sin conexión: ${n} solicitudes en 3 s (sin ciclo)`);
   ok(/No se pudieron cargar los datos/.test(await p.textContent('#view'))&&await p.$('#mkRe'),'sin conexión: lo dice y ofrece «Reintentar»');await p.screenshot({path:OUT+'/enf_sinconexion.png'});
-  cae=false;await p.click('#mkRe');await p.waitForSelector('.mk2-inds',{timeout:8000});ok(true,'«Reintentar» carga los datos al volver la conexión');await c.close()}
+  cae=false;await p.click('#mkRe');await p.waitForSelector('.pt-cinta',{timeout:8000});ok(true,'«Reintentar» carga los datos al volver la conexión');await c.close()}
 await b.close()})();

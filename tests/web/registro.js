@@ -6,7 +6,7 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();
 for(const [w,h] of [[390,844],[1440,900]]){const tag=`[${w}] `;
   const c=await b.newContext({viewport:{width:w,height:h}});await sinAviso(c);
-  await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','si');localStorage.setItem('alcancia.v1.novedad','3.2')}catch(e){}});
+  await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','si');localStorage.setItem('alcancia.v1.novedad','3.3')}catch(e){}});
   const EV=[];await c.route(/rest\/v1\/usage_events/,r=>{EV.push(...JSON.parse(r.request().postData()));r.fulfill({status:201,body:''})});
   await c.route(/rest\/v1\/(?!usage_events)/,r=>r.fulfill({contentType:'application/json',body:'[]'}));
   const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
