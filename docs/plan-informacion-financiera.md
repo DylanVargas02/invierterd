@@ -34,6 +34,8 @@ Cada etapa termina en un PR con sus pruebas, y la siguiente empieza cuando la an
 
 `src/js/00-estado.js`, `02-navegacion-graficos.js`, `10-resumen.js`, `16-navegacion.js`, `29-novedades.js`, `src/shell.html`, `src/css/90-estabilidad.css`, las pruebas que tocan la navegación, `tools/perf/` y los archivos generados. Sin cambios en los datos ni en Supabase.
 
+**Barra superior en computadora (pedido de Dylan, 29 dic 2026).** Desde 1000 px, el menú lateral de 248 px pasa a una barra de 60 px arriba, con marca, secciones, moneda, cuenta y ajustes. En teléfono y tableta la barra sigue abajo. Archivos: `src/css/03-guia-ajustes.css`, `04-caoba.css`, `09-identidades-componentes.css`, `11-escritorio.css`, `90-estabilidad.css`, `src/js/04c-mercado-tasas.js`, `07-bienvenida.js`, `29-novedades.js`, `bienvenida/` y `tests/web/enfoque.js`.
+
 ## Archivos de la etapa 1
 
 - **Navegación:** `src/js/00-estado.js`, `02-navegacion-graficos.js`, `22-nativo.js`.

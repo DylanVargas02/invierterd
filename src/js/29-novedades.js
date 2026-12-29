@@ -4,7 +4,7 @@
 const CHANGELOG=[
   {v:'3.2',fecha:'29 de diciembre de 2026',titulo:'Tus finanzas, en su propia sección',
    nuevo:['«Mis finanzas» reúne Resumen, Movimientos, Cuentas e Inversión en una sola pestaña. Tus datos son los mismos.'],
-   mejoras:['Caoba siempre abre en el Mercado.','La barra principal queda más simple: Mercado y Mis finanzas.'],arreglos:[]},
+   mejoras:['Caoba siempre abre en el Mercado.','La barra principal queda más simple: Mercado y Mis finanzas.','En la computadora, el menú pasa de un lado a una barra delgada arriba y el contenido usa todo el ancho.'],arreglos:[]},
   {v:'3.1',fecha:'29 de diciembre de 2026',titulo:'Caoba ahora se centra en la información financiera',
    nuevo:['El Mercado es la primera pestaña y la pantalla de entrada: dólar, tasas, Notas del Banco Central, fondos y noticias, con su fuente y su fecha.'],
    mejoras:['La bienvenida abre el Mercado con un toque, sin crear cuenta ni escribir tu nombre.','Los términos de uso describen el nuevo objetivo y todas las fuentes oficiales.','Tus cuentas, movimientos e inversiones siguen en sus pestañas, con los mismos datos.'],arreglos:[]},

@@ -180,7 +180,7 @@ function tzBind(root){
   root.querySelectorAll('.tz-row[data-tzo],.tz-tb[data-tzo]').forEach(b=>b.onclick=e=>{e.stopPropagation();const r=(mk._tzL||[])[+b.dataset.tzo];if(r)r.open()});
   root.querySelectorAll('tr[data-tzo]').forEach(b=>b.onclick=()=>{const r=(mk._tzL||[])[+b.dataset.tzo];if(r)r.open()});
   root.querySelectorAll('details[data-keep]').forEach(d=>d.ontoggle=()=>{d.open?tzAbiertos.add(d.dataset.keep):tzAbiertos.delete(d.dataset.keep)});
-  const hd=root===document&&$('header.top');if(hd)document.documentElement.style.setProperty('--tz-top',(getComputedStyle(hd).position==='sticky'?hd.getBoundingClientRect().height:0)+'px');
+  const hd=root===document&&$('header.top'),nv=$('nav.tabs');if(hd)document.documentElement.style.setProperty('--tz-top',(getComputedStyle(hd).position==='sticky'?hd.getBoundingClientRect().height:matchMedia('(min-width:1000px)').matches?nv.getBoundingClientRect().height:0)+'px');
   const fb=$('#tzFiltros');if(fb&&root===document)fb.onclick=tzSheet;
   const tt=root===document&&$('.tz-tabs'),ta=tt&&tt.querySelector('[aria-pressed="true"]');if(ta){const a=ta.offsetLeft-tt.offsetLeft,z=a+ta.offsetWidth;if(a<tt.scrollLeft||z>tt.scrollLeft+tt.clientWidth)tt.scrollLeft=Math.max(0,a-16)}
 }

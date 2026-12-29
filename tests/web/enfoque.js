@@ -41,6 +41,16 @@ for(const [w,dark] of [[320,0],[390,1],[1440,0]]){const tag=`[${w}] `;
   {const {c,p}=await abrir(b,w,{estado:ESTADO,vista:'cuentas'});ok(await activa(p)==='mercado',tag+'quien dejó la app en Cuentas también entra por el Mercado');
     await p.click('[data-tab="finanzas"]');await p.click('[data-tab="cuentas"]');await p.reload();await p.waitForTimeout(400);ok(await activa(p)==='finanzas'&&await p.getAttribute('#finNav [aria-current]','data-tab')==='cuentas',tag+'al recargar la página se conserva la sección');await c.close()}
 }
+// Barra de secciones: arriba en computadora, abajo en teléfono y tableta; un solo botón de Ajustes a la vista
+for(const w of [390,999,1000,1440,1920]){const {c,p,E}=await abrir(b,w,{estado:ESTADO});await p.click('[data-tab="finanzas"]');await p.waitForTimeout(150);
+  const m=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),n=r('nav.tabs'),h=r('.brand h1'),t=r('#tabs'),a=r('.top-actions'),v=r('#view');
+    return{arriba:n.top===0&&n.height<=64&&n.width>=innerWidth-20,abajo:Math.abs(n.bottom-innerHeight)<2,libre:h.top>=n.bottom,sinChoque:t.right<=a.left,alineado:Math.abs(r('.side-brand').left-v.left)<2,des:document.documentElement.scrollWidth>innerWidth+1,aj:[...document.querySelectorAll('#setBtn,#sideSet')].filter(e=>e.offsetWidth).length}});
+  const T=`[${w}] `;
+  if(w>=1000){ok(m.arriba&&m.libre&&m.sinChoque&&m.alineado,T+'barra arriba, delgada, alineada con el contenido y sin taparlo '+JSON.stringify(m));
+    await p.evaluate(()=>scrollTo(0,600));await p.waitForTimeout(100);ok(await p.evaluate(()=>document.querySelector('nav.tabs').getBoundingClientRect().top===0),T+'la barra sigue a mano al bajar');
+    await p.click('#setBtn');ok(!!(await p.$('.sheet')),T+'Ajustes abre desde la barra, también después de bajar')}
+  else ok(m.abajo&&!m.arriba,T+'la barra sigue abajo');
+  ok(!m.des&&m.aj===1&&!E.length,T+'sin desborde, un solo «Ajustes» '+E.join(' | '));await c.close()}
 // Recorrido del ejemplo: empieza en el Mercado y llega al final
 {const {c,p,E}=await abrir(b,390);await p.click('#wDemo');await p.waitForSelector('.tour-card');await p.waitForSelector('.mk2-inds',{timeout:8000});
   ok(await p.textContent('#tourT')==='Mercado','el recorrido empieza por el Mercado');await p.waitForTimeout(300);await p.screenshot({path:OUT+'/enf_tour.png'});
