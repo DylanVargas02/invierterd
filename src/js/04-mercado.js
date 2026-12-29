@@ -440,13 +440,16 @@ function vMercado(){
   let body;
   if(!mkt.fx&&!mkt.err)body=ptCarga();
   else if(!mkt.fx)body=`<p class="mk-note warn" role="status">${esc(mkt.err)}</p><button type="button" class="btn ghost" id="mkRe">Reintentar</button>`;
-  else if(pt)body=portadaHTML();
+  else if(pt)body='';
   else if(mk.seg==='moneda')body=monedaHTML();
   else if(mk.seg==='noticias')body=noticiasHTML();
   else body=tasasHTML();
   const nAl=mkAlertNuevas(),tAl=(S.alertasMk||[]).length;
   const bell=`<button type="button" class="mk2-bell" id="mkAl" aria-label="Alertas de mercado${nAl?', '+nAl+' nuevas':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>${nAl?`<b>${nAl}</b>`:''}<span>${tAl?'Alertas':'Crear alerta'}</span></button>`;
-  $('#view').innerHTML=`<div class="mk2${pt?' es-portada':''}">${seg}${mkt.fx?historiasHTML():''}${pt?ptCinta():mkIndHTML()}<div class="mk2-bar">${mkStatusHTML()}${mkt.fx?bell:''}</div>${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${body}</div>${promoHTML('mercado')}`;
+  /* Portada: la alerta va en la tarjeta del dólar, y la nota de fuentes al final, salvo que haya un atraso que advertir */
+  const enDolar=pt&&ptHayDolar(),abajo=enDolar&&!mkAtraso(),hist=mkt.fx?historiasHTML():'';if(pt&&mkt.fx)body=portadaHTML(enDolar?bell:'');
+  const barra=`<div class="mk2-bar">${abajo?'':mkStatusHTML()}${mkt.fx&&!enDolar?bell:''}</div>`;
+  $('#view').innerHTML=`<div class="mk2${pt?' es-portada':''}"><div class="mk-mast">${seg}${pt?ptCinta():''}</div>${pt?'':hist+mkIndHTML()}${abajo?'':barra}${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${body}${pt?(abajo?mkStatusHTML():'')+hist:''}</div>${promoHTML('mercado')}`;
   document.querySelectorAll('[data-mks]').forEach(b=>b.onclick=()=>{mk.seg=b.dataset.mks;mkKeep();render();scrollTo(0,0);track('mercado_'+mk.seg)});
   document.querySelectorAll('[data-mkgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.mkgo;if(g==='banca'){mk.seg='inversion';mk.tz='dep';mk.tzOpen=1}else if(g.startsWith('tz:')){mk.seg='inversion';mk.tz=g.slice(3)}else mk.seg='moneda';mkKeep();render();if(g==='banca'){const c=$('.tz-ctx');if(c)c.scrollIntoView({block:'start'})}else scrollTo(0,0)});
   const keep=f=>{mkKeep();const y=scrollY;render();scrollTo(0,y)};

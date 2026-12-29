@@ -6,7 +6,7 @@ const ESTADO={example:false,ver:4,onboarded:true,name:'Ana',base:'DOP',profile:{
   loans:[],cards:[],expenses:[{id:'e1',desc:'Supermercado',cat:'comida',amt:1500,cur:'DOP',date:Date.now()-1e6,via:''}],incomes:[],catBudget:{comida:9000},recurring:[],goals:[],alertasMk:[]};
 async function abrir(b,w,{estado,vista,dark}={}){
   const c=await b.newContext({viewport:{width:w,height:844},colorScheme:dark?'dark':'light'});
-  await c.addInitScript(([E,v])=>{try{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3');
+  await c.addInitScript(([E,v])=>{try{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.4');
     if(E)localStorage.setItem('alcancia.v1',JSON.stringify(E));if(v)localStorage.setItem('alcancia.v1.view',v)}catch(e){}},[estado||null,vista||null]);
   await route(c);const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
   await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());return {c,p,E};
@@ -44,9 +44,12 @@ for(const [w,dark] of [[320,0],[390,1],[1440,0]]){const tag=`[${w}] `;
 // Portada: indicadores, noticias sin repetir y datos con fuente; lo que se toca lleva a su sección
 for(const w of [320,390,768,1000,1440]){const {c,p,E}=await abrir(b,w,{estado:ESTADO});await p.waitForSelector('.pt-cinta',{timeout:8000});const T=`[${w}] portada: `;
   const m=await p.evaluate(()=>{const g=s=>[...document.querySelectorAll(s)];return{cinta:g('.pt-i').length,cT:g('.pt-i').every(e=>/BCRD/.test(e.textContent)&&/20\d\d/.test(e.textContent)),ids:g('.pt [data-mknw]').map(e=>e.dataset.mknw),temas:g('.pt-temas h2').length,cajas:g('.pt-box').map(e=>e.textContent),dep:g('.pt-r [data-mkent] b').map(e=>parseFloat(e.textContent)),des:document.documentElement.scrollWidth>innerWidth+1,sec:document.querySelector('[data-mks][aria-pressed="true"]').dataset.mks}});
-  ok(m.sec==='portada'&&m.cinta===7&&m.cT,T+'abre ahí, con 7 indicadores, cada uno con fuente y fecha');
+  ok(m.sec==='portada'&&m.cinta===5&&m.cT,T+'abre ahí, con 5 indicadores, cada uno con fuente y fecha');
   ok(m.ids.length>=12&&new Set(m.ids).size===m.ids.length&&m.temas===3,T+`${m.ids.length} noticias en 3 temas, ninguna repetida`);
   ok(m.cajas.length===3&&/Superintendencia de Bancos/.test(m.cajas[1])&&m.dep.length===5&&m.dep.every((x,i)=>!i||x<=m.dep[i-1]),T+'dólar, depósitos de mayor a menor y Notas, con su fuente');
+  const o=await p.evaluate(()=>{const y=s=>document.querySelector(s).getBoundingClientRect().top+scrollY;return{usd:y('.pt-usd'),lead:y('.pt-lead'),bell:document.querySelectorAll('#mkAl').length,enUsd:!!document.querySelector('.pt-usd #mkAl'),kv:document.querySelectorAll('.pt-kv b').length,largo:[...document.querySelectorAll('.pt [data-mknw] b')].some(e=>/^BCRD informa que/.test(e.textContent)),mast:getComputedStyle(document.querySelector('.mk-mast')).backgroundColor}});
+  ok(o.usd<o.lead&&o.usd<844&&o.kv===2&&o.bell===1&&o.enUsd,T+'el dólar (compra y venta) y «Crear alerta» van primero, antes de las noticias');
+  ok(!o.largo&&o.mast==='rgb(11, 37, 69)',T+'titulares sin la fórmula repetida y franja superior azul '+o.mast);
   ok(!m.des,T+'sin desborde horizontal');await p.screenshot({path:`${OUT}/enf_portada_${w}.png`,fullPage:true});
   await p.click('.pt-lb');ok(!!(await p.$('.sheet .nw-h')),T+'la noticia principal se abre');await p.keyboard.press('Escape');await p.waitForTimeout(250);
   await p.click('.pt-i[data-mkgo="tz:prest"]');await p.waitForTimeout(200);ok(!!(await p.$('[data-tz="prest"][aria-pressed="true"]')),T+'«Préstamos» de la cinta lleva a sus tasas');
@@ -69,7 +72,7 @@ for(const w of [390,999,1000,1440,1920]){const {c,p,E}=await abrir(b,w,{estado:E
   ok(V.length===9&&V[1]==='Alertas'&&V.at(-1).startsWith('Inversiones'),'recorrido completo de 9 pasos: '+V.join(', '));
   ok(/seguir el mercado/.test(await p.textContent('#tourT'))&&!E.length,'cierre del recorrido '+E.join(' | '));await c.close()}
 // Sin conexión en la pantalla de entrada: no se piden los datos sin parar, y «Reintentar» funciona
-{const c=await b.newContext({viewport:{width:390,height:844}});await c.addInitScript(()=>{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3')});
+{const c=await b.newContext({viewport:{width:390,height:844}});await c.addInitScript(()=>{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.4')});
   await route(c);let cae=true,n=0;await c.route(/supabase\.co|raw\.githubusercontent/,r=>{n++;return cae?r.abort():r.fallback()});
   const p=await c.newPage();await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());await p.click('#wMkt');await p.waitForTimeout(3000);
   ok(n>0&&n<=40,`sin conexión: ${n} solicitudes en 3 s (sin ciclo)`);

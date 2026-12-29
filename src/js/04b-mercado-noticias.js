@@ -1,7 +1,7 @@
 /* ---------- Mercado: noticias en tarjetas e Historias de las últimas 24 horas ----------
    Las imágenes son las que publica el BCRD con cada noticia (el conector solo acepta sus dominios). Si una noticia
    no trae imagen, se muestra una portada generada con el color y el ícono de su tema: nunca fotos de terceros. */
-const NT_COLOR={tasa_politica:'#3F4C9A',inflacion:'#8A3F1C',tipo_cambio:'#1F6B4E',crecimiento:'#2F5D8C',remesas:'#6F3C82',sistema_financiero:'#23505F',notas_bcrd:'#6B5418',fmi:'#3B4A5A',reservas:'#2C5E5A',turismo:'#2D6A8A',_:'#123B5C'};
+const NT_COLOR={tasa_politica:'#3F4C9A',inflacion:'#1D4E89',tipo_cambio:'#1F6B4E',crecimiento:'#2F5D8C',remesas:'#1F5F7A',sistema_financiero:'#23505F',notas_bcrd:'#13505B',fmi:'#3B4A5A',reservas:'#2C5E5A',turismo:'#2D6A8A',_:'#123B5C'};
 const NT_NOM={tasa_politica:'Política monetaria',inflacion:'Inflación',tipo_cambio:'Dólar',crecimiento:'Crecimiento',remesas:'Remesas',sistema_financiero:'Banca y crédito',notas_bcrd:'Notas y subastas',fmi:'FMI',reservas:'Reservas',turismo:'Turismo',_:'Banco Central'};
 /* Íconos genéricos dibujados con trazos simples (no son logos) */
 const NT_ICO={tasa_politica:'<circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M18 6 6 18"/>',

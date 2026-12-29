@@ -2,6 +2,9 @@
    El aviso aparece una sola vez por versión (se recuerda en el teléfono y en la cuenta).
    Quien abre Caoba por primera vez no lo ve: para esa persona todo es nuevo. */
 const CHANGELOG=[
+  {v:'3.4',fecha:'29 de diciembre de 2026',titulo:'Una portada con más color y los datos primero',
+   nuevo:['El dólar, las entidades que más pagan por depósitos y la subasta de Notas suben al inicio de la portada.'],
+   mejoras:['Franja azul arriba con el menú y los indicadores.','Cada tasa de depósito dice cuánto está sobre el promedio del sistema.','Titulares más directos: empiezan por la noticia.'],arreglos:[]},
   {v:'3.3',fecha:'29 de diciembre de 2026',titulo:'Una portada para el mercado dominicano',
    nuevo:['Caoba abre en una portada: cinta de indicadores, noticia principal, lo más reciente, noticias por tema, dólar, tasas de depósitos y subastas de Notas.'],
    mejoras:['Portada, Noticias, Moneda y Tasas e inversiones quedan en una misma fila arriba.','Cada dato sigue mostrando su fuente y su fecha.'],arreglos:[]},

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Caoba</title>
 <meta name="description" content="Caoba da seguimiento a la información financiera de República Dominicana: dólar, tasas de bancos, Notas del Banco Central, fondos y noticias, con su fuente y su fecha.">
-<meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B1620" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0B2545" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E2A4A" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1673,7 +1673,7 @@ h2.sec .seg button[aria-pressed="true"]{color:var(--ink)}
 .adv-inv .pclose svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
 .adv-inv h3{margin:4px 0 4px;font-size:18px;font-weight:800;letter-spacing:-.02em}
 .adv-inv p{margin:0 0 12px;font-size:13.5px;color:var(--ink-2)}
-.adv-cta{display:inline-flex;align-items:center;gap:8px;background:#1F8F4E;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px;min-height:44px}
+.adv-cta{display:inline-flex;align-items:center;gap:8px;background:#1A7F44;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px;min-height:44px}
 .adv-cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 /* préstamos */
 .loan-c{display:block;width:100%;text-align:left;color:var(--ink);cursor:pointer}
@@ -3453,14 +3453,16 @@ body.hv-open{overflow:hidden}
 button.pt-h{cursor:pointer;min-height:32px}
 button.pt-h::after{content:" ›";color:var(--ink-2)}
 .pt-lb{display:grid;gap:12px;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.pt-lb .nw-img,.pt-lb .nw-cover,.pt-f .nw-img,.pt-f .nw-cover{border-radius:12px}
+.pt-lb .nw-img,.pt-lb .nw-cover,.pt-f .nw-img,.pt-f .nw-cover{border-radius:8px}
 .pt-lt{display:flex;flex-direction:column;gap:8px}
 .pt-lt b{font-family:var(--f-display);font-size:23px;line-height:1.22;font-weight:800;letter-spacing:-.015em;overflow-wrap:anywhere}
 .pt-t{display:flex;flex-direction:column;gap:4px;width:100%;min-height:44px;justify-content:center;padding:10px 0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .pt-t b{font-size:14.5px;line-height:1.38;font-weight:700;overflow-wrap:anywhere}
 .pt-rec li+li,.pt-temas li,.pt-sub li{border-top:1px solid var(--line)}
 .pt-sub{margin-top:12px!important}
-.pt-f{padding-top:0;gap:8px}
+.pt-f{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;align-items:start;justify-content:stretch;padding-top:6px}
+.pt-f>span:last-child{display:flex;flex-direction:column;gap:4px;order:-1}
+.pt-f .nw-img,.pt-f .nw-cover{aspect-ratio:4/3}
 .pt-datos,.pt-temas{display:grid;gap:18px;align-content:start}
 .pt-box{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .pt-box .mk2-lc{margin-top:4px}
@@ -3483,18 +3485,13 @@ button.pt-h::after{content:" ›";color:var(--ink-2)}
   /* El nombre de la sección ya está en la barra: en el Mercado no se repite como título (sigue disponible para lectores de pantalla) */
   body:has(#view.v-mercado) header.top{padding-block:8px 0}
   body:has(#view.v-mercado) header.top .brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .mk2.es-portada>.hist{order:1;margin-top:20px}
-  .mk2.es-portada>.mk2-src-l{order:2}
-  .pt{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"lead datos" "rec datos" "temas datos";grid-template-rows:auto auto 1fr;gap:26px 32px}
-  .pt-lead{grid-area:lead}.pt-rec{grid-area:rec}.pt-datos{grid-area:datos;grid-template-columns:none}.pt-temas{grid-area:temas}
-  .pt.sin-nw{display:block}
+  .pt{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"datos datos" "lead rec" "temas temas";gap:28px 32px}
+  .pt-lead{grid-area:lead}.pt-rec{grid-area:rec}.pt-datos{grid-area:datos;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}.pt-temas{grid-area:temas}
   .pt-temas{border-top:1px solid var(--line);padding-top:20px;gap:24px}
-  .pt-rec ul{columns:2;column-gap:24px}.pt-rec li{break-inside:avoid;border-top:1px solid var(--line)}
+  .pt-rec{border-left:1px solid var(--line);padding-left:24px}
 }
 @media (min-width:1200px){
-  .pt{grid-template-columns:minmax(0,1fr) 250px 300px;grid-template-areas:"lead rec datos" "temas rec datos";grid-template-rows:auto 1fr}
-  .pt-rec{border-left:1px solid var(--line);padding-left:20px}
-  .pt-rec ul{columns:auto}.pt-rec li:first-child{border-top:0}
+  .pt{grid-template-columns:minmax(0,1fr) 380px}
   .pt-lt b{font-size:26px}
 }
 /* Forma de la página mientras cargan los datos */
@@ -3504,6 +3501,73 @@ button.pt-h::after{content:" ›";color:var(--ink-2)}
 @media (min-width:1000px){.pt-sk-g{grid-template-columns:2fr 1fr 1fr}.pt-sk-g i{height:360px}}
 /* La fila de secciones es de texto con subrayado, no un control segmentado */
 .mk-nav.mk-types button,.mk-nav.mk-types button[aria-pressed="true"]{background:none;box-shadow:none;border-radius:0}
+
+/* ===== Franja superior =====
+   Un solo bloque de color con la marca, el menú y los indicadores; el resto de la página queda claro para leer.
+   Usa los tokens de cada identidad, así que vale para las cinco y para el modo oscuro. */
+:root{--mast:var(--b-resumen);--mast-ink:var(--on-deep);--mast-2:color-mix(in srgb,var(--on-deep) 88%,var(--b-resumen));--mast-line:color-mix(in srgb,var(--on-deep) 22%,var(--b-resumen));--pt-compra:var(--c3);--pt-verde:color-mix(in srgb,var(--grow) 90%,#000)}
+:root[data-skin="pastel"]{--pt-compra:var(--grow)}
+.mk-mast{background:var(--mast);color:var(--mast-ink);box-shadow:0 0 0 100vmax var(--mast);clip-path:inset(-1px -100vmax);margin-bottom:18px}
+.mk-mast .mk-nav{margin:0;border-bottom-color:var(--mast-line)}
+.mk-mast .mk-nav.mk-types button{color:var(--mast-2)}
+.mk-mast .mk-nav.mk-types button[aria-pressed="true"]{color:var(--mast-ink);border-bottom-color:var(--mast-ink)}
+.mk-mast button:focus-visible,.mk-mast .pt-cinta:focus-visible{outline-color:var(--mast-ink);outline-offset:-2px}
+.mk-mast .pt-cinta{margin:0;padding:12px 0 6px;border-bottom:0}
+.mk-mast .pt-i{border-left-color:var(--mast-line)}
+.mk-mast .pt-l,.mk-mast .pt-i small{color:var(--mast-2)}
+.mk-mast .pt-m b{font-size:17px}
+.mk-mast .mk2-spk{color:var(--mast-2)}
+:root:not([data-skin]) .mk-mast .mk2-spk{color:var(--hoja-c)}
+body:has(#view.v-mercado) header.top{background:var(--mast);color:var(--mast-ink);box-shadow:0 0 0 100vmax var(--mast);clip-path:inset(-1px -100vmax)}
+body:has(#view.v-mercado) header.top .brand :is(h1,small){color:inherit}
+body:has(#view.v-mercado) #notice{background:var(--mast);color:var(--mast-ink);box-shadow:0 0 0 100vmax var(--mast);clip-path:inset(-1px -100vmax)}
+body:has(#view.v-mercado) #notice .notice{margin:0;padding:4px 0 8px;border:0;background:none;color:var(--mast-2)}
+body:has(#view.v-mercado) #notice .notice b{color:var(--mast-ink)}
+body:has(#view.v-mercado) header.top :is(.icon-btn,.cur-seg){background:color-mix(in srgb,var(--mast-ink) 8%,var(--mast));border-color:var(--mast-line)}
+body:has(#view.v-mercado) header.top .icon-btn svg{stroke:var(--mast-ink)}
+body:has(#view.v-mercado) header.top .cur-seg button,body:has(#view.v-mercado) header.top .cur-seg button::after{color:var(--mast-ink)}
+/* ===== Datos del día ===== */
+.pt-hr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.pt-hr .pt-h{margin:0;font-size:18px}
+.pt-hr .mk2-bell{background:var(--pt-verde);border-color:var(--pt-verde);color:var(--surface);font-weight:700}
+.pt-hr .mk2-bell b{background:var(--surface);color:var(--grow)}
+.pt-kvs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:10px}
+.pt-kv span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.pt-kv i{width:14px;height:3px;border-radius:2px;background:var(--ink)}
+.pt-kv.c i{background:var(--pt-compra)}
+.pt-kv b{display:block;font-family:var(--f-display);font-size:25px;line-height:1.25;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.pt-kv small{font-size:12.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.pt-r button>span small,.pt-ri>span small{display:block;font-size:12px;font-weight:500;color:var(--ink-2)}
+.pt-dep li:first-child button>b{background:var(--pt-verde);color:var(--surface);padding:4px 8px;border-radius:6px;margin-right:-8px}
+@media (max-width:699px){.pt-dep li:nth-child(n+4){display:none}.pt-usd .lc-x span:nth-child(2){display:none}}
+@media (max-width:350px){.pt-kv b{font-size:20px}.pt-kv small{white-space:normal}}
+@media (min-width:1200px){.pt-kv b{font-size:30px}}
+/* Noticias: titular principal con foto; los temas, en una fila compacta */
+.pt-temas section{border-top:2px solid var(--brand);padding-top:10px}
+.mk2.es-portada>.mk2-status{margin:14px 0 0}
+.mk2.es-portada>.hist{margin-top:20px}
+/* Una subida no es buena ni mala por sí sola (depende de quién consulta): la dirección la dan ▲ y ▼, no el color */
+.es-portada .hist-cd{color:var(--ink-2)}
+/* El espacio para anunciantes no compite con las acciones de quien consulta */
+body:has(.es-portada) .adv-cta{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+@media (min-width:700px) and (max-width:999px){.pt-usd{grid-column:1/-1}}
+@media (min-width:1000px){
+  nav.tabs{background:var(--mast);border-bottom-color:var(--mast-line);-webkit-backdrop-filter:none;backdrop-filter:none}
+  nav.tabs .side-brand,nav.tabs .side-brand .wordmark{color:var(--mast-ink)}
+  nav.tabs .side-beta{color:var(--mast-ink);background:none;box-shadow:inset 0 0 0 1px var(--mast-2)}
+  nav.tabs .inner button,:root[data-skin] nav.tabs .inner button{color:var(--mast-2)}
+  nav.tabs .inner button:hover,nav.tabs .inner button[aria-selected="true"],:root[data-skin] nav.tabs .inner button[aria-selected="true"]{color:var(--mast-ink)}
+  nav.tabs .inner button:focus-visible{outline-color:var(--mast-ink)}
+  header.top .top-actions :is(.icon-btn,.cur-seg){background:color-mix(in srgb,var(--mast-ink) 8%,var(--mast));border-color:var(--mast-line)}
+  header.top .top-actions .icon-btn svg{stroke:var(--mast-ink)}
+  header.top .top-actions .cur-seg button{color:var(--mast-ink)}
+  header.top .top-actions .cur-seg button[aria-pressed="true"],body:has(#view.v-mercado) header.top .cur-seg button[aria-pressed="true"]{background:var(--mast-ink);color:var(--mast)}
+  body:has(#view.v-mercado) header.top{clip-path:none;box-shadow:none;padding-block:0}
+  body:has(#view.v-mercado) #notice .notice{padding:10px 0 4px}
+  .mk-mast{margin-bottom:22px}
+  .mk-mast .pt-i{padding-inline:18px}.mk-mast .pt-i:first-child{padding-left:0}
+}
+@media (min-width:431px) and (max-width:999px){body:has(#view.v-mercado) header.top .cur-seg button[aria-pressed="true"]{background:var(--mast-ink);color:var(--mast)}}
 /* ===== Estabilidad (etapa 1): reglas que corrigen desajustes en cualquier tamaño ===== */
 
 /* Campos: 16 px o más para que iPhone no haga zoom al tocarlos */
@@ -3597,7 +3661,7 @@ const OCUPACIONES=['Empleado(a) del sector privado','Empleado(a) del sector púb
 /* Identidades visuales: azul financiero es la predeterminada; la persona puede cambiarla en Ajustes */
 const SKINS=[['azul','Azul financiero','Estable y precisa',['#0B2545','#13505B','#2A9DD8']],['pastel','Pasteles','Clara y amable',['#A9D6F5','#BDEBD3','#CFC6F7']],['oscuro','Premium oscuro','Para analizar a diario',['#0C1016','#1C232D','#10B981']],['natural','Natural','Cálida, con madera',['#F3ECE1','#5E6B3A','#C0643C']],['editorial','Editorial','Orden y claridad',['#FFFFFF','#111111','#1F4D3A']]];
 function applySkin(){const k=SKINS.some(s=>s[0]===S.skin)?S.skin:'azul',r=document.documentElement;if(k==='azul')r.removeAttribute('data-skin');else r.setAttribute('data-skin',k);
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',getComputedStyle(r).getPropertyValue('--bg').trim()||'#F3F5F8')}
+  const v=getComputedStyle(r).getPropertyValue('--b-resumen').trim()||'#0B2545';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',v))}
 const ym=(t=new Date())=>t.getFullYear()+'-'+(t.getMonth()+1);
 /* ---------- Datos de ejemplo ---------- */
 function sample(){
@@ -4550,13 +4614,16 @@ function vMercado(){
   let body;
   if(!mkt.fx&&!mkt.err)body=ptCarga();
   else if(!mkt.fx)body=`<p class="mk-note warn" role="status">${esc(mkt.err)}</p><button type="button" class="btn ghost" id="mkRe">Reintentar</button>`;
-  else if(pt)body=portadaHTML();
+  else if(pt)body='';
   else if(mk.seg==='moneda')body=monedaHTML();
   else if(mk.seg==='noticias')body=noticiasHTML();
   else body=tasasHTML();
   const nAl=mkAlertNuevas(),tAl=(S.alertasMk||[]).length;
   const bell=`<button type="button" class="mk2-bell" id="mkAl" aria-label="Alertas de mercado${nAl?', '+nAl+' nuevas':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>${nAl?`<b>${nAl}</b>`:''}<span>${tAl?'Alertas':'Crear alerta'}</span></button>`;
-  $('#view').innerHTML=`<div class="mk2${pt?' es-portada':''}">${seg}${mkt.fx?historiasHTML():''}${pt?ptCinta():mkIndHTML()}<div class="mk2-bar">${mkStatusHTML()}${mkt.fx?bell:''}</div>${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${body}</div>${promoHTML('mercado')}`;
+  /* Portada: la alerta va en la tarjeta del dólar, y la nota de fuentes al final, salvo que haya un atraso que advertir */
+  const enDolar=pt&&ptHayDolar(),abajo=enDolar&&!mkAtraso(),hist=mkt.fx?historiasHTML():'';if(pt&&mkt.fx)body=portadaHTML(enDolar?bell:'');
+  const barra=`<div class="mk2-bar">${abajo?'':mkStatusHTML()}${mkt.fx&&!enDolar?bell:''}</div>`;
+  $('#view').innerHTML=`<div class="mk2${pt?' es-portada':''}"><div class="mk-mast">${seg}${pt?ptCinta():''}</div>${pt?'':hist+mkIndHTML()}${abajo?'':barra}${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${body}${pt?(abajo?mkStatusHTML():'')+hist:''}</div>${promoHTML('mercado')}`;
   document.querySelectorAll('[data-mks]').forEach(b=>b.onclick=()=>{mk.seg=b.dataset.mks;mkKeep();render();scrollTo(0,0);track('mercado_'+mk.seg)});
   document.querySelectorAll('[data-mkgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.mkgo;if(g==='banca'){mk.seg='inversion';mk.tz='dep';mk.tzOpen=1}else if(g.startsWith('tz:')){mk.seg='inversion';mk.tz=g.slice(3)}else mk.seg='moneda';mkKeep();render();if(g==='banca'){const c=$('.tz-ctx');if(c)c.scrollIntoView({block:'start'})}else scrollTo(0,0)});
   const keep=f=>{mkKeep();const y=scrollY;render();scrollTo(0,y)};
@@ -4589,7 +4656,7 @@ window.addEventListener('online',()=>{mktFalla=0;if(view==='mercado')loadMkt()})
 /* ---------- Mercado: noticias en tarjetas e Historias de las últimas 24 horas ----------
    Las imágenes son las que publica el BCRD con cada noticia (el conector solo acepta sus dominios). Si una noticia
    no trae imagen, se muestra una portada generada con el color y el ícono de su tema: nunca fotos de terceros. */
-const NT_COLOR={tasa_politica:'#3F4C9A',inflacion:'#8A3F1C',tipo_cambio:'#1F6B4E',crecimiento:'#2F5D8C',remesas:'#6F3C82',sistema_financiero:'#23505F',notas_bcrd:'#6B5418',fmi:'#3B4A5A',reservas:'#2C5E5A',turismo:'#2D6A8A',_:'#123B5C'};
+const NT_COLOR={tasa_politica:'#3F4C9A',inflacion:'#1D4E89',tipo_cambio:'#1F6B4E',crecimiento:'#2F5D8C',remesas:'#1F5F7A',sistema_financiero:'#23505F',notas_bcrd:'#13505B',fmi:'#3B4A5A',reservas:'#2C5E5A',turismo:'#2D6A8A',_:'#123B5C'};
 const NT_NOM={tasa_politica:'Política monetaria',inflacion:'Inflación',tipo_cambio:'Dólar',crecimiento:'Crecimiento',remesas:'Remesas',sistema_financiero:'Banca y crédito',notas_bcrd:'Notas y subastas',fmi:'FMI',reservas:'Reservas',turismo:'Turismo',_:'Banco Central'};
 /* Íconos genéricos dibujados con trazos simples (no son logos) */
 const NT_ICO={tasa_politica:'<circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M18 6 6 18"/>',
@@ -4923,7 +4990,8 @@ function tzSheetPinta(){
   tzBind(el);$('#tzVer').onclick=()=>{close()};
 }
 /* ---------- Mercado: portada ----------
-   La entrada de la app: cinta de indicadores, noticia principal, lo más reciente, noticias por tema y datos del día.
+   La entrada de la app: cinta de indicadores, datos del día (dólar, depósitos y Notas) y, debajo, las noticias.
+   Los datos van primero porque cambian más y es lo que la persona viene a consultar.
    Solo muestra lo que ya publican las fuentes conectadas; un bloque sin datos no aparece. */
 const PT_TEMAS=[['Economía',['crecimiento','inflacion','turismo']],['Tasas y banca',['tasa_politica','sistema_financiero','notas_bcrd']],['Sector externo',['tipo_cambio','remesas','fmi','reservas']]];
 /* Qué va en cada lugar, sin repetir una noticia. La principal es la más reciente de un tema económico (en los 21 días previos a
@@ -4932,17 +5000,20 @@ function ptNoticias(N){
   if(!N.length)return null;
   const t0=new Date(N[0].fecha).getTime(),eco=N.filter(n=>ntTema(n)!=='_'&&t0-new Date(n.fecha).getTime()<21*864e5);
   const lead=eco[0]||N[0],sub=eco.filter(n=>n!==lead).slice(0,2),us=new Set([lead,...sub]);
-  const rec=N.filter(n=>!us.has(n)).slice(0,6);rec.forEach(n=>us.add(n));
-  const temas=PT_TEMAS.map(([t,ks])=>[t,N.filter(n=>!us.has(n)&&ks.includes(ntTema(n))).slice(0,3)]).filter(x=>x[1].length);
+  /* Primero las que tratan un tema económico; los actos institucionales quedan en la sección Noticias */
+  const lib=N.filter(n=>!us.has(n)),rec=[...lib.filter(n=>ntTema(n)!=='_'),...lib.filter(n=>ntTema(n)==='_')].slice(0,4);rec.forEach(n=>us.add(n));
+  const temas=PT_TEMAS.map(([t,ks])=>[t,N.filter(n=>!us.has(n)&&ks.includes(ntTema(n))).slice(0,2)]).filter(x=>x[1].length);
   return {lead,sub,rec,temas};
 }
 const ptMeta=n=>`<span class="nw-meta">${n.categoria==='politica_monetaria'?'BCRD · comunicado':'BCRD'} · <time datetime="${esc(n.fecha)}">${esc(ntRel(n.fecha))}</time></span>`;
+/* La fuente ya aparece debajo de cada titular: se omite solo la fórmula «BCRD informa que», para que empiece por la noticia. El detalle muestra el título completo. */
+const ptTit=n=>{const m=/^BCRD informa que (.+)$/.exec(n.titulo);return esc((m?m[1][0].toUpperCase()+m[1].slice(1):n.titulo).replace(/(\d) %/g,'$1\u00a0%'))};
 /* Cinta: cada indicador con su valor, su cambio, su tendencia y la fecha del dato */
 function ptCinta(){
-  const Sc=fxStats(mkt.fx&&mkt.fx.c),Sv=fxStats(mkt.fx&&mkt.fx.v),M=mkt.macro||{},B=mkt.tbm||{},T=tpmInfo(),I=[];
+  /* El dólar no se repite aquí: tiene su propia tarjeta justo debajo */
+  const M=mkt.macro||{},B=mkt.tbm||{},T=tpmInfo(),I=[];
   const it=(l,go,v,dir,ch,vs,f,a,fv)=>I.push(`<button type="button" class="pt-i" data-mkgo="${go}" aria-label="${esc(`${l}: ${v}. ${ch} ${vs}. Dato de ${f}, Banco Central`)}"><span class="pt-l">${esc(l)}</span>
     <span class="pt-m"><b class="num">${esc(v)}</b>${spark(a,`Tendencia: de ${fv(a[0].v)} a ${fv(a.at(-1).v)}`)}</span><span class="pt-c num">${dir>0?'▲':dir<0?'▼':'='} ${esc(ch)}</span><small>${esc(f)} · BCRD</small></button>`);
-  [['Dólar · compra',Sc,'c'],['Dólar · venta',Sv,'v']].forEach(([l,s,k])=>{if(s)it(l,'moneda',fx4(s.last.v),s.day.abs,Math.abs(s.day.abs).toFixed(4)+' ('+pct(s.day.rel)+')','frente al '+fD(s.prev.d),fD(s.last.d),mkt.fx[k].filter(p=>p.d>=shiftIso(s.last.d,{m:-3})),fx4)});
   const p2=v=>v.toFixed(2)+' %';
   if(T)it('Política monetaria','banca',p2(T.v),T.bp,T.prev?Math.abs(T.bp)+' pb en '+fM(T.desde):'sin cambio','',fM(T.d),M.tpm.slice(-24),p2);
   const men=(l,go,a,pp)=>{if(!a||a.length<2)return;const x=a.at(-1),y=a.at(-2),d=Math.round((x.v-y.v)*100);it(l,go,p2(x.v),d,d?(pp?(Math.abs(d)/100).toFixed(2)+' pp':Math.abs(d)+' pb')+' en el mes':'igual que el mes anterior','frente a '+fM(y.d),fM(x.d),a.slice(-24),p2)};
@@ -4952,38 +5023,41 @@ function ptCinta(){
   men('Interbancaria','banca',B['bcrd.tbm.pasiva_dop.interbancaria.men']);
   return I.length?`<div class="pt-cinta" role="group" aria-label="Indicadores del Banco Central" tabindex="0">${I.join('')}</div>`:'';
 }
-function ptDolar(){
-  const f=mkt.fx;if(!f||!f.v||f.v.length<2)return '';const d=shiftIso(f.v.at(-1).d,{m:-3}),S=fxStats(f.v);
-  return `<section class="pt-box"><button type="button" class="pt-h" data-mkgo="moneda">Dólar en 3 meses</button>
-    ${tChart([{n:'Compra',c:'var(--grow)',p:f.c.filter(p=>p.d>=d)},{n:'Venta',c:'var(--brand)',p:f.v.filter(p=>p.d>=d)}],'mkPt',v=>v.toFixed(2))}
-    <div class="ch-leg"><span><i style="background:var(--grow)"></i>Compra</span><span><i style="background:var(--brand)"></i>Venta</span></div>
-    <p class="pt-n">Venta: ${esc(pct(S.mon?S.mon.rel:0))} en un mes${S.year?' y '+esc(pct(S.year.rel))+' en un año':''}. Tasa de referencia del BCRD al ${esc(fD(S.last.d))}.</p></section>`;
+const ptHayDolar=()=>!!(mkt.fx&&mkt.fx.v&&mkt.fx.v.length>1&&mkt.fx.c&&mkt.fx.c.length>1);
+function ptDolar(bell){
+  if(!ptHayDolar())return '';const f=mkt.fx,d=shiftIso(f.v.at(-1).d,{m:-3}),S=fxStats(f.v),C=fxStats(f.c);
+  const kv=(l,s,k)=>`<div class="pt-kv ${k}"><span><i></i>${l}</span><b class="num">${esc(fx4(s.last.v))}</b><small class="num">${s.day.abs>0?'▲':s.day.abs<0?'▼':'='} ${Math.abs(s.day.abs).toFixed(4)} (${esc(pct(s.day.rel))})</small></div>`;
+  return `<section class="pt-box pt-usd"><div class="pt-hr"><button type="button" class="pt-h" data-mkgo="moneda">Dólar</button>${bell}</div>
+    <div class="pt-kvs">${kv('Compra',C,'c')}${kv('Venta',S,'v')}</div>
+    ${tChart([{n:'Compra',c:'var(--pt-compra)',p:f.c.filter(p=>p.d>=d)},{n:'Venta',c:'var(--ink)',p:f.v.filter(p=>p.d>=d)}],'mkPt',v=>v.toFixed(2))}
+    <p class="pt-n">Últimos 3 meses. ▲▼ frente al ${esc(fD(S.prev.d))}. Venta: ${esc(pct(S.mon?S.mon.rel:0))} en un mes${S.year?' y '+esc(pct(S.year.rel))+' en un año':''}. Tasa de referencia del BCRD al ${esc(fD(S.last.d))}.</p></section>`;
 }
+const ptDif=x=>{const r=Math.round(x*100)/100;return r?Math.abs(r).toFixed(2)+' pp '+(r>0?'sobre':'bajo')+' el promedio':'igual al promedio'};
 function ptDepositos(){
   const D=entData('plazo','DOP'),L=D.main.filter(r=>!r.en_revision).slice(0,5);if(L.length<2)return '';
-  return `<section class="pt-box"><button type="button" class="pt-h" data-mkgo="tz:dep">Quién paga más por depósitos a plazo</button>
-    <ol class="pt-r">${L.map(r=>`<li><button type="button" data-mkent="${esc(r.serie)}">${inst(r.nombre,1,sbTipo(r.subtipo))}<span>${esc(r.nombre)}</span><b class="num">${r.tasa.toFixed(2)} %</b></button></li>`).join('')}</ol>
+  return `<section class="pt-box pt-dep"><button type="button" class="pt-h" data-mkgo="tz:dep">Quién paga más por depósitos a plazo</button>
+    <ol class="pt-r">${L.map(r=>`<li><button type="button" data-mkent="${esc(r.serie)}">${inst(r.nombre,1,sbTipo(r.subtipo))}<span>${esc(r.nombre)}<small class="num">${esc(ptDif(r.tasa-D.prom))}</small></span><b class="num">${r.tasa.toFixed(2)} %</b></button></li>`).join('')}</ol>
     <p class="pt-n">Promedio en pesos de cada entidad en ${esc(fM(D.f))}; no es una oferta. Promedio del sistema: ${D.prom.toFixed(2)} %. Solo entidades con 1 % o más del saldo. Fuente: Superintendencia de Bancos.</p></section>`;
 }
 function ptNotas(){
   const c=convVigente(),N=mkt.notas||[],h=t=>`<button type="button" class="pt-h" data-mkgo="tz:notas">${t}</button>`;
-  const li=(isin,v,s)=>{const t=`<span>Vence el ${esc(fD(v))}</span><b class="num">${esc(s)}</b>`;return `<li>${N.some(n=>n.isin===isin)?`<button type="button" data-nota="${esc(isin)}">${t}</button>`:`<span class="pt-ri">${t}</span>`}</li>`};
+  const li=(isin,v,s,x)=>{const t=`<span>Vence el ${esc(fD(v))}${x?`<small class="num">${esc(x)}</small>`:''}</span><b class="num">${esc(s)}</b>`;return `<li>${N.some(n=>n.isin===isin)?`<button type="button" data-nota="${esc(isin)}">${t}</button>`:`<span class="pt-ri">${t}</span>`}</li>`};
   if(c)return `<section class="pt-box">${h('Próxima subasta de Notas')}<ul class="pt-r">${c.emisiones.map(e=>li(e.isin,e.vencimiento,e.cupon.toFixed(2)+' %')).join('')}</ul>
     <p class="pt-n">${esc(fD(c.fecha_subasta))}. Se muestra el cupón de cada Nota. Fuente: Banco Central.</p></section>`;
   const u=N.map(n=>n.ultima_adjudicacion).filter(Boolean).sort().at(-1),A=N.filter(n=>n.ultima_adjudicacion===u&&n.ultimo_rendimiento!=null&&!n.ultimo_en_revision);if(!u||!A.length)return '';
-  return `<section class="pt-box">${h('Última subasta de Notas')}<ul class="pt-r">${A.map(n=>li(n.isin,n.vencimiento,(+n.ultimo_rendimiento*100).toFixed(2)+' %')).join('')}</ul>
-    <p class="pt-n">Rendimiento promedio adjudicado el ${esc(fD(u))}. Fuente: Banco Central.</p></section>`;
+  return `<section class="pt-box">${h('Última subasta de Notas')}<ul class="pt-r">${A.map(n=>li(n.isin,n.vencimiento,(+n.ultimo_rendimiento*100).toFixed(2)+' %',`Cupón ${(+n.cupon*100).toFixed(2)} %${+n.ultimo_adjudicado?` · RD$${Math.round(n.ultimo_adjudicado/1e6).toLocaleString('en-US')} millones`:''}`)).join('')}</ul>
+    <p class="pt-n">Rendimiento promedio y monto adjudicados el ${esc(fD(u))}. Fuente: Banco Central.</p></section>`;
 }
-function portadaHTML(){
-  const P=ptNoticias(mkt.news||[]),datos=ptDolar()+ptDepositos()+ptNotas();
-  const lin=n=>`<li><button type="button" class="pt-t" data-mknw="${esc(n.id)}"><b>${esc(n.titulo)}</b>${ptMeta(n)}</button></li>`;
+function portadaHTML(bell){
+  const P=ptNoticias(mkt.news||[]),datos=ptDolar(bell)+ptDepositos()+ptNotas();
+  const lin=n=>`<li><button type="button" class="pt-t" data-mknw="${esc(n.id)}"><b>${ptTit(n)}</b>${ptMeta(n)}</button></li>`;
   return `<div class="pt${P?'':' sin-nw'}">
-    ${P?`<section class="pt-lead" aria-label="Noticia principal"><button type="button" class="pt-lb" data-mknw="${esc(P.lead.id)}">${ntImg(P.lead,'big')}<span class="pt-lt"><b>${esc(P.lead.titulo)}</b>${ptMeta(P.lead)}</span></button>
-      ${P.sub.length?`<ul class="pt-sub">${P.sub.map(n=>`<li><button type="button" class="pt-t" data-mknw="${esc(n.id)}"><b>${esc(n.titulo)}</b></button></li>`).join('')}</ul>`:''}</section>
-    <section class="pt-rec"><button type="button" class="pt-h" data-mks="noticias">Lo más reciente</button><ul>${P.rec.map(lin).join('')}</ul></section>`:''}
     ${datos?`<aside class="pt-datos" aria-label="Datos del mercado">${datos}</aside>`:''}
-    ${P&&P.temas.length?`<div class="pt-temas">${P.temas.map(([t,L])=>`<section><h2 class="pt-h">${esc(t)}</h2><button type="button" class="pt-t pt-f" data-mknw="${esc(L[0].id)}">${ntImg(L[0])}<b>${esc(L[0].titulo)}</b>${ptMeta(L[0])}</button>${L.length>1?`<ul>${L.slice(1).map(lin).join('')}</ul>`:''}</section>`).join('')}</div>`:''}
-  </div>${P?`<p class="mk2-src-l">Noticias y fotos: <a href="https://www.bancentral.gov.do/a/d/2686-noticias" target="_blank" rel="noopener">Banco Central, sala de prensa</a>. Las portadas de color son de Caoba, y los temas se asignan por palabras clave.</p>`:''}`;
+    ${P?`<section class="pt-lead" aria-label="Noticia principal"><button type="button" class="pt-lb" data-mknw="${esc(P.lead.id)}">${ntImg(P.lead,'big')}<span class="pt-lt"><b>${ptTit(P.lead)}</b>${ptMeta(P.lead)}</span></button>
+      ${P.sub.length?`<ul class="pt-sub">${P.sub.map(n=>`<li><button type="button" class="pt-t" data-mknw="${esc(n.id)}"><b>${ptTit(n)}</b>${ptMeta(n)}</button></li>`).join('')}</ul>`:''}</section>
+    <section class="pt-rec"><button type="button" class="pt-h" data-mks="noticias">Más noticias</button><ul>${P.rec.map(lin).join('')}</ul></section>`:''}
+    ${P&&P.temas.length?`<div class="pt-temas">${P.temas.map(([t,L])=>`<section><h2 class="pt-h">${esc(t)}</h2><button type="button" class="pt-t pt-f" data-mknw="${esc(L[0].id)}">${ntImg(L[0])}<span><b>${ptTit(L[0])}</b>${ptMeta(L[0])}</span></button>${L.length>1?`<ul>${L.slice(1).map(lin).join('')}</ul>`:''}</section>`).join('')}</div>`:''}
+  </div>${P?`<p class="mk2-src-l">Noticias y fotos: <a href="https://www.bancentral.gov.do/a/d/2686-noticias" target="_blank" rel="noopener">Banco Central, sala de prensa</a>. Las portadas de color son de Caoba, y los temas se asignan por palabras clave.</p>`:''}`.replace(/(\d) %/g,'$1\u00a0%');
 }
 /* Mientras llegan los datos por primera vez se ve la forma de la página, no un espacio vacío */
 const ptCarga=()=>`<div class="pt-sk" aria-hidden="true"><div class="pt-sk-c">${'<i></i>'.repeat(6)}</div><div class="pt-sk-g"><i></i><i></i><i></i></div></div><p class="hint center" role="status">Cargando datos del mercado…</p>`;
@@ -8272,6 +8346,9 @@ async function admSupport(){
    El aviso aparece una sola vez por versión (se recuerda en el teléfono y en la cuenta).
    Quien abre Caoba por primera vez no lo ve: para esa persona todo es nuevo. */
 const CHANGELOG=[
+  {v:'3.4',fecha:'29 de diciembre de 2026',titulo:'Una portada con más color y los datos primero',
+   nuevo:['El dólar, las entidades que más pagan por depósitos y la subasta de Notas suben al inicio de la portada.'],
+   mejoras:['Franja azul arriba con el menú y los indicadores.','Cada tasa de depósito dice cuánto está sobre el promedio del sistema.','Titulares más directos: empiezan por la noticia.'],arreglos:[]},
   {v:'3.3',fecha:'29 de diciembre de 2026',titulo:'Una portada para el mercado dominicano',
    nuevo:['Caoba abre en una portada: cinta de indicadores, noticia principal, lo más reciente, noticias por tema, dólar, tasas de depósitos y subastas de Notas.'],
    mejoras:['Portada, Noticias, Moneda y Tasas e inversiones quedan en una misma fila arriba.','Cada dato sigue mostrando su fuente y su fecha.'],arreglos:[]},
@@ -8504,7 +8581,7 @@ setInterval(()=>{if(sbUser&&document.visibilityState==='visible')pullIfNewer()},
 </script>
 
 <script>
-window.CAOBA_BUILD='5131cfaf';
+window.CAOBA_BUILD='234846ad';
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&window.__swUpdated)window.__swUpdated()});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>
