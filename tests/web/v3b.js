@@ -46,6 +46,6 @@ await p.fill('#supB','El gráfico de gastos no muestra la categoría Transporte.
 ok(SUP.length===1&&SUP[0].kind==='error'&&SUP[0].tech&&SUP[0].tech.p==='web'&&!/@/.test(SUP[0].contact||''),'mensaje de soporte enviado con tipo y datos técnicos');ok(/Mensaje enviado/.test(await p.textContent('.sheet')),'confirmación sin prometer plazos');await p.click('#supOk');
 // Novedades
 await p.click('#setBtn');await p.click('#aNov');ok(/Versión 3\.1/.test(await p.textContent('.sheet'))&&/Versión 2\.0/.test(await p.textContent('.sheet')),'historial de actualizaciones');await p.keyboard.press('Escape');
-await p.evaluate(()=>localStorage.setItem('alcancia.v1.novedad','2.0'));await p.reload();await p.waitForTimeout(3600);ok(/Versión 3\.2/.test(await p.textContent('.sheet')||''),'aviso de la versión nueva al entrar');await p.click('#novOk');
+await p.evaluate(()=>localStorage.setItem('alcancia.v1.novedad','2.0'));await p.reload();await p.waitForTimeout(3600);ok(/Versión 3\.3/.test(await p.textContent('.sheet')||''),'aviso de la versión nueva al entrar');await p.click('#novOk');
 await p.reload();await p.waitForTimeout(3600);ok(!(await p.$('#novOk')),'el aviso aparece una sola vez por versión');
 console.log(E.length?'ERRORES:\n'+E.join('\n'):'sin errores de página');await b.close()})();

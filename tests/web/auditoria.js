@@ -9,7 +9,7 @@ const DIR=OUT+'/auditoria';fs.mkdirSync(DIR,{recursive:true});
 for(const skin of SKINS)for(const theme of ['light','dark']){const mal=[];
   for(const w of ANCHOS){
     const c=await b.newContext({viewport:{width:w,height:w<700?844:900},colorScheme:theme});await sinAviso(c);
-    await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.2')}catch(e){}});
+    await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3')}catch(e){}});
     await route(c);const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
     await p.goto(BASE);await p.waitForTimeout(300);await p.evaluate(()=>document.getElementById('splash')?.remove());
     await p.click('#wDemo');await p.waitForTimeout(200);
@@ -18,7 +18,7 @@ for(const skin of SKINS)for(const theme of ['light','dark']){const mal=[];
     const ancho=async v=>{if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))mal.push(w+' '+v)};
     await ancho('resumen');const tag=`${skin}/${theme}/${w}`;
     if(w===390||w===1440)await p.screenshot({path:`${DIR}/${skin}_${theme}_${w}_resumen.png`});
-    await p.click('[data-tab="mercado"]').catch(()=>p.evaluate(()=>{setView('mercado');render()}));await p.waitForSelector('.mk2-inds',{timeout:8000});await ancho('mercado');
+    await p.click('[data-tab="mercado"]').catch(()=>p.evaluate(()=>{setView('mercado');render()}));await p.waitForSelector('.pt-cinta',{timeout:8000});await ancho('portada');await p.click('[data-mks="moneda"]');await p.waitForTimeout(300);await ancho('mercado');
     if(w===390||w===1440)await p.screenshot({path:`${DIR}/${skin}_${theme}_${w}_mercado.png`});
     await p.click('[data-mks="inversion"]');await p.waitForTimeout(300);await ancho('tasas');
     const chico=await p.evaluate(()=>[...document.querySelectorAll('.mk2 *')].filter(e=>e.offsetParent&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&parseFloat(getComputedStyle(e).fontSize)<12).length);

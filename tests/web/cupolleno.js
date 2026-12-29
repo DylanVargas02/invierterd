@@ -8,7 +8,7 @@ const ok=(c,m)=>console.log((c?'PASS ':'FAIL ')+m);
   const corrida=async conMercado=>{
     const c=await b.newContext({viewport:{width:390,height:844}});await sinAviso(c);
     await c.route(/fonts\.googleapis|fonts\.gstatic|cdn\.jsdelivr|api\.github|supabase\.co/,r=>r.abort());
-    await c.addInitScript(()=>{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.2')});
+    await c.addInitScript(()=>{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3')});
     const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
     await p.goto(BASE+'index.html');await p.waitForTimeout(2500);
     const r=await p.evaluate(conMercado=>{

@@ -5,14 +5,14 @@ const {chromium}=require('playwright');const {route,D}=require('./mkmock.js');
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 const AHORA=new Date('2026-12-02T21:17:00Z');
 const SALUD={bcrd_tipo_cambio:{ultima_novedad:'2026-12-02T16:05:00Z'},bcrd_notas:{ultima_novedad:'2026-12-02T12:00:00Z'},sb_simbad:{ultima_novedad:'2026-12-02T14:00:00Z'},bcrd_tpm:{ultima_novedad:'2026-11-30T12:00:00Z'}};
-const init=()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.2');localStorage.removeItem('alcancia.v1.mkt')}catch(e){}};
+const init=()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3');localStorage.removeItem('alcancia.v1.mkt')}catch(e){}};
 async function abrir(b,o){
   const c=await b.newContext({viewport:{width:o.w,height:o.h||844},reducedMotion:o.rm?'reduce':'no-preference',colorScheme:o.dark?'dark':'light'});
   await c.addInitScript(init);await route(c,o.salud===undefined?SALUD:o.salud);if(o.sinFotos)await c.route(/bcrdgdcprod/,r=>r.fulfill({status:404,body:''}));
   const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
   if(o.reloj!==false)await p.clock.setFixedTime(AHORA);
   await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
-  await p.click('#wMkt');await p.waitForSelector('.mk2-inds',{timeout:8000});await p.waitForTimeout(300);
+  await p.click('#wMkt');await p.waitForSelector('.pt-cinta',{timeout:8000});await p.click('[data-mks="moneda"]');await p.waitForTimeout(200);await p.waitForTimeout(300);
   return {c,p,E};
 }
 const pos=p=>p.$eval('.hv',e=>e.querySelector('.hv-top b').textContent+' '+e.querySelector('.hv-pos').textContent).catch(()=>null);

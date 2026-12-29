@@ -12,7 +12,7 @@ const usado=(cov,css)=>{let tot=0,us=0;for(const e of cov){if(css){tot+=e.text.l
     const ctx=await b.newContext({viewport:{width:390,height:844}});
     await ctx.route(/fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|api\.github\.com/,r=>r.abort());await mock.route(ctx);
     const st=JSON.stringify(estado(1000));
-    await ctx.addInitScript(([st])=>{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');localStorage.clear();localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.2');sessionStorage.setItem('alcancia.v1.ses','1');localStorage.setItem('alcancia.v1.view','resumen');localStorage.setItem('alcancia.v1',st)},[st]);
+    await ctx.addInitScript(([st])=>{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');localStorage.clear();localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3');sessionStorage.setItem('alcancia.v1.ses','1');localStorage.setItem('alcancia.v1.view','resumen');localStorage.setItem('alcancia.v1',st)},[st]);
     const p=await ctx.newPage();await p.coverage.startJSCoverage({reportAnonymousScripts:true});await p.coverage.startCSSCoverage();
     await p.goto(BASE+'index.html');await p.waitForTimeout(5000);
     if(fase==='cinco_pestanas')for(const t of ['movimientos','cuentas','inversion','mercado','resumen']){await p.evaluate(t=>document.querySelector(`[data-tab="${t}"]`).click(),t);await p.waitForTimeout(t==='mercado'?2500:600)}

@@ -8,7 +8,7 @@ const APP=`window.capacitorApp={App:{addListener:(e,f)=>{window.__L[e]=f},getLau
 const PREF=`window.capacitorPreferences={Preferences:{set:async()=>{},get:async()=>({value:null})}};`;
 (async()=>{const b=await chromium.launch();
 const c=await b.newContext({viewport:{width:390,height:844}});await require('./lib.js').sinAviso(c);
-await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.2')}catch(e){}});
+await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3')}catch(e){}});
 await c.route(/vendor\/capacitor\.js/,r=>r.fulfill({contentType:'text/javascript',body:CAP}));
 await c.route(/vendor\/cap-app\.js/,r=>r.fulfill({contentType:'text/javascript',body:APP}));
 await c.route(/vendor\/cap-preferences\.js/,r=>r.fulfill({contentType:'text/javascript',body:PREF}));

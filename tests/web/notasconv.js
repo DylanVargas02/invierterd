@@ -6,13 +6,13 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 // Copia fija de la convocatoria del 9 dic 2026 (el archivo publicado lo reescribe el actualizador con cada subasta)
 const CONV=JSON.parse(fs.readFileSync(path.join(__dirname,'datos','notas_convocatoria_9dic.json'),'utf8'));
 if(CONV.fecha_subasta!=='2026-12-09')throw new Error('Esta prueba usa la convocatoria del 9 dic 2026');
-const init=()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.2');localStorage.removeItem('alcancia.v1.mkt')}catch(e){}};
+const init=()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3');localStorage.removeItem('alcancia.v1.mkt')}catch(e){}};
 async function abrir(b,w,ahora,conv){
   const c=await b.newContext({viewport:{width:w,height:844},serviceWorkers:'block'});await c.addInitScript(init);await route(c,{});
   await c.route(/raw\.githubusercontent\.com\/.*notas_convocatoria\.json/,r=>r.fulfill(conv?{contentType:'application/json',body:JSON.stringify(conv)}:{status:404,body:'{}'}));
   const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));await p.clock.setFixedTime(new Date(ahora));
   await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
-  await p.click('#wMkt');await p.waitForSelector('.mk2-inds',{timeout:8000});await p.waitForTimeout(300);
+  await p.click('#wMkt');await p.waitForSelector('.pt-cinta',{timeout:8000});await p.click('[data-mks="moneda"]');await p.waitForTimeout(200);await p.waitForTimeout(300);
   return {c,p,E};
 }
 const aNotas=async p=>{await p.click('[data-mks="inversion"]');await p.waitForTimeout(300);await p.click('[data-tz="notas"]');await p.waitForTimeout(300)};

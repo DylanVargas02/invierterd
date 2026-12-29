@@ -6,8 +6,9 @@
 const MKF={c:'bcrd.usd_dop.compra.diaria',v:'bcrd.usd_dop.venta.diaria',cm:'bcrd.usd_dop.compra.prom_mensual',vm:'bcrd.usd_dop.venta.prom_mensual'};
 const MKM={tpm:'bcrd.tpm',ipc:'bcrd.ipc.var_interanual',ipcm:'bcrd.ipc.var_mensual',ipca:'bcrd.ipc.var_acumulada',sub:'bcrd.ipc_sub.var_interanual'};
 const MK_SRC={bcrd:'https://www.bancentral.gov.do/SectorExterno/HistoricoTasas',precios:'https://www.bancentral.gov.do/a/d/2534-precios',monetario:'https://www.bancentral.gov.do/a/d/2536-sector-monetario-y-financiero',notas:'https://www.bancentral.gov.do/a/d/2711-notas-del-banco-central',simv:'https://datos.gob.do/dataset/variacion-del-valor-cuota-de-los-instrumentos-de-renta-variable'};
-let mk={seg:'moneda',inv:'banca',per:'1a',fcur:'',ftipo:'',fsort:'v12',fact:1,tb:'pasiva_dop',ep:'consumo',em:'DOP',nt:'',ntn:30,fa:'DOP',fas:'r365'};
+let mk={seg:'portada',inv:'banca',per:'1a',fcur:'',ftipo:'',fsort:'v12',fact:1,tb:'pasiva_dop',ep:'consumo',em:'DOP',nt:'',ntn:30,fa:'DOP',fas:'r365'};
 try{Object.assign(mk,JSON.parse(localStorage.getItem(KEY+'.mk2')||'{}'))}catch(e){}
+if(!esRecarga)mk.seg='portada';   /* al abrir la app, siempre la portada; al recargar, la sección en la que se estaba */
 const mkKeep=()=>{try{localStorage.setItem(KEY+'.mk2',JSON.stringify(mk))}catch(e){}};
 /* Salud de cada fuente (cuándo llegó el último dato nuevo), publicada por el actualizador en el repositorio */
 const MK_SALUD='https://raw.githubusercontent.com/DylanVargas02/invierterd/main/mercado/datos/estado.json';
@@ -433,20 +434,21 @@ async function openFondo(code){
 }
 /* ---------- Vista ---------- */
 function vMercado(){
-  if(!['noticias','moneda','inversion'].includes(mk.seg))mk.seg='moneda';
+  if(!['portada','noticias','moneda','inversion'].includes(mk.seg))mk.seg='portada';
   loadMkt();
-  const seg=`<div class="seg seg-top mk-types" role="group" aria-label="Sección">${[['noticias','Noticias'],['moneda','Moneda'],['inversion','Tasas e inversiones']].map(([k,l])=>`<button type="button" data-mks="${k}" aria-pressed="${mk.seg===k}">${l}</button>`).join('')}</div>`;
+  const pt=mk.seg==='portada',seg=`<div class="mk-nav mk-types" role="group" aria-label="Sección del Mercado">${[['portada','Portada'],['noticias','Noticias'],['moneda','Moneda'],['inversion','Tasas e inversiones']].map(([k,l])=>`<button type="button" data-mks="${k}" aria-pressed="${mk.seg===k}">${l}</button>`).join('')}</div>`;
   let body;
-  if(!mkt.fx&&!mkt.err)body='<p class="hint center" style="margin:28px 0">Cargando datos del mercado…</p>';
+  if(!mkt.fx&&!mkt.err)body=ptCarga();
   else if(!mkt.fx)body=`<p class="mk-note warn" role="status">${esc(mkt.err)}</p><button type="button" class="btn ghost" id="mkRe">Reintentar</button>`;
+  else if(pt)body=portadaHTML();
   else if(mk.seg==='moneda')body=monedaHTML();
   else if(mk.seg==='noticias')body=noticiasHTML();
   else body=tasasHTML();
   const nAl=mkAlertNuevas(),tAl=(S.alertasMk||[]).length;
   const bell=`<button type="button" class="mk2-bell" id="mkAl" aria-label="Alertas de mercado${nAl?', '+nAl+' nuevas':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>${nAl?`<b>${nAl}</b>`:''}<span>${tAl?'Alertas':'Crear alerta'}</span></button>`;
-  $('#view').innerHTML=`<div class="mk2">${mkt.fx?historiasHTML():''}${mkIndHTML()}<div class="mk2-bar">${mkStatusHTML()}${mkt.fx?bell:''}</div>${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${seg}${body}</div>${promoHTML('mercado')}`;
-  document.querySelectorAll('[data-mks]').forEach(b=>b.onclick=()=>{mk.seg=b.dataset.mks;mkKeep();render();track('mercado_'+mk.seg)});
-  document.querySelectorAll('[data-mkgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.mkgo;if(g==='banca'){mk.seg='inversion';mk.tz='dep';mk.tzOpen=1}else mk.seg='moneda';mkKeep();render();if(g==='banca'){const c=$('.tz-ctx');if(c)c.scrollIntoView({block:'start'})}else scrollTo(0,0)});
+  $('#view').innerHTML=`<div class="mk2${pt?' es-portada':''}">${seg}${mkt.fx?historiasHTML():''}${pt?ptCinta():mkIndHTML()}<div class="mk2-bar">${mkStatusHTML()}${mkt.fx?bell:''}</div>${mkt.err&&mkt.fx?`<p class="mk-note warn">${esc(mkt.err)}</p>`:''}${body}</div>${promoHTML('mercado')}`;
+  document.querySelectorAll('[data-mks]').forEach(b=>b.onclick=()=>{mk.seg=b.dataset.mks;mkKeep();render();scrollTo(0,0);track('mercado_'+mk.seg)});
+  document.querySelectorAll('[data-mkgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.mkgo;if(g==='banca'){mk.seg='inversion';mk.tz='dep';mk.tzOpen=1}else if(g.startsWith('tz:')){mk.seg='inversion';mk.tz=g.slice(3)}else mk.seg='moneda';mkKeep();render();if(g==='banca'){const c=$('.tz-ctx');if(c)c.scrollIntoView({block:'start'})}else scrollTo(0,0)});
   const keep=f=>{mkKeep();const y=scrollY;render();scrollTo(0,y)};
   const re=$('#mkRe');if(re)re.onclick=()=>{re.disabled=true;re.textContent='Cargando…';loadMkt(true)};
   const al=$('#mkAl');if(al)al.onclick=()=>openAlertas();
@@ -468,7 +470,7 @@ function vMercado(){
   document.querySelectorAll('[data-nota]').forEach(b=>b.onclick=()=>openNota(b.dataset.nota));
   document.querySelectorAll('[data-fondo]').forEach(b=>b.onclick=()=>openFondo(b.dataset.fondo));
   document.querySelectorAll('[data-mkr]').forEach(b=>b.onclick=()=>{mkr.prod=b.dataset.mkr;render()});
-  bindT('mkFx');bindT('mkIpc');bindT('mkTb');bindT('mkPen');if(mk.seg==='inversion'&&mkt.fx)tzBind();
+  bindT('mkFx');bindT('mkPt');bindT('mkIpc');bindT('mkTb');bindT('mkPen');if(mk.seg==='inversion'&&mkt.fx)tzBind();
 }
 /* Al volver a la pestaña o a la app con el Mercado abierto, se revisa si hay datos nuevos (respeta la vida de la copia local) */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&view==='mercado')loadMkt()});

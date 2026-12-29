@@ -103,7 +103,7 @@ S.home=S.home||{on:false,partner:'',adj:0};
 if(S.onboarded&&!S.example&&!S.alta)S.alta=Date.now();
 function save(){S._upd=Date.now();persistLocal();schedulePush()}
 /* Al abrir la app siempre se entra por la información financiera; si solo se recargó la página (por ejemplo, al actualizarse), se conserva la sección */
-let view=INICIO; try{if(sessionStorage.getItem(KEY+'.ses'))view=localStorage.getItem(KEY+'.view')||INICIO;sessionStorage.setItem(KEY+'.ses','1')}catch(e){}
+let view=INICIO,esRecarga=false; try{esRecarga=!!sessionStorage.getItem(KEY+'.ses');if(esRecarga)view=localStorage.getItem(KEY+'.view')||INICIO;sessionStorage.setItem(KEY+'.ses','1')}catch(e){}
 let movSeg='gastos', cuSeg='cuentas';
 /* Vistas anteriores a la navegación de 5 pestañas: se llevan a su nuevo lugar */
 const VIEW_ALIAS={ingresos:['movimientos','ingresos'],gastos:['movimientos','gastos'],ahorros:['inversion'],prestamos:['cuentas','credito']};
