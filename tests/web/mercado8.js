@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const {route,D}=require('./mkmock.js');
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 const AHORA=new Date('2026-12-02T21:17:00Z');
 const SALUD={bcrd_tipo_cambio:{ultima_novedad:'2026-12-02T16:05:00Z'},bcrd_notas:{ultima_novedad:'2026-12-02T12:00:00Z'},sb_simbad:{ultima_novedad:'2026-12-02T14:00:00Z'},bcrd_tpm:{ultima_novedad:'2026-11-30T12:00:00Z'}};
-const init=()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0');localStorage.removeItem('alcancia.v1.mkt')}catch(e){}};
+const init=()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1');localStorage.removeItem('alcancia.v1.mkt')}catch(e){}};
 async function abrir(b,o){
   const c=await b.newContext({viewport:{width:o.w,height:o.h||844},reducedMotion:o.rm?'reduce':'no-preference',colorScheme:o.dark?'dark':'light'});
   await c.addInitScript(init);await route(c,o.salud===undefined?SALUD:o.salud);if(o.sinFotos)await c.route(/bcrdgdcprod/,r=>r.fulfill({status:404,body:''}));

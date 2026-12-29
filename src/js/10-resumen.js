@@ -42,7 +42,7 @@ function holdGroup(g){
 /* ---- Lista única de gastos e ingresos con filtros ---- */
 let movF={per:'d30',type:'all',ent:'',cat:'',cur:'',from:'',to:'',lim:6};
 const NAT={fijo:'Fijo',variable:'Variable',extra:'Extraordinario'};
-const APP_VER='3.0 beta';
+const APP_VER='3.1 beta';
 function movRange(){const n=new Date(),sod=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),end=sod+DAY-1;
   if(movF.per==='m3')return [new Date(n.getFullYear(),n.getMonth()-3,n.getDate()).getTime(),end];
   if(movF.per==='y1')return [new Date(n.getFullYear()-1,n.getMonth(),n.getDate()).getTime(),end];
@@ -108,7 +108,7 @@ function vResumen(){
   ];
   const full=groups.filter(g=>g.items.length),miss=groups.filter(g=>!g.items.length);
   $('#view').innerHTML=`<div class="res-g"><div class="col-a">
-    ${S.onboarded||S.example?'':`<button class="onb-cta" id="goOnb"><span><b>Empieza tu organización financiera</b><small>Tu nombre y listo.</small></span><span aria-hidden="true">›</span></button>`}
+    ${S.onboarded||S.example?'':`<button class="onb-cta" id="goOnb"><span><b>Registra tus finanzas</b><small>Tu nombre y listo.</small></span><span aria-hidden="true">›</span></button>`}
     <div class="qa" role="group" aria-label="Registrar">
       <button type="button" class="qa-b inc" id="qaInc"><span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Ingreso</button>
       <button type="button" class="qa-b exp" id="qaExp"><span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>Gasto</button>

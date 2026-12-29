@@ -37,7 +37,7 @@ const volver=p=>p.evaluate(()=>document.dispatchEvent(new Event('visibilitychang
 const cerrarHoja=async p=>{if(await p.$('#scrim')){await p.mouse.click(195,20);await wait(400)}};
 async function onboard(p,nm){await p.click('#wStart');await p.fill('#oName',nm);await p.fill('#qsAmt','95,000');await p.click('#oNext');await wait(800);await p.evaluate(()=>{document.querySelector('#layer').innerHTML=''})}
 async function login(p,email,how){await p.click(how==='onb'?'#wLogin':'#accBtn');if(how!=='onb')await p.click('#meLogin');await p.fill('#aEmail',email);await p.click('#f [type=submit]');await p.waitForSelector('.otp-b');await p.fill('.otp-b >> nth=0','12345678');await wait(1500)}
-async function gasto(p,desc,amt){await cerrarHoja(p);await p.click('#qaExp');await p.fill('#eAmt',String(amt));await p.fill('#eDesc',desc);await p.click('#layer [type=submit]');await wait(300);await cerrarHoja(p)}
+async function gasto(p,desc,amt){await cerrarHoja(p);await p.click('[data-tab="resumen"]');await p.click('#qaExp');await p.fill('#eAmt',String(amt));await p.fill('#eDesc',desc);await p.click('#layer [type=submit]');await wait(300);await cerrarHoja(p)}
 /* Saldo de la cuenta principal = saldo inicial (95 000) − gastos pagados con ella. Debe cumplirse en cada dispositivo y en la nube. */
 const cuadra=d=>{const a=(d.savings||[]).find(x=>x.name==='Cuenta principal');if(!a)return false;const g=(d.expenses||[]).filter(e=>e.via==='a:'+a.id).reduce((t,e)=>t+e.amt,0);return Math.abs(a.principal-(95000-g))<1e-6};
 (async()=>{const b=await chromium.launch();

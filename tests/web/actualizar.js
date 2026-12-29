@@ -2,7 +2,7 @@
 const {BASE,BASE_WWW,sinAviso}=require('./lib.js');
 const {chromium}=require('playwright');
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
-const init=()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0')}catch(e){}};
+const init=()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1')}catch(e){}};
 const marca=p=>p.evaluate(()=>{window.__sinRecargar=1});
 const sigue=p=>p.evaluate(()=>window.__sinRecargar===1).catch(()=>false);
 (async()=>{const b=await chromium.launch();
@@ -32,7 +32,7 @@ const sigue=p=>p.evaluate(()=>window.__sinRecargar===1).catch(()=>false);
   const p=await c.newPage();
   await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
   await p.click('#wDemo').catch(()=>{});await p.waitForTimeout(600);await p.evaluate(()=>{document.querySelector('#layer').innerHTML='';document.getElementById('tour')?.remove()});
-  await p.click('#qaExp');await p.waitForSelector('#eAmt');await p.focus('#eAmt');await p.keyboard.type('250');await marca(p);
+  await p.click('[data-tab="resumen"]');await p.click('#qaExp');await p.waitForSelector('#eAmt');await p.focus('#eAmt');await p.keyboard.type('250');await marca(p);
   nueva=true;await p.evaluate(()=>window.dispatchEvent(new Event('online')));await p.waitForTimeout(800);
   ok(await sigue(p)&&(await p.inputValue('#eAmt'))==='250','con un formulario abierto no recarga ni borra lo escrito');
   ok(/versión nueva de Caoba/.test(await p.textContent('.toast').catch(()=>'')),'avisa «Hay una versión nueva de Caoba» con «Actualizar»');

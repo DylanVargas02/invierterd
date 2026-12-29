@@ -8,12 +8,14 @@ const CATS={
   salud:{n:'Salud',c:'#EC4F7E',a:'Sa'}, ocio:{n:'Ocio',c:'#DDA700',a:'Oc'},
   educacion:{n:'Educación',c:'#22A35A',a:'Ed'}, otros:{n:'Otros',c:'#7E8C88',a:'Ot'}
 };
+/* El Mercado va primero y es la pantalla de entrada: Caoba da seguimiento a información financiera (decisión de Dylan, 29 dic 2026) */
+const INICIO='mercado';
 const TABS=[
+  {id:'mercado',n:'Mercado',c:'var(--market)',s:'var(--market-soft)',i:'<path d="M7 3v18M17 3v18"/><rect x="5" y="7" width="4" height="8" rx="1"/><rect x="15" y="9" width="4" height="7" rx="1"/>'},
   {id:'resumen',n:'Resumen',c:'var(--brand)',s:'var(--brand-soft)',i:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'},
   {id:'movimientos',n:'Movimientos',c:'var(--spend)',s:'var(--spend-soft)',i:'<path d="M7 4v14M3.5 14.5L7 18l3.5-3.5"/><path d="M17 20V6M13.5 9.5L17 6l3.5 3.5"/>'},
   {id:'cuentas',n:'Cuentas',c:'var(--brand)',s:'var(--brand-soft)',i:'<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/>'},
-  {id:'inversion',n:'Inversión',c:'var(--grow)',s:'var(--grow-soft)',i:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'},
-  {id:'mercado',n:'Mercado',c:'var(--market)',s:'var(--market-soft)',i:'<path d="M7 3v18M17 3v18"/><rect x="5" y="7" width="4" height="8" rx="1"/><rect x="15" y="9" width="4" height="7" rx="1"/>'}
+  {id:'inversion',n:'Inversión',c:'var(--grow)',s:'var(--grow-soft)',i:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'}
 ];
 
 const PROVINCIAS=['Azua','Bahoruco','Barahona','Dajabón','Distrito Nacional','Duarte','El Seibo','Elías Piña','Espaillat','Hato Mayor','Hermanas Mirabal','Independencia','La Altagracia','La Romana','La Vega','María Trinidad Sánchez','Monseñor Nouel','Monte Cristi','Monte Plata','Pedernales','Peravia','Puerto Plata','Samaná','San Cristóbal','San José de Ocoa','San Juan','San Pedro de Macorís','Sánchez Ramírez','Santiago','Santiago Rodríguez','Santo Domingo','Valverde','Vivo fuera del país'];
@@ -94,11 +96,11 @@ if(!S.catBudget){S.catBudget={};if(S.budget>0)S.catBudget.otros=S.budget}
 S.home=S.home||{on:false,partner:'',adj:0};
 if(S.onboarded&&!S.example&&!S.alta)S.alta=Date.now();
 function save(){S._upd=Date.now();persistLocal();schedulePush()}
-let view='resumen'; try{view=localStorage.getItem(KEY+'.view')||'resumen'}catch(e){}
+let view=INICIO; try{view=localStorage.getItem(KEY+'.view')||INICIO}catch(e){}
 let movSeg='gastos', cuSeg='cuentas';
 /* Vistas anteriores a la navegación de 5 pestañas: se llevan a su nuevo lugar */
 const VIEW_ALIAS={ingresos:['movimientos','ingresos'],gastos:['movimientos','gastos'],ahorros:['inversion'],prestamos:['cuentas','credito']};
 if(VIEW_ALIAS[view]){const [v,sg]=VIEW_ALIAS[view];if(v==='movimientos')movSeg=sg;if(v==='cuentas')cuSeg=sg;view=v}
-if(!TABS.find(t=>t.id===view))view='resumen';
+if(!TABS.find(t=>t.id===view))view=INICIO;
 let savSeg='inst', monthOffset=0, loanType='Hipotecario', mktSeg='acciones', prodFilter='Certificado', newsFilter='Todo';
 

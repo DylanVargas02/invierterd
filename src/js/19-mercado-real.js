@@ -10,14 +10,16 @@ const MKR_ITYPE={banco:'Banco',asociacion:'Asociación de ahorros',puesto_bolsa:
 const SAV2MK={'Certificado':'certificado','Cuenta de ahorro':'cuenta_ahorro','Fondo de inversión':'fondo','Bono':'bono','Sell Buy Back (SBB)':'sbb','Mutuo':'mutuo'};
 let mkr={rows:null,at:0,err:'',loading:false,prod:''};
 try{const c=JSON.parse(localStorage.getItem(KEY+'.mkr')||'null');if(c&&Array.isArray(c.rows)){mkr.rows=c.rows;mkr.at=c.at}}catch(e){}
+let mkrFalla=0;   /* misma pausa que loadMkt (MK_ESPERA) después de una carga fallida */
 async function loadMarket(force){
   if(mkr.loading||(!force&&mkr.rows&&Date.now()-mkr.at<10*60e3))return;
+  if(!force&&Date.now()-mkrFalla<MK_ESPERA)return;
   if(!canCloud())return;mkr.loading=true;
   try{const r=await fetch(SUPABASE_URL+'/rest/v1/market_latest?select=*&order=observed_at.desc&limit=1000',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
     if(!r.ok)throw new Error('HTTP '+r.status);mkr.rows=await r.json();mkr.at=Date.now();mkr.err='';
     try{localStorage.setItem(KEY+'.mkr',JSON.stringify({rows:mkr.rows,at:mkr.at}))}catch(e){}
     widgetSync();
-  }catch(e){mkr.err=mkr.rows?'Sin conexión: mostrando los datos guardados el '+dtFmt.format(new Date(mkr.at))+'.':'No se pudieron cargar las tasas. Revisa tu conexión.'}
+  }catch(e){mkrFalla=Date.now();mkr.err=mkr.rows?'Sin conexión: mostrando los datos guardados el '+dtFmt.format(new Date(mkr.at))+'.':'No se pudieron cargar las tasas. Revisa tu conexión.'}
   mkr.loading=false;if(view==='mercado'&&mk.seg==='inversion'){const y=scrollY;render();scrollTo(0,y)}
 }
 const mkrTerm=d=>d==null?'Sin plazo':d===0?'A la vista':d%365===0?d/365+(d/365===1?' año':' años'):d%30===0?d/30+(d/30===1?' mes':' meses'):d+' días';

@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const {route}=require('./mkmock.js');cons
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();
 for(const [w,h] of [[390,844],[1440,900]]){
-const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block'});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0');localStorage.setItem('alcancia.v1.auth',JSON.stringify({user:{id:'u_admin',email:'admin@x.com'}}))}catch(e){}});
+const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block'});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1');localStorage.setItem('alcancia.v1.auth',JSON.stringify({user:{id:'u_admin',email:'admin@x.com'}}))}catch(e){}});
 await c.addInitScript(R=>{window.__calls=[];window.supabase={createClient(u,k,o){const sk=o.auth.storageKey,get=()=>JSON.parse(localStorage.getItem(sk)||'null');return{auth:{onAuthStateChange(f){setTimeout(()=>f('INITIAL_SESSION',get()),0);return{data:{subscription:{unsubscribe(){}}}}},async getSession(){return{data:{session:get()}}},async signOut(){return{error:null}}},
   from(){return{upsert:async()=>({error:null}),select(){return{eq(){return{maybeSingle:async()=>({data:null,error:null})}}}}}},
   rpc:async(n,a)=>{window.__calls.push([n,a]);return n==='is_admin'?{data:true,error:null}:n==='mkt_admin_resumen'?{data:R,error:null}:{data:true,error:null}}}}}},R);

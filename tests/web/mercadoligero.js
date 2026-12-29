@@ -8,7 +8,7 @@ const ok=(c,m)=>console.log((c?'PASS ':'FAIL ')+m);
     const c=await b.newContext({viewport:{width:390,height:844}});await sinAviso(c);
     await c.route(/fonts\.googleapis|fonts\.gstatic|cdn\.jsdelivr|api\.github/,r=>r.abort());await mock.route(c);
     if(estadoMod)await c.route(/rest\/v1\/mkt_estado/,r=>{const e=JSON.parse(JSON.stringify(mock.D.mkt_estado));e[0].ultima_consulta='2099-01-01T00:00:00Z';r.fulfill({contentType:'application/json',body:JSON.stringify(e)})});
-    await c.addInitScript(([prep])=>{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0');
+    await c.addInitScript(([prep])=>{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1');
       if(prep){const o=JSON.parse(prep);o.at=o._at||Date.now()-6*60e3;delete o._at;localStorage.setItem('alcancia.v1.mkt',JSON.stringify(o))}},[prep]);
     const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));const urls=[];p.on('request',q=>{if(/rest\/v1\/mkt_/.test(q.url()))urls.push(new URL(q.url()).pathname.split('/').pop())});
     await p.goto(BASE+'index.html');await p.waitForTimeout(2500);

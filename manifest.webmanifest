@@ -1,7 +1,7 @@
 {
-  "name": "Caoba · organización financiera e inversión",
+  "name": "Caoba · información financiera",
   "short_name": "Caoba",
-  "description": "Decide con información completa. Organiza tus finanzas e inversiones y compara tasas en RD.",
+  "description": "Decide con información completa. Dólar, tasas, Notas del Banco Central, fondos y noticias de RD, con su fuente.",
   "lang": "es-DO",
   "start_url": "./",
   "scope": "./",

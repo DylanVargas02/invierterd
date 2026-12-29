@@ -36,9 +36,9 @@ const raw=JSON.stringify(s);ok(!/777\.00|Supermercado|desc|via|last4|email/.test
 ok(await p.evaluate(()=>!!window.__prefs['alcancia.v1']),'app: copia también en el almacenamiento nativo');
 // deep link y botón atrás
 await p.evaluate(()=>window.__L.appUrlOpen({url:'caoba://abrir?seccion=mercado'}));await p.waitForTimeout(300);ok(await p.evaluate(()=>document.querySelector('[data-tab="mercado"]').getAttribute('aria-selected'))==='true','widget abre la sección Mercado');
-await p.click('#setBtn');await p.evaluate(()=>window.__L.backButton());ok(!(await p.$('#layer .sheet')),'atrás cierra la ventana');
-await p.evaluate(()=>window.__L.backButton());await p.waitForTimeout(200);ok(await p.evaluate(()=>document.querySelector('[data-tab="resumen"]').getAttribute('aria-selected'))==='true','atrás vuelve al Resumen');
-await p.evaluate(()=>window.__L.backButton());ok(await p.evaluate(()=>window.__exit===1),'atrás en el Resumen sale de la app');
+await p.click('[data-tab="cuentas"]');await p.click('#setBtn');await p.evaluate(()=>window.__L.backButton());ok(!(await p.$('#layer .sheet')),'atrás cierra la ventana');
+await p.evaluate(()=>window.__L.backButton());await p.waitForTimeout(200);ok(await p.evaluate(()=>document.querySelector('[data-tab="mercado"]').getAttribute('aria-selected'))==='true','atrás vuelve al Mercado, la pantalla de entrada');
+await p.evaluate(()=>window.__L.backButton());ok(await p.evaluate(()=>window.__exit===1),'atrás en el Mercado sale de la app');
 // ocultar montos
 await p.click('#setBtn');ok(!!(await p.$('#aWh')),'Ajustes: ocultar montos en widgets');await p.check('#aWh');await p.waitForFunction(()=>(window.__snaps||[]).length&&window.__snaps[window.__snaps.length-1].hideAll===true,null,{timeout:8000}).catch(()=>{});
 const s2=await p.evaluate(()=>window.__snaps[window.__snaps.length-1]);ok(s2.hideAll===true,'widgets reciben «ocultar montos»');

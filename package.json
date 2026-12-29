@@ -2,7 +2,7 @@
   "name": "caoba",
   "version": "1.0.0",
   "private": true,
-  "description": "Caoba · app de organización financiera e inversión (web y Android)",
+  "description": "Caoba · app de seguimiento de información financiera (web y Android)",
   "scripts": {
     "build:web": "python3 tools/build.py",
     "build:native": "python3 tools/build.py --native && npx cap sync android"

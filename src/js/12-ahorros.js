@@ -17,7 +17,7 @@ let promoHidden={}; try{promoHidden=JSON.parse(localStorage.getItem(KEY+'.promo'
 function promoHTML(key){
   if(promoHidden[key])return '';
   return `<section class="adv-inv" aria-label="Espacio para anunciantes"><div class="adv-top"><span class="ptag">Espacio para anunciantes</span><button class="pclose" data-pclose="${key}" aria-label="Ocultar este espacio"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
-    <h3>Aquí podrías anunciarte</h3><p>¿Tienes un banco, un puesto de bolsa o un negocio? Llega a personas que están organizando su dinero.</p>
+    <h3>Aquí podrías anunciarte</h3><p>¿Tienes un banco, un puesto de bolsa o un negocio? Llega a personas que siguen el mercado financiero dominicano.</p>
     <a class="adv-cta" href="${WA_ADS}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8c-.9-.4-1.6-1.1-2-2l.8-1-1-2z"/></svg>Escríbenos por WhatsApp</a></section>`;
 }
 function bindPromos(){

@@ -2,6 +2,9 @@
    El aviso aparece una sola vez por versión (se recuerda en el teléfono y en la cuenta).
    Quien abre Caoba por primera vez no lo ve: para esa persona todo es nuevo. */
 const CHANGELOG=[
+  {v:'3.1',fecha:'29 de diciembre de 2026',titulo:'Caoba ahora se centra en la información financiera',
+   nuevo:['El Mercado es la primera pestaña y la pantalla de entrada: dólar, tasas, Notas del Banco Central, fondos y noticias, con su fuente y su fecha.'],
+   mejoras:['La bienvenida abre el Mercado con un toque, sin crear cuenta ni escribir tu nombre.','Los términos de uso describen el nuevo objetivo y todas las fuentes oficiales.','Tus cuentas, movimientos e inversiones siguen en sus pestañas, con los mismos datos.'],arreglos:[]},
   {v:'3.0',fecha:'27 de noviembre de 2026',titulo:'Más claro, más preciso y a tu gusto',
    nuevo:['Cinco identidades visuales para elegir en Ajustes. Azul financiero es la estándar.','Bonos con valor nominal, precio, cupones, calendario de pagos y rendimiento al vencimiento.','Cuentas de ahorro con intereses: estimados frente a acreditados por la entidad, historial de tasas y evolución del saldo.','Exportación a Excel por hojas, con filtros y totales.','Menú de perfil: cambia de perfil financiero o entra con otro correo desde tu inicial.','Ayuda y soporte, política de privacidad y términos de uso.'],
    mejoras:['Formularios por bloques: primero lo esencial, lo avanzado plegado y ayudas breves.','Tarjetas con vista previa del color antes de guardar.','Inversiones con fecha de compra distinta de la fecha de registro.','Widgets nuevos en Android: cuentas (con ⇄, + y − por cuenta) y movimientos rápidos que abren directo el formulario.','Widgets en modo claro y oscuro, con comparación frente al mes anterior y próximo cupón de tus bonos.'],

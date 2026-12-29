@@ -146,7 +146,7 @@ function setView(v,sg){
   else if(v==='prestamos'){cuSeg='credito';if(sg)credSeg=sg;v='cuentas'}
   else if(v==='ahorros')v='inversion';
   else if(v==='cuentas'&&sg)cuSeg=sg;
-  if(!TABS.find(t=>t.id===v))v='resumen';
+  if(!TABS.find(t=>t.id===v))v=INICIO;
   view=v;try{localStorage.setItem(KEY+'.view',view)}catch(e){}
 }
 function goTo(v,sg){setView(v,sg);render();window.scrollTo({top:0})}

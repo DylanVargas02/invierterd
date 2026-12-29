@@ -1,6 +1,6 @@
 # Caoba · guía del proyecto
 
-App de organización financiera e inversión. Una sola base de código produce la **web** (PWA en GitHub Pages) y la **app Android** (Capacitor) con widgets nativos.
+App de seguimiento de información financiera (objetivo principal desde el 29 de diciembre de 2026; plan en `docs/plan-informacion-financiera.md`). Una sola base de código produce la **web** (PWA en GitHub Pages) y la **app Android** (Capacitor) con widgets nativos.
 
 ## Dónde está cada cosa
 
@@ -37,9 +37,10 @@ https://github.com/DylanVargas02/invierterd/releases/download/android-prueba/cao
 
 ## Mercado
 
-- Las tasas reales se cargan desde Ajustes → Administración (solo cuentas en la tabla `admins`).
+- Es la pantalla de entrada. Los datos del BCRD, la SB, la SIMV y la SIPEN los carga el actualizador (`mercado/`, flujo «Mercado · actualizar fuentes»).
+- Las ofertas puntuales se cargan desde Ajustes → Administración (solo cuentas en la tabla `admins`).
 - Cada dato lleva fuente, fecha y estado (real, por verificar, simulado). La base de datos no permite editar ni borrar; una corrección es un dato nuevo que reemplaza al anterior.
-- Las pestañas «Productos» y «Cambio» son un prototipo con datos simulados y lo indican.
+- No hay datos simulados en Mercado: si una fuente falla, se muestra el último dato publicado con su fecha.
 
 ## Publicar en Play Store (pendiente)
 

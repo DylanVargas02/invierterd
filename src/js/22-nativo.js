@@ -28,12 +28,12 @@ function openDeep(u){
   if(A){
     A.addListener('appUrlOpen',e=>openDeep(e&&e.url));
     A.getLaunchUrl().then(r=>{if(r&&r.url)setTimeout(()=>openDeep(r.url),300)}).catch(()=>{});
-    /* Atrás: cierra la ventana abierta; si no hay, vuelve al Resumen; desde el Resumen, sale de la app */
+    /* Atrás: cierra la ventana abierta; si no hay, vuelve a la pantalla de entrada (Mercado); desde ella, sale de la app */
     A.addListener('backButton',()=>{
       if($('#tour')){endTour();return}
       if($('#layer').firstChild){close();return}
       if(document.documentElement.classList.contains('onb-open')){const l=$('#oLater')||$('#oBack');if(l)l.click();return}
-      if(view!=='resumen'){goTo('resumen');return}
+      if(view!==INICIO){goTo(INICIO);return}
       A.exitApp();
     });
     A.addListener('appStateChange',s=>{if(s&&s.isActive){pullIfNewer();loadMarket()}else{anFlush();widgetSync()}});

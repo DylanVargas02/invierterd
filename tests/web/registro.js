@@ -6,14 +6,14 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();
 for(const [w,h] of [[390,844],[1440,900]]){const tag=`[${w}] `;
   const c=await b.newContext({viewport:{width:w,height:h}});await sinAviso(c);
-  await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','si');localStorage.setItem('alcancia.v1.novedad','3.0')}catch(e){}});
+  await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','si');localStorage.setItem('alcancia.v1.novedad','3.1')}catch(e){}});
   const EV=[];await c.route(/rest\/v1\/usage_events/,r=>{EV.push(...JSON.parse(r.request().postData()));r.fulfill({status:201,body:''})});
   await c.route(/rest\/v1\/(?!usage_events)/,r=>r.fulfill({contentType:'application/json',body:'[]'}));
   const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
   await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
   // Bienvenida
   const btns=await p.$$eval('.wel-act .btn',e=>e.map(x=>x.textContent.trim()));
-  ok(btns.length===1&&btns[0]==='Empezar'&&/Ya tengo cuenta/.test(await p.textContent('#wLogin'))&&await p.$('.wel-sec #wDemo')&&await p.$('.wel-sec #wMkt'),tag+'bienvenida: un solo botón «Empezar», «Ya tengo cuenta» y dos enlaces secundarios');
+  ok(btns.join('|')==='Ver el mercado|Registrar mis finanzas'&&/Ya tengo cuenta/.test(await p.textContent('#wLogin'))&&await p.$('.wel-sec #wDemo')&&await p.$('.wel-act > #wMkt.wel-start'),tag+'bienvenida: «Ver el mercado» primero, «Registrar mis finanzas» después, «Ya tengo cuenta» y el ejemplo');
   if(w===390)await p.screenshot({path:OUT+'/reg_bienvenida_m.png'});
   // Inicio en una pantalla
   // El foco inicial (con retardo) no le roba el campo a quien ya empezó a escribir: antes lo escrito en el monto caía en el nombre

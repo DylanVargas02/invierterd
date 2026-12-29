@@ -1,0 +1,52 @@
+const {OUT,BASE}=require('./lib.js');
+// Objetivo del 29 dic 2026: el Mercado es la entrada de la app. Los módulos de finanzas personales y sus datos no cambian.
+const {chromium}=require('playwright');const {route}=require('./mkmock.js');
+const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
+const ESTADO={example:false,ver:4,onboarded:true,name:'Ana',base:'DOP',profile:{},savings:[{id:'s1',name:'Cuenta principal',entity:'Banco Popular',type:'Cuenta de ahorro',cur:'DOP',principal:42500,rate:0,start:Date.now()-9e8,months:1,open:true,liquid:true}],
+  loans:[],cards:[],expenses:[{id:'e1',desc:'Supermercado',cat:'comida',amt:1500,cur:'DOP',date:Date.now()-1e6,via:''}],incomes:[],catBudget:{comida:9000},recurring:[],goals:[],alertasMk:[]};
+async function abrir(b,w,{estado,vista,dark}={}){
+  const c=await b.newContext({viewport:{width:w,height:844},colorScheme:dark?'dark':'light'});
+  await c.addInitScript(([E,v])=>{try{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1');
+    if(E)localStorage.setItem('alcancia.v1',JSON.stringify(E));if(v)localStorage.setItem('alcancia.v1.view',v)}catch(e){}},[estado||null,vista||null]);
+  await route(c);const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
+  await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());return {c,p,E};
+}
+const activa=p=>p.$eval('#tabs [aria-selected="true"]',e=>e.dataset.tab);
+(async()=>{const b=await chromium.launch();
+for(const [w,dark] of [[320,0],[390,1],[1440,0]]){const tag=`[${w}] `;
+  // Persona nueva
+  {const {c,p,E}=await abrir(b,w,{dark});
+    ok(!(await p.evaluate(()=>{const o=document.querySelector('.onb');return o.scrollWidth>o.clientWidth+1})),tag+'bienvenida sin desborde horizontal');
+    await p.screenshot({path:`${OUT}/enf_bienvenida_${w}.png`});
+    await p.click('#wMkt');await p.waitForSelector('.mk2-inds',{timeout:8000});
+    ok(await activa(p)==='mercado'&&!(await p.$('.onb')),tag+'«Ver el mercado» abre el Mercado sin pedir nombre ni cuenta');
+    ok(/publicados por sus fuentes/.test(await p.textContent('#notice')),tag+'el aviso distingue los datos publicados de las cifras de ejemplo');
+    await p.screenshot({path:`${OUT}/enf_mercado_${w}.png`});
+    const T=await p.$$eval('#tabs [data-tab]',e=>e.map(x=>x.dataset.tab).join());
+    ok(T==='mercado,resumen,movimientos,cuentas,inversion',tag+'el Mercado es la primera pestaña y siguen las otras cuatro');
+    for(const t of ['resumen','movimientos','cuentas','inversion']){await p.click(`[data-tab="${t}"]`);await p.waitForTimeout(120)}
+    ok(/Estás viendo un ejemplo/.test(await p.textContent('#notice')),tag+'fuera del Mercado se avisa que las cifras son de ejemplo');
+    ok(!E.length,tag+'sin errores de JavaScript '+E.join(' | '));await c.close()}
+  // Persona con datos: nada cambia en lo guardado y se respeta su última pestaña
+  {const {c,p,E}=await abrir(b,w,{estado:ESTADO});
+    ok(await activa(p)==='mercado',tag+'sin pestaña guardada, abre en el Mercado');
+    for(const t of ['resumen','movimientos','cuentas','inversion','mercado']){await p.click(`[data-tab="${t}"]`);await p.waitForTimeout(120)}
+    const s=await p.evaluate(()=>JSON.parse(localStorage.getItem('alcancia.v1')));
+    ok(['savings','expenses','catBudget'].every(k=>JSON.stringify(s[k])===JSON.stringify(ESTADO[k])),tag+'cuentas, gastos y presupuesto guardados quedan idénticos');
+    ok(!E.length,tag+'con datos: sin errores '+E.join(' | '));await c.close()}
+  {const {c,p}=await abrir(b,w,{estado:ESTADO,vista:'cuentas'});ok(await activa(p)==='cuentas',tag+'quien ya usaba la app vuelve a su última pestaña');await c.close()}
+}
+// Recorrido del ejemplo: empieza en el Mercado y llega al final
+{const {c,p,E}=await abrir(b,390);await p.click('#wDemo');await p.waitForSelector('.tour-card');await p.waitForSelector('.mk2-inds',{timeout:8000});
+  ok(await p.textContent('#tourT')==='Mercado','el recorrido empieza por el Mercado');await p.waitForTimeout(300);await p.screenshot({path:OUT+'/enf_tour.png'});
+  const V=[];for(let i=0;i<12&&!(await p.$('#tGo'));i++){V.push(await p.textContent('#tourT'));await p.click('#tNext');await p.waitForTimeout(200)}
+  ok(V.length===9&&V[1]==='Alertas'&&V.at(-1).startsWith('Inversiones'),'recorrido completo de 9 pasos: '+V.join(', '));
+  ok(/seguir el mercado/.test(await p.textContent('#tourT'))&&!E.length,'cierre del recorrido '+E.join(' | '));await c.close()}
+// Sin conexión en la pantalla de entrada: no se piden los datos sin parar, y «Reintentar» funciona
+{const c=await b.newContext({viewport:{width:390,height:844}});await c.addInitScript(()=>{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1')});
+  await route(c);let cae=true,n=0;await c.route(/supabase\.co|raw\.githubusercontent/,r=>{n++;return cae?r.abort():r.fallback()});
+  const p=await c.newPage();await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());await p.click('#wMkt');await p.waitForTimeout(3000);
+  ok(n>0&&n<=40,`sin conexión: ${n} solicitudes en 3 s (sin ciclo)`);
+  ok(/No se pudieron cargar los datos/.test(await p.textContent('#view'))&&await p.$('#mkRe'),'sin conexión: lo dice y ofrece «Reintentar»');await p.screenshot({path:OUT+'/enf_sinconexion.png'});
+  cae=false;await p.click('#mkRe');await p.waitForSelector('.mk2-inds',{timeout:8000});ok(true,'«Reintentar» carga los datos al volver la conexión');await c.close()}
+await b.close()})();

@@ -11,7 +11,7 @@ const BASE=process.env.BASE||'http://localhost:8775/';
     await ctx.route(/fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|api\.github\.com/,r=>r.abort());await mock.route(ctx);
     const st=JSON.stringify(estado(n));
     await ctx.addInitScript(([st])=>{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');localStorage.clear();
-      localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0');
+      localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1');localStorage.setItem('alcancia.v1.view','resumen');
       try{localStorage.setItem('alcancia.v1',st);window.__ini='ok'}catch(e){window.__ini='no cupo: '+e.name}},[st]);
     const p=await ctx.newPage();await p.goto(BASE+'index.html');await p.waitForTimeout(3000);
     const ini=await p.evaluate(()=>({ini:window.__ini,mov:(()=>{try{const s=JSON.parse(localStorage.getItem('alcancia.v1')||'{}');return (s.expenses||[]).length+(s.incomes||[]).length+(s.transfers||[]).length}catch(e){return null}})()}));
