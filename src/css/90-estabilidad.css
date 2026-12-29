@@ -16,10 +16,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{f
 @media (orientation:landscape) and (max-height:540px){
   .mv-save,.onb-foot,.onb2 .o-foot{position:static;box-shadow:none;background:none}
   .sheet{max-height:calc(100dvh - 8px)}
-  nav.tabs{position:sticky}
 }
 html.kb-open .mv-save,html.kb-open .onb-foot,html.kb-open .onb2 .o-foot{position:static;box-shadow:none;background:none}
-html.kb-open nav.tabs,html.kb-open .fab{display:none}
+html.kb-open .fab{display:none}
+/* La barra de secciones solo estorba al teclado cuando va abajo (teléfono y tableta) */
+@media (max-width:999px){html.kb-open nav.tabs{display:none}}
+@media (max-width:999px) and (orientation:landscape) and (max-height:540px){nav.tabs{position:sticky}}
 
 /* Desgloses plegables: el contenido cerrado no ocupa lugar ni se superpone */
 details:not([open])>:not(summary){display:none}
@@ -27,3 +29,11 @@ details:not([open])>:not(summary){display:none}
 /* Cifras y nombres completos: en pantallas angostas bajan de tamaño o pasan a otra línea, nunca se cortan */
 .pace strong,.eg2-t b,.ml-n,.mvr small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 @media (max-width:360px){.pace strong{font-size:13px;letter-spacing:-.01em}.pace small{font-size:11.5px}}
+
+/* ---------- «Mis finanzas»: las cuatro secciones personales, dentro de una sola pestaña ---------- */
+nav.tabs .inner{grid-template-columns:repeat(2,1fr)}
+.fin-nav{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:2px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.fin-nav button{border:0;background:none;color:var(--ink-2);font-size:13.5px;font-weight:600;min-height:44px;padding:0 6px;border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.fin-nav [aria-current]{color:var(--brand);font-weight:800;border-bottom-color:var(--brand)}
+@media (max-width:350px){.fin-nav button{font-size:12.5px;padding:0 2px}}
+@media (min-width:1000px){.fin-nav{justify-content:start;gap:8px;margin-bottom:20px}.fin-nav button{font-size:15px;padding:0 14px}.fin-nav button:first-child{padding-left:0}}

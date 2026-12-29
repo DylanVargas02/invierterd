@@ -44,6 +44,7 @@ body{font-family:var(--f-body)}
 :root[data-skin="editorial"] nav.tabs{border-top:1px solid var(--ink)}
 :root[data-skin="editorial"] nav.tabs button[aria-selected="true"] .ic{background:none!important}
 :root[data-skin="editorial"] nav.tabs button[aria-selected="true"]{text-decoration:underline;text-underline-offset:4px}
+@media (min-width:1000px){:root[data-skin="editorial"] nav.tabs{border-top:0;border-bottom:1px solid var(--ink)}:root[data-skin="editorial"] nav.tabs button[aria-selected="true"]{text-decoration:none}}
 
 /* Selector de identidad en Ajustes */
 .skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}

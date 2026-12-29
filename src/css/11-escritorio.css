@@ -27,8 +27,8 @@
   /* Tarjetas de cuentas: llenan la fila cuando hay pocas */
   .acards{grid-template-columns:repeat(auto-fit,minmax(260px,320px))}
 
-  /* Guía: la tarjeta se alinea con lo que señala y no tapa el menú lateral */
+  /* Guía: la tarjeta se alinea con lo que señala y no tapa la barra superior */
   .tour-card{right:auto;margin:0}
-  .tour-card.end{left:calc(50% + 124px);transform:translate(-50%,-50%)}
+  .tour-card.end{left:50%;transform:translate(-50%,-50%)}
 }
 @media (min-width:1000px) and (prefers-reduced-motion:reduce){.scrim:has(> .sheet form) > .sheet{animation:none}}

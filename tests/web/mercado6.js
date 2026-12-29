@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const {route,D}=require('./mkmock.js');
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();
 for(const [w,h] of [[390,844],[1440,900]]){
-const c=await b.newContext({viewport:{width:w,height:h}});await c.addInitScript(()=>{try{if(!sessionStorage.getItem('ini')){sessionStorage.setItem('ini','1');localStorage.clear();localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1')}}catch(e){}});
+const c=await b.newContext({viewport:{width:w,height:h}});await c.addInitScript(()=>{try{if(!sessionStorage.getItem('ini')){sessionStorage.setItem('ini','1');localStorage.clear();localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.2')}}catch(e){}});
 let extra=false;
 await route(c);
 await c.route(/rest\/v1\/mkt_noticias/,r=>{const L=[...D.mkt_noticias];if(extra)L.unshift({id:'bcrd:9999',categoria:'noticia',titulo:'BCRD informa que las remesas crecieron en noviembre',resumen:'Prueba',url:'https://www.bancentral.gov.do/a/d/9999',fecha:'2026-12-03T12:00:00-04:00',temas:['remesas']});const off=+new URL(r.request().url()).searchParams.get('offset')||0;r.fulfill({contentType:'application/json',body:JSON.stringify(L.slice(off,off+1000))})});

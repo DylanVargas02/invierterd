@@ -8,18 +8,17 @@
 |---|---|---|
 | Mercado: dólar, inflación, tasas, Notas, fondos, pensiones, noticias | Se queda, pasa al centro | Primera pestaña y pantalla de entrada |
 | Alertas de mercado | Se queda, crece | Hoy solo avisan con la app abierta |
-| Inversiones registradas | Se queda (propuesta) | Sirven para comparar lo propio con el mercado |
 | Cuenta, sincronización, respaldo y actualizaciones | Se queda | Guardan también las alertas |
-| Resumen, Movimientos, Cuentas, presupuesto y gastos fijos | Pendiente de Dylan | No se ocultan ni se borran hasta que decida |
+| Resumen, Movimientos, Cuentas, Inversión, presupuesto y gastos fijos | Se mueve a segundo plano | Reunidos en «Mis finanzas»; los datos se conservan (decisión de Dylan, 29 dic 2026) |
 | Widgets de Android | Se mueve | Mercado primero; hoy 5 de los 6 son de finanzas personales |
 | Lector de Gmail (`06-lectores-inactivos.js`) | Sobra en su mayor parte | Fuera de uso desde noviembre; tres de sus funciones aún se llaman desde otros módulos |
 | Lista antigua de tasas (`realHTML` en `19-mercado-real.js`) | Sobra | Nada la llama; el resto del archivo sí se usa |
 
 ## Etapas
 
-1. **Entrada por el Mercado (hecha en este PR).** Navegación, bienvenida, recorrido, textos, términos de uso, página de descarga y guías.
+1. **Entrada por el Mercado (PR 19).** Navegación, bienvenida, recorrido, textos, términos de uso, página de descarga y guías.
 2. **Lo que sigo.** Elegir series (dólar, una Nota, un fondo, la tasa de una entidad) y verlas juntas al abrir, con su último cambio, su fuente y su fecha.
-3. **Finanzas personales.** Aplicar lo que Dylan decida sobre esos módulos, sin perder datos guardados. Depende de su respuesta.
+3. **Finanzas personales en segundo plano (hecha, se adelantó a la etapa 2).** Una sola pestaña, «Mis finanzas», con Resumen, Movimientos, Cuentas e Inversión dentro. La app siempre abre en el Mercado.
 4. **Widgets de Android.** Mercado y «Lo que sigo» primero. Depende de las etapas 2 y 3.
 5. **Avisos con la app cerrada.** Depende de la etapa 2 y de un servicio de notificaciones en el servidor (configuración externa).
 6. **Limpieza y publicación.** Quitar lo que sobra, renovar las capturas de la página de descarga y preparar la ficha de Play Store. Marketing se abre después.
@@ -28,9 +27,14 @@ Cada etapa termina en un PR con sus pruebas, y la siguiente empieza cuando la an
 
 ## Dependencias abiertas
 
-- Decisión sobre los módulos de finanzas personales (etapa 3).
 - PR 13 (mascotas): sigue abierto. Su selector sale al tocar «Registrar mis finanzas» y su saludo vive en Resumen, así que quien entra directo al Mercado no ve la mascota. Conviene decidir su lugar en la etapa 2.
 - Las cifras de audiencia y anuncios del plan de ruta suponían una app de gastos: hay que revisarlas antes de usarlas.
+
+## Archivos de la etapa 3
+
+`src/js/00-estado.js`, `02-navegacion-graficos.js`, `10-resumen.js`, `16-navegacion.js`, `29-novedades.js`, `src/shell.html`, `src/css/90-estabilidad.css`, las pruebas que tocan la navegación, `tools/perf/` y los archivos generados. Sin cambios en los datos ni en Supabase.
+
+**Barra superior en computadora (pedido de Dylan, 29 dic 2026).** Desde 1000 px, el menú lateral de 248 px pasa a una barra de 60 px arriba, con marca, secciones, moneda, cuenta y ajustes. En teléfono y tableta la barra sigue abajo. Archivos: `src/css/03-guia-ajustes.css`, `04-caoba.css`, `09-identidades-componentes.css`, `11-escritorio.css`, `90-estabilidad.css`, `src/js/04c-mercado-tasas.js`, `07-bienvenida.js`, `29-novedades.js`, `bienvenida/` y `tests/web/enfoque.js`.
 
 ## Archivos de la etapa 1
 

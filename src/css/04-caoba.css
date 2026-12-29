@@ -111,11 +111,7 @@ nav.tabs button[aria-selected="true"]::before{display:none}
 header.top{background:var(--bg)}
 .notice .tag{background:var(--brand);color:var(--surface);font-weight:700}
 @media (min-width:1000px){
-  nav.tabs{border-top:0;border-right:1px solid var(--line)}
-  nav.tabs .inner button,nav.tabs .side-x button{border-radius:12px}
-  nav.tabs button[aria-selected="true"]{background:var(--brand-soft);color:var(--brand)}
-  nav.tabs button[aria-selected="true"] .ic{background:none!important}
-  .side-beta{border-radius:999px}
+  nav.tabs{border-top:0;border-bottom:1px solid var(--line)}
   .sheet{border-radius:22px;box-shadow:0 0 0 1px var(--line),0 24px 60px -20px rgb(14 44 68 / .35)}
   .onb-in{border-radius:22px;box-shadow:0 0 0 1px var(--line)}
 }

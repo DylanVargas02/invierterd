@@ -20,7 +20,7 @@ const AHORA=new Date('2026-12-11T15:00:00-04:00').getTime();
     await ctx.route(/fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|api\.github\.com/,r=>r.abort());await mock.route(ctx);
     const st=n?JSON.stringify(estado(n,AHORA)):null;
     await ctx.addInitScript(([st])=>{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');localStorage.clear();
-      localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1');localStorage.setItem('alcancia.v1.view','resumen');localStorage.setItem('alcancia.v1.avisoCuenta','2026-12-11');if(st)localStorage.setItem('alcancia.v1',st)},[st]);
+      localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.2');sessionStorage.setItem('alcancia.v1.ses','1');localStorage.setItem('alcancia.v1.view','resumen');localStorage.setItem('alcancia.v1.avisoCuenta','2026-12-11');if(st)localStorage.setItem('alcancia.v1',st)},[st]);
     const p=await ctx.newPage();await p.clock.setFixedTime(AHORA);   // Date.now() fijo: las cifras en vivo son deterministas
     await p.goto(BASE+'index.html');await p.waitForTimeout(3000);
     // texto visible + tamaño de letra calculado de las cifras que se ajustan (.big y .fit)

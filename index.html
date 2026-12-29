@@ -1396,25 +1396,20 @@ nav.tabs [data-tab="mercado"],nav.tabs [data-tab="metas"],nav.tabs .side-brand,n
 /* ===== Laptop y computadora ===== */
 @media (min-width:1000px){
   body{background:var(--bg)}
-  nav.tabs{top:0;bottom:0;right:auto;width:248px;border-top:0;border-right:1px solid var(--line);box-shadow:none;background:var(--surface);display:flex;flex-direction:column;padding:22px 14px;overflow-y:auto}
-  nav.tabs .side-brand{display:flex;align-items:center;gap:10px;padding:0 10px 22px;font-family:var(--f-display);font-size:19px;letter-spacing:-.02em}
-  nav.tabs .side-brand .rd{color:#CE1126}
-  .side-logo{width:32px;height:32px;border-radius:5px;overflow:hidden;flex-shrink:0;display:block}
-  .side-logo svg{width:100%;height:100%;display:block}
-  .side-beta{margin-left:auto;font-family:var(--f-body,inherit);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#B4530A;background:#FBEBD9;padding:3px 8px;border-radius:6px}
-  nav.tabs .inner{display:flex!important;flex-direction:column;gap:2px;max-width:none;margin:0}
-  nav.tabs .inner button,nav.tabs .side-x button{flex-direction:row!important;justify-content:flex-start;gap:12px!important;padding:10px 12px!important;font-size:15px!important;font-weight:600!important;border-radius:6px;min-height:46px;text-align:left;width:100%}
-  nav.tabs .inner button:hover,nav.tabs .side-x button:hover{background:var(--surface-2)}
-  nav.tabs [data-tab="mercado"],nav.tabs [data-tab="metas"]{display:flex}
-  nav.tabs [data-tab="mas"]{display:none!important}
-  nav.tabs .ic{width:34px!important;height:34px!important;border-radius:10px!important;flex-shrink:0}
-  nav.tabs button[aria-selected="true"]{background:var(--tcs);font-weight:700!important}
-  nav.tabs button[aria-selected="true"] .ic{background:none}
-  nav.tabs .side-x{display:flex;flex-direction:column;gap:2px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
-  nav.tabs .side-x button{border:0;background:none;color:var(--ink-2);display:flex;align-items:center}
-  nav.tabs .side-x svg{width:20px;height:20px;margin:0 7px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  .app{max-width:none;margin:0 0 0 248px;padding:0 40px 56px}
-  header.top{max-width:1240px;margin:0 auto;padding-block:22px 14px}
+  /* Barra superior, como en una página web: marca, secciones y, a la derecha, moneda, cuenta y ajustes (los mismos botones del encabezado) */
+  :root{--nav-h:60px;--gut:max(40px,calc((100vw - 1240px)/2))}
+  nav.tabs{top:0;bottom:auto;height:var(--nav-h);display:flex;align-items:stretch;gap:28px;padding:0 var(--gut);border-top:0;border-bottom:1px solid var(--line);box-shadow:none;background:var(--surface)}
+  nav.tabs .side-brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:19px;letter-spacing:-.02em}
+  nav.tabs .side-logo svg{width:100%;height:100%;display:block}
+  .side-beta{font-family:var(--f-body,inherit);font-size:11px;font-weight:700;color:#B4530A;background:#FBEBD9;padding:3px 8px;border-radius:999px}
+  nav.tabs .inner{display:flex;align-items:stretch;gap:4px;max-width:none;margin:0}
+  nav.tabs .inner button{flex-direction:row;gap:0;padding:0 14px;font-size:15px;font-weight:600;border-bottom:2.5px solid transparent;border-top:2.5px solid transparent}
+  nav.tabs .inner button:hover{color:var(--ink)}
+  nav.tabs .inner button[aria-selected="true"]{font-weight:700;border-bottom-color:currentColor}
+  nav.tabs .ic{display:none}
+  .app{max-width:none;margin:0;padding:var(--nav-h) var(--gut) 56px}
+  header.top{position:static;padding-block:24px 12px}
+  header.top .top-actions{position:fixed;z-index:21;top:0;right:var(--gut);height:var(--nav-h)}
   header.top .brand-mark{display:none}
   #notice,#view{max-width:1240px;margin-left:auto;margin-right:auto}
   #view.v-ahorros,#view.v-prestamos,#view.v-mercado,#view.v-metas{max-width:820px}
@@ -1430,9 +1425,9 @@ nav.tabs [data-tab="mercado"],nav.tabs [data-tab="metas"],nav.tabs .side-brand,n
   .onb{background:var(--surface-2)}
   .onb-in{max-width:620px;background:var(--bg);margin:32px auto;min-height:calc(100% - 64px);border-radius:28px;padding:28px 40px!important;box-shadow:0 20px 60px -30px rgb(0 0 0 / .35)}
   .onb2 .o-foot{bottom:-28px;padding-bottom:28px}
-  .toast{left:calc(50% + 124px)!important;bottom:32px!important}
+  .toast{left:50%!important;bottom:32px!important}
 }
-@media (min-width:1400px){.app{padding:0 56px 64px}.res-g{gap:32px}}
+@media (min-width:1400px){.res-g{gap:32px}}
 
 /* ===== Pulido: tamaños mínimos, zonas de toque y contraste ===== */
 html:has(#layer .scrim),html:has(#layer .scrim) body{overflow:hidden}
@@ -1577,11 +1572,7 @@ nav.tabs button[aria-selected="true"]::before{display:none}
 header.top{background:var(--bg)}
 .notice .tag{background:var(--brand);color:var(--surface);font-weight:700}
 @media (min-width:1000px){
-  nav.tabs{border-top:0;border-right:1px solid var(--line)}
-  nav.tabs .inner button,nav.tabs .side-x button{border-radius:12px}
-  nav.tabs button[aria-selected="true"]{background:var(--brand-soft);color:var(--brand)}
-  nav.tabs button[aria-selected="true"] .ic{background:none!important}
-  .side-beta{border-radius:999px}
+  nav.tabs{border-top:0;border-bottom:1px solid var(--line)}
   .sheet{border-radius:22px;box-shadow:0 0 0 1px var(--line),0 24px 60px -20px rgb(14 44 68 / .35)}
   .onb-in{border-radius:22px;box-shadow:0 0 0 1px var(--line)}
 }
@@ -2943,6 +2934,7 @@ body{font-family:var(--f-body)}
 :root[data-skin="editorial"] nav.tabs{border-top:1px solid var(--ink)}
 :root[data-skin="editorial"] nav.tabs button[aria-selected="true"] .ic{background:none!important}
 :root[data-skin="editorial"] nav.tabs button[aria-selected="true"]{text-decoration:underline;text-underline-offset:4px}
+@media (min-width:1000px){:root[data-skin="editorial"] nav.tabs{border-top:0;border-bottom:1px solid var(--ink)}:root[data-skin="editorial"] nav.tabs button[aria-selected="true"]{text-decoration:none}}
 
 /* Selector de identidad en Ajustes */
 .skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
@@ -3114,9 +3106,9 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);b
   /* Tarjetas de cuentas: llenan la fila cuando hay pocas */
   .acards{grid-template-columns:repeat(auto-fit,minmax(260px,320px))}
 
-  /* Guía: la tarjeta se alinea con lo que señala y no tapa el menú lateral */
+  /* Guía: la tarjeta se alinea con lo que señala y no tapa la barra superior */
   .tour-card{right:auto;margin:0}
-  .tour-card.end{left:calc(50% + 124px);transform:translate(-50%,-50%)}
+  .tour-card.end{left:50%;transform:translate(-50%,-50%)}
 }
 @media (min-width:1000px) and (prefers-reduced-motion:reduce){.scrim:has(> .sheet form) > .sheet{animation:none}}
 /* ===== Mercado con datos reales (Fase 2 del portal) ===== */
@@ -3450,10 +3442,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{f
 @media (orientation:landscape) and (max-height:540px){
   .mv-save,.onb-foot,.onb2 .o-foot{position:static;box-shadow:none;background:none}
   .sheet{max-height:calc(100dvh - 8px)}
-  nav.tabs{position:sticky}
 }
 html.kb-open .mv-save,html.kb-open .onb-foot,html.kb-open .onb2 .o-foot{position:static;box-shadow:none;background:none}
-html.kb-open nav.tabs,html.kb-open .fab{display:none}
+html.kb-open .fab{display:none}
+/* La barra de secciones solo estorba al teclado cuando va abajo (teléfono y tableta) */
+@media (max-width:999px){html.kb-open nav.tabs{display:none}}
+@media (max-width:999px) and (orientation:landscape) and (max-height:540px){nav.tabs{position:sticky}}
 
 /* Desgloses plegables: el contenido cerrado no ocupa lugar ni se superpone */
 details:not([open])>:not(summary){display:none}
@@ -3461,6 +3455,14 @@ details:not([open])>:not(summary){display:none}
 /* Cifras y nombres completos: en pantallas angostas bajan de tamaño o pasan a otra línea, nunca se cortan */
 .pace strong,.eg2-t b,.ml-n,.mvr small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 @media (max-width:360px){.pace strong{font-size:13px;letter-spacing:-.01em}.pace small{font-size:11.5px}}
+
+/* ---------- «Mis finanzas»: las cuatro secciones personales, dentro de una sola pestaña ---------- */
+nav.tabs .inner{grid-template-columns:repeat(2,1fr)}
+.fin-nav{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:2px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.fin-nav button{border:0;background:none;color:var(--ink-2);font-size:13.5px;font-weight:600;min-height:44px;padding:0 6px;border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.fin-nav [aria-current]{color:var(--brand);font-weight:800;border-bottom-color:var(--brand)}
+@media (max-width:350px){.fin-nav button{font-size:12.5px;padding:0 2px}}
+@media (min-width:1000px){.fin-nav{justify-content:start;gap:8px;margin-bottom:20px}.fin-nav button{font-size:15px;padding:0 14px}.fin-nav button:first-child{padding-left:0}}
 </style>
 
 <div class="app">
@@ -3472,6 +3474,7 @@ details:not([open])>:not(summary){display:none}
       <button class="icon-btn" id="setBtn" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
   </header>
+  <nav class="fin-nav" id="finNav" aria-label="Mis finanzas" hidden></nav>
   <div id="notice"></div>
   <main id="view"></main>
 </div>
@@ -3502,6 +3505,12 @@ const TABS=[
   {id:'cuentas',n:'Cuentas',c:'var(--brand)',s:'var(--brand-soft)',i:'<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/>'},
   {id:'inversion',n:'Inversión',c:'var(--grow)',s:'var(--grow-soft)',i:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'}
 ];
+
+/* Barra principal: la información financiera y, en segundo plano, «Mis finanzas», que agrupa las cuatro secciones personales
+   (decisión de Dylan, 29 dic 2026). Las secciones y sus datos son los mismos; solo cambia desde dónde se llega. */
+const FIN=['resumen','movimientos','cuentas','inversion'];
+const NAV=[TABS.find(t=>t.id==='mercado'),{id:'finanzas',n:'Mis finanzas',c:'var(--brand)',s:'var(--brand-soft)',i:'<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="17" height="12" rx="2.5"/><path d="M21 12h-4a2 2 0 0 0 0 4h4"/>'}];
+let finVista='resumen';try{const f=localStorage.getItem(KEY+'.fin');if(FIN.includes(f))finVista=f}catch(e){}
 
 const PROVINCIAS=['Azua','Bahoruco','Barahona','Dajabón','Distrito Nacional','Duarte','El Seibo','Elías Piña','Espaillat','Hato Mayor','Hermanas Mirabal','Independencia','La Altagracia','La Romana','La Vega','María Trinidad Sánchez','Monseñor Nouel','Monte Cristi','Monte Plata','Pedernales','Peravia','Puerto Plata','Samaná','San Cristóbal','San José de Ocoa','San Juan','San Pedro de Macorís','Sánchez Ramírez','Santiago','Santiago Rodríguez','Santo Domingo','Valverde','Vivo fuera del país'];
 const OCUPACIONES=['Empleado(a) del sector privado','Empleado(a) del sector público','Trabajo por cuenta propia','Dueño(a) de negocio','Estudiante','Jubilado(a) o pensionado(a)','Trabajo del hogar no remunerado','Buscando empleo','Otra'];
@@ -3581,12 +3590,14 @@ if(!S.catBudget){S.catBudget={};if(S.budget>0)S.catBudget.otros=S.budget}
 S.home=S.home||{on:false,partner:'',adj:0};
 if(S.onboarded&&!S.example&&!S.alta)S.alta=Date.now();
 function save(){S._upd=Date.now();persistLocal();schedulePush()}
-let view=INICIO; try{view=localStorage.getItem(KEY+'.view')||INICIO}catch(e){}
+/* Al abrir la app siempre se entra por la información financiera; si solo se recargó la página (por ejemplo, al actualizarse), se conserva la sección */
+let view=INICIO; try{if(sessionStorage.getItem(KEY+'.ses'))view=localStorage.getItem(KEY+'.view')||INICIO;sessionStorage.setItem(KEY+'.ses','1')}catch(e){}
 let movSeg='gastos', cuSeg='cuentas';
 /* Vistas anteriores a la navegación de 5 pestañas: se llevan a su nuevo lugar */
 const VIEW_ALIAS={ingresos:['movimientos','ingresos'],gastos:['movimientos','gastos'],ahorros:['inversion'],prestamos:['cuentas','credito']};
 if(VIEW_ALIAS[view]){const [v,sg]=VIEW_ALIAS[view];if(v==='movimientos')movSeg=sg;if(v==='cuentas')cuSeg=sg;view=v}
 if(!TABS.find(t=>t.id===view))view=INICIO;
+if(FIN.includes(view))finVista=view;
 let savSeg='inst', monthOffset=0, loanType='Hipotecario', mktSeg='acciones', prodFilter='Certificado', newsFilter='Todo';
 
 /* ---------- Utilidades ---------- */
@@ -3796,9 +3807,15 @@ const dayFmt=new Intl.DateTimeFormat('es-DO',{weekday:'long',day:'numeric',month
 
 /* ---------- Tabs y FAB ---------- */
 function renderTabs(){
-  $('#tabs').innerHTML=TABS.map(t=>{const on=t.id===view;return `<button role="tab" data-tab="${t.id}" aria-selected="${on}" aria-label="${t.t||t.n}" style="--tc:${t.c};--tcs:${t.s}"><span class="ic"><svg viewBox="0 0 24 24">${t.i}</svg>${t.id==='mercado'&&typeof mkAlertNuevas==='function'&&mkAlertNuevas()?'<i class="tab-dot" aria-hidden="true"></i>':''}</span>${t.n}</button>`}).join('');
+  const fin=FIN.includes(view),act=fin?'finanzas':view;
+  $('#tabs').innerHTML=NAV.map(t=>{const on=t.id===act;return `<button role="tab" data-tab="${t.id}" aria-selected="${on}" style="--tc:${t.c};--tcs:${t.s}"><span class="ic"><svg viewBox="0 0 24 24">${t.i}</svg>${t.id==='mercado'&&typeof mkAlertNuevas==='function'&&mkAlertNuevas()?'<i class="tab-dot" aria-hidden="true"></i>':''}</span>${t.n}</button>`}).join('');
+  const F=$('#finNav');F.hidden=!fin;
+  F.innerHTML=FIN.map(id=>{const t=TABS.find(x=>x.id===id);return `<button type="button" data-tab="${id}"${id===view?' aria-current="page"':''}>${t.n}</button>`}).join('');
 }
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;setView(b.dataset.tab);render();window.scrollTo({top:0})});
+const alTocarTab=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const v=b.dataset.tab;setView(v==='finanzas'?finVista:v);render();window.scrollTo({top:0})};
+$('#tabs').addEventListener('click',alTocarTab);
+/* Tras redibujar, el foco del teclado sigue en la sección elegida */
+$('#finNav').addEventListener('click',e=>{alTocarTab(e);const a=document.querySelector('#finNav [aria-current]');if(a)a.focus({preventScroll:true})});
 $('#curSeg').addEventListener('click',e=>{const b=e.target.closest('[data-base]');if(!b)return;if(b.dataset.base===S.base){if(!matchMedia('(max-width:430px)').matches)return;S.base=S.base==='USD'?'DOP':'USD'}else S.base=b.dataset.base;save();render();toast(S.base==='USD'?'Mostrando todo en dólares':'Mostrando todo en pesos')});
 $('#setBtn').addEventListener('click',openSettings);$('#sideSet').addEventListener('click',openSettings);
 $('#accBtn').addEventListener('click',()=>openMeMenu());
@@ -3944,6 +3961,7 @@ function setView(v,sg){
   else if(v==='cuentas'&&sg)cuSeg=sg;
   if(!TABS.find(t=>t.id===v))v=INICIO;
   view=v;try{localStorage.setItem(KEY+'.view',view)}catch(e){}
+  if(FIN.includes(v)){finVista=v;try{localStorage.setItem(KEY+'.fin',v)}catch(e){}}
 }
 function goTo(v,sg){setView(v,sg);render();window.scrollTo({top:0})}
 function bindGo(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const [v,sg]=b.dataset.go.split(':');goTo(v,sg)})}
@@ -4810,7 +4828,7 @@ function tzBind(root){
   root.querySelectorAll('.tz-row[data-tzo],.tz-tb[data-tzo]').forEach(b=>b.onclick=e=>{e.stopPropagation();const r=(mk._tzL||[])[+b.dataset.tzo];if(r)r.open()});
   root.querySelectorAll('tr[data-tzo]').forEach(b=>b.onclick=()=>{const r=(mk._tzL||[])[+b.dataset.tzo];if(r)r.open()});
   root.querySelectorAll('details[data-keep]').forEach(d=>d.ontoggle=()=>{d.open?tzAbiertos.add(d.dataset.keep):tzAbiertos.delete(d.dataset.keep)});
-  const hd=root===document&&$('header.top');if(hd)document.documentElement.style.setProperty('--tz-top',(getComputedStyle(hd).position==='sticky'?hd.getBoundingClientRect().height:0)+'px');
+  const hd=root===document&&$('header.top'),nv=$('nav.tabs');if(hd)document.documentElement.style.setProperty('--tz-top',(getComputedStyle(hd).position==='sticky'?hd.getBoundingClientRect().height:matchMedia('(min-width:1000px)').matches?nv.getBoundingClientRect().height:0)+'px');
   const fb=$('#tzFiltros');if(fb&&root===document)fb.onclick=tzSheet;
   const tt=root===document&&$('.tz-tabs'),ta=tt&&tt.querySelector('[aria-pressed="true"]');if(ta){const a=ta.offsetLeft-tt.offsetLeft,z=a+ta.offsetWidth;if(a<tt.scrollLeft||z>tt.scrollLeft+tt.clientWidth)tt.scrollLeft=Math.max(0,a-16)}
 }
@@ -5330,7 +5348,7 @@ function tourStep(){
   el.scrollIntoView({block:'center',behavior:'auto'});
   requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),pad=6,vh=innerHeight,below=r.top+r.height/2<vh/2;
     t.innerHTML=`<div class="tour-hole" style="top:${r.top-pad}px;left:${r.left-pad}px;width:${r.width+pad*2}px;height:${Math.min(r.height+pad*2,vh*.6)}px"></div>
-      <div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourT" style="${innerWidth>=1000?`left:${Math.round(Math.max(264,Math.min(r.left,innerWidth-436)))}px;`:''}${below?`top:${Math.min(vh-220,r.top+Math.min(r.height,vh*.6)+pad+12)}px`:`bottom:${Math.max(12,vh-r.top+pad+12)}px`}">
+      <div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourT" style="${innerWidth>=1000?`left:${Math.round(Math.max(24,Math.min(r.left,innerWidth-436)))}px;`:''}${below?`top:${Math.min(vh-220,r.top+Math.min(r.height,vh*.6)+pad+12)}px`:`bottom:${Math.max(12,vh-r.top+pad+12)}px`}">
         <p class="tour-n num">${tourI+1} de ${TOUR.length}</p><h3 id="tourT" tabindex="-1">${title}</h3><p>${text}</p>
         <div class="tour-b"><button type="button" class="o-link" id="tSkip">Saltar</button>${tourI?'<button type="button" class="btn ghost" id="tPrev">Atrás</button>':''}<button type="button" class="btn" id="tNext">${tourI===TOUR.length-1?'Terminar':'Siguiente'}</button></div></div>`;
     $('#tourT').focus({preventScroll:true});$('#tNext').onclick=()=>{tourI++;tourStep()};$('#tSkip').onclick=()=>{tourI=TOUR.length;tourStep()};const pv=$('#tPrev');if(pv)pv.onclick=()=>{tourI--;tourStep()}});
@@ -6154,7 +6172,7 @@ function holdGroup(g){
 /* ---- Lista única de gastos e ingresos con filtros ---- */
 let movF={per:'d30',type:'all',ent:'',cat:'',cur:'',from:'',to:'',lim:6};
 const NAT={fijo:'Fijo',variable:'Variable',extra:'Extraordinario'};
-const APP_VER='3.1 beta';
+const APP_VER='3.2 beta';
 function movRange(){const n=new Date(),sod=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),end=sod+DAY-1;
   if(movF.per==='m3')return [new Date(n.getFullYear(),n.getMonth()-3,n.getDate()).getTime(),end];
   if(movF.per==='y1')return [new Date(n.getFullYear()-1,n.getMonth(),n.getDate()).getTime(),end];
@@ -7165,7 +7183,7 @@ requestAnimationFrame(loop);
     setTimeout(()=>{upd();if(el.closest('.sheet,.onb,.onb2'))el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})},320)});
   document.addEventListener('focusout',()=>setTimeout(upd,120));
 })();
-/* ---------- Navegación de 5 pestañas: Resumen · Movimientos · Cuentas · Inversión · Mercado ---------- */
+/* ---------- Navegación: Mercado · Mis finanzas (Resumen · Movimientos · Cuentas · Inversión) ---------- */
 
 /* Movimientos: gastos e ingresos en una sola pestaña */
 function vMovimientos(){
@@ -8107,6 +8125,9 @@ async function admSupport(){
    El aviso aparece una sola vez por versión (se recuerda en el teléfono y en la cuenta).
    Quien abre Caoba por primera vez no lo ve: para esa persona todo es nuevo. */
 const CHANGELOG=[
+  {v:'3.2',fecha:'29 de diciembre de 2026',titulo:'Tus finanzas, en su propia sección',
+   nuevo:['«Mis finanzas» reúne Resumen, Movimientos, Cuentas e Inversión en una sola pestaña. Tus datos son los mismos.'],
+   mejoras:['Caoba siempre abre en el Mercado.','La barra principal queda más simple: Mercado y Mis finanzas.','En la computadora, el menú pasa de un lado a una barra delgada arriba y el contenido usa todo el ancho.'],arreglos:[]},
   {v:'3.1',fecha:'29 de diciembre de 2026',titulo:'Caoba ahora se centra en la información financiera',
    nuevo:['El Mercado es la primera pestaña y la pantalla de entrada: dólar, tasas, Notas del Banco Central, fondos y noticias, con su fuente y su fecha.'],
    mejoras:['La bienvenida abre el Mercado con un toque, sin crear cuenta ni escribir tu nombre.','Los términos de uso describen el nuevo objetivo y todas las fuentes oficiales.','Tus cuentas, movimientos e inversiones siguen en sus pestañas, con los mismos datos.'],arreglos:[]},
@@ -8333,7 +8354,7 @@ setInterval(()=>{if(sbUser&&document.visibilityState==='visible')pullIfNewer()},
 </script>
 
 <script>
-window.CAOBA_BUILD='ccb0dd12';
+window.CAOBA_BUILD='8c40f4cc';
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&window.__swUpdated)window.__swUpdated()});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>
