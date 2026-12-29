@@ -33,48 +33,50 @@ function openWelcome(){
   const pv=(t,body)=>`<figure class="wv"><figcaption>${t}</figcaption>${body}</figure>`;
   $('#onbLayer').innerHTML=`<div class="onb wel" role="dialog" aria-modal="true" aria-labelledby="welT"><div class="wel-in wel3">
     <div class="wel-main">
-      <div class="wel-brand">${logoSym('wel-sym')}<span class="wel-name"><span class="wordmark">Caoba</span><small>Organización financiera e inversión</small></span></div>
+      <div class="wel-brand">${logoSym('wel-sym')}<span class="wel-name"><span class="wordmark">Caoba</span><small>Información financiera al día</small></span></div>
       <h2 id="welT" tabindex="-1">Decide con información completa</h2>
-      <p class="wel-lead">Tus cuentas, tarjetas, préstamos e inversiones en un solo lugar, y las tasas del mercado con su fuente para comparar antes de decidir.</p>
+      <p class="wel-lead">Da seguimiento al dólar, las tasas de los bancos, las Notas del Banco Central, los fondos y las noticias de República Dominicana.</p>
       <div class="wel-strip" id="welStrip" aria-label="Lo que puedes hacer en Caoba">
-        ${pv('Tu patrimonio, al día',`<div class="wv-hero"><small>Patrimonio neto</small><b class="num">RD$1,284,560</b><span class="num"><span>Tienes RD$1.90 M</span><span>Debes RD$0.62 M</span></span></div>`)}
-        ${pv('Inversiones con fechas reales',`<ul class="wv-l"><li><span><b>Bono Hacienda</b><small>Próximo cupón · 15 dic</small></span><b class="num">RD$16,013</b></li><li><span><b>Certificado</b><small>Vence 14 feb · 9.25 %</small></span><b class="num">RD$252,165</b></li></ul>`)}
-        ${pv('Mercado con fuente y fecha',`<ul class="wv-l"><li><span><b>Certificado 180 días</b><small>Dato real · fuente y fecha</small></span><b class="num">9.75 %</b></li><li><span><b>Dólar · venta</b><small>Por verificar</small></span><b class="num">RD$60.34</b></li></ul>`)}
+        ${pv('Cada dato con su fuente y su fecha',`<ul class="wv-l"><li><span><b>Dólar, inflación, Notas y noticias</b><small>Banco Central</small></span></li><li><span><b>Tasas de depósitos y préstamos por entidad</b><small>Superintendencia de Bancos</small></span></li></ul>`)}
+        ${pv('Alertas de lo que sigues',`<ul class="wv-l"><li><span><b>El dólar sube a RD$61.00 o más</b><small>Aún no se ha cumplido</small></span></li><li><span><b>La tasa de política monetaria cambia</b><small>Aún no se ha cumplido</small></span></li></ul>`)}
+        ${pv('Tus inversiones, si las registras',`<ul class="wv-l"><li><span><b>Bono Hacienda</b><small>Próximo cupón · 15 dic</small></span><b class="num">RD$16,013</b></li><li><span><b>Certificado</b><small>Vence 14 feb · 9.25 %</small></span><b class="num">RD$252,165</b></li></ul>`)}
       </div>
-      <p class="wel-ex">Cifras de ejemplo.</p>
+      <p class="wel-ex">Las alertas y las cifras de inversiones son ejemplos.</p>
       <ul class="wel-trust"><li>Nunca te pedimos claves bancarias</li><li>Sin cuenta, tus datos se quedan en tu teléfono</li><li>Con cuenta, los ves en cualquier dispositivo</li></ul>
     </div>
     <div class="wel-act">
-      <button type="button" class="btn wel-start" id="wStart">Empezar</button>
+      <button type="button" class="btn wel-start" id="wMkt">Ver el mercado</button>
+      <button type="button" class="btn ghost" id="wStart">Registrar mis finanzas</button>
       <button type="button" class="o-link wel-login" id="wLogin">Ya tengo cuenta</button>
-      <p class="wel-note">No necesitas cuenta para empezar: tus datos se guardan en este teléfono.</p>
-      <p class="wel-sec"><button type="button" class="link-btn" id="wDemo">Ver un ejemplo</button><button type="button" class="link-btn" id="wMkt">Explorar el Mercado</button></p>
+      <p class="wel-note">No necesitas cuenta para ver el mercado. Si registras tus finanzas, se guardan en este teléfono.</p>
+      <p class="wel-sec"><button type="button" class="link-btn" id="wDemo">Ver un ejemplo</button></p>
       <p class="wel-legal"><button type="button" class="link-btn" id="wPriv">Privacidad</button><button type="button" class="link-btn" id="wTerms">Términos de uso</button></p>
     </div></div></div>`;
   $('#wPriv').onclick=openPrivacy;$('#wTerms').onclick=openTerms;
   $('#welT').focus({preventScroll:true});
   $('#wStart').onclick=()=>{track('empezar');openQuickStart()};
-  $('#wDemo').onclick=()=>{S.onbDismissed=true;if(!S.example){const keep={base:S.base,rates:S.rates,theme:S.theme,mail:S.mail};S=Object.assign(sample(),keep);normalizeS()}save();closeOnbLayer();setView('resumen');render();window.scrollTo({top:0});startTour()};
+  $('#wDemo').onclick=()=>{S.onbDismissed=true;if(!S.example){const keep={base:S.base,rates:S.rates,theme:S.theme,mail:S.mail};S=Object.assign(sample(),keep);normalizeS()}save();closeOnbLayer();setView(INICIO);render();window.scrollTo({top:0});startTour()};
   $('#wLogin').onclick=()=>{closeOnbLayer();S.onbDismissed=true;save();accCtx='entrar';accOrigen='bienvenida';accMode='otp';accPromptAt=Date.now();accStep={email:'',sent:false};openAccount()};
   $('#wMkt').onclick=()=>{S.onbDismissed=true;S.mktOnly=true;save();closeOnbLayer();goTo('mercado');track('ver_mercado_sin_registro')};
 }
 /* ---------- Recorrido con datos de ejemplo ---------- */
 const TOUR=[
+  ['mercado','.mk-types','Mercado','Noticias del Banco Central, dólar e inflación, y tasas de depósitos, préstamos, fondos, Notas y pensiones. Cada dato lleva su fuente y su fecha.'],
+  ['mercado','#mkAl','Alertas','Elige qué quieres seguir, como el dólar o la tasa de política monetaria, y Caoba te avisa aquí cuando cambie.'],
   ['resumen','.hero','Tu saldo neto','Lo que tienes menos lo que debes. Se actualiza solo, hasta con los intereses que ganan tus inversiones.'],
   ['resumen','.qa','Anota en un toque','Registra un ingreso o un gasto. En «Agregar» están las cuentas, tarjetas, préstamos, inversiones y pagos fijos.'],
   ['resumen','#calOpen','Calendario de pagos','Tus fechas de pago, cobros y recordatorios en un solo lugar.'],
   ['resumen','#ioP','Ingresos y gastos','Cámbialo a diario, semanal, mensual o anual, o elige fechas. Toca una barra para ver ese período.'],
   ['ingresos','[data-ms]','Movimientos','Gastos e ingresos en una sola pestaña. En gastos también están tu presupuesto y tus gastos fijos.'],
   ['cuentas','.acc-card','Cuentas','Tus cuentas de ahorro, corrientes y efectivo. En «Crédito» están tus tarjetas y préstamos.'],
-  ['inversion','.inv-card','Inversiones que crecen en vivo','Mira cuánto ganas por día y cuándo vence o paga intereses cada inversión.'],
-  ['mercado','.mk-types','Mercado','Tipo de cambio del BCRD, Notas del Banco Central y fondos cerrados, con su fuente y su fecha.']
+  ['inversion','.inv-card','Inversiones que crecen en vivo','Mira cuánto ganas por día y cuándo vence o paga intereses cada inversión.']
 ];
 let tourI=-1;
 function startTour(){tourI=0;tourStep()}
 function endTour(){tourI=-1;const t=$('#tour');if(t)t.remove();document.documentElement.classList.remove('tour-open')}
 function tourStep(){
   if(tourI<0)return;let t=$('#tour');if(!t){t=document.createElement('div');t.id='tour';document.body.appendChild(t);document.documentElement.classList.add('tour-open')}
-  if(tourI>=TOUR.length){t.innerHTML=`<div class="tour-dim"></div><div class="tour-card end" role="dialog" aria-modal="true" aria-labelledby="tourT">${treeSVG(1,0,'tour-tree')}<h3 id="tourT" tabindex="-1">Ahora coloca tus datos y empieza tu organización financiera</h3><p>Solo tu nombre para empezar. Lo demás, cuando quieras.</p><button type="button" class="btn" id="tGo">Empezar con mis datos</button><button type="button" class="o-link" id="tStay">Seguir viendo el ejemplo</button></div>`;
+  if(tourI>=TOUR.length){t.innerHTML=`<div class="tour-dim"></div><div class="tour-card end" role="dialog" aria-modal="true" aria-labelledby="tourT">${treeSVG(1,0,'tour-tree')}<h3 id="tourT" tabindex="-1">Ya puedes seguir el mercado</h3><p>Si también quieres registrar tus finanzas, basta tu nombre para empezar.</p><button type="button" class="btn" id="tGo">Empezar con mis datos</button><button type="button" class="o-link" id="tStay">Seguir viendo el ejemplo</button></div>`;
     $('#tourT').focus();$('#tGo').onclick=()=>{endTour();openQuickStart()};$('#tStay').onclick=endTour;return}
   const [v,sel,title,text]=TOUR[tourI];{const pv=view+movSeg+cuSeg;setView(v);if(view+movSeg+cuSeg!==pv)render()}
   const el=document.querySelector(sel);if(!el){tourI++;return tourStep()}
@@ -88,8 +90,9 @@ function tourStep(){
 }
 addEventListener('resize',()=>{if(tourI>=0&&tourI<TOUR.length)tourStep()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&tourI>=0)endTour()});
+/* Los datos del Mercado son reales aunque las finanzas sean de ejemplo: el aviso lo distingue */
 function renderNotice(){
-  $('#notice').innerHTML=S.example?`<div class="notice ex"><span class="ex-t"><b>Estás viendo un ejemplo.</b> Ahora coloca tus datos y empieza tu organización financiera.</span><button type="button" id="clearEx">Empezar</button></div>`:'';
+  $('#notice').innerHTML=S.example?`<div class="notice ex"><span class="ex-t">${view==='mercado'?'<b>El Mercado muestra datos publicados por sus fuentes.</b> Las demás secciones son de ejemplo.':'<b>Estás viendo un ejemplo.</b> Coloca tus datos para ver los tuyos.'}</span>${view==='mercado'?'':'<button type="button" id="clearEx">Empezar</button>'}</div>`:'';
   const b=$('#clearEx'); if(b)b.onclick=()=>openQuickStart();
 }
 

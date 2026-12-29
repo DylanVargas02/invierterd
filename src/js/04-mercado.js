@@ -36,11 +36,15 @@ const byDate=(rows,serie)=>rows.filter(o=>o.serie===serie).map(o=>({d:o.fecha_re
 function mkGuardar(){try{localStorage.setItem(KEY+'.mkt',JSON.stringify({v:6,at:mkt.at,d:{fx:mkt.fx,fxm:mkt.fxm,notas:mkt.notas,fondos:mkt.fondos,fobs:mkt.fobs,estado:mkt.estado,macro:mkt.macro,tbm:mkt.tbm,ent:mkt.ent,news:mkt.news,frend:mkt.frend,pen:mkt.pen,salud:mkt.salud,conv:mkt.conv}}))}catch(e){}}
 /* Huella del estado de las fuentes, sin depender del orden en que lleguen las filas */
 const mkEstadoClave=a=>JSON.stringify([...(a||[])].sort((x,y)=>String(x.codigo)<String(y.codigo)?-1:1));
+/* Tras una carga fallida se espera antes de reintentar: cada carga vuelve a dibujar el Mercado, y dibujarlo pide los datos,
+   así que sin esta pausa la app sin conexión pedía los datos sin parar */
+const MK_ESPERA=30e3;let mktFalla=0,mktReint=0;
 async function loadMkt(force){
   /* Copia local válida 5 minutos (antes 30): así un dato nuevo del BCRD aparece en la web poco después de cargarse en Supabase.
      Si la copia está atrasada (mkAtraso), se vuelve a pedir cada minuto que la persona mire el Mercado. */
   const vida=mkt.fx&&typeof mkAtraso==='function'&&mkAtraso()?60e3:5*60e3;
   if(mkt.loading||(!force&&mkt.fx&&Date.now()-mkt.at<vida))return;
+  if(!force&&Date.now()-mktFalla<MK_ESPERA)return;
   if(!canCloud())return;mkt.loading=true;
   try{
     /* Etapa 4 · fase 4: si la copia es de hoy, primero se pide solo el estado de las fuentes (unos 4 KB). Cada carga de datos
@@ -80,7 +84,8 @@ async function loadMkt(force){
     mkGuardar();
     widgetSync();
     mkAlertEval(true);
-  }catch(e){mkt.err=mkt.fx?'Sin conexión: se muestran los datos guardados el '+dtFmt.format(new Date(mkt.at))+'.':'No se pudieron cargar los datos del mercado. Revisa tu conexión.'}
+  }catch(e){mkt.err=mkt.fx?'Sin conexión: se muestran los datos guardados el '+dtFmt.format(new Date(mkt.at))+'.':'No se pudieron cargar los datos del mercado. Revisa tu conexión.';
+    mktFalla=Date.now();clearTimeout(mktReint);mktReint=setTimeout(()=>{if(view==='mercado'&&document.visibilityState==='visible')loadMkt()},MK_ESPERA+500)}
   mkt.loading=false;if(view==='mercado')render();
 }
 /* Valor en o antes de una fecha (búsqueda binaria sobre una serie ordenada) */
@@ -433,7 +438,7 @@ function vMercado(){
   const seg=`<div class="seg seg-top mk-types" role="group" aria-label="Sección">${[['noticias','Noticias'],['moneda','Moneda'],['inversion','Tasas e inversiones']].map(([k,l])=>`<button type="button" data-mks="${k}" aria-pressed="${mk.seg===k}">${l}</button>`).join('')}</div>`;
   let body;
   if(!mkt.fx&&!mkt.err)body='<p class="hint center" style="margin:28px 0">Cargando datos del mercado…</p>';
-  else if(!mkt.fx)body=`<p class="mk-note warn">${esc(mkt.err)}</p>`;
+  else if(!mkt.fx)body=`<p class="mk-note warn" role="status">${esc(mkt.err)}</p><button type="button" class="btn ghost" id="mkRe">Reintentar</button>`;
   else if(mk.seg==='moneda')body=monedaHTML();
   else if(mk.seg==='noticias')body=noticiasHTML();
   else body=tasasHTML();
@@ -443,6 +448,7 @@ function vMercado(){
   document.querySelectorAll('[data-mks]').forEach(b=>b.onclick=()=>{mk.seg=b.dataset.mks;mkKeep();render();track('mercado_'+mk.seg)});
   document.querySelectorAll('[data-mkgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.mkgo;if(g==='banca'){mk.seg='inversion';mk.tz='dep';mk.tzOpen=1}else mk.seg='moneda';mkKeep();render();if(g==='banca'){const c=$('.tz-ctx');if(c)c.scrollIntoView({block:'start'})}else scrollTo(0,0)});
   const keep=f=>{mkKeep();const y=scrollY;render();scrollTo(0,y)};
+  const re=$('#mkRe');if(re)re.onclick=()=>{re.disabled=true;re.textContent='Cargando…';loadMkt(true)};
   const al=$('#mkAl');if(al)al.onclick=()=>openAlertas();
   document.querySelectorAll('[data-mkalq]').forEach(b=>b.onclick=()=>openAlertas(JSON.parse(b.dataset.mkalq)));
   document.querySelectorAll('[data-mkfa]').forEach(b=>b.onclick=()=>{mk.fa=b.dataset.mkfa;keep()});
@@ -466,3 +472,5 @@ function vMercado(){
 }
 /* Al volver a la pestaña o a la app con el Mercado abierto, se revisa si hay datos nuevos (respeta la vida de la copia local) */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&view==='mercado')loadMkt()});
+/* Al recuperar la conexión se reintenta enseguida */
+window.addEventListener('online',()=>{mktFalla=0;if(view==='mercado')loadMkt()});

@@ -10,7 +10,7 @@ const ESTADO={example:false,ver:4,onboarded:true,name:'Ana',base:'DOP',profile:{
   loans:[],cards:[],expenses:[],incomes:[],paydays:[],transfers:[],catBudget:{},recurring:[],goals:[],pending:[],pendingInv:[],home:{on:false,partner:'',adj:0},emTarget:6};
 async function abrir(b,w,h,o={}){
   const c=await b.newContext({viewport:{width:w,height:h||844},colorScheme:o.dark?'dark':'light'});
-  await c.addInitScript(([E,ej])=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0');if(!ej&&!localStorage.getItem('alcancia.v1'))localStorage.setItem('alcancia.v1',JSON.stringify(E));localStorage.setItem('alcancia.v1.view','mercado')}catch(e){}},[ESTADO,!!o.ejemplo]);
+  await c.addInitScript(([E,ej])=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1');if(!ej&&!localStorage.getItem('alcancia.v1'))localStorage.setItem('alcancia.v1',JSON.stringify(E));localStorage.setItem('alcancia.v1.view','mercado')}catch(e){}},[ESTADO,!!o.ejemplo]);
   await route(c);const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
   await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
   if(o.ejemplo)await p.click('#wMkt');

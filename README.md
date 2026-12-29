@@ -1,8 +1,10 @@
 # Caoba (antes InvierteRD)
 
-App de finanzas personales para la República Dominicana: gastos e ingresos, presupuesto por categoría, gastos fijos, ahorros que crecen en vivo, metas y fondo de emergencia, tarjetas, préstamos con plan de deudas, productos financieros, noticias y lector de correo (consumos con tarjeta y acuerdos de puestos de bolsa).
+App de seguimiento de información financiera de la República Dominicana: dólar, inflación, tasas de depósitos y préstamos por entidad, Notas del Banco Central, fondos, pensiones y noticias, cada dato con su fuente y su fecha. También permite registrar finanzas personales (cuentas, gastos, tarjetas, préstamos e inversiones).
+
+El plan vigente está en [docs/plan-informacion-financiera.md](docs/plan-informacion-financiera.md).
 
 - **Usarla:** https://dylanvargas02.github.io/invierterd/
-- **Instalarla en el celular y conectar Gmail:** ver [LEEME.md](LEEME.md).
+- **Guía del proyecto:** ver [LEEME.md](LEEME.md).
 
-Los datos de cada persona se guardan solo en su propio teléfono. El correo se lee en modo solo lectura y se procesa en el dispositivo.
+Las finanzas que registra cada persona se guardan en su teléfono y, si crea una cuenta, en su copia en la nube.

@@ -20,7 +20,7 @@ head = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Caoba</title>
-<meta name="description" content="Caoba, app de organización financiera e inversión. Decide con información completa: organiza tus cuentas e inversiones y compara tasas en República Dominicana.">
+<meta name="description" content="Caoba da seguimiento a la información financiera de República Dominicana: dólar, tasas de bancos, Notas del Banco Central, fondos y noticias, con su fuente y su fecha.">
 <meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1620" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -56,9 +56,9 @@ for f in (ROOT / 'src' / 'fonts').glob('*'):
 for old in (ROOT / 'fonts').glob('plus-jakarta-sans-*'): old.unlink()
 
 manifest = {
-  "name": "Caoba · organización financiera e inversión",
+  "name": "Caoba · información financiera",
   "short_name": "Caoba",
-  "description": "Decide con información completa. Organiza tus finanzas e inversiones y compara tasas en RD.",
+  "description": "Decide con información completa. Dólar, tasas, Notas del Banco Central, fondos y noticias de RD, con su fuente.",
   "lang": "es-DO",
   "start_url": "./",
   "scope": "./",

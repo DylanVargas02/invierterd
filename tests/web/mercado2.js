@@ -6,7 +6,7 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 for(const [min,pide] of [[10,true],[2,false]]){
   const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'America/Santo_Domingo'});
   const ahora=Date.parse('2026-11-28T04:00:00Z');
-  await c.addInitScript(([at])=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0');
+  await c.addInitScript(([at])=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1');
     localStorage.setItem('alcancia.v1.mkt',JSON.stringify({v:6,at,d:{fx:{c:[{d:'2026-11-20',v:60.1},{d:'2026-11-21',v:60.2}],v:[{d:'2026-11-20',v:60.5},{d:'2026-11-21',v:60.6}]},fxm:{c:[],v:[]},
       estado:[{codigo:'bcrd_tipo_cambio',ultima_consulta:'2026-11-28T03:30:00Z',ultima_observacion:'2026-11-21',estado:'al_dia'}],macro:{},news:[]}}))}catch(e){}},[ahora-min*60e3]);
   let pidio=0;await route(c);c.on('request',r=>{if(/rest\/v1\/mkt_obs/.test(r.url()))pidio++});
@@ -17,14 +17,14 @@ for(const [min,pide] of [[10,true],[2,false]]){
   await c.close()}
 // Carga atrasada: si la última revisión de las fuentes es más vieja de lo que permite el horario, se avisa en vez de mostrar «al día»
 for(const [cuando,atrasada,txt] of [['2026-12-08T14:30:00Z',true,'martes 10:30 a. m., última revisión del 28 nov'],['2026-11-28T12:00:00Z',false,'sábado 8 a. m., última revisión 9 horas antes']]){
-  const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'America/Santo_Domingo'});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0')}catch(e){}});
+  const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'America/Santo_Domingo'});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1')}catch(e){}});
   await route(c);const p=await c.newPage();await p.clock.setFixedTime(new Date(cuando));
   await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());await p.click('#wMkt');await p.waitForSelector('.mk2-status');
   const st=await p.textContent('.mk2-status'),w=await p.$('.mk2-status .mk2-dot.warn');
   ok(atrasada?/Datos posiblemente atrasados: la carga automática no revisa las fuentes desde el 28 nov/.test(st)&&!!w&&!/fuentes con datos/.test(st):/fuentes con datos/.test(st)&&!/no revisa/.test(st),`[390] ${txt}: ${atrasada?'avisa que la carga está atrasada':'sin aviso de atraso'}`);
   await c.close()}
 for(const [w,h] of [[390,844],[1440,900]]){
-const c=await b.newContext({viewport:{width:w,height:h}});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.0')}catch(e){}});
+const c=await b.newContext({viewport:{width:w,height:h}});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1')}catch(e){}});
 await route(c);const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
 // Hora fija poco después de la captura de los datos de prueba (28 nov 2026, 2:41 UTC): la carga está al día
 await p.clock.setFixedTime(new Date('2026-11-28T04:00:00Z'));
@@ -50,7 +50,7 @@ if(w===1440)await p.screenshot({path:OUT+'/mk2_moneda_d.png',fullPage:true});els
 // Notas
 const fila=txt=>p.locator('[data-tzo]:visible',{hasText:txt}).first();
 await p.click('[data-mks="inversion"]');await p.waitForTimeout(300);await p.click('[data-tz="notas"]');await p.waitForTimeout(300);
-const tn=await p.textContent('#view');const hoyL=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),vig=D.mkt_notas.filter(n=>n.estado==='vigente'&&n.vencimiento>=hoyL&&n.ultimo_rendimiento!=null).length;
+const tn=await p.textContent('#view');const hoyL='2026-11-28',/* el mismo día que el reloj fijo de la página */vig=D.mkt_notas.filter(n=>n.estado==='vigente'&&n.vencimiento>=hoyL&&n.ultimo_rendimiento!=null).length;
 ok((await p.locator('.tz-row:visible, tr[data-tzo]:visible').count())===vig,tag+`Notas vigentes con rendimiento listadas: ${vig}`);
 ok(/[Nn]o es la tasa cupón/.test(tn)&&/plazo es lo que le falta para vencer/.test(tn),tag+'aclaración: rendimiento de subasta y plazo restante');
 ok(/DO1002262322/.test(tn)&&/10\.99 %/.test(tn),tag+'DO1002262322: rendimiento 10.99 % de la última subasta');
