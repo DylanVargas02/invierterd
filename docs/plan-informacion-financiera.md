@@ -30,7 +30,6 @@ Cada etapa termina en un PR con sus pruebas, y la siguiente empieza cuando la an
 
 - Decisión sobre los módulos de finanzas personales (etapa 3).
 - PR 13 (mascotas): sigue abierto. Su selector sale al tocar «Registrar mis finanzas» y su saludo vive en Resumen, así que quien entra directo al Mercado no ve la mascota. Conviene decidir su lugar en la etapa 2.
-- Dos pruebas de Notas vigentes fallan en `main` porque dependen de la fecha; corresponden al hilo de datos.
 - Las cifras de audiencia y anuncios del plan de ruta suponían una app de gastos: hay que revisarlas antes de usarlas.
 
 ## Archivos de la etapa 1

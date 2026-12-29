@@ -50,7 +50,7 @@ if(w===1440)await p.screenshot({path:OUT+'/mk2_moneda_d.png',fullPage:true});els
 // Notas
 const fila=txt=>p.locator('[data-tzo]:visible',{hasText:txt}).first();
 await p.click('[data-mks="inversion"]');await p.waitForTimeout(300);await p.click('[data-tz="notas"]');await p.waitForTimeout(300);
-const tn=await p.textContent('#view');const hoyL=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),vig=D.mkt_notas.filter(n=>n.estado==='vigente'&&n.vencimiento>=hoyL&&n.ultimo_rendimiento!=null).length;
+const tn=await p.textContent('#view');const hoyL='2026-11-28',/* el mismo día que el reloj fijo de la página */vig=D.mkt_notas.filter(n=>n.estado==='vigente'&&n.vencimiento>=hoyL&&n.ultimo_rendimiento!=null).length;
 ok((await p.locator('.tz-row:visible, tr[data-tzo]:visible').count())===vig,tag+`Notas vigentes con rendimiento listadas: ${vig}`);
 ok(/[Nn]o es la tasa cupón/.test(tn)&&/plazo es lo que le falta para vencer/.test(tn),tag+'aclaración: rendimiento de subasta y plazo restante');
 ok(/DO1002262322/.test(tn)&&/10\.99 %/.test(tn),tag+'DO1002262322: rendimiento 10.99 % de la última subasta');

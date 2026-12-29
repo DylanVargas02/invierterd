@@ -30,8 +30,13 @@ def conv_2dic():
 
 
 def excel_hasta(fecha: str) -> dict:
-    """Instantánea del Excel como estaba antes de la subasta indicada."""
-    return {k: v for k, v in lotes.leer_instantanea(EXCEL).items() if not (k[0] == 'sub' and k[1].split('|')[1] >= fecha)}
+    """Instantánea del Excel como estaba antes de la subasta indicada: sin esa subasta ni las posteriores, y sin las Notas
+    que nacieron en ellas (la instantánea real sigue creciendo con cada corrida)."""
+    todo = lotes.leer_instantanea(EXCEL)
+    subs = [k[1].split('|')[:2] for k in todo if k[0] == 'sub']
+    nuevas = {i for i, _ in subs} - {i for i, f in subs if f < fecha}
+    return {k: v for k, v in todo.items()
+            if not (k[0] == 'sub' and k[1].split('|')[1] >= fecha) and not (k[0] == 'nota' and k[1] in nuevas)}
 
 
 def test_lee_el_resultado_del_9_dic_2026():
