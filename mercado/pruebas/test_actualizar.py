@@ -53,6 +53,22 @@ def test_una_fuente_rota_no_detiene_las_demas(monkeypatch, entrada, tmp_path):
     assert est['bcrd_tpm']['fallos_seguidos'] == 2 and est['bcrd_tpm']['salud'] == 'error' and c['cambio_salud']
 
 
+def test_dolar_se_descarga_sin_la_copia_vieja_del_cdn(monkeypatch, tmp_path, muestras):
+    pedidas = []
+
+    def descarga(url, destino, previo):
+        pedidas.append((url, previo))
+        shutil.copyfile(muestras / 'bcrd_tasa_dolar_2026-12-28.xlsx', destino)
+        return {}
+    monkeypatch.setattr(actualizar, 'descargar', descarga)
+    monkeypatch.setattr(sys, 'argv', ['actualizar.py', '--solo', 'bcrd_tipo_cambio', '--salida', str(tmp_path)])
+    assert actualizar.main() == 0
+    (url, previo), = pedidas
+    assert '.xlsx?v=' in url and previo == {}
+    est = json.loads((tmp_path / 'datos' / 'estado.json').read_text())['bcrd_tipo_cambio']
+    assert est['salud'] == 'al_dia' and est['ultima_observacion'] == '2026-12-28'
+
+
 def test_tiempo_maximo_por_fuente(monkeypatch, entrada, tmp_path):
     lento = actualizar.Fuente('bcrd_tpm', 'x', '.xlsx', lambda r, c, u: time.sleep(5), tiempo_max=1)
     monkeypatch.setitem(actualizar.FUENTES, 'bcrd_tpm', lento)
