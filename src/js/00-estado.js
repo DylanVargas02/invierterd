@@ -18,6 +18,12 @@ const TABS=[
   {id:'inversion',n:'Inversión',c:'var(--grow)',s:'var(--grow-soft)',i:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'}
 ];
 
+/* Barra principal: la información financiera y, en segundo plano, «Mis finanzas», que agrupa las cuatro secciones personales
+   (decisión de Dylan, 29 dic 2026). Las secciones y sus datos son los mismos; solo cambia desde dónde se llega. */
+const FIN=['resumen','movimientos','cuentas','inversion'];
+const NAV=[TABS.find(t=>t.id==='mercado'),{id:'finanzas',n:'Mis finanzas',c:'var(--brand)',s:'var(--brand-soft)',i:'<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="17" height="12" rx="2.5"/><path d="M21 12h-4a2 2 0 0 0 0 4h4"/>'}];
+let finVista='resumen';try{const f=localStorage.getItem(KEY+'.fin');if(FIN.includes(f))finVista=f}catch(e){}
+
 const PROVINCIAS=['Azua','Bahoruco','Barahona','Dajabón','Distrito Nacional','Duarte','El Seibo','Elías Piña','Espaillat','Hato Mayor','Hermanas Mirabal','Independencia','La Altagracia','La Romana','La Vega','María Trinidad Sánchez','Monseñor Nouel','Monte Cristi','Monte Plata','Pedernales','Peravia','Puerto Plata','Samaná','San Cristóbal','San José de Ocoa','San Juan','San Pedro de Macorís','Sánchez Ramírez','Santiago','Santiago Rodríguez','Santo Domingo','Valverde','Vivo fuera del país'];
 const OCUPACIONES=['Empleado(a) del sector privado','Empleado(a) del sector público','Trabajo por cuenta propia','Dueño(a) de negocio','Estudiante','Jubilado(a) o pensionado(a)','Trabajo del hogar no remunerado','Buscando empleo','Otra'];
 /* Identidades visuales: azul financiero es la predeterminada; la persona puede cambiarla en Ajustes */
@@ -96,11 +102,13 @@ if(!S.catBudget){S.catBudget={};if(S.budget>0)S.catBudget.otros=S.budget}
 S.home=S.home||{on:false,partner:'',adj:0};
 if(S.onboarded&&!S.example&&!S.alta)S.alta=Date.now();
 function save(){S._upd=Date.now();persistLocal();schedulePush()}
-let view=INICIO; try{view=localStorage.getItem(KEY+'.view')||INICIO}catch(e){}
+/* Al abrir la app siempre se entra por la información financiera; si solo se recargó la página (por ejemplo, al actualizarse), se conserva la sección */
+let view=INICIO; try{if(sessionStorage.getItem(KEY+'.ses'))view=localStorage.getItem(KEY+'.view')||INICIO;sessionStorage.setItem(KEY+'.ses','1')}catch(e){}
 let movSeg='gastos', cuSeg='cuentas';
 /* Vistas anteriores a la navegación de 5 pestañas: se llevan a su nuevo lugar */
 const VIEW_ALIAS={ingresos:['movimientos','ingresos'],gastos:['movimientos','gastos'],ahorros:['inversion'],prestamos:['cuentas','credito']};
 if(VIEW_ALIAS[view]){const [v,sg]=VIEW_ALIAS[view];if(v==='movimientos')movSeg=sg;if(v==='cuentas')cuSeg=sg;view=v}
 if(!TABS.find(t=>t.id===view))view=INICIO;
+if(FIN.includes(view))finVista=view;
 let savSeg='inst', monthOffset=0, loanType='Hipotecario', mktSeg='acciones', prodFilter='Certificado', newsFilter='Todo';
 

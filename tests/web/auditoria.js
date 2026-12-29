@@ -9,11 +9,11 @@ const DIR=OUT+'/auditoria';fs.mkdirSync(DIR,{recursive:true});
 for(const skin of SKINS)for(const theme of ['light','dark']){const mal=[];
   for(const w of ANCHOS){
     const c=await b.newContext({viewport:{width:w,height:w<700?844:900},colorScheme:theme});await sinAviso(c);
-    await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.1')}catch(e){}});
+    await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.2')}catch(e){}});
     await route(c);const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
     await p.goto(BASE);await p.waitForTimeout(300);await p.evaluate(()=>document.getElementById('splash')?.remove());
     await p.click('#wDemo');await p.waitForTimeout(200);
-    await p.evaluate(([skin,theme])=>{const S=JSON.parse(localStorage.getItem('alcancia.v1'));S.skin=skin;S.theme=theme;S.onbDismissed=true;localStorage.setItem('alcancia.v1',JSON.stringify(S));localStorage.setItem('alcancia.v1.view','resumen')},[skin,theme]);
+    await p.evaluate(([skin,theme])=>{const S=JSON.parse(localStorage.getItem('alcancia.v1'));S.skin=skin;S.theme=theme;S.onbDismissed=true;localStorage.setItem('alcancia.v1',JSON.stringify(S));sessionStorage.setItem('alcancia.v1.ses','1');localStorage.setItem('alcancia.v1.view','resumen')},[skin,theme]);
     await p.reload();await p.waitForTimeout(500);await p.evaluate(()=>{document.getElementById('splash')?.remove();document.getElementById('tour')?.remove();document.documentElement.classList.remove('tour-open')});
     const ancho=async v=>{if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))mal.push(w+' '+v)};
     await ancho('resumen');const tag=`${skin}/${theme}/${w}`;

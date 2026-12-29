@@ -1,4 +1,4 @@
-/* ---------- Navegación de 5 pestañas: Resumen · Movimientos · Cuentas · Inversión · Mercado ---------- */
+/* ---------- Navegación: Mercado · Mis finanzas (Resumen · Movimientos · Cuentas · Inversión) ---------- */
 
 /* Movimientos: gastos e ingresos en una sola pestaña */
 function vMovimientos(){

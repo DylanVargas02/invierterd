@@ -36,7 +36,7 @@ const raw=JSON.stringify(s);ok(!/777\.00|Supermercado|desc|via|last4|email/.test
 ok(await p.evaluate(()=>!!window.__prefs['alcancia.v1']),'app: copia también en el almacenamiento nativo');
 // deep link y botón atrás
 await p.evaluate(()=>window.__L.appUrlOpen({url:'caoba://abrir?seccion=mercado'}));await p.waitForTimeout(300);ok(await p.evaluate(()=>document.querySelector('[data-tab="mercado"]').getAttribute('aria-selected'))==='true','widget abre la sección Mercado');
-await p.click('[data-tab="cuentas"]');await p.click('#setBtn');await p.evaluate(()=>window.__L.backButton());ok(!(await p.$('#layer .sheet')),'atrás cierra la ventana');
+await p.click('[data-tab="finanzas"]');await p.click('[data-tab="cuentas"]');await p.click('#setBtn');await p.evaluate(()=>window.__L.backButton());ok(!(await p.$('#layer .sheet')),'atrás cierra la ventana');
 await p.evaluate(()=>window.__L.backButton());await p.waitForTimeout(200);ok(await p.evaluate(()=>document.querySelector('[data-tab="mercado"]').getAttribute('aria-selected'))==='true','atrás vuelve al Mercado, la pantalla de entrada');
 await p.evaluate(()=>window.__L.backButton());ok(await p.evaluate(()=>window.__exit===1),'atrás en el Mercado sale de la app');
 // ocultar montos

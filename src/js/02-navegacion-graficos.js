@@ -1,8 +1,14 @@
 /* ---------- Tabs y FAB ---------- */
 function renderTabs(){
-  $('#tabs').innerHTML=TABS.map(t=>{const on=t.id===view;return `<button role="tab" data-tab="${t.id}" aria-selected="${on}" aria-label="${t.t||t.n}" style="--tc:${t.c};--tcs:${t.s}"><span class="ic"><svg viewBox="0 0 24 24">${t.i}</svg>${t.id==='mercado'&&typeof mkAlertNuevas==='function'&&mkAlertNuevas()?'<i class="tab-dot" aria-hidden="true"></i>':''}</span>${t.n}</button>`}).join('');
+  const fin=FIN.includes(view),act=fin?'finanzas':view;
+  $('#tabs').innerHTML=NAV.map(t=>{const on=t.id===act;return `<button role="tab" data-tab="${t.id}" aria-selected="${on}" style="--tc:${t.c};--tcs:${t.s}"><span class="ic"><svg viewBox="0 0 24 24">${t.i}</svg>${t.id==='mercado'&&typeof mkAlertNuevas==='function'&&mkAlertNuevas()?'<i class="tab-dot" aria-hidden="true"></i>':''}</span>${t.n}</button>`}).join('');
+  const F=$('#finNav');F.hidden=!fin;
+  F.innerHTML=FIN.map(id=>{const t=TABS.find(x=>x.id===id);return `<button type="button" data-tab="${id}"${id===view?' aria-current="page"':''}>${t.n}</button>`}).join('');
 }
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;setView(b.dataset.tab);render();window.scrollTo({top:0})});
+const alTocarTab=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const v=b.dataset.tab;setView(v==='finanzas'?finVista:v);render();window.scrollTo({top:0})};
+$('#tabs').addEventListener('click',alTocarTab);
+/* Tras redibujar, el foco del teclado sigue en la sección elegida */
+$('#finNav').addEventListener('click',e=>{alTocarTab(e);const a=document.querySelector('#finNav [aria-current]');if(a)a.focus({preventScroll:true})});
 $('#curSeg').addEventListener('click',e=>{const b=e.target.closest('[data-base]');if(!b)return;if(b.dataset.base===S.base){if(!matchMedia('(max-width:430px)').matches)return;S.base=S.base==='USD'?'DOP':'USD'}else S.base=b.dataset.base;save();render();toast(S.base==='USD'?'Mostrando todo en dólares':'Mostrando todo en pesos')});
 $('#setBtn').addEventListener('click',openSettings);$('#sideSet').addEventListener('click',openSettings);
 $('#accBtn').addEventListener('click',()=>openMeMenu());
@@ -148,6 +154,7 @@ function setView(v,sg){
   else if(v==='cuentas'&&sg)cuSeg=sg;
   if(!TABS.find(t=>t.id===v))v=INICIO;
   view=v;try{localStorage.setItem(KEY+'.view',view)}catch(e){}
+  if(FIN.includes(v)){finVista=v;try{localStorage.setItem(KEY+'.fin',v)}catch(e){}}
 }
 function goTo(v,sg){setView(v,sg);render();window.scrollTo({top:0})}
 function bindGo(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const [v,sg]=b.dataset.go.split(':');goTo(v,sg)})}

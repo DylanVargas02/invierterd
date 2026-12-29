@@ -17,7 +17,7 @@ await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.get
 await p.click('#wMkt');await p.waitForTimeout(400);ok(/Mercado/.test(await p.textContent('#viewName'))&&/Dólar · referencia BCRD|No se pudieron cargar|Cargando datos del mercado/.test(await p.textContent('#view'))&&!/simulad/i.test(await p.textContent('#view')),'«Solo quiero ver el mercado» abre Mercado con estado vacío honesto');
 // consentimiento
 await p.waitForTimeout(1800);ok(!!(await p.$('#anBar')),'pide permiso para estadísticas');ok(EV.length===0,'nada se envía antes de aceptar');
-await p.click('#anYes');await p.click('[data-tab="cuentas"]');await p.click('[data-tab="mercado"]');await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+await p.click('#anYes');await p.click('[data-tab="finanzas"]');await p.click('[data-tab="cuentas"]');await p.click('[data-tab="mercado"]');await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
 await p.evaluate(()=>{Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'))});await p.waitForTimeout(800);
 ok(EV.some(e=>e.event==='pantalla'&&e.screen==='mercado')&&EV.every(e=>/^[a-z0-9]+$/.test(e.anon_id)&&!('amount' in e)),'eventos anónimos de pantallas ('+EV.length+')');
 ok(EV.every(e=>Object.keys(e).sort().join()==='anon_id,app_version,event,platform,props,screen,session_id'),'solo los campos permitidos');

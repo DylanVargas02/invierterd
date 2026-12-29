@@ -27,3 +27,11 @@ details:not([open])>:not(summary){display:none}
 /* Cifras y nombres completos: en pantallas angostas bajan de tamaño o pasan a otra línea, nunca se cortan */
 .pace strong,.eg2-t b,.ml-n,.mvr small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 @media (max-width:360px){.pace strong{font-size:13px;letter-spacing:-.01em}.pace small{font-size:11.5px}}
+
+/* ---------- «Mis finanzas»: las cuatro secciones personales, dentro de una sola pestaña ---------- */
+nav.tabs .inner{grid-template-columns:repeat(2,1fr)}
+.fin-nav{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:2px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.fin-nav button{border:0;background:none;color:var(--ink-2);font-size:13.5px;font-weight:600;min-height:44px;padding:0 6px;border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.fin-nav [aria-current]{color:var(--brand);font-weight:800;border-bottom-color:var(--brand)}
+@media (max-width:350px){.fin-nav button{font-size:12.5px;padding:0 2px}}
+@media (min-width:1000px){.fin-nav{max-width:1240px;margin-left:auto;margin-right:auto;justify-content:start;gap:8px}.fin-nav button{font-size:15px;padding:0 14px}}
