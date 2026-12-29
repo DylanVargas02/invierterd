@@ -60,8 +60,9 @@ class Fuente:
 
 # dias_sin_novedad: a partir de cuántos días sin datos nuevos se considera que la fuente está atrasada
 FUENTES = {
-    'bcrd_tipo_cambio': Fuente('bcrd_tipo_cambio', 'https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/TASA_DOLAR_REFERENCIA_MC.xlsx',
-                               '.xlsx', lambda r, c, u: bcrd_tipo_cambio.leer(r, c, u), frecuencia='diaria (días laborables)', dias_sin_novedad=5),
+    'bcrd_tipo_cambio': Fuente('bcrd_tipo_cambio', bcrd_tipo_cambio.URL_ARCHIVO, '.xlsx', lambda r, c, u: bcrd_tipo_cambio.leer(r, c, u),
+                               lambda ruta, _hoy: _descargar_sin_cache(bcrd_tipo_cambio.url_descarga(dt.datetime.now(TZ)), ruta),
+                               frecuencia='diaria (días laborables)', dias_sin_novedad=5),
     'bcrd_notas': Fuente('bcrd_notas', bcrd_notas.URL_ARCHIVO, '.xlsx', lambda r, c, u: bcrd_notas.leer(r, c, dt.datetime.now(TZ).date()),
                          frecuencia='según calendario de subastas', dias_sin_novedad=35, cada_h=3),
     # Resultados de la última subasta de Notas, el mismo día (el Excel de arriba la trae una semana después).
