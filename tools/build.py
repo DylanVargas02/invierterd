@@ -21,8 +21,8 @@ head = f'''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Caoba</title>
 <meta name="description" content="Caoba da seguimiento a la información financiera de República Dominicana: dólar, tasas de bancos, Notas del Banco Central, fondos y noticias, con su fuente y su fecha.">
-<meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B1620" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0B2545" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E2A4A" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">

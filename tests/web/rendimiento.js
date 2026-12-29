@@ -9,7 +9,7 @@ const ok=(c,m)=>console.log((c?'PASS ':'FAIL ')+m);
   await c.route(/fonts\.googleapis|fonts\.gstatic|cdn\.jsdelivr|api\.github|supabase\.co|raw\.githubusercontent/,r=>r.abort());
   const st=JSON.stringify(estado(20000));
   await c.addInitScript(([st])=>{if(sessionStorage.getItem('i'))return;sessionStorage.setItem('i','1');
-    localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3');sessionStorage.setItem('alcancia.v1.ses','1');localStorage.setItem('alcancia.v1.view','resumen');localStorage.setItem('alcancia.v1',st)},[st]);
+    localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.4');sessionStorage.setItem('alcancia.v1.ses','1');localStorage.setItem('alcancia.v1.view','resumen');localStorage.setItem('alcancia.v1',st)},[st]);
   // Momento en que la bienvenida se aparta (recibe la clase «out») medido desde el inicio de la carga
   await c.addInitScript(()=>{window.__fuera=-1;new MutationObserver((ms,o)=>{for(const m of ms){const t=m.target;if(t.id==='splash'&&t.classList.contains('out')){window.__fuera=performance.now();o.disconnect()}}}).observe(document,{subtree:true,attributes:true,attributeFilter:['class']})});
   const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));

@@ -27,14 +27,16 @@
 button.pt-h{cursor:pointer;min-height:32px}
 button.pt-h::after{content:" ›";color:var(--ink-2)}
 .pt-lb{display:grid;gap:12px;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.pt-lb .nw-img,.pt-lb .nw-cover,.pt-f .nw-img,.pt-f .nw-cover{border-radius:12px}
+.pt-lb .nw-img,.pt-lb .nw-cover,.pt-f .nw-img,.pt-f .nw-cover{border-radius:8px}
 .pt-lt{display:flex;flex-direction:column;gap:8px}
 .pt-lt b{font-family:var(--f-display);font-size:23px;line-height:1.22;font-weight:800;letter-spacing:-.015em;overflow-wrap:anywhere}
 .pt-t{display:flex;flex-direction:column;gap:4px;width:100%;min-height:44px;justify-content:center;padding:10px 0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .pt-t b{font-size:14.5px;line-height:1.38;font-weight:700;overflow-wrap:anywhere}
 .pt-rec li+li,.pt-temas li,.pt-sub li{border-top:1px solid var(--line)}
 .pt-sub{margin-top:12px!important}
-.pt-f{padding-top:0;gap:8px}
+.pt-f{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;align-items:start;justify-content:stretch;padding-top:6px}
+.pt-f>span:last-child{display:flex;flex-direction:column;gap:4px;order:-1}
+.pt-f .nw-img,.pt-f .nw-cover{aspect-ratio:4/3}
 .pt-datos,.pt-temas{display:grid;gap:18px;align-content:start}
 .pt-box{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .pt-box .mk2-lc{margin-top:4px}
@@ -57,18 +59,13 @@ button.pt-h::after{content:" ›";color:var(--ink-2)}
   /* El nombre de la sección ya está en la barra: en el Mercado no se repite como título (sigue disponible para lectores de pantalla) */
   body:has(#view.v-mercado) header.top{padding-block:8px 0}
   body:has(#view.v-mercado) header.top .brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .mk2.es-portada>.hist{order:1;margin-top:20px}
-  .mk2.es-portada>.mk2-src-l{order:2}
-  .pt{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"lead datos" "rec datos" "temas datos";grid-template-rows:auto auto 1fr;gap:26px 32px}
-  .pt-lead{grid-area:lead}.pt-rec{grid-area:rec}.pt-datos{grid-area:datos;grid-template-columns:none}.pt-temas{grid-area:temas}
-  .pt.sin-nw{display:block}
+  .pt{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"datos datos" "lead rec" "temas temas";gap:28px 32px}
+  .pt-lead{grid-area:lead}.pt-rec{grid-area:rec}.pt-datos{grid-area:datos;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}.pt-temas{grid-area:temas}
   .pt-temas{border-top:1px solid var(--line);padding-top:20px;gap:24px}
-  .pt-rec ul{columns:2;column-gap:24px}.pt-rec li{break-inside:avoid;border-top:1px solid var(--line)}
+  .pt-rec{border-left:1px solid var(--line);padding-left:24px}
 }
 @media (min-width:1200px){
-  .pt{grid-template-columns:minmax(0,1fr) 250px 300px;grid-template-areas:"lead rec datos" "temas rec datos";grid-template-rows:auto 1fr}
-  .pt-rec{border-left:1px solid var(--line);padding-left:20px}
-  .pt-rec ul{columns:auto}.pt-rec li:first-child{border-top:0}
+  .pt{grid-template-columns:minmax(0,1fr) 380px}
   .pt-lt b{font-size:26px}
 }
 /* Forma de la página mientras cargan los datos */
@@ -78,3 +75,70 @@ button.pt-h::after{content:" ›";color:var(--ink-2)}
 @media (min-width:1000px){.pt-sk-g{grid-template-columns:2fr 1fr 1fr}.pt-sk-g i{height:360px}}
 /* La fila de secciones es de texto con subrayado, no un control segmentado */
 .mk-nav.mk-types button,.mk-nav.mk-types button[aria-pressed="true"]{background:none;box-shadow:none;border-radius:0}
+
+/* ===== Franja superior =====
+   Un solo bloque de color con la marca, el menú y los indicadores; el resto de la página queda claro para leer.
+   Usa los tokens de cada identidad, así que vale para las cinco y para el modo oscuro. */
+:root{--mast:var(--b-resumen);--mast-ink:var(--on-deep);--mast-2:color-mix(in srgb,var(--on-deep) 88%,var(--b-resumen));--mast-line:color-mix(in srgb,var(--on-deep) 22%,var(--b-resumen));--pt-compra:var(--c3);--pt-verde:color-mix(in srgb,var(--grow) 90%,#000)}
+:root[data-skin="pastel"]{--pt-compra:var(--grow)}
+.mk-mast{background:var(--mast);color:var(--mast-ink);box-shadow:0 0 0 100vmax var(--mast);clip-path:inset(-1px -100vmax);margin-bottom:18px}
+.mk-mast .mk-nav{margin:0;border-bottom-color:var(--mast-line)}
+.mk-mast .mk-nav.mk-types button{color:var(--mast-2)}
+.mk-mast .mk-nav.mk-types button[aria-pressed="true"]{color:var(--mast-ink);border-bottom-color:var(--mast-ink)}
+.mk-mast button:focus-visible,.mk-mast .pt-cinta:focus-visible{outline-color:var(--mast-ink);outline-offset:-2px}
+.mk-mast .pt-cinta{margin:0;padding:12px 0 6px;border-bottom:0}
+.mk-mast .pt-i{border-left-color:var(--mast-line)}
+.mk-mast .pt-l,.mk-mast .pt-i small{color:var(--mast-2)}
+.mk-mast .pt-m b{font-size:17px}
+.mk-mast .mk2-spk{color:var(--mast-2)}
+:root:not([data-skin]) .mk-mast .mk2-spk{color:var(--hoja-c)}
+body:has(#view.v-mercado) header.top{background:var(--mast);color:var(--mast-ink);box-shadow:0 0 0 100vmax var(--mast);clip-path:inset(-1px -100vmax)}
+body:has(#view.v-mercado) header.top .brand :is(h1,small){color:inherit}
+body:has(#view.v-mercado) #notice{background:var(--mast);color:var(--mast-ink);box-shadow:0 0 0 100vmax var(--mast);clip-path:inset(-1px -100vmax)}
+body:has(#view.v-mercado) #notice .notice{margin:0;padding:4px 0 8px;border:0;background:none;color:var(--mast-2)}
+body:has(#view.v-mercado) #notice .notice b{color:var(--mast-ink)}
+body:has(#view.v-mercado) header.top :is(.icon-btn,.cur-seg){background:color-mix(in srgb,var(--mast-ink) 8%,var(--mast));border-color:var(--mast-line)}
+body:has(#view.v-mercado) header.top .icon-btn svg{stroke:var(--mast-ink)}
+body:has(#view.v-mercado) header.top .cur-seg button,body:has(#view.v-mercado) header.top .cur-seg button::after{color:var(--mast-ink)}
+/* ===== Datos del día ===== */
+.pt-hr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.pt-hr .pt-h{margin:0;font-size:18px}
+.pt-hr .mk2-bell{background:var(--pt-verde);border-color:var(--pt-verde);color:var(--surface);font-weight:700}
+.pt-hr .mk2-bell b{background:var(--surface);color:var(--grow)}
+.pt-kvs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:10px}
+.pt-kv span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.pt-kv i{width:14px;height:3px;border-radius:2px;background:var(--ink)}
+.pt-kv.c i{background:var(--pt-compra)}
+.pt-kv b{display:block;font-family:var(--f-display);font-size:25px;line-height:1.25;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.pt-kv small{font-size:12.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.pt-r button>span small,.pt-ri>span small{display:block;font-size:12px;font-weight:500;color:var(--ink-2)}
+.pt-dep li:first-child button>b{background:var(--pt-verde);color:var(--surface);padding:4px 8px;border-radius:6px;margin-right:-8px}
+@media (max-width:699px){.pt-dep li:nth-child(n+4){display:none}.pt-usd .lc-x span:nth-child(2){display:none}}
+@media (max-width:350px){.pt-kv b{font-size:20px}.pt-kv small{white-space:normal}}
+@media (min-width:1200px){.pt-kv b{font-size:30px}}
+/* Noticias: titular principal con foto; los temas, en una fila compacta */
+.pt-temas section{border-top:2px solid var(--brand);padding-top:10px}
+.mk2.es-portada>.mk2-status{margin:14px 0 0}
+.mk2.es-portada>.hist{margin-top:20px}
+/* Una subida no es buena ni mala por sí sola (depende de quién consulta): la dirección la dan ▲ y ▼, no el color */
+.es-portada .hist-cd{color:var(--ink-2)}
+/* El espacio para anunciantes no compite con las acciones de quien consulta */
+body:has(.es-portada) .adv-cta{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+@media (min-width:700px) and (max-width:999px){.pt-usd{grid-column:1/-1}}
+@media (min-width:1000px){
+  nav.tabs{background:var(--mast);border-bottom-color:var(--mast-line);-webkit-backdrop-filter:none;backdrop-filter:none}
+  nav.tabs .side-brand,nav.tabs .side-brand .wordmark{color:var(--mast-ink)}
+  nav.tabs .side-beta{color:var(--mast-ink);background:none;box-shadow:inset 0 0 0 1px var(--mast-2)}
+  nav.tabs .inner button,:root[data-skin] nav.tabs .inner button{color:var(--mast-2)}
+  nav.tabs .inner button:hover,nav.tabs .inner button[aria-selected="true"],:root[data-skin] nav.tabs .inner button[aria-selected="true"]{color:var(--mast-ink)}
+  nav.tabs .inner button:focus-visible{outline-color:var(--mast-ink)}
+  header.top .top-actions :is(.icon-btn,.cur-seg){background:color-mix(in srgb,var(--mast-ink) 8%,var(--mast));border-color:var(--mast-line)}
+  header.top .top-actions .icon-btn svg{stroke:var(--mast-ink)}
+  header.top .top-actions .cur-seg button{color:var(--mast-ink)}
+  header.top .top-actions .cur-seg button[aria-pressed="true"],body:has(#view.v-mercado) header.top .cur-seg button[aria-pressed="true"]{background:var(--mast-ink);color:var(--mast)}
+  body:has(#view.v-mercado) header.top{clip-path:none;box-shadow:none;padding-block:0}
+  body:has(#view.v-mercado) #notice .notice{padding:10px 0 4px}
+  .mk-mast{margin-bottom:22px}
+  .mk-mast .pt-i{padding-inline:18px}.mk-mast .pt-i:first-child{padding-left:0}
+}
+@media (min-width:431px) and (max-width:999px){body:has(#view.v-mercado) header.top .cur-seg button[aria-pressed="true"]{background:var(--mast-ink);color:var(--mast)}}

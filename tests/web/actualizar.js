@@ -2,7 +2,7 @@
 const {BASE,BASE_WWW,sinAviso}=require('./lib.js');
 const {chromium}=require('playwright');
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
-const init=()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3')}catch(e){}};
+const init=()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.4')}catch(e){}};
 const marca=p=>p.evaluate(()=>{window.__sinRecargar=1});
 const sigue=p=>p.evaluate(()=>window.__sinRecargar===1).catch(()=>false);
 (async()=>{const b=await chromium.launch();

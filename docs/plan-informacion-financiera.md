@@ -37,6 +37,14 @@ La app abre en una portada con la estructura de un portal financiero, más senci
 - **Fuera por falta de fuente conectada:** noticias de medios y de otras instituciones (hoy solo publica el BCRD), índices o acciones de la bolsa, petróleo, oro y lo más leído.
 - **Archivos:** `src/js/04d-mercado-portada.js` y `src/css/13-portada.css` (nuevos), `src/js/00-estado.js`, `04-mercado.js`, `07-bienvenida.js`, `10-resumen.js`, `29-novedades.js`, las pruebas del Mercado y los archivos generados. Sin cambios en datos ni en Supabase.
 
+### Orden y color de la portada (pedido de Dylan, 29 dic 2026)
+
+- **Orden:** los datos (dólar, depósitos a plazo, Notas) van antes que las noticias. El dólar sale de la cinta, que queda en 5 indicadores, porque tiene su propia tarjeta con compra, venta, gráfico y «Crear alerta».
+- **Color:** una franja azul noche reúne marca, menú e indicadores. El fondo de lectura sigue claro. El verde queda para la acción principal y la tasa más alta; el cambio se marca con ▲ y ▼, sin rojo ni verde.
+- **Noticias:** se omite «BCRD informa que» solo en los titulares de la portada (el detalle muestra el título completo), y primero van las de tema económico. Los actos institucionales siguen en la sección Noticias. Se quitaron el marrón y el morado de las portadas generadas.
+- **Se movió al final:** nota de fuentes (si hay atraso, el aviso vuelve arriba) y las novedades de 24 horas.
+- **Archivos:** `src/js/04d-mercado-portada.js`, `04-mercado.js`, `04b-mercado-noticias.js`, `00-estado.js`, `29-novedades.js`, `src/css/13-portada.css`, `05-componentes.css`, `tools/build.py`, las pruebas que revisan la portada o la versión de novedades y los archivos generados. Sin cambios en datos ni en Supabase.
+
 ## Archivos de la etapa 3
 
 `src/js/00-estado.js`, `02-navegacion-graficos.js`, `10-resumen.js`, `16-navegacion.js`, `29-novedades.js`, `src/shell.html`, `src/css/90-estabilidad.css`, las pruebas que tocan la navegación, `tools/perf/` y los archivos generados. Sin cambios en los datos ni en Supabase.

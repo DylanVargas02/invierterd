@@ -47,7 +47,7 @@ async function corrida(b,n,run){
     sessionStorage.setItem('perf.cargas',String(+(sessionStorage.getItem('perf.cargas')||0)+1));   // >1 = la página se recargó sola (p. ej. version.json distinto): corrida no válida
     if(!sessionStorage.getItem('perf.init')){sessionStorage.setItem('perf.init','1');
       try{localStorage.clear();const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-        localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3');sessionStorage.setItem('alcancia.v1.ses','1');localStorage.setItem('alcancia.v1.view','resumen');localStorage.setItem('alcancia.v1.avisoCuenta',t);
+        localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.4');sessionStorage.setItem('alcancia.v1.ses','1');localStorage.setItem('alcancia.v1.view','resumen');localStorage.setItem('alcancia.v1.avisoCuenta',t);
         if(st)localStorage.setItem('alcancia.v1',st)}catch(e){}}
     window.__lt=[];window.__splash=null;new MutationObserver((ms,o)=>{for(const m of ms)for(const n of m.removedNodes)if(n.id==='splash'){window.__splash=performance.now();o.disconnect()}}).observe(document,{childList:true,subtree:true});window.__splashOut=null;new MutationObserver((ms,o)=>{for(const m of ms)if(m.target.id==='splash'&&m.target.classList.contains('out')){window.__splashOut=performance.now();o.disconnect()}}).observe(document,{subtree:true,attributes:true,attributeFilter:['class']});try{new PerformanceObserver(l=>l.getEntries().forEach(e=>window.__lt.push([e.startTime,e.duration]))).observe({type:'longtask',buffered:true})}catch(e){}
   },[st]);

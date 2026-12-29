@@ -29,7 +29,7 @@ const OCUPACIONES=['Empleado(a) del sector privado','Empleado(a) del sector púb
 /* Identidades visuales: azul financiero es la predeterminada; la persona puede cambiarla en Ajustes */
 const SKINS=[['azul','Azul financiero','Estable y precisa',['#0B2545','#13505B','#2A9DD8']],['pastel','Pasteles','Clara y amable',['#A9D6F5','#BDEBD3','#CFC6F7']],['oscuro','Premium oscuro','Para analizar a diario',['#0C1016','#1C232D','#10B981']],['natural','Natural','Cálida, con madera',['#F3ECE1','#5E6B3A','#C0643C']],['editorial','Editorial','Orden y claridad',['#FFFFFF','#111111','#1F4D3A']]];
 function applySkin(){const k=SKINS.some(s=>s[0]===S.skin)?S.skin:'azul',r=document.documentElement;if(k==='azul')r.removeAttribute('data-skin');else r.setAttribute('data-skin',k);
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',getComputedStyle(r).getPropertyValue('--bg').trim()||'#F3F5F8')}
+  const v=getComputedStyle(r).getPropertyValue('--b-resumen').trim()||'#0B2545';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',v))}
 const ym=(t=new Date())=>t.getFullYear()+'-'+(t.getMonth()+1);
 /* ---------- Datos de ejemplo ---------- */
 function sample(){

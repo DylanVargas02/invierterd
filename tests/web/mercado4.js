@@ -6,7 +6,7 @@ const X=require('./esperado4.json');
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();
 for(const [w,h] of [[390,844],[1440,900]]){
-const c=await b.newContext({viewport:{width:w,height:h}});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.3');localStorage.removeItem('alcancia.v1.mkt');localStorage.removeItem('alcancia.v1.mk2')}catch(e){}});
+const c=await b.newContext({viewport:{width:w,height:h}});await c.addInitScript(()=>{try{localStorage.setItem('alcancia.v1.consent','no');localStorage.setItem('alcancia.v1.novedad','3.4');localStorage.removeItem('alcancia.v1.mkt');localStorage.removeItem('alcancia.v1.mk2')}catch(e){}});
 await route(c);const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
 await p.goto(BASE);await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());
 await p.click('#wMkt');await p.waitForTimeout(1800);const tag=`[${w}] `;
