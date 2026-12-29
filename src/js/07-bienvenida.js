@@ -53,7 +53,7 @@ function openWelcome(){
     </div></div></div>`;
   $('#wPriv').onclick=openPrivacy;$('#wTerms').onclick=openTerms;
   $('#welT').focus({preventScroll:true});
-  $('#wStart').onclick=()=>{track('empezar');openQuickStart()};
+  $('#wStart').onclick=()=>{track('empezar');openMascotPick({flujo:'inicio'})};
   $('#wDemo').onclick=()=>{S.onbDismissed=true;if(!S.example){const keep={base:S.base,rates:S.rates,theme:S.theme,mail:S.mail};S=Object.assign(sample(),keep);normalizeS()}save();closeOnbLayer();setView('resumen');render();window.scrollTo({top:0});startTour()};
   $('#wLogin').onclick=()=>{closeOnbLayer();S.onbDismissed=true;save();accCtx='entrar';accOrigen='bienvenida';accMode='otp';accPromptAt=Date.now();accStep={email:'',sent:false};openAccount()};
   $('#wMkt').onclick=()=>{S.onbDismissed=true;S.mktOnly=true;save();closeOnbLayer();goTo('mercado');track('ver_mercado_sin_registro')};

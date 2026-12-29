@@ -173,7 +173,7 @@ function renderOnb(keepScroll){
   const tree=treeSVG(p,keepScroll?p:oPrevP,last?'o-tree big':'o-tree');oPrevP=p;
   $('#onbLayer').innerHTML=`<div class="onb onb2" role="dialog" aria-modal="true" aria-label="Organiza tus finanzas"><div class="onb-in">
     <div class="o-top">${last?'<span></span>':`<button class="o-back" type="button" id="oBack" aria-label="Atrás">${oic('back')}</button>`}<div class="o-grow" role="progressbar" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${Math.min(oStep+1,total)}" aria-label="Paso ${Math.min(oStep+1,total)} de ${total}">${tree}</div>${last?'<span></span>':'<button class="o-link" type="button" id="oLater">Salir</button>'}</div>
-    <div class="onb-main${keepScroll?'':' o-enter'}">${st.q?`<p class="o-step num">Paso ${oStep+1} de ${total}</p><h2 tabindex="-1">${st.q}</h2>${st.lead?`<p class="o-lead">${st.lead}</p>`:''}`:''}${st.html}</div>
+    <div class="onb-main${keepScroll?'':' o-enter'}">${last&&mascotaInfo(S.mascota)?mascotaHabla(S.mascota,'¡Lo lograste! Así quedan tus finanzas.','feliz','row o-mz'):''}${st.q?`<p class="o-step num">Paso ${oStep+1} de ${total}</p><h2 tabindex="-1">${st.q}</h2>${st.lead?`<p class="o-lead">${st.lead}</p>`:''}`:''}${st.html}</div>
     <p class="err" id="oErr" role="alert"></p>
     ${st.gate?'':`<div class="o-foot"><button class="btn o-next" type="button" id="oNext">${st.next||'Continuar'}</button>${!last?`<button class="o-link o-skip" type="button" id="oSkip">${st.skipTxt||'Saltar este paso'}</button>`:''}</div>`}
   </div></div>`;
@@ -230,11 +230,11 @@ function finishOnb(){
 
 
 /* ---------- Inicio en una sola pantalla: nombre y, si quieres, el saldo de tu cuenta principal ---------- */
-function openQuickStart(){
-  endTour();close();document.documentElement.classList.add('onb-open');
+function openQuickStart(desdeMz){
+  endTour();close();const mz=mascotaInfo(S.mascota);document.documentElement.classList.add('onb-open');
   $('#onbLayer').innerHTML=`<div class="onb onb2 qs" role="dialog" aria-modal="true" aria-labelledby="qsT"><div class="qs-in">
-    <div class="o-top"><button type="button" class="o-link" id="qsBack">${oic('back')}<span>Volver</span></button></div>
-    ${treeSVG(.36,0,'o-tree qs-tree')}
+    <div class="o-top${desdeMz?' mz-top':''}"><button type="button" class="o-link" id="qsBack">${oic('back')}<span>Volver</span></button>${desdeMz?'<div class="mz-prog" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="2" aria-label="Paso 2 de 2"><i class="on"></i><i class="on"></i></div>':''}</div>
+    ${mz?mascotaHabla(mz.k,'¡Empecemos! ¿Cómo te llamas?','hola','row qs-mz'):treeSVG(.36,0,'o-tree qs-tree')}
     <h2 id="qsT" tabindex="-1">Empecemos</h2><p class="o-lead">Tu nombre y listo. Lo demás lo completas cuando quieras, desde tu resumen.</p>
     <form class="form" id="qsF" novalidate>
       <div class="field"><label for="oName">¿Cómo te llamas?</label><input id="oName" class="o-big" maxlength="30" autocomplete="given-name" placeholder="Tu nombre" value="${esc(S.example?'':S.name||'')}"></div>
@@ -245,7 +245,7 @@ function openQuickStart(){
     <p class="o-note">${oic('lock')}<span>Se guarda en este teléfono. Después puedes crear tu cuenta con tu correo para verlo en otro.</span></p>
   </div></div>`;
   const L=$('#onbLayer');wireMoney(L);wireCurTog(L);setTimeout(()=>focoInicial($('#qsF #oName')),60);
-  $('#qsBack').onclick=()=>{$('#onbLayer').innerHTML='';document.documentElement.classList.remove('onb-open');if(!S.onboarded&&!hasRealData())openWelcome();else render()};
+  $('#qsBack').onclick=()=>{if(desdeMz)return openMascotPick({flujo:'inicio'});$('#onbLayer').innerHTML='';document.documentElement.classList.remove('onb-open');if(!S.onboarded&&!hasRealData())openWelcome();else render()};
   $('#qsF').onsubmit=e=>{e.preventDefault();const nm=$('#oName').value.trim();if(!nm){$('#oErr').textContent='Escribe tu nombre para saludarte.';$('#oName').focus();return}
     const amt=num($('#qsAmt').value),cur=$('#qsCur').value||'DOP',t0=Date.now();
     const n=blank();Object.assign(n,{example:false,onboarded:true,name:nm,base:S.example?'DOP':(S.base||'DOP'),profile:Object.assign({},S.example?{}:S.profile||{}),alta:t0,emTarget:6,home:{on:false,partner:'',adj:0},mail:S.mail,pendingInv:[],

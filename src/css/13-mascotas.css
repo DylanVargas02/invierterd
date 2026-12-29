@@ -1,0 +1,62 @@
+/* ---------- Mascotas (src/js/32-mascotas.js) ---------- */
+.mz-svg{display:block;width:100%;height:auto;overflow:visible}
+.mz{--mz:var(--brand);--mz-l:var(--brand-soft);position:relative}
+/* Globo de texto */
+.mz-say{position:relative;margin:0;background:var(--surface-2);color:var(--ink);border-radius:22px;padding:14px 18px;font-family:var(--f-display);font-weight:800;letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
+.mz-say b{font-weight:800}
+.mz-say::after{content:"";position:absolute;width:18px;height:18px;background:inherit;border-radius:0 0 0 4px}
+/* Forma grande: globo arriba, mascota centrada (pantalla «Elige tu compañero») */
+.mz-big{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:6px}
+.mz-big .mz-say{font-size:clamp(21px,6.2vw,27px);align-self:stretch;padding:18px 22px}
+.mz-big .mz-say::after{left:50%;bottom:-8px;transform:translateX(-50%) rotate(-45deg)}
+.mz-big .mz-pet{width:min(54vw,210px);position:relative}
+.mz-big .mz-pet::before{content:"";position:absolute;inset:14% -30% 6%;z-index:-1;border-radius:50% 50% 0 0;background:radial-gradient(closest-side,var(--mz-l),transparent);opacity:.9}
+/* Forma en fila: mascota pequeña a la izquierda y globo a la derecha */
+.mz-row{display:flex;align-items:flex-end;gap:10px}
+.mz-row .mz-pet{order:-1;flex:0 0 auto;width:64px}
+.mz-row .mz-say{flex:1;font-size:15.5px;font-weight:700;font-family:var(--f-body);letter-spacing:0;padding:11px 14px;margin-bottom:16px}
+.mz-row .mz-say b{font-family:var(--f-display)}
+.mz-row .mz-say::after{left:-6px;bottom:12px;transform:rotate(45deg);border-radius:0 0 0 4px}
+/* Animación suave al cambiar de mascota (se apaga con «reducir movimiento») */
+.mz-pop .mz-svg,.mz-pet.mz-pop .mz-svg{animation:mzPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mzPop{0%{transform:translateY(6px) scale(.92)}60%{transform:translateY(-4px) scale(1.04)}100%{transform:none}}
+.mz-big .mz-svg{animation:mzIdle 3.2s ease-in-out infinite;transform-origin:50% 95%}
+@keyframes mzIdle{0%,100%{transform:none}50%{transform:translateY(-3px) scaleY(1.015)}}
+@media (prefers-reduced-motion:reduce){.mz-svg,.mz-pop .mz-svg,.mz-pet.mz-pop .mz-svg{animation:none!important}}
+/* Barra de pasos del inicio (segmentos) */
+.mz-top{display:flex;align-items:center;gap:12px}
+.mz-prog{flex:1;display:flex;gap:6px}
+.mz-prog i{flex:1;height:7px;border-radius:7px;background:var(--surface-2)}
+.mz-prog i.on{background:var(--grow)}
+/* Pantalla «Elige tu compañero» */
+.mzp-in{display:flex;flex-direction:column;gap:14px}
+.mz-pick{border:0;margin:0;padding:0;min-width:0}
+.mz-pick legend{font-weight:700;font-size:14px;color:var(--ink-2);margin-bottom:8px;padding:0}
+.mz-opts,.mz-set{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mz-set{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
+.mz-opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 8px;border:2px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.mz-opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.mz-opt b{font-size:13px;line-height:1.1}
+.mz-opt small{font-size:11.5px;color:var(--ink-2)}
+.mz-opt-pet{width:46px;height:50px;display:flex;align-items:center;justify-content:center;color:var(--ink-2);font-weight:700}
+.mz-opt:has(input:checked){border-color:var(--mz,var(--ink));background:color-mix(in srgb,var(--mz,var(--ink)) 16%,var(--surface))}
+.mz-opt:has(input:focus-visible){outline:3px solid var(--mz,var(--brand));outline-offset:2px}
+.mz-opt.none .mz-opt-pet{font-size:20px}
+.mz-lema{margin:0;text-align:center;color:var(--ink-2);font-size:14px}
+.mz-lema b{color:var(--ink)}
+.mz-foot{position:sticky;bottom:0;display:flex;flex-direction:column;gap:6px;padding-bottom:4px;background:linear-gradient(to top,var(--bg) 80%,transparent)}
+.mz-foot .btn{width:100%}
+/* Inicio rápido y fin de la guía */
+.qs-mz{margin:8px 0 4px}
+.o-mz{margin:6px 0 8px}
+/* Saludo del Resumen */
+.mz-res{margin:0 0 12px}
+.mz-res .mz-pet{cursor:pointer}
+.mz-new{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card,12px);padding:12px 14px;margin:0 0 12px}
+.mz-new-pets{grid-column:1/-1;display:flex;gap:2px}
+.mz-new-pets .mz-svg{width:40px}
+.mz-new-t b{display:block;font-size:15px}
+.mz-new-t small{display:block;font-size:13px;color:var(--ink-2)}
+.mz-new-a{display:flex;flex-direction:column;align-items:center;gap:2px}
+.mz-new-a .btn{padding-inline:18px}
+@media (max-width:360px){.mz-opts{grid-template-columns:repeat(3,1fr)}}

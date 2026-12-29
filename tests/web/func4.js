@@ -10,7 +10,7 @@ const p=await c.newPage();const E=[];p.on('pageerror',x=>E.push(x.message));
 const sh=n=>p.screenshot({path:`${OUT}/f4_${n}.png`});
 await p.goto(BASE);await p.waitForTimeout(2900);
 ok(!(await p.$('#wGoogle'))&&!(await p.$('#wNew'))&&await p.$('#wStart')&&await p.$('#wLogin')&&await p.$('#wDemo')&&await p.$('#wMkt'),'bienvenida: «Empezar», «Ya tengo cuenta», ejemplo y Mercado como enlaces');
-await p.click('#wStart');await p.waitForTimeout(400);ok(await p.$('.o-tree'),'guía');await sh('g1');
+await p.click('#wStart');await p.click('#mzOk');await p.waitForTimeout(400);ok(await p.$('.qs-mz'),'inicio rápido con la mascota');await sh('g1');
 await p.fill('#oName','Dylan');await p.click('#oNext');await p.waitForTimeout(400);ok(/Hola, Dylan/.test(await p.textContent('body'))&&!(await p.$('#onbLayer .onb')),'inicio rápido: con el nombre va directo al resumen');
 // La guía paso a paso sigue en Ajustes, ya sin preguntas de perfil
 await p.click('#setBtn');await p.click('#aOnb');await p.waitForTimeout(300);await p.fill('#oName','Dylan');await p.click('#oNext');await p.waitForTimeout(300);

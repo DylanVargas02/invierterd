@@ -35,7 +35,7 @@ const descs=d=>(d.expenses||[]).map(e=>e.desc);
 const cuenta=(d,x)=>descs(d).filter(v=>v===x).length;
 const volver=p=>p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
 const cerrarHoja=async p=>{if(await p.$('#scrim')){await p.mouse.click(195,20);await wait(400)}};
-async function onboard(p,nm){await p.click('#wStart');await p.fill('#oName',nm);await p.fill('#qsAmt','95,000');await p.click('#oNext');await wait(800);await p.evaluate(()=>{document.querySelector('#layer').innerHTML=''})}
+async function onboard(p,nm){await p.click('#wStart');await p.click('#mzOk');await p.fill('#oName',nm);await p.fill('#qsAmt','95,000');await p.click('#oNext');await wait(800);await p.evaluate(()=>{document.querySelector('#layer').innerHTML=''})}
 async function login(p,email,how){await p.click(how==='onb'?'#wLogin':'#accBtn');if(how!=='onb')await p.click('#meLogin');await p.fill('#aEmail',email);await p.click('#f [type=submit]');await p.waitForSelector('.otp-b');await p.fill('.otp-b >> nth=0','12345678');await wait(1500)}
 async function gasto(p,desc,amt){await cerrarHoja(p);await p.click('#qaExp');await p.fill('#eAmt',String(amt));await p.fill('#eDesc',desc);await p.click('#layer [type=submit]');await wait(300);await cerrarHoja(p)}
 /* Saldo de la cuenta principal = saldo inicial (95 000) − gastos pagados con ella. Debe cumplirse en cada dispositivo y en la nube. */

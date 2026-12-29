@@ -3432,6 +3432,68 @@ body.hv-open{overflow:hidden}
 .nc-new{font-style:normal;font-weight:700;color:var(--brand)}
 .nc-f{margin:8px 0 0;font-size:12px;color:var(--ink-2);line-height:1.45}
 @media (max-width:360px){.nc-l li{grid-template-columns:minmax(0,1fr) auto}.nc-l li .nc-v:last-child{grid-column:2}}
+/* ---------- Mascotas (src/js/32-mascotas.js) ---------- */
+.mz-svg{display:block;width:100%;height:auto;overflow:visible}
+.mz{--mz:var(--brand);--mz-l:var(--brand-soft);position:relative}
+/* Globo de texto */
+.mz-say{position:relative;margin:0;background:var(--surface-2);color:var(--ink);border-radius:22px;padding:14px 18px;font-family:var(--f-display);font-weight:800;letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
+.mz-say b{font-weight:800}
+.mz-say::after{content:"";position:absolute;width:18px;height:18px;background:inherit;border-radius:0 0 0 4px}
+/* Forma grande: globo arriba, mascota centrada (pantalla «Elige tu compañero») */
+.mz-big{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:6px}
+.mz-big .mz-say{font-size:clamp(21px,6.2vw,27px);align-self:stretch;padding:18px 22px}
+.mz-big .mz-say::after{left:50%;bottom:-8px;transform:translateX(-50%) rotate(-45deg)}
+.mz-big .mz-pet{width:min(54vw,210px);position:relative}
+.mz-big .mz-pet::before{content:"";position:absolute;inset:14% -30% 6%;z-index:-1;border-radius:50% 50% 0 0;background:radial-gradient(closest-side,var(--mz-l),transparent);opacity:.9}
+/* Forma en fila: mascota pequeña a la izquierda y globo a la derecha */
+.mz-row{display:flex;align-items:flex-end;gap:10px}
+.mz-row .mz-pet{order:-1;flex:0 0 auto;width:64px}
+.mz-row .mz-say{flex:1;font-size:15.5px;font-weight:700;font-family:var(--f-body);letter-spacing:0;padding:11px 14px;margin-bottom:16px}
+.mz-row .mz-say b{font-family:var(--f-display)}
+.mz-row .mz-say::after{left:-6px;bottom:12px;transform:rotate(45deg);border-radius:0 0 0 4px}
+/* Animación suave al cambiar de mascota (se apaga con «reducir movimiento») */
+.mz-pop .mz-svg,.mz-pet.mz-pop .mz-svg{animation:mzPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mzPop{0%{transform:translateY(6px) scale(.92)}60%{transform:translateY(-4px) scale(1.04)}100%{transform:none}}
+.mz-big .mz-svg{animation:mzIdle 3.2s ease-in-out infinite;transform-origin:50% 95%}
+@keyframes mzIdle{0%,100%{transform:none}50%{transform:translateY(-3px) scaleY(1.015)}}
+@media (prefers-reduced-motion:reduce){.mz-svg,.mz-pop .mz-svg,.mz-pet.mz-pop .mz-svg{animation:none!important}}
+/* Barra de pasos del inicio (segmentos) */
+.mz-top{display:flex;align-items:center;gap:12px}
+.mz-prog{flex:1;display:flex;gap:6px}
+.mz-prog i{flex:1;height:7px;border-radius:7px;background:var(--surface-2)}
+.mz-prog i.on{background:var(--grow)}
+/* Pantalla «Elige tu compañero» */
+.mzp-in{display:flex;flex-direction:column;gap:14px}
+.mz-pick{border:0;margin:0;padding:0;min-width:0}
+.mz-pick legend{font-weight:700;font-size:14px;color:var(--ink-2);margin-bottom:8px;padding:0}
+.mz-opts,.mz-set{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mz-set{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
+.mz-opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 8px;border:2px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.mz-opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.mz-opt b{font-size:13px;line-height:1.1}
+.mz-opt small{font-size:11.5px;color:var(--ink-2)}
+.mz-opt-pet{width:46px;height:50px;display:flex;align-items:center;justify-content:center;color:var(--ink-2);font-weight:700}
+.mz-opt:has(input:checked){border-color:var(--mz,var(--ink));background:color-mix(in srgb,var(--mz,var(--ink)) 16%,var(--surface))}
+.mz-opt:has(input:focus-visible){outline:3px solid var(--mz,var(--brand));outline-offset:2px}
+.mz-opt.none .mz-opt-pet{font-size:20px}
+.mz-lema{margin:0;text-align:center;color:var(--ink-2);font-size:14px}
+.mz-lema b{color:var(--ink)}
+.mz-foot{position:sticky;bottom:0;display:flex;flex-direction:column;gap:6px;padding-bottom:4px;background:linear-gradient(to top,var(--bg) 80%,transparent)}
+.mz-foot .btn{width:100%}
+/* Inicio rápido y fin de la guía */
+.qs-mz{margin:8px 0 4px}
+.o-mz{margin:6px 0 8px}
+/* Saludo del Resumen */
+.mz-res{margin:0 0 12px}
+.mz-res .mz-pet{cursor:pointer}
+.mz-new{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card,12px);padding:12px 14px;margin:0 0 12px}
+.mz-new-pets{grid-column:1/-1;display:flex;gap:2px}
+.mz-new-pets .mz-svg{width:40px}
+.mz-new-t b{display:block;font-size:15px}
+.mz-new-t small{display:block;font-size:13px;color:var(--ink-2)}
+.mz-new-a{display:flex;flex-direction:column;align-items:center;gap:2px}
+.mz-new-a .btn{padding-inline:18px}
+@media (max-width:360px){.mz-opts{grid-template-columns:repeat(3,1fr)}}
 /* ===== Estabilidad (etapa 1): reglas que corrigen desajustes en cualquier tamaño ===== */
 
 /* Campos: 16 px o más para que iPhone no haga zoom al tocarlos */
@@ -3570,7 +3632,7 @@ function sample(){
   };
 }
 
-function blank(){return {_owner:S._owner,_synced:S._synced,_rev:S._rev,example:false,ver:4,mail:S.mail,pendingInv:[],onboarded:S.onboarded,name:S.name||'',profile:S.profile||{},profiles:S.profiles,base:S.base,rates:S.rates,theme:S.theme,savings:[],loans:[],cards:[],expenses:[],incomes:[],paydays:[],transfers:[],catBudget:{},recurring:[],goals:[],pending:[],reminders:[],home:{on:false,partner:'',adj:0},customCats:S.customCats,customEnts:S.customEnts,customTypes:S.customTypes,customLoanTypes:S.customLoanTypes,emTarget:S.emTarget||6}}
+function blank(){return {_owner:S._owner,_synced:S._synced,_rev:S._rev,example:false,ver:4,mail:S.mail,pendingInv:[],onboarded:S.onboarded,name:S.name||'',mascota:S.mascota,profile:S.profile||{},profiles:S.profiles,base:S.base,rates:S.rates,theme:S.theme,savings:[],loans:[],cards:[],expenses:[],incomes:[],paydays:[],transfers:[],catBudget:{},recurring:[],goals:[],pending:[],reminders:[],home:{on:false,partner:'',adj:0},customCats:S.customCats,customEnts:S.customEnts,customTypes:S.customTypes,customLoanTypes:S.customLoanTypes,emTarget:S.emTarget||6}}
 /* tabRaw/tabV: lo último que esta pestaña leyó o escribió, para combinar si otra pestaña escribe (09-nube.js) */
 let S,tabRaw=null,tabV=null; try{const raw=localStorage.getItem(KEY); S=raw?JSON.parse(raw):sample();tabRaw=raw;try{tabV=localStorage.getItem(KEY+'.v')}catch(e){}}catch(e){S=sample()}
 if(S.example&&(S.ver||0)<4){const keep={base:S.base,rates:S.rates,theme:S.theme};S=Object.assign(sample(),keep)}
@@ -5290,7 +5352,7 @@ function openWelcome(){
     </div></div></div>`;
   $('#wPriv').onclick=openPrivacy;$('#wTerms').onclick=openTerms;
   $('#welT').focus({preventScroll:true});
-  $('#wStart').onclick=()=>{track('empezar');openQuickStart()};
+  $('#wStart').onclick=()=>{track('empezar');openMascotPick({flujo:'inicio'})};
   $('#wDemo').onclick=()=>{S.onbDismissed=true;if(!S.example){const keep={base:S.base,rates:S.rates,theme:S.theme,mail:S.mail};S=Object.assign(sample(),keep);normalizeS()}save();closeOnbLayer();setView('resumen');render();window.scrollTo({top:0});startTour()};
   $('#wLogin').onclick=()=>{closeOnbLayer();S.onbDismissed=true;save();accCtx='entrar';accOrigen='bienvenida';accMode='otp';accPromptAt=Date.now();accStep={email:'',sent:false};openAccount()};
   $('#wMkt').onclick=()=>{S.onbDismissed=true;S.mktOnly=true;save();closeOnbLayer();goTo('mercado');track('ver_mercado_sin_registro')};
@@ -5505,7 +5567,7 @@ function renderOnb(keepScroll){
   const tree=treeSVG(p,keepScroll?p:oPrevP,last?'o-tree big':'o-tree');oPrevP=p;
   $('#onbLayer').innerHTML=`<div class="onb onb2" role="dialog" aria-modal="true" aria-label="Organiza tus finanzas"><div class="onb-in">
     <div class="o-top">${last?'<span></span>':`<button class="o-back" type="button" id="oBack" aria-label="Atrás">${oic('back')}</button>`}<div class="o-grow" role="progressbar" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${Math.min(oStep+1,total)}" aria-label="Paso ${Math.min(oStep+1,total)} de ${total}">${tree}</div>${last?'<span></span>':'<button class="o-link" type="button" id="oLater">Salir</button>'}</div>
-    <div class="onb-main${keepScroll?'':' o-enter'}">${st.q?`<p class="o-step num">Paso ${oStep+1} de ${total}</p><h2 tabindex="-1">${st.q}</h2>${st.lead?`<p class="o-lead">${st.lead}</p>`:''}`:''}${st.html}</div>
+    <div class="onb-main${keepScroll?'':' o-enter'}">${last&&mascotaInfo(S.mascota)?mascotaHabla(S.mascota,'¡Lo lograste! Así quedan tus finanzas.','feliz','row o-mz'):''}${st.q?`<p class="o-step num">Paso ${oStep+1} de ${total}</p><h2 tabindex="-1">${st.q}</h2>${st.lead?`<p class="o-lead">${st.lead}</p>`:''}`:''}${st.html}</div>
     <p class="err" id="oErr" role="alert"></p>
     ${st.gate?'':`<div class="o-foot"><button class="btn o-next" type="button" id="oNext">${st.next||'Continuar'}</button>${!last?`<button class="o-link o-skip" type="button" id="oSkip">${st.skipTxt||'Saltar este paso'}</button>`:''}</div>`}
   </div></div>`;
@@ -5562,11 +5624,11 @@ function finishOnb(){
 
 
 /* ---------- Inicio en una sola pantalla: nombre y, si quieres, el saldo de tu cuenta principal ---------- */
-function openQuickStart(){
-  endTour();close();document.documentElement.classList.add('onb-open');
+function openQuickStart(desdeMz){
+  endTour();close();const mz=mascotaInfo(S.mascota);document.documentElement.classList.add('onb-open');
   $('#onbLayer').innerHTML=`<div class="onb onb2 qs" role="dialog" aria-modal="true" aria-labelledby="qsT"><div class="qs-in">
-    <div class="o-top"><button type="button" class="o-link" id="qsBack">${oic('back')}<span>Volver</span></button></div>
-    ${treeSVG(.36,0,'o-tree qs-tree')}
+    <div class="o-top${desdeMz?' mz-top':''}"><button type="button" class="o-link" id="qsBack">${oic('back')}<span>Volver</span></button>${desdeMz?'<div class="mz-prog" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="2" aria-label="Paso 2 de 2"><i class="on"></i><i class="on"></i></div>':''}</div>
+    ${mz?mascotaHabla(mz.k,'¡Empecemos! ¿Cómo te llamas?','hola','row qs-mz'):treeSVG(.36,0,'o-tree qs-tree')}
     <h2 id="qsT" tabindex="-1">Empecemos</h2><p class="o-lead">Tu nombre y listo. Lo demás lo completas cuando quieras, desde tu resumen.</p>
     <form class="form" id="qsF" novalidate>
       <div class="field"><label for="oName">¿Cómo te llamas?</label><input id="oName" class="o-big" maxlength="30" autocomplete="given-name" placeholder="Tu nombre" value="${esc(S.example?'':S.name||'')}"></div>
@@ -5577,7 +5639,7 @@ function openQuickStart(){
     <p class="o-note">${oic('lock')}<span>Se guarda en este teléfono. Después puedes crear tu cuenta con tu correo para verlo en otro.</span></p>
   </div></div>`;
   const L=$('#onbLayer');wireMoney(L);wireCurTog(L);setTimeout(()=>focoInicial($('#qsF #oName')),60);
-  $('#qsBack').onclick=()=>{$('#onbLayer').innerHTML='';document.documentElement.classList.remove('onb-open');if(!S.onboarded&&!hasRealData())openWelcome();else render()};
+  $('#qsBack').onclick=()=>{if(desdeMz)return openMascotPick({flujo:'inicio'});$('#onbLayer').innerHTML='';document.documentElement.classList.remove('onb-open');if(!S.onboarded&&!hasRealData())openWelcome();else render()};
   $('#qsF').onsubmit=e=>{e.preventDefault();const nm=$('#oName').value.trim();if(!nm){$('#oErr').textContent='Escribe tu nombre para saludarte.';$('#oName').focus();return}
     const amt=num($('#qsAmt').value),cur=$('#qsCur').value||'DOP',t0=Date.now();
     const n=blank();Object.assign(n,{example:false,onboarded:true,name:nm,base:S.example?'DOP':(S.base||'DOP'),profile:Object.assign({},S.example?{}:S.profile||{}),alta:t0,emTarget:6,home:{on:false,partner:'',adj:0},mail:S.mail,pendingInv:[],
@@ -6208,6 +6270,7 @@ function vResumen(){
   const full=groups.filter(g=>g.items.length),miss=groups.filter(g=>!g.items.length);
   $('#view').innerHTML=`<div class="res-g"><div class="col-a">
     ${S.onboarded||S.example?'':`<button class="onb-cta" id="goOnb"><span><b>Empieza tu organización financiera</b><small>Tu nombre y listo.</small></span><span aria-hidden="true">›</span></button>`}
+    ${mascotaResumenHTML()}
     <div class="qa" role="group" aria-label="Registrar">
       <button type="button" class="qa-b inc" id="qaInc"><span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Ingreso</button>
       <button type="button" class="qa-b exp" id="qaExp"><span class="qa-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>Gasto</button>
@@ -6235,7 +6298,7 @@ function vResumen(){
     </div></div>`;
   document.querySelectorAll('[data-nm]').forEach(b=>b.onclick=()=>{netMode=b.dataset.nm;render()});
   document.querySelectorAll('details.grp,details.ent').forEach(d=>d.ontoggle=()=>{openG[d.dataset.g]=d.open});
-  const go=$('#goOnb');if(go)go.onclick=()=>openQuickStart();bindCompleta();bindPerfil();
+  const go=$('#goOnb');if(go)go.onclick=()=>openQuickStart();bindCompleta();bindPerfil();bindMascotaResumen();
   $('#qaInc').onclick=()=>openExpense('ingreso');$('#qaExp').onclick=()=>openExpense('gasto');$('#qaMore').onclick=openAddMenu;
   $('#addAcc').onclick=()=>openSaving({type:'Cuenta de ahorro'});$('#addCard').onclick=()=>openCard();$('#addInv').onclick=()=>openInvChooser();
   $('#calOpen').onclick=()=>openCalendar();
@@ -7037,6 +7100,7 @@ function openSettings(){
     <div class="set-f"><span class="set-l" id="lBase">Moneda de tus totales</span><div aria-labelledby="lBase">${seg('aBase',[['DOP','Pesos · RD$'],['USD','Dólares · US$']],S.base==='USD'?'USD':'DOP')}</div></div>
     <div class="set-f"><label for="aUsd">Tasa del dólar</label><div class="set-rate"><span>US$1 =</span><span class="set-rd">RD$</span><input id="aUsd" inputmode="decimal" value="${S.rates.USD}"></div><small class="set-msg" id="aUsdMsg" aria-live="polite">Convierte tus montos en dólares a pesos.</small></div>
     <div class="set-f"><span class="set-l" id="lSkin">Identidad visual</span><div class="skins" role="radiogroup" aria-labelledby="lSkin">${SKINS.map(([k,n,d,c])=>`<label class="skin"><input type="radio" name="aSkin" value="${k}" ${(S.skin||'azul')===k?'checked':''}><i>${c.map(x=>`<b style="background:${x}"></b>`).join('')}</i><span>${n}</span><small>${d}</small></label>`).join('')}</div></div>
+    ${mascotaAjustesHTML()}
     <div class="set-f"><span class="set-l" id="lTheme">Apariencia${S.skin==='oscuro'?' · Premium oscuro siempre se ve oscura':''}</span><div aria-labelledby="lTheme">${seg('aTheme',[['','Automática'],['light','Clara'],['dark','Oscura']],S.theme||'')}</div></div>
   </div></section>
   <section class="set-g"><h4>Tus datos</h4><div class="set-card">
@@ -7067,7 +7131,7 @@ function openSettings(){
   ${setRow('aUpd','sync','Buscar actualizaciones',isNative()?'La app revisa sola si hay una versión nueva':'Caoba se actualiza sola al abrirla')}
   <p class="set-ver">Caoba ${APP_VER}${window.CAOBA_BUILD?' · versión '+esc(String(window.CAOBA_BUILD).slice(0,7)):''}${window.CAOBA_APK?' · app '+esc(String(window.CAOBA_APK)):''} · los cambios se guardan solos</p>`,'var(--brand)');
   const live=()=>{save();render()};
-  document.querySelectorAll('[name=aSkin]').forEach(r=>r.onchange=()=>{S.skin=r.value==='azul'?undefined:r.value;applySkin();save();render();widgetSync();track('identidad_cambiada',{skin:r.value});toast('Identidad: '+SKINS.find(s=>s[0]===r.value)[1])});
+  bindMascotaAjustes();document.querySelectorAll('[name=aSkin]').forEach(r=>r.onchange=()=>{S.skin=r.value==='azul'?undefined:r.value;applySkin();save();render();widgetSync();track('identidad_cambiada',{skin:r.value});toast('Identidad: '+SKINS.find(s=>s[0]===r.value)[1])});
   $('#aProf').onclick=openProfiles;$('#aBkE').onclick=exportBackup;$('#aXl').onclick=()=>openExport();$('#aBkI').onclick=importBackup;const wh=$('#aWh');if(wh)wh.onchange=()=>{S.wHide=wh.checked;save();widgetSync();toast(wh.checked?'Los widgets ocultan los montos':'Los widgets muestran los montos')};$('#aAn').onchange=()=>{setConsent($('#aAn').checked);toast($('#aAn').checked?'Gracias: compartes estadísticas anónimas':'Ya no compartes estadísticas')};const ad=$('#aAdm');if(ad)ad.onclick=openAdmin;$('#aPerf').onclick=openMyProfile;
   $('#aName').onchange=()=>{S.name=$('#aName').value.trim();live();const av=$('.set-av');if(av&&S.name)av.textContent=S.name[0].toUpperCase();toast('Nombre guardado')};
   document.querySelectorAll('[name=aBase]').forEach(r=>r.onchange=()=>{S.base=r.value;live();toast(r.value==='USD'?'Ahora ves todo en dólares':'Ahora ves todo en pesos')});
@@ -8299,6 +8363,143 @@ async function updRevisar(){
   /* El service worker nuevo tomó el control: misma regla que una versión nueva */
   window.__swUpdated=()=>updPedir(updPend||'sw-'+Date.now());
 })();
+/* ---------- Mascotas de Caoba: un compañero que la persona elige ----------
+   Cinco personajes originales (dibujos propios, SVG en línea, sin imágenes externas):
+   león rojo, tigre azul, águila amarilla, elefante verde y toro naranja.
+   S.mascota guarda la elección ('leon', 'tigre', 'aguila', 'elefante', 'toro' o 'no' si la persona no quiere ninguna).
+   La mascota habla con globos de texto en el inicio, en el saludo del Resumen y al terminar la guía. */
+var MASCOTAS=[
+  {k:'leon',n:'León',col:'rojo',c:'#E5493B',l:'#FFD6C6',d:'#B8322A',lema:'Valiente con tus metas',hola:'¡Hola! Soy León. Te ayudo a ser valiente con tus metas de ahorro.'},
+  {k:'tigre',n:'Tigre',col:'azul',c:'#3B7DDD',l:'#D6E6FB',d:'#24539B',lema:'Ágil con tus gastos',hola:'¡Hola! Soy Tigre. Juntos vamos a tener tus gastos bajo control.'},
+  {k:'aguila',n:'Águila',col:'amarilla',c:'#F4C430',l:'#FFF4C9',d:'#D9A514',lema:'Ve las oportunidades desde lejos',hola:'¡Hola! Soy Águila. Desde arriba te muestro las mejores tasas del mercado.'},
+  {k:'elefante',n:'Elefante',col:'verde',c:'#4FAE6C',l:'#CFEBD8',d:'#2F8A4C',lema:'Nunca olvida una fecha de pago',hola:'¡Hola! Soy Elefante. Nunca olvido una fecha de pago, y tú tampoco lo harás.'},
+  {k:'toro',n:'Toro',col:'naranja',c:'#F28A26',l:'#FFDDB8',d:'#C9661A',lema:'Firme para invertir',hola:'¡Hola! Soy Toro. Con paso firme, tus inversiones van hacia arriba.'}
+];
+var MZ_O='#23202B';
+function mascotaInfo(k){return MASCOTAS.find(m=>m.k===k)||null}
+/* La mascota activa (null si no eligió o si eligió no tener) */
+function mascotaActual(){return S&&!S.example?mascotaInfo(S.mascota):null}
+
+/* Dibujo de una mascota. pose: 'normal' (brazos abajo), 'hola' (saluda) o 'feliz' (brazos arriba y ojos felices). */
+function mascotaSVG(k,pose,cls,label){
+  const m=mascotaInfo(k)||MASCOTAS[0],O=MZ_O,feliz=pose==='feliz',st=`stroke="${O}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+  const espejo=s=>s+`<g transform="matrix(-1 0 0 1 200 0)">${s}</g>`;
+  const ala=m.k==='aguila',armF=ala?m.d:m.c,arx=ala?11:9,ary=ala?21:17;
+  const brazo=(cx,cy,r)=>`<ellipse cx="${cx}" cy="${cy}" rx="${arx}" ry="${ary}" transform="rotate(${r} ${cx} ${cy})" fill="${armF}" ${st}/>`;
+  const brazos=feliz?brazo(60,130,-35)+brazo(140,130,35):pose==='hola'?brazo(66,166,18)+brazo(142,130,35):brazo(66,166,18)+brazo(134,166,-18);
+  const cola={
+    leon:`<path d="M126 194C150 198 164 184 160 166" fill="none" ${st}/><circle cx="160" cy="160" r="9" fill="${m.d}" ${st}/>`,
+    tigre:`<path d="M126 194C154 198 170 178 164 154" fill="none" stroke="${O}" stroke-width="17" stroke-linecap="round"/><path d="M126 194C154 198 170 178 164 154" fill="none" stroke="${m.c}" stroke-width="8" stroke-linecap="round"/><path d="M130 195C154 197 168 178 164 156" fill="none" stroke="${O}" stroke-width="8" stroke-dasharray="5 9"/>`,
+    aguila:'',
+    elefante:`<path d="M128 192C142 194 150 188 152 178" fill="none" ${st}/><path d="M148 180l8-8 2 10z" fill="${O}" ${st}/>`,
+    toro:`<path d="M126 194C150 198 160 186 158 170" fill="none" ${st}/><path d="M152 172c2-10 10-10 12-2-2 6-8 6-12 2z" fill="${m.d}" ${st}/>`
+  }[m.k];
+  const cuerpo=`<ellipse cx="100" cy="209" rx="46" ry="6.5" fill="${O}" opacity=".1"/>${cola}<path d="M66 204C60 168 68 136 100 134C132 136 140 168 134 204Z" fill="${m.c}" ${st}/><path d="M100 188V204" fill="none" ${st}/><ellipse cx="100" cy="172" rx="20" ry="18" fill="${m.l}"/>`
+    +(ala?`<ellipse cx="86" cy="206" rx="11" ry="5" fill="#F08C1E" ${st}/><ellipse cx="114" cy="206" rx="11" ry="5" fill="#F08C1E" ${st}/>`:'');
+  /* Detrás de la cabeza: melena, orejas, cuernos, cresta */
+  let tras='',cabeza=`<ellipse cx="100" cy="86" rx="54" ry="48" fill="${m.c}" ${st}/>`,cara='',boca='',ojosY=84;
+  if(m.k==='leon'){
+    let mel='';for(let i=0;i<14;i++){const a=i/14*Math.PI*2;mel+=`<circle cx="${(100+52*Math.cos(a)).toFixed(1)}" cy="${(86+48*Math.sin(a)).toFixed(1)}" r="17" fill="${m.d}" ${st}/>`}
+    tras=mel+`<ellipse cx="100" cy="86" rx="56" ry="52" fill="${m.d}"/>`+espejo(`<circle cx="66" cy="48" r="12" fill="${m.c}" ${st}/><circle cx="66" cy="48" r="5.5" fill="${m.l}"/>`);
+    cabeza=`<ellipse cx="100" cy="88" rx="44" ry="40" fill="${m.c}" ${st}/>`;ojosY=82;
+    cara=`<ellipse cx="100" cy="103" rx="17" ry="12" fill="${m.l}"/><path d="M94.5 95h11l-5.5 6z" fill="${O}" ${st} stroke-width="3"/>`;
+  }else if(m.k==='tigre'){
+    tras=espejo(`<circle cx="62" cy="47" r="15" fill="${m.c}" ${st}/><circle cx="62" cy="48" r="7" fill="${m.l}"/>`);
+    cara=`<path d="M93 39Q100 56 107 39Z" fill="${O}"/>`+espejo(`<path d="M77 44Q85 55 86 42Z" fill="${O}"/><path d="M47 80L62 85L47 89Z" fill="${O}"/><path d="M50 96L63 97L53 104Z" fill="${O}"/>`)
+      +`<ellipse cx="100" cy="103" rx="19" ry="13" fill="${m.l}"/><path d="M94.5 95h11l-5.5 6z" fill="${O}" ${st} stroke-width="3"/>`;
+  }else if(m.k==='aguila'){
+    tras=espejo(`<path d="M52 100C36 100 26 92 22 80C34 84 42 84 50 80Z" fill="${m.d}" ${st}/><path d="M50 84C34 80 28 70 28 58C38 66 46 68 54 66Z" fill="${m.d}" ${st}/>`)+`<path d="M86 44C88 30 96 24 104 22C102 30 104 36 110 42Z" fill="${m.d}" ${st}/>`;
+    cara=`<ellipse cx="100" cy="88" rx="40" ry="30" fill="${m.l}"/>`+espejo(`<path d="M64 64L92 74" fill="none" ${st} stroke-width="6.5"/>`);
+    boca=`<path d="M84 98Q100 86 116 96Q118 110 106 122Q105 112 98 108Q88 104 84 98Z" fill="#F08C1E" ${st} stroke-width="4"/><path d="M88 101Q100 98 112 102" fill="none" stroke="${O}" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>`+(feliz?`<path d="M90 106Q98 114 104 112" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`:'');
+  }else if(m.k==='elefante'){
+    tras=espejo(`<ellipse cx="50" cy="88" rx="30" ry="37" transform="rotate(-10 50 88)" fill="${m.c}" ${st}/><ellipse cx="52" cy="90" rx="18" ry="25" transform="rotate(-10 52 90)" fill="#9AD4AC"/>`);
+    cabeza=`<ellipse cx="100" cy="86" rx="48" ry="45" fill="${m.c}" ${st}/>`;ojosY=80;
+    boca=`<path d="M100 94C98 114 96 128 104 135C111 140 118 133 113 126" fill="none" stroke="${O}" stroke-width="24" stroke-linecap="round"/><path d="M100 94C98 114 96 128 104 135C111 140 118 133 113 126" fill="none" stroke="${m.c}" stroke-width="14" stroke-linecap="round"/><path d="M95 112h9M95 121h8" stroke="${O}" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>`;
+  }else if(m.k==='toro'){
+    tras=espejo(`<path d="M64 56C44 54 33 40 36 22C46 35 58 39 74 44Z" fill="#FFF5E1" ${st}/><ellipse cx="44" cy="80" rx="17" ry="8.5" transform="rotate(20 44 80)" fill="${m.c}" ${st}/><ellipse cx="45" cy="80" rx="9" ry="4" transform="rotate(20 45 80)" fill="${m.l}"/>`);
+    ojosY=78;
+    cara=`<path d="M90 44Q94 32 101 40Q107 30 112 42" fill="none" stroke="${m.d}" stroke-width="7" stroke-linecap="round"/><ellipse cx="100" cy="106" rx="27" ry="17" fill="${m.l}" ${st} stroke-width="4"/><ellipse cx="90" cy="104" rx="3.6" ry="5.2" fill="${O}"/><ellipse cx="110" cy="104" rx="3.6" ry="5.2" fill="${O}"/>`;
+    boca=feliz?`<path d="M91 113Q100 121 109 113" fill="none" ${st} stroke-width="3.5"/>`:`<path d="M94 114Q100 118 106 114" fill="none" ${st} stroke-width="3.5"/>`;
+  }
+  if(!boca&&(m.k==='leon'||m.k==='tigre'))boca=feliz?`<path d="M91 105Q100 121 109 105Z" fill="${O}" ${st} stroke-width="3"/><ellipse cx="100" cy="112" rx="5" ry="3" fill="#FF7A8A"/>`:`<path d="M100 101V104M92 104Q96 109 100 104Q104 109 108 104" fill="none" ${st} stroke-width="3.5"/>`;
+  const y=ojosY,ojos=feliz?espejo(`<path d="M70 ${y+2}Q80 ${y-10} 90 ${y+2}" fill="none" ${st}/>`)
+    :espejo(`<circle cx="80" cy="${y}" r="12.5" fill="#fff" ${st} stroke-width="4"/><circle cx="81.5" cy="${y+2}" r="7.6" fill="${O}"/><circle cx="78.6" cy="${y-1}" r="2.7" fill="#fff"/>`);
+  const mejillas=m.k==='aguila'?'':espejo(`<ellipse cx="68" cy="${y+16}" rx="7" ry="4" fill="#FF7A8A" opacity=".45"/>`);
+  const t=label?`<title>${esc(label)}</title>`:'';
+  return `<svg class="mz-svg ${cls||''}" viewBox="0 0 200 220" ${label?`role="img" aria-label="${esc(label)}"`:'aria-hidden="true"'} focusable="false">${t}${cuerpo}${tras}${cabeza}${cara}${mejillas}${ojos}${boca}${brazos}</svg>`;
+}
+/* Mascota con globo de texto. forma: 'big' (globo arriba, mascota grande, como en el inicio) o 'row' (mascota pequeña a la izquierda). */
+function mascotaHabla(k,txt,pose,forma,extra){
+  const m=mascotaInfo(k);if(!m)return '';
+  return `<div class="mz mz-${forma||'row'}" style="--mz:${m.c};--mz-l:${m.l}" data-mz="${m.k}"><p class="mz-say">${txt}</p><div class="mz-pet">${mascotaSVG(m.k,pose||'hola','',m.n+' '+m.col)}</div>${extra||''}</div>`;
+}
+
+/* ---------- Pantalla «Elige tu compañero» ----------
+   op.flujo==='inicio': paso 1 de 2 del inicio rápido (después viene el nombre).
+   op.flujo==='ajustes': se abre desde Ajustes o desde la tarjeta del Resumen. */
+let mzSel=null;
+function openMascotPick(op){
+  op=op||{};endTour();close();document.documentElement.classList.add('onb-open');
+  mzSel=mascotaInfo(S.mascota)?S.mascota:(mzSel||'leon');
+  const ini=op.flujo==='inicio';
+  const pinta=()=>{const m=mascotaInfo(mzSel);
+    $('#onbLayer').innerHTML=`<div class="onb onb2 mzp" role="dialog" aria-modal="true" aria-labelledby="mzT"><div class="qs-in mzp-in">
+      <div class="o-top mz-top"><button type="button" class="o-back" id="mzBack" aria-label="Atrás">${oic('back')}</button>${ini?`<div class="mz-prog" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-label="Paso 1 de 2"><i class="on"></i><i></i></div>`:'<span></span>'}</div>
+      <h2 id="mzT" class="sr" tabindex="-1">Elige tu compañero</h2>
+      <div class="mz-stage" aria-live="polite">${mascotaHabla(m.k,esc(m.hola),'hola','big')}</div>
+      <fieldset class="mz-pick"><legend>Elige a tu compañero en Caoba</legend><div class="mz-opts" role="radiogroup">${MASCOTAS.map(x=>`<label class="mz-opt" style="--mz:${x.c};--mz-l:${x.l}"><input type="radio" name="mzK" value="${x.k}" ${x.k===mzSel?'checked':''}><span class="mz-opt-pet">${mascotaSVG(x.k,'normal','mz-mini')}</span><b>${x.n}</b><small>${x.col}</small></label>`).join('')}</div></fieldset>
+      <p class="mz-lema"><b>${m.n} ${m.col}</b> · ${esc(m.lema)}</p>
+      <div class="o-foot mz-foot"><button class="btn o-next" type="button" id="mzOk">${ini?'Continuar':'Elegir a '+m.n}</button>${ini?'':`<button class="o-link o-skip" type="button" id="mzNo">${S.mascota==='no'?'Seguir sin mascota':'Prefiero no tener mascota'}</button>`}</div>
+    </div></div>`;
+    document.querySelectorAll('[name=mzK]').forEach(r=>r.onchange=()=>{mzSel=r.value;pinta();const s=document.querySelector(`[name=mzK][value="${mzSel}"]`);if(s)s.focus({preventScroll:true});const p=$('.mz-stage .mz');if(p)p.classList.add('mz-pop')});
+    $('#mzBack').onclick=()=>{cerrar();if(ini){if(!S.onboarded&&!hasRealData())openWelcome();else render()}else render()};
+    $('#mzOk').onclick=()=>{const prev=S.mascota;S.mascota=mzSel;save();track('mascota_elegida',{m:mzSel,origen:ini?'inicio':'ajustes',cambio:!!prev&&prev!==mzSel});
+      if(ini){openQuickStart(true);return}
+      cerrar();render();toast(`${m.n} ${m.col} te acompaña desde ahora.`)};
+    const no=$('#mzNo');if(no)no.onclick=()=>{S.mascota='no';save();track('mascota_elegida',{m:'no',origen:'ajustes'});cerrar();render();toast('Listo, sin mascota. Puedes elegir una cuando quieras en Ajustes.')};
+  };
+  const cerrar=()=>{$('#onbLayer').innerHTML='';document.documentElement.classList.remove('onb-open')};
+  pinta();setTimeout(()=>{const s=document.querySelector('[name=mzK]:checked');if(s)focoInicial(s)},60);
+}
+
+/* ---------- Saludo de la mascota en el Resumen ----------
+   Solo dice cosas que salen de tus propios datos (gastos del mes frente a tu presupuesto, cobros por confirmar)
+   o invitaciones a registrar; no inventa cifras. */
+function mascotaFrase(){
+  const h=new Date().getHours(),nm=(S.name||'').trim(),sal=(h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches')+(nm?', '+esc(nm):'')+'.';
+  const n=new Date(),hoy=S.expenses.some(x=>{const d=new Date(x.date);return d.getDate()===n.getDate()&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()});
+  const pres=Object.values(S.catBudget||{}).reduce((a,v)=>a+(+v||0),0),gasto=pres>0?snapFixed().spent:0,pct=pres>0?Math.round(gasto/pres*100):0;
+  let txt,pose='hola';
+  if(typeof pendingPays==='function'&&pendingPays().length)txt='Tienes un cobro por confirmar. Lo ves justo aquí abajo.';
+  else if(pres>0&&pct>=100){txt=`Este mes ya usaste el ${pct} % de tu presupuesto. Revisemos tus gastos.`;pose='normal'}
+  else if(pres>0&&pct>=80)txt=`Llevas el ${pct} % de tu presupuesto del mes. Vamos con calma.`;
+  else if(!hoy)txt='¿Anotamos los gastos de hoy? Toma un momento.';
+  else {txt='Ya registraste tus gastos de hoy. ¡Así se hace!';pose='feliz'}
+  return {txt:`<b>${sal}</b> ${txt}`,pose};
+}
+function mascotaResumenHTML(){
+  if(S.example)return '';
+  const m=mascotaActual();
+  if(m){const f=mascotaFrase();return `<section class="mz-res" aria-label="Mensaje de ${m.n}">${mascotaHabla(m.k,f.txt,f.pose,'row')}</section>`}
+  if(S.mascota==='no'||S.mascotaNo||!S.onboarded)return '';
+  return `<section class="mz-new"><div class="mz-new-pets" aria-hidden="true">${MASCOTAS.map(x=>mascotaSVG(x.k,'normal','mz-tiny')).join('')}</div>
+    <div class="mz-new-t"><b>Nuevo: elige tu compañero</b><small>León, Tigre, Águila, Elefante o Toro te acompañan en Caoba.</small></div>
+    <div class="mz-new-a"><button type="button" class="btn" id="mzNewGo">Elegir</button><button type="button" class="o-link" id="mzNewNo">Ahora no</button></div></section>`;
+}
+function bindMascotaResumen(){
+  const g=$('#mzNewGo');if(g)g.onclick=()=>openMascotPick({flujo:'ajustes'});
+  const n=$('#mzNewNo');if(n)n.onclick=()=>{S.mascotaNo=true;save();render()};
+  const p=$('.mz-res .mz-pet');if(p){p.onclick=()=>{const m=mascotaActual();if(!m)return;p.innerHTML=mascotaSVG(m.k,'feliz','',m.n+' '+m.col);p.classList.remove('mz-pop');void p.offsetWidth;p.classList.add('mz-pop')}}
+}
+/* Selector compacto dentro de Ajustes */
+function mascotaAjustesHTML(){
+  const v=mascotaInfo(S.mascota)?S.mascota:'no';
+  return `<div class="set-f"><span class="set-l" id="lMz">Tu mascota</span><div class="mz-set" role="radiogroup" aria-labelledby="lMz">${MASCOTAS.map(x=>`<label class="mz-opt sm" style="--mz:${x.c};--mz-l:${x.l}"><input type="radio" name="aMz" value="${x.k}" ${v===x.k?'checked':''}><span class="mz-opt-pet">${mascotaSVG(x.k,'normal','mz-mini')}</span><b>${x.n}</b><small>${x.col}</small></label>`).join('')}<label class="mz-opt sm none"><input type="radio" name="aMz" value="no" ${v==='no'?'checked':''}><span class="mz-opt-pet" aria-hidden="true">—</span><b>Ninguna</b><small>&nbsp;</small></label></div></div>`;
+}
+function bindMascotaAjustes(){
+  document.querySelectorAll('[name=aMz]').forEach(r=>r.onchange=()=>{S.mascota=r.value;save();render();track('mascota_elegida',{m:r.value,origen:'ajustes'});
+    const m=mascotaInfo(r.value);toast(m?`${m.n} ${m.col} te acompaña desde ahora.`:'Sin mascota. Puedes elegir una cuando quieras.')});
+}
 /* ---------- Arranque: siempre al final; cierra el bloque abierto en 00-estado.js ---------- */
 normalizeS();
 try{if(getCed())S.mail.keepCed=true}catch(e){}
@@ -8315,7 +8516,7 @@ setInterval(()=>{if(sbUser&&document.visibilityState==='visible')pullIfNewer()},
 </script>
 
 <script>
-window.CAOBA_BUILD='1a4a221c';
+window.CAOBA_BUILD='9dc5dea8';
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&window.__swUpdated)window.__swUpdated()});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>
