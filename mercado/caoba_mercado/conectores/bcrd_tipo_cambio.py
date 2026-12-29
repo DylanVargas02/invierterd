@@ -18,6 +18,7 @@ from ..nucleo import Documento, Lote, Obs, Pendiente, Serie, fin_de_mes, mes, nu
 
 FUENTE = 'bcrd_tipo_cambio'
 URL = 'https://www.bancentral.gov.do/SectorExterno/HistoricoTasas'
+URL_ARCHIVO = 'https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/TASA_DOLAR_REFERENCIA_MC.xlsx'
 TRIM = {'enero-marzo': 3, 'abril-junio': 6, 'julio-septiembre': 9, 'octubre-diciembre': 12}
 
 HOJAS = {  # hoja: (sufijo de serie, frecuencia, agregación, columnas de período)
@@ -43,6 +44,12 @@ def series() -> list[Serie]:
     return out
 
 
+def url_descarga(ahora: dt.datetime) -> str:
+    """Sin parámetro, el CDN alterna entre el Excel vigente y una copia vieja (comprobado el 29 dic 2026: de 4 descargas
+    seguidas, 2 llegaban al 28 dic y 2 al 24 dic). Con ?v= entrega el vigente."""
+    return f'{URL_ARCHIVO}?v={int(ahora.timestamp())}'
+
+
 def leer(ruta: Path, captura: str, url_archivo: str | None = None) -> Lote:
     wb = openpyxl.load_workbook(ruta, data_only=True, read_only=True)
     faltan = set(HOJAS) - set(wb.sheetnames)
@@ -54,6 +61,9 @@ def leer(ruta: Path, captura: str, url_archivo: str | None = None) -> Lote:
     ultima = None
     for hoja, (suf, frec, agg, per) in HOJAS.items():
         ws = wb[hoja]
+        # Algunas ediciones del BCRD declaran mal el tamaño de la hoja (dimension ref="A1") y openpyxl, en modo de solo
+        # lectura, cree que hay una sola celda por fila. Se ignora lo declarado y se lee lo que de verdad hay.
+        ws.reset_dimensions()
         encabezado = [str(c).strip() if c else '' for c in next(ws.iter_rows(min_row=3, max_row=3, values_only=True))]
         esperado = {'ymd': ['Año', 'Mes', 'Día', 'Compra', 'Venta'], 'ym': ['Año', 'Mes', 'Compra', 'Venta'],
                     'yq': ['Año', 'Trimestre', 'Compra', 'Venta'], 'y': ['Año', 'Compra', 'Venta']}[per]

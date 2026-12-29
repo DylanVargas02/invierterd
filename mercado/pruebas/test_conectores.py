@@ -5,6 +5,7 @@ Los valores esperados se tomaron a mano de los archivos oficiales guardados en m
 import datetime as dt
 import json
 import shutil
+import zipfile
 from decimal import Decimal
 
 import pytest
@@ -28,6 +29,21 @@ def test_tipo_cambio(muestras):
     assert v[('bcrd.usd_dop.venta.diaria', D(2026, 11, 27))] == Decimal('61.1019')
     assert v[('bcrd.usd_dop.compra.diaria', D(2026, 11, 27))] == Decimal('60.646')
     assert len(L.obs) == 20664
+
+
+def test_tipo_cambio_con_dimension_mal_declarada(muestras):
+    """Excel real del BCRD con datos al 28 dic 2026: todas sus hojas declaran dimension ref="A1"."""
+    ruta = muestras / 'bcrd_tasa_dolar_2026-12-28.xlsx'
+    with zipfile.ZipFile(ruta) as z:
+        assert b'<dimension ref="A1"/>' in z.read('xl/worksheets/sheet1.xml')
+    L = bcrd_tipo_cambio.leer(ruta, CAPTURA)
+    v = por_serie(L)
+    assert len(L.series) == 14
+    assert L.documento.fecha_publicacion == D(2026, 12, 28)
+    assert v[('bcrd.usd_dop.compra.diaria', D(2026, 12, 28))] == Decimal('61.0298')
+    assert v[('bcrd.usd_dop.venta.diaria', D(2026, 12, 28))] == Decimal('61.514')
+    assert v[('bcrd.usd_dop.venta.prom_mensual', D(2026, 11, 30))] == Decimal('60.7188')
+    assert v[('bcrd.usd_dop.venta.fin_anual', D(2025, 12, 31))] == Decimal('63.3035')
 
 
 def test_tipo_cambio_formato_cambiado(muestras):

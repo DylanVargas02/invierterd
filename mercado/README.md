@@ -70,6 +70,10 @@ y los avisos. La tarea «Pruebas» las corre en cada push junto con las de la ap
 | `adosafi` | ADOSAFI (privada) | Rendimientos y patrimonio de fondos de inversión |
 | `simv_fondos_cerrados` | SIMV | Valor cuota de fondos cerrados (carga manual: la SIMV bloquea descargas automáticas) |
 
+## Excel del dólar
+- El Excel del dólar (`bcrd_tipo_cambio`) se descarga con `?v=`: el 29 dic 2026 el CDN alternaba sin parámetro entre
+  datos al 28 y al 24 dic. Sus hojas pueden declarar mal su tamaño (`dimension ref="A1"`); el conector lo ignora.
+
 ## Resultados de Notas el mismo día
 - El BCRD publica `notas_resultados.pdf` la tarde de cada subasta; el Excel histórico la incluye alrededor de una semana
   después. `bcrd_notas_resultados.py` lee el PDF y publica las filas en la misma tabla (`subastas_notas`).
