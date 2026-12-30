@@ -9033,6 +9033,7 @@ obs,bcrd.usd_dop.compra.diaria|2026-12-23,60.778
 obs,bcrd.usd_dop.compra.diaria|2026-12-24,60.778
 obs,bcrd.usd_dop.compra.diaria|2026-12-28,61.0298
 obs,bcrd.usd_dop.compra.diaria|2026-12-29,61.3146
+obs,bcrd.usd_dop.compra.diaria|2026-12-30,61.4523
 obs,bcrd.usd_dop.compra.fin_anual|1991-12-31,12.5
 obs,bcrd.usd_dop.compra.fin_anual|1992-12-31,12.5
 obs,bcrd.usd_dop.compra.fin_anual|1993-12-31,12.5
@@ -19388,6 +19389,7 @@ obs,bcrd.usd_dop.venta.diaria|2026-12-23,61.1326
 obs,bcrd.usd_dop.venta.diaria|2026-12-24,61.1326
 obs,bcrd.usd_dop.venta.diaria|2026-12-28,61.514
 obs,bcrd.usd_dop.venta.diaria|2026-12-29,61.7851
+obs,bcrd.usd_dop.venta.diaria|2026-12-30,61.883
 obs,bcrd.usd_dop.venta.fin_anual|1991-12-31,12.5
 obs,bcrd.usd_dop.venta.fin_anual|1992-12-31,12.5
 obs,bcrd.usd_dop.venta.fin_anual|1993-12-31,12.5
