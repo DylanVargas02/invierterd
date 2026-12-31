@@ -9034,6 +9034,7 @@ obs,bcrd.usd_dop.compra.diaria|2026-12-24,60.778
 obs,bcrd.usd_dop.compra.diaria|2026-12-28,61.0298
 obs,bcrd.usd_dop.compra.diaria|2026-12-29,61.3146
 obs,bcrd.usd_dop.compra.diaria|2026-12-30,61.4523
+obs,bcrd.usd_dop.compra.diaria|2026-12-31,61.4523
 obs,bcrd.usd_dop.compra.fin_anual|1991-12-31,12.5
 obs,bcrd.usd_dop.compra.fin_anual|1992-12-31,12.5
 obs,bcrd.usd_dop.compra.fin_anual|1993-12-31,12.5
@@ -9069,6 +9070,7 @@ obs,bcrd.usd_dop.compra.fin_anual|2022-12-31,55.9819
 obs,bcrd.usd_dop.compra.fin_anual|2023-12-31,57.8265
 obs,bcrd.usd_dop.compra.fin_anual|2024-12-31,60.8924
 obs,bcrd.usd_dop.compra.fin_anual|2025-12-31,62.8978
+obs,bcrd.usd_dop.compra.fin_anual|2026-12-31,61.4523
 obs,bcrd.usd_dop.compra.fin_mensual|1991-01-31,11.7
 obs,bcrd.usd_dop.compra.fin_mensual|1991-02-28,12.67
 obs,bcrd.usd_dop.compra.fin_mensual|1991-03-31,12.67
@@ -9500,6 +9502,7 @@ obs,bcrd.usd_dop.compra.fin_mensual|2026-08-31,58.5555
 obs,bcrd.usd_dop.compra.fin_mensual|2026-09-30,59.5224
 obs,bcrd.usd_dop.compra.fin_mensual|2026-10-31,60.1617
 obs,bcrd.usd_dop.compra.fin_mensual|2026-11-30,61.1999
+obs,bcrd.usd_dop.compra.fin_mensual|2026-12-31,61.4523
 obs,bcrd.usd_dop.compra.fin_trimestral|1991-03-31,12.67
 obs,bcrd.usd_dop.compra.fin_trimestral|1991-06-30,12.67
 obs,bcrd.usd_dop.compra.fin_trimestral|1991-09-30,12.5
@@ -9643,6 +9646,7 @@ obs,bcrd.usd_dop.compra.fin_trimestral|2025-12-31,62.8978
 obs,bcrd.usd_dop.compra.fin_trimestral|2026-03-31,60.2552
 obs,bcrd.usd_dop.compra.fin_trimestral|2026-06-30,59.2684
 obs,bcrd.usd_dop.compra.fin_trimestral|2026-09-30,59.5224
+obs,bcrd.usd_dop.compra.fin_trimestral|2026-12-31,61.4523
 obs,bcrd.usd_dop.compra.prom_anual|1985-12-31,3.0869230769230778
 obs,bcrd.usd_dop.compra.prom_anual|1986-12-31,2.8745454545454545
 obs,bcrd.usd_dop.compra.prom_anual|1987-12-31,3.49
@@ -9684,6 +9688,7 @@ obs,bcrd.usd_dop.compra.prom_anual|2022-12-31,54.7647
 obs,bcrd.usd_dop.compra.prom_anual|2023-12-31,55.8407
 obs,bcrd.usd_dop.compra.prom_anual|2024-12-31,59.2507
 obs,bcrd.usd_dop.compra.prom_anual|2025-12-31,61.5201
+obs,bcrd.usd_dop.compra.prom_anual|2026-12-31,59.9106
 obs,bcrd.usd_dop.compra.prom_mensual|1985-01-31,3.26
 obs,bcrd.usd_dop.compra.prom_mensual|1985-02-28,3.26
 obs,bcrd.usd_dop.compra.prom_mensual|1985-03-31,3.31
@@ -10187,6 +10192,7 @@ obs,bcrd.usd_dop.compra.prom_mensual|2026-08-31,58.3586
 obs,bcrd.usd_dop.compra.prom_mensual|2026-09-30,58.9787
 obs,bcrd.usd_dop.compra.prom_mensual|2026-10-31,60.7336
 obs,bcrd.usd_dop.compra.prom_mensual|2026-11-30,60.314
+obs,bcrd.usd_dop.compra.prom_mensual|2026-12-31,61.2743
 obs,bcrd.usd_dop.compra.prom_trimestral|1985-03-31,3.1875
 obs,bcrd.usd_dop.compra.prom_trimestral|1985-06-30,3.1633333333333336
 obs,bcrd.usd_dop.compra.prom_trimestral|1985-09-30,2.983333333333334
@@ -10354,6 +10360,7 @@ obs,bcrd.usd_dop.compra.prom_trimestral|2025-12-31,63.2297
 obs,bcrd.usd_dop.compra.prom_trimestral|2026-03-31,61.4291
 obs,bcrd.usd_dop.compra.prom_trimestral|2026-06-30,58.9883
 obs,bcrd.usd_dop.compra.prom_trimestral|2026-09-30,58.5336
+obs,bcrd.usd_dop.compra.prom_trimestral|2026-12-31,60.7884
 obs,bcrd.usd_dop.venta.diaria|1991-01-02,11.5
 obs,bcrd.usd_dop.venta.diaria|1991-01-03,11.5
 obs,bcrd.usd_dop.venta.diaria|1991-01-04,11.5
@@ -19390,6 +19397,7 @@ obs,bcrd.usd_dop.venta.diaria|2026-12-24,61.1326
 obs,bcrd.usd_dop.venta.diaria|2026-12-28,61.514
 obs,bcrd.usd_dop.venta.diaria|2026-12-29,61.7851
 obs,bcrd.usd_dop.venta.diaria|2026-12-30,61.883
+obs,bcrd.usd_dop.venta.diaria|2026-12-31,61.883
 obs,bcrd.usd_dop.venta.fin_anual|1991-12-31,12.5
 obs,bcrd.usd_dop.venta.fin_anual|1992-12-31,12.5
 obs,bcrd.usd_dop.venta.fin_anual|1993-12-31,12.5
@@ -19425,6 +19433,7 @@ obs,bcrd.usd_dop.venta.fin_anual|2022-12-31,56.4142
 obs,bcrd.usd_dop.venta.fin_anual|2023-12-31,58.2565
 obs,bcrd.usd_dop.venta.fin_anual|2024-12-31,61.322
 obs,bcrd.usd_dop.venta.fin_anual|2025-12-31,63.3035
+obs,bcrd.usd_dop.venta.fin_anual|2026-12-31,61.883
 obs,bcrd.usd_dop.venta.fin_mensual|1991-01-31,12
 obs,bcrd.usd_dop.venta.fin_mensual|1991-02-28,13
 obs,bcrd.usd_dop.venta.fin_mensual|1991-03-31,13
@@ -19856,6 +19865,7 @@ obs,bcrd.usd_dop.venta.fin_mensual|2026-08-31,58.8317
 obs,bcrd.usd_dop.venta.fin_mensual|2026-09-30,60.0783
 obs,bcrd.usd_dop.venta.fin_mensual|2026-10-31,60.5689
 obs,bcrd.usd_dop.venta.fin_mensual|2026-11-30,61.8022
+obs,bcrd.usd_dop.venta.fin_mensual|2026-12-31,61.883
 obs,bcrd.usd_dop.venta.fin_trimestral|1991-03-31,13
 obs,bcrd.usd_dop.venta.fin_trimestral|1991-06-30,13
 obs,bcrd.usd_dop.venta.fin_trimestral|1991-09-30,12.5
@@ -19999,6 +20009,7 @@ obs,bcrd.usd_dop.venta.fin_trimestral|2025-12-31,63.3035
 obs,bcrd.usd_dop.venta.fin_trimestral|2026-03-31,61.1933
 obs,bcrd.usd_dop.venta.fin_trimestral|2026-06-30,59.9442
 obs,bcrd.usd_dop.venta.fin_trimestral|2026-09-30,60.0783
+obs,bcrd.usd_dop.venta.fin_trimestral|2026-12-31,61.883
 obs,bcrd.usd_dop.venta.prom_anual|1985-12-31,3.105384615384615
 obs,bcrd.usd_dop.venta.prom_anual|1986-12-31,2.887272727272727
 obs,bcrd.usd_dop.venta.prom_anual|1987-12-31,3.5116666666666663
@@ -20040,6 +20051,7 @@ obs,bcrd.usd_dop.venta.prom_anual|2022-12-31,55.0903
 obs,bcrd.usd_dop.venta.prom_anual|2023-12-31,56.1536
 obs,bcrd.usd_dop.venta.prom_anual|2024-12-31,59.5665
 obs,bcrd.usd_dop.venta.prom_anual|2025-12-31,61.9949
+obs,bcrd.usd_dop.venta.prom_anual|2026-12-31,60.4484
 obs,bcrd.usd_dop.venta.prom_mensual|1985-01-31,3.28
 obs,bcrd.usd_dop.venta.prom_mensual|1985-02-28,3.28
 obs,bcrd.usd_dop.venta.prom_mensual|1985-03-31,3.33
@@ -20543,6 +20555,7 @@ obs,bcrd.usd_dop.venta.prom_mensual|2026-08-31,58.682
 obs,bcrd.usd_dop.venta.prom_mensual|2026-09-30,59.3339
 obs,bcrd.usd_dop.venta.prom_mensual|2026-10-31,61.2123
 obs,bcrd.usd_dop.venta.prom_mensual|2026-11-30,60.7188
+obs,bcrd.usd_dop.venta.prom_mensual|2026-12-31,61.7039
 obs,bcrd.usd_dop.venta.prom_trimestral|1985-03-31,3.2075
 obs,bcrd.usd_dop.venta.prom_trimestral|1985-06-30,3.19
 obs,bcrd.usd_dop.venta.prom_trimestral|1985-09-30,2.9966666666666666
@@ -20710,3 +20723,4 @@ obs,bcrd.usd_dop.venta.prom_trimestral|2025-12-31,63.7624
 obs,bcrd.usd_dop.venta.prom_trimestral|2026-03-31,62.027
 obs,bcrd.usd_dop.venta.prom_trimestral|2026-06-30,59.6896
 obs,bcrd.usd_dop.venta.prom_trimestral|2026-09-30,58.9611
+obs,bcrd.usd_dop.venta.prom_trimestral|2026-12-31,61.2271
